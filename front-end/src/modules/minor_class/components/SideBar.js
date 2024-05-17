@@ -1,0 +1,59 @@
+import React, { useState } from 'react'
+import '../styles/SideBar.css'
+import DeptLogo from '../images/ccs_logo.png'
+import { FaChromecast } from 'react-icons/fa'
+import { FiLayout } from "react-icons/fi";
+import { PiGreaterThan } from "react-icons/pi";
+import { Link } from 'react-router-dom';
+
+const SideBar = () => {
+
+    const [rotated, setRotated] = useState(false);
+
+    const handleClick = () => {
+      setRotated(!rotated);
+    };
+
+    return (
+        <div className='side-bar'>
+            <div className='side-bar-header'>
+                <img src={DeptLogo} />
+                <div>
+                    <h5>CCS</h5>
+                    <h5>Department</h5>
+                </div>
+            </div>
+            <div className='system-name'>
+                <h5>Document Submittals Monitoring System</h5>
+            </div>
+            <div className='semestral-info'>
+                <h4>
+                    Second Semester
+                    <br/>
+                    <span>A.Y. 2024-2025</span>
+                </h4>
+            </div>
+            <nav>
+                <div className='nav-item'>
+                    <FiLayout style={{fontSize: '1.2rem'}} />
+                    <a href='dashboard.js'>
+                        <span>my dashboard</span>
+                    </a>
+                </div>
+                <div className={`nav-item has-sub ${rotated ? 'open' : ''}`} onClick={handleClick}>
+                    <FaChromecast style={{fontSize: '1.2rem'}} />
+                    <a href='javascript:void(0)'>
+                        <span>my courses</span>
+                    </a>
+                </div>
+                <div className={`courses-sub-item ${rotated ? 'show' : ''}`}>
+                    <a href='/ccs113'>#101 : CCS113</a>
+                    <a href='/ccs112'>#102 : CCS112</a>
+                    <a href='/itew4'>#103 : ITEW4</a>
+                </div>
+            </nav>
+        </div>
+    )
+}
+
+export default SideBar

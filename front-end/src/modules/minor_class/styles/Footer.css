@@ -1,0 +1,21 @@
+footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 1rem;
+    background-color: #fff;
+    border-top: 1px solid rgb(244, 121, 58);
+}
+
+footer div {
+    display: flex;
+    align-items: center;
+}
+
+footer div span {
+    font-size: 0.8rem;
+}
+
+footer img {
+    width: 1.5rem;
+    margin-right: 0.3rem;
+}

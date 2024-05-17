@@ -1,0 +1,64 @@
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3.5rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    background-color: rgb(244, 121, 58);
+    padding: 0rem 1rem 0rem 16rem;
+}
+
+.header-left-container, .header-right-container {
+    height: 100%;
+}
+
+.header-left-container {
+    flex: 2;
+}
+
+.header-right-container {
+    flex: 1;
+}
+
+.header-left-info, .header-right-info {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    color: #f4f4f4;
+}
+
+.header-right-info {
+    float: right;
+}
+
+.header-left-info li, .header-right-info li {
+    list-style: none;
+}
+
+.header-left-info li {
+    margin: 0 .7rem;
+}
+
+.header-right-info li {
+    margin: 0 1rem;
+    line-height: .5rem;
+}
+
+.header-left-info .faculty-name {
+    text-transform: uppercase;
+}
+
+.header-left-info .faculty-number {
+    font-size: .8rem;
+}
+
+.header-left-info .faculty-status {
+    padding: 0 1rem;
+    background-color: #f4f4f4;
+    text-align: center;
+    color: rgb(244, 121, 58);
+    border-radius: .3rem;
+}
