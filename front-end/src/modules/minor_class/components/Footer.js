@@ -12,7 +12,7 @@ const Footer = () => {
         </div>
         <div>
             <img src={UniLogo} />
-            <span> | PnC(UC) Dangal ng Bayan, bringing pride ng honor to the nation.</span>
+            <span> | PnC(UC) Dangal ng Bayan, bringing pride and honor to the nation.</span>
         </div>
     </footer>
   )

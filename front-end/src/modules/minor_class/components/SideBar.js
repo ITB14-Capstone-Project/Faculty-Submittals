@@ -3,15 +3,19 @@ import '../styles/SideBar.css'
 import DeptLogo from '../images/ccs_logo.png'
 import { FaChromecast } from 'react-icons/fa'
 import { FiLayout } from "react-icons/fi";
-import { PiGreaterThan } from "react-icons/pi";
 import { Link } from 'react-router-dom';
 
-const SideBar = () => {
+const SideBar = ({setCurrentContent}) => {
 
     const [rotated, setRotated] = useState(false);
 
     const handleClick = () => {
       setRotated(!rotated);
+    };
+
+    const handleNavClick = (e, content) => {
+        e.preventDefault();
+        setCurrentContent(content); 
     };
 
     return (
@@ -36,9 +40,9 @@ const SideBar = () => {
             <nav>
                 <div className='nav-item'>
                     <FiLayout style={{fontSize: '1.2rem'}} />
-                    <a href='dashboard.js'>
+                    <Link to='dashboard'>
                         <span>my dashboard</span>
-                    </a>
+                    </Link>
                 </div>
                 <div className={`nav-item has-sub ${rotated ? 'open' : ''}`} onClick={handleClick}>
                     <FaChromecast style={{fontSize: '1.2rem'}} />
@@ -47,9 +51,9 @@ const SideBar = () => {
                     </a>
                 </div>
                 <div className={`courses-sub-item ${rotated ? 'show' : ''}`}>
-                    <a href='/ccs113'>#101 : CCS113</a>
-                    <a href='/ccs112'>#102 : CCS112</a>
-                    <a href='/itew4'>#103 : ITEW4</a>
+                    <Link to='courses/ccs113'>#101 : CCS113</Link>
+                    <Link to='ccs112'>#102 : CCS112</Link>
+                    <Link to='itew4'>#103 : ITEW4</Link>
                 </div>
             </nav>
         </div>
