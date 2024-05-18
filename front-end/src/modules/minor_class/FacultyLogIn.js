@@ -1,14 +1,8 @@
 import React from 'react'
-import Login from './components/Login'
-import Footer from './components/Footer'
-
 
 const FacultyLogIn = () => {
   return (
-    <div>
-      <Login />
-      <Footer />
-    </div>
+    <div>FacultyLogIn</div>
   )
 }
 
