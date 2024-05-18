@@ -1,7 +1,7 @@
 import React from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Faculty from '../Faculty';
-import FacultyLogIn from '../FacultyLogIn';
+import FacultyLogIn from '../components/Login';
 import Dashboard from '../components/Dashboard';
 import Course from '../components/Course';
 
@@ -13,8 +13,8 @@ const PageRouter = () => {
           <Route path='dashboard' element={<Dashboard />} />
           <Route path='courses/ccs113' element={<Course />} />
         </Route>
-        <Route exact path='faculty/login' element={<FacultyLogIn />} />
-        <Route path='*' element={<div>Page Not Found</div>} />
+        <Route exact path='*' element={<FacultyLogIn />} />
+        {/* <Route path='' element={<div>Page Not Found</div>} /> */}
       </Routes>
     </Router>
   )
