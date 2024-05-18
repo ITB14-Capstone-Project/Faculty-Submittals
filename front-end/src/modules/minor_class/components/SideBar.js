@@ -52,8 +52,8 @@ const SideBar = ({setCurrentContent}) => {
                 </div>
                 <div className={`courses-sub-item ${rotated ? 'show' : ''}`}>
                     <Link to='courses/ccs113'>#101 : CCS113</Link>
-                    <Link to='ccs112'>#102 : CCS112</Link>
-                    <Link to='itew4'>#103 : ITEW4</Link>
+                    <Link to='courses/ccs112'>#102 : CCS112</Link>
+                    <Link to='courses/itew4'>#103 : ITEW4</Link>
                 </div>
             </nav>
         </div>

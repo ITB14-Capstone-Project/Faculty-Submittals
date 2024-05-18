@@ -1,7 +1,7 @@
 import React from 'react'
 import '../styles/Course.css'
 
-const Course = () => {
+const CCS113 = () => {
   return (
     <div className='submission-matrics'>
       <table>
@@ -48,4 +48,4 @@ const Course = () => {
   )
 }
 
-export default Course
+export default CCS113
