@@ -6,7 +6,7 @@ body {
 
 body::after {
     content: "";
-    background-image: url('../images/pnc-image.jpg');
+    background-image: url('../../images/pnc-image.jpg');
     background-attachment: cover;
     background-repeat: no-repeat;
     background-size: cover;

@@ -1,5 +1,5 @@
 import React from 'react';
-import LoginAdmin from './components/Login-admin';
+import LoginAdmin from './admin_login/components/Login-admin';
 
 const AdminiLogin = () => {
   return (

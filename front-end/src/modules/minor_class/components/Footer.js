@@ -1,6 +1,6 @@
 import React from 'react'
-import DeptLogo from '../images/ccs_logo.png'
-import UniLogo from '../images/pnc-logo.png'
+import DeptLogo from '../../images/ccs_logo.png'
+import UniLogo from '../../images/pnc-logo.png'
 import '../styles/Footer.css'
 
 const Footer = () => {

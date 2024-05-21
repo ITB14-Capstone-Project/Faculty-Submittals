@@ -1,5 +1,5 @@
 import './index.css'
-import PageRouter from './modules/minor_class/routes/PageRouter'
+import PageRouter from './modules/routes/PageRouter'
 
 function App() {
   return (

@@ -1,5 +1,5 @@
 import React from 'react'
-import Login from './components/Login'
+import Login from './faculty_login/components/Login'
 
 const FacultyLogIn = () => {
   return (

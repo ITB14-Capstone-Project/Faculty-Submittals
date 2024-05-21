@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import '../styles/SideBar.css'
-import DeptLogo from '../images/ccs_logo.png'
+import DeptLogo from '../../images/ccs_logo.png'
 import { FaChromecast } from 'react-icons/fa'
 import { FiLayout } from "react-icons/fi";
 import { Link } from 'react-router-dom';
@@ -51,9 +51,11 @@ const SideBar = ({setCurrentContent}) => {
                     </a>
                 </div>
                 <div className={`courses-sub-item ${rotated ? 'show' : ''}`}>
-                    <Link to='courses/ccs113'>#101 : CCS113</Link>
-                    <Link to='courses/ccs112'>#102 : CCS112</Link>
-                    <Link to='courses/itew4'>#103 : ITEW4</Link>
+                    <Link to='courses/hmn101'>#101 : HMN101</Link>
+                    <Link to='courses/ccs113'>#102 : CCS113</Link>
+                    <Link to='courses/ccs112'>#103 : CCS112</Link>
+                    <Link to='courses/itew4'>#104 : ITEW4</Link>
+
                 </div>
             </nav>
         </div>

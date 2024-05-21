@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import '../styles/Login.css'; 
-import DeptLogo from '../images/ccs-login-logo.png';
-import { Link } from 'react-router-dom';
+import DeptLogo from '../../images/ccs-login-logo.png';
 
-const Admin = () => {
+const Login = () => {
   const [formData, setFormData] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
 
@@ -12,29 +11,39 @@ const Admin = () => {
     setFormData({ ...formData, [name]: value });
   };
 
-  const handleLogin = () => {
-    if (formData.email === 'admin@gmail.com' && formData.password === 'admin123') {
-      alert('Login successful!');
-      // Navigate to the dashboard after successful login
-    } else {
-      setError('Invalid email or password');
-    }
-  };
-
   const handleSubmit = (event) => {
     event.preventDefault();
     setError('');
-    handleLogin(); // Call handleLogin function to perform login
+
+    if (formData.email === 'dumpAccount@gmail.com' && formData.password === 'beta123') {
+      alert('Login successful!');
+  
+      /* Delay effect */
+      setTimeout(function() {
+          window.location.href = "./Dashboard"; 
+          window.close();
+      }, 1000); 
+  } else {
+      setError('Invalid email or password');
+  }
+  
   };
 
+ 
   return (
     <div className="container">
+      <aside className="aside-info">
+        <img src={DeptLogo} alt="Department Logo" />
+        <h1>Document Submittals Monitoring System</h1>
+      
+      </aside>
       <main className="login-form">
-        <h2>Admin Login</h2>
+        <h2>Faculty Login</h2>
 
         {error && <p className="error">{error}</p>}
         
         <form onSubmit={handleSubmit}>
+
           <input 
             type="email" 
             name="email" 
@@ -43,6 +52,7 @@ const Admin = () => {
             placeholder="Email" 
             required 
           />
+
           <input 
             type="password" 
             name="password" 
@@ -51,18 +61,15 @@ const Admin = () => {
             placeholder="Password" 
             required 
           />
-          {/* Remove onClick from button */}
+
           <button type="submit">Login</button>
-          {/* Adjust Link to navigate to the correct route */}
-          <Link to="/dashboard" className="forgot-password-link">Forgot Password?</Link>
+        
+          <a href="faculty/handle" className="forgot-password-link">Forgot Password?</a>
+
         </form>
       </main>
-      <aside className="aside-info">
-        <img src={DeptLogo} alt="Department Logo" />
-        <h1>Document Submittals Monitoring System</h1>
-      </aside>
     </div>
   );
 };
 
-export default Admin;
+export default Login;
