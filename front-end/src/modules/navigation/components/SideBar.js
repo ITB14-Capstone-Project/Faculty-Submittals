@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import '../styles/SideBar.css'
+import '../../styles/SideBar.css'
 import DeptLogo from '../../images/ccs_logo.png'
 import { FaChromecast } from 'react-icons/fa'
 import { FiLayout } from "react-icons/fi";

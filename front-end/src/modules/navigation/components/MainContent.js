@@ -1,5 +1,5 @@
 import React from 'react'
-import '../styles/MainContent.css'
+import '../../styles/MainContent.css'
 import { Outlet } from 'react-router-dom'
 
 const MainContent = () => {

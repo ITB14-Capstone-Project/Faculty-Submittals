@@ -1,5 +1,5 @@
 import React from 'react'
-import '../styles/Course.css'
+import '../../styles/Course.css'
 
 const ITEW4 = () => {
   return (

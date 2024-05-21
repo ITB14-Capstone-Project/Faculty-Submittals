@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import '../styles/Login.css'; 
+import '../../styles/Login.css'; 
 import DeptLogo from '../../images/ccs-login-logo.png';
 
 const Login = () => {
@@ -15,13 +15,13 @@ const Login = () => {
     event.preventDefault();
     setError('');
 
-    if (formData.email === 'dumpAccount@gmail.com' && formData.password === 'beta123') {
+    if (formData.email === 'faculty@gmail.com' && formData.password === 'faculty123') {
       alert('Login successful!');
   
       /* Delay effect */
       setTimeout(function() {
-          window.location.href = "./Dashboard"; 
-          window.close();
+          window.location.href = "./faculty/dashboard"; 
+          // window.close();
       }, 1000); 
   } else {
       setError('Invalid email or password');

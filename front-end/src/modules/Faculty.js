@@ -1,8 +1,8 @@
 import React from 'react'
-import Footer from './minor_class/components/Footer';
-import Header from './minor_class/components/Header'
-import MainContent from './minor_class/components/MainContent';
-import SideBar from './minor_class/components/SideBar';
+import Footer from './navigation/components/Footer';
+import Header from './navigation/components/Header'
+import MainContent from './navigation/components/MainContent';
+import SideBar from './navigation/components/SideBar';
 
 const Faculty = () => {
 
