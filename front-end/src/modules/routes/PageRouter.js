@@ -1,6 +1,6 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Faculty from '../Faculty';
+import Faculty from '../Faculty_UI';
 import FacultyLogIn from '../FacultyLogIn';
 import AdminLogIn from '../AdminLogIn';
 import Dashboard from '../navigation/components/Dashboard';
@@ -23,7 +23,6 @@ const PageRouter = () => {
           <Route path='courses/ITEW4' element={<ITEW4 />} />
           <Route path='courses/HMN101' element={<HMN101 />} />
         </Route>
-        <Route path='/faculty/login' element={<FacultyLogIn />} />
         <Route path='/admin/login' element={<AdminLogIn />} />
         <Route path='*' element={<FacultyLogIn />} />
       </Routes>

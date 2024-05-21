@@ -4,7 +4,7 @@ import Header from './navigation/components/Header'
 import MainContent from './navigation/components/MainContent';
 import SideBar from './navigation/components/SideBar';
 
-const Faculty = () => {
+const Faculty_UI = () => {
 
   return (
     <div className='App'>
@@ -16,4 +16,4 @@ const Faculty = () => {
   )
 }
 
-export default Faculty
+export default Faculty_UI

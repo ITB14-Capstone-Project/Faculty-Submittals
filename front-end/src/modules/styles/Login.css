@@ -2,12 +2,17 @@ body {
     position: relative;
     font-family: Arial, sans-serif;
     background-color: #f2f2f2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
 }
 
 body::after {
     content: "";
     background-image: url('../images/pnc-image.jpg');
-    background-attachment: cover;
+    background-attachment: fixed;
     background-repeat: no-repeat;
     background-size: cover;
     position: fixed;
@@ -28,19 +33,24 @@ body::after {
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
     border-radius: 8px;
     overflow: hidden;
-    margin: auto;
+}
+
+.aside-info,
+.login-form {
+    display: flex;
+    flex-direction: column;
+    padding: 40px;
+    text-align: center;
 }
 
 .aside-info {
     background-color: #f4793a;
     color: #fff;
-    padding: 40px;
     width: 40%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
+}
+
+.login-form {
+    width: 60%;
 }
 
 .aside-info img {
@@ -65,23 +75,10 @@ body::after {
     margin-bottom: 10px;
 }
 
-.login-form {
-    padding: 40px;
-    width: 60%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
 .login-form h2 {
     margin: 0 0 20px;
     font-size: 2rem;
     color: #333;
-}
-
-.login-form form {
-    display: flex;
-    flex-direction: column;
 }
 
 .login-form label {
@@ -128,20 +125,15 @@ body::after {
 @media (max-width: 768px) {
     .container {
         flex-direction: column;
-        padding: 10px;      
-        margin: 20px auto;   
+        padding: 20px;
         border-radius: 8px;  
     }
 
-    .aside-info, .login-form {
-        width: 100%;
-        padding: 30px;
-    }
-
+    .aside-info,
     .login-form {
-        padding: 30px;
+        width: 100%;
+        padding: 20px;
     }
-
 }
 
 @media (max-width: 480px) {

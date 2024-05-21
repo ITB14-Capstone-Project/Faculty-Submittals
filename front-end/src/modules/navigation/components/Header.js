@@ -52,16 +52,16 @@ const Header = () => {
               }
               <div className={`dropdown-notification ${isShowNotification ? 'show-notification':''}`}>
                 <h4>Notifications</h4>
-                <a href='./dashboard'>No New Notifications</a>
-                <a href='./dashboard'>See All Notifications</a>
+                <a href='./'>No New Notifications</a>
+                <a href='./'>See All Notifications</a>
               </div>
             </li>
             <li className='dropdown' onClick={toggleDropDown}>
               <BsFilePerson style={{fontSize: '1.7rem'}} />
               <div className={`dropdown-menu ${isShow ? 'show':''}`}>
-                <a href='./dashboard'><FiUser className='dropdown-menu-icon' /> My Account</a>
-                <a href='./dashboard'><FiUnlock className='dropdown-menu-icon' /> Change Password</a>
-                <a href='./dashboard'><MdLogout className='dropdown-menu-icon' /> Logout</a>
+                <a href='./'><FiUser className='dropdown-menu-icon' /> My Account</a>
+                <a href='./'><FiUnlock className='dropdown-menu-icon' /> Change Password</a>
+                <a href='*'><MdLogout className='dropdown-menu-icon' /> Logout</a>
               </div>
             </li>
           </ul>
