@@ -1,30 +1,30 @@
 import React, { useState } from 'react';
 import '../../styles/Course.css';
-import '../../styles/HMN101.css';
+
 
 const CCS112 = ({ onFileAttach }) => {
   const [attachedFiles1, setAttachedFiles1] = useState([]);
   const [attachedFiles2, setAttachedFiles2] = useState([]);
   const [attachedFiles3, setAttachedFiles3] = useState([]);
 
-  const attachFile1 = (fileName) => {
-    setAttachedFiles1([...attachedFiles1, fileName]);
+  const attachFile1 = (fileObject) => {
+    setAttachedFiles1([...attachedFiles1, fileObject]);
     if (onFileAttach && typeof onFileAttach === 'function') {
-      onFileAttach([...attachedFiles1, fileName]);
+      onFileAttach([...attachedFiles1, fileObject]);
     }
   };
 
-  const attachFile2 = (fileName) => {
-    setAttachedFiles2([...attachedFiles2, fileName]);
+  const attachFile2 = (fileObject) => {
+    setAttachedFiles2([...attachedFiles2, fileObject]);
     if (onFileAttach && typeof onFileAttach === 'function') {
-      onFileAttach([...attachedFiles2, fileName]);
+      onFileAttach([...attachedFiles2, fileObject]);
     }
   };
 
-  const attachFile3 = (fileName) => {
-    setAttachedFiles3([...attachedFiles3, fileName]);
+  const attachFile3 = (fileObject) => {
+    setAttachedFiles3([...attachedFiles3, fileObject]);
     if (onFileAttach && typeof onFileAttach === 'function') {
-      onFileAttach([...attachedFiles3, fileName]);
+      onFileAttach([...attachedFiles3, fileObject]);
     }
   };
 
@@ -49,24 +49,37 @@ const CCS112 = ({ onFileAttach }) => {
   const handleFileSelect1 = (event) => {
     const file = event.target.files[0];
     if (file) {
-      const fileName = file.name;
-      attachFile1(fileName);
+      const fileObject = {
+        course: "CCS112",
+        name: file.name,
+        type: file.type,
+
+      };
+      attachFile1(fileObject);
     }
   };
 
   const handleFileSelect2 = (event) => {
     const file = event.target.files[0];
     if (file) {
-      const fileName = file.name;
-      attachFile2(fileName);
+      const fileObject = {
+        course: "CCS112",
+        name: file.name,
+        type: file.type,
+      };
+      attachFile2(fileObject);
     }
   };
 
   const handleFileSelect3 = (event) => {
     const file = event.target.files[0];
     if (file) {
-      const fileName = file.name;
-      attachFile3(fileName);
+      const fileObject = {
+        course: "CCS112",
+        name: file.name,
+        type: file.type,
+      };
+      attachFile3(fileObject);
     }
   };
 
@@ -79,7 +92,7 @@ const CCS112 = ({ onFileAttach }) => {
       setAttachedFiles1([]);
       setAttachedFiles2([]);
       setAttachedFiles3([]);
-      alert('Files has been submitted');
+      alert('Files have been submitted');
     } 
   };
 
@@ -108,7 +121,7 @@ const CCS112 = ({ onFileAttach }) => {
               </label>
               {attachedFiles1.map((file, index) => (
                 <div key={index} className="attached-file">
-                  <span>Attached File: {file}</span>
+                  <span>Attached File: {file.name}</span>
                   <button className="delete-button" onClick={() => deleteFile1(index)}>Delete</button>
                 </div>
               ))}
@@ -126,7 +139,7 @@ const CCS112 = ({ onFileAttach }) => {
               </label>
               {attachedFiles2.map((file, index) => (
                 <div key={index} className="attached-file">
-                  <span>Attached File: {file}</span>
+                  <span>Attached File: {file.name}</span>
                   <button className="delete-button" onClick={() => deleteFile2(index)}>Delete</button>
                 </div>
               ))}
@@ -144,7 +157,7 @@ const CCS112 = ({ onFileAttach }) => {
               </label>
               {attachedFiles3.map((file, index) => (
                 <div key={index} className="attached-file">
-                  <span>Attached File: {file}</span>
+                  <span>Attached File: {file.name}</span>
                   <button className="delete-button" onClick={() => deleteFile3(index)}>Delete</button>
                 </div>
               ))}
@@ -155,6 +168,6 @@ const CCS112 = ({ onFileAttach }) => {
       <button className="submit-button" onClick={handleSubmit}>Submit</button>
     </div>
   );
-};
+};  
 
 export default CCS112;

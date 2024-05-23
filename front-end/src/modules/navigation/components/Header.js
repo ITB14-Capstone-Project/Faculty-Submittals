@@ -61,7 +61,7 @@ const Header = () => {
               <div className={`dropdown-menu ${isShow ? 'show':''}`}>
                 <a href='./'><FiUser className='dropdown-menu-icon' /> My Account</a>
                 <a href='./'><FiUnlock className='dropdown-menu-icon' /> Change Password</a>
-                <a href='*'><MdLogout className='dropdown-menu-icon' /> Logout</a>
+                <a href=''><MdLogout className='dropdown-menu-icon' /> Logout</a>
               </div>
             </li>
           </ul>

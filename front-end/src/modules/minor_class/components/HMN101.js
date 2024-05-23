@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import '../../styles/Course.css';
-import '../../styles/HMN101.css';
 
 const HMN101 = ({ onFileAttach }) => {
   const [attachedFiles1, setAttachedFiles1] = useState([]);

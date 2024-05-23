@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import '../styles/Login.css'; 
+import '../../styles/Login.css'; 
 import DeptLogo from '../../images/ccs-login-logo.png';
 import { Link } from 'react-router-dom';
 
@@ -15,7 +15,13 @@ const Admin = () => {
   const handleLogin = () => {
     if (formData.email === 'admin@gmail.com' && formData.password === 'admin123') {
       alert('Login successful!');
-      // Navigate to the dashboard after successful login
+   
+       /* Delay effect */
+       setTimeout(function() {
+        window.location.href = "./dashboard"; 
+        // window.close();
+    }, 1000); 
+
     } else {
       setError('Invalid email or password');
     }
@@ -24,7 +30,7 @@ const Admin = () => {
   const handleSubmit = (event) => {
     event.preventDefault();
     setError('');
-    handleLogin(); // Call handleLogin function to perform login
+    handleLogin(); 
   };
 
   return (
@@ -51,9 +57,7 @@ const Admin = () => {
             placeholder="Password" 
             required 
           />
-          {/* Remove onClick from button */}
           <button type="submit">Login</button>
-          {/* Adjust Link to navigate to the correct route */}
           <Link to="/dashboard" className="forgot-password-link">Forgot Password?</Link>
         </form>
       </main>

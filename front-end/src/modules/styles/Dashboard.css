@@ -1,26 +1,61 @@
 .dashboard-container {
     padding: 3em 3vw; 
     display: flex;
-    flex-direction: column; /* Change to column layout for smaller screens */
-    align-items: center; /* Center content vertically */
+    flex-direction: column; 
+    align-items: center; 
 }
+.dashboard-welcome {
+    padding: 3em 3vw;
+    text-align: center;
+  }
+  
+  .dashboard-header {
+    margin-bottom: 20px;
+  }
+  
+  .dashboard-title {
+    margin-top: 10px;
+    font-size: 2.5rem;
+    color: #f4793a; 
+  }
+  
+  .dept-logo {
+    width: 150px;
+    margin-bottom: 20px;
+  }
 
 .container {
+    background-color: #faf9f8;
     width: 100%;
-    max-width: 1200px;
+    max-width: 100em;
     padding: 30px;
 }
 
 .cards-grid {
     display: grid;
     gap: 20px;
-    justify-content: center; /* Center cards horizontally */
+    justify-content: center; 
 }
 
-.repository-table-container {
+.summary-table-container {
     width: 100%;
-    max-width: 800px; /* Adjust width as needed */
-    margin-top: 40px; /* Increase margin for better separation */
+    max-width: 100em; 
+    margin-top: 40px;
+}
+
+.summary-table-card {
+    background-color: #faf9f8;
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+
+
+.dept-logo {
+    width: 100px; 
+    display: block;
+    margin: 0 auto 20px; 
 }
 
 .card {
@@ -28,6 +63,11 @@
     border-radius: 12px;
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
     overflow: hidden;
+}
+.card:hover {
+    transition: .2s;
+    transform: translateY(-5px); 
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2); 
 }
 
 .card-content {
@@ -59,31 +99,41 @@
 }
 
 .table-title {
-    font-size: 1.8rem;
-    margin-bottom: 10px;
-    color: #fff;
-    font-weight: bold;
+    font-size: 2rem; 
+    margin-bottom: 20px; 
+    color: #333; 
+    font-weight: bold; 
+    text-align: left; 
 }
-
 .table {
     width: 100%;
     border-collapse: collapse;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .table th, .table td {
-    padding: 10px;
-    border-bottom: 1px solid #fff;
-}
-
-.table th {
-    background-color: #333;
-    color: #fff;
+    padding: 15px;
+    border-bottom: 1px solid #e0e0e0;
     text-align: left;
 }
 
+.table th {
+    background-color: #f8f8f8;
+    color: #333;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
 .table td {
-    background-color: #555;
-    color: #fff;
+    background-color: #ffffff;
+    color: #444;
+    font-size: 1rem;
+}
+
+.table tbody tr:nth-child(odd) {
+    background-color: #f9f9f9;
 }
 
 @media screen and (max-width: 768px) {

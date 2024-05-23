@@ -1,0 +1,180 @@
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5rem;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  background-color: rgb(244, 121, 58);
+  padding: 0rem 1rem 0rem 16rem;
+}
+
+.header-left-container, .header-right-container {
+  height: 100%;
+}
+
+.header-left-container {
+  flex: 2;
+}
+
+.header-right-container {
+  flex: 1;
+}
+
+.header-left-info, .header-right-info {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  color: #f4f4f4;
+}
+
+.header-right-info {
+  float: right;
+}
+
+.header-left-info li, .header-right-info li {
+  list-style: none;
+}
+
+.header-left-info li {
+  margin: 0 .7rem;
+}
+
+.header-right-info li {
+  margin: 0 1rem;
+  line-height: .5rem;
+}
+
+.header-left-info .admin-name {
+  text-transform: uppercase;
+}
+
+.header-left-info .admin-number {
+  font-size: .8rem;
+}
+
+.dropdown-menu, .dropdown-notification {
+  position: absolute;
+  background-color: #fff;
+  flex-direction: column;
+  border-radius: 0.5rem;
+  box-shadow: 5px 5px 10px rgb(0, 0, 0, 0.1);
+  transition: opacity 0.2s ease, display 0.2s ease;
+  display: none;
+}
+
+.dropdown-menu {
+  right: 1.4rem;
+  margin-top: .5rem;
+  padding: .5rem;
+}
+
+
+/* Searchbar styling */
+
+.search-container {
+  position: relative;
+  display: inline-block;
+  margin-right: 20px;
+}
+
+.search-input {
+  padding: 10px 20px; /* Adjusted padding for better visibility */
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  outline: none;
+  width: 250px; /* Increased width for better usability */
+  background-color: #f4f4f4; /* Matching background color with the header */
+  color: #333; /* Adjusted text color for better contrast */
+  transition: all 0.3s ease; /* Added transition for smoother hover effect */
+}
+
+.search-input:focus {
+  border-color: rgb(244, 121, 58); /* Changing border color on focus to match header color */
+  box-shadow: 0 0 5px rgba(244, 121, 58, 0.5); /* Adding box shadow on focus */
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  right: 15px; /* Adjusted right spacing */
+  transform: translateY(-50%);
+  color: #666; /* Adjusted icon color for better visibility */
+  cursor: pointer;
+}
+
+/* Adjusting search icon color on hover for better interactivity */
+.search-container:hover .search-icon {
+  color: rgb(244, 121, 58);
+}
+
+.dropdown-notification {
+  right: 4.9rem;
+  margin-top: .8rem;
+  min-width: 17rem;
+}
+
+.dropdown-menu.show, .dropdown-notification.show-notification {
+  display: flex;
+}
+
+.dropdown-notification h4 {
+  padding: 1rem 1rem;
+  font-weight: 500;
+  color: rgb(33, 37, 41);
+}
+
+.dropdown-notification a {
+  padding: 1rem 1rem;
+  text-decoration: none;
+  background-color: rgb(248, 249, 250);
+  color: rgb(33, 37, 41);
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.dropdown-notification a:not(a:last-child) {
+  border-top: 1px solid rgb(238, 241, 242);
+  border-bottom: 1px solid rgb(238, 241, 242);
+  color: rgb(134, 142, 150);
+}
+
+.dropdown-notification a:last-child {
+  border-bottom-left-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
+  background-color: #fff;
+  font-size: 1rem;
+}
+
+.dropdown-menu::before, .dropdown-notification::before {
+  content: '';
+  padding: .4rem;
+  position: absolute;
+  top: -.3rem;
+  right: 1rem;
+  background-color: #fff;
+  border-bottom-right-radius: 100%;
+  transform: rotate(45deg);
+}
+
+.dropdown-menu a {
+  text-decoration: none;
+  color: rgb(33, 37, 41);
+  font-size: .9rem;
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .5rem 1rem;
+  border-radius: 0.3rem;
+}
+
+.dropdown-menu a:hover {
+  background-color: #f4f4f4;
+}
+
+.dropdown-menu-icon {
+  font-size: 1.2rem;
+  color: rgb(108, 117, 125);
+}
