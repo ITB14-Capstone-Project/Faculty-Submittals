@@ -13,15 +13,15 @@ const SideBar = ({setCurrentContent}) => {
       setRotated(!rotated);
     };
 
-    const handleNavClick = (e, content) => {
-        e.preventDefault();
-        setCurrentContent(content); 
-    };
+    // const handleNavClick = (e, content) => {
+    //     e.preventDefault();
+    //     setCurrentContent(content); 
+    // };
 
     return (
         <div className='side-bar'>
             <div className='side-bar-header'>
-                <img src={DeptLogo} />
+                <img src={DeptLogo}  alt='DeptLogo'/>
                 <div>
                     <h5>CCS</h5>
                     <h5>Department</h5>
@@ -44,10 +44,10 @@ const SideBar = ({setCurrentContent}) => {
                         <span>my dashboard</span>
                     </Link>
                 </div>
-                <div className={`nav-item has-sub ${rotated ? 'open' : ''}`} onClick={handleClick}>
+                    <div className={`nav-item has-sub ${rotated ? 'open' : ''}`} onClick={handleClick}>
                     <FaChromecast style={{fontSize: '1.2rem'}} />
                     <a href='javascript:void(0)'>
-                        <span>my courses</span>
+                        <span>Faculties</span>
                     </a>
                 </div>
                 <div className={`courses-sub-item ${rotated ? 'show' : ''}`}>

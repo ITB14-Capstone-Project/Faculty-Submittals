@@ -33,8 +33,10 @@ const PageRouter = () => {
           <Route path='courses/ccs112' element={<CCS112 />} />
           <Route path='courses/ITEW4' element={<ITEW4 />} />
           <Route path='courses/HMN101' element={<HMN101 />} />
+          
         </Route>  
         <Route path='*' element={<FacultyLogIn />} />
+
 
 
 

@@ -1,7 +1,7 @@
 import React from 'react';
 import LoginAdmin from './admin_login/components/Login-admin';
 
-const AdminiLogin = () => {
+const AdminLogin = () => {
   return (
     <div>
       < LoginAdmin />
@@ -9,4 +9,4 @@ const AdminiLogin = () => {
   )
 }
 
-export default AdminiLogin
+export default AdminLogin

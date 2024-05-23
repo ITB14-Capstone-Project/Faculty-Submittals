@@ -4,7 +4,7 @@ import { FaRegBell, FaBell, FaSearch } from "react-icons/fa";
 import { BsFilePerson } from "react-icons/bs";
 import { FiUser, FiUnlock } from "react-icons/fi";
 import { MdLogout } from "react-icons/md";
-import '../../styles/Header.css';
+import '../../styles/admin_Header.css';
 
 const Header = () => {
 
@@ -62,9 +62,9 @@ const Header = () => {
             <li className='dropdown' onClick={toggleDropDown}>
               <BsFilePerson style={{fontSize: '1.7rem'}} />
               <div className={`dropdown-menu ${isShow ? 'show':''}`}>
-                <a href='./'><FiUser className='dropdown-menu-icon' /> My Account</a>
-                <a href='./'><FiUnlock className='dropdown-menu-icon' /> Change Password</a>
-                <a href=''><MdLogout className='dropdown-menu-icon' /> Logout</a>
+                <a href='https://myaccount.google.com/'><FiUser className='dropdown-menu-icon' /> My Account</a>
+                <a href='https://myaccount.google.com/'><FiUnlock className='dropdown-menu-icon' /> Change Password</a>
+                <a href='https://myaccount.google.com/'><MdLogout className='dropdown-menu-icon' /> Logout</a>
               </div>
             </li>
           </ul>
