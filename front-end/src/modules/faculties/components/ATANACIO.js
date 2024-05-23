@@ -113,13 +113,37 @@ const ATANACIO = ({ onFileAttach }) => {
             <td>File 1</td>
             <td>OBTL</td>
             <td>May 24, 2024</td>
-            <td><span className="done">Done</span></td>            
+            <td><span className="done">Done</span></td>
+            <td>
+              <label htmlFor="fileInput1" className="custom-file-upload">
+                Attach File
+                <input id="fileInput1" type="file" onChange={handleFileSelect1} />
+              </label>
+              {attachedFiles1.map((file, index) => (
+                <div key={index} className="attached-file">
+                  <span>Attached File: {file.name}</span>
+                  <button className="delete-button" onClick={() => deleteFile1(index)}>Delete</button>
+                </div>
+              ))}
+            </td>
           </tr>
           <tr>
             <td>File 2</td>
             <td>Exam</td>
             <td>May 24, 2024</td>
-            <td><span className="done">Done</span></td>           
+            <td><span className="done">Done</span></td>
+            <td>
+              <label htmlFor="fileInput2" className="custom-file-upload">
+                Attach File
+                <input id="fileInput2" type="file" onChange={handleFileSelect2} />
+              </label>
+              {attachedFiles2.map((file, index) => (
+                <div key={index} className="attached-file">
+                  <span>Attached File: {file.name}</span>
+                  <button className="delete-button" onClick={() => deleteFile2(index)}>Delete</button>
+                </div>
+              ))}
+            </td> 
           </tr>
           <tr>
             <td>File 3</td>

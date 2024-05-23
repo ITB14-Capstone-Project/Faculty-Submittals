@@ -13,10 +13,10 @@ const SideBar = ({setCurrentContent}) => {
       setRotated(!rotated);
     };
 
-    // const handleNavClick = (e, content) => {
-    //     e.preventDefault();
-    //     setCurrentContent(content); 
-    // };
+    const handleNavClick = (e, content) => {
+        e.preventDefault();
+        setCurrentContent(content); 
+    };
 
     return (
         <div className='side-bar'>
@@ -40,9 +40,10 @@ const SideBar = ({setCurrentContent}) => {
             <nav>
                 <div className='nav-item'>
                     <FiLayout style={{fontSize: '1.2rem'}} />
-                    <Link to='dashboard'>
-                        <span>my dashboard</span>
-                    </Link>
+                    <span onClick={handleClick} role="button" tabIndex="0">
+  my courses
+</span>
+
                 </div>
                     <div className={`nav-item has-sub ${rotated ? 'open' : ''}`} onClick={handleClick}>
                     <FaChromecast style={{fontSize: '1.2rem'}} />

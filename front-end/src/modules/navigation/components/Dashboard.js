@@ -70,7 +70,7 @@ const Dashboard = () => {
                     <tr key={index}>
                       <td>{repo.course}</td>
                       <td>{repo.name}</td>
-                      <td>{repo.description}</td>
+                      <td>{repo.type}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -79,7 +79,7 @@ const Dashboard = () => {
                     <tr key={index}>
                       <td>{repo.course}</td>
                       <td>{repo.name}</td>
-                      <td>{repo.description}</td>
+                      <td>{repo.type}</td>
                     </tr>
                   ))}
                 </tbody>

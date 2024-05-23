@@ -1,30 +1,27 @@
 import React, { useState } from 'react';
 import '../../styles/Course.css';
 
-const HMN101 = ({ onFileAttach }) => {
+const HMN101 = () => {
   const [attachedFiles1, setAttachedFiles1] = useState([]);
   const [attachedFiles2, setAttachedFiles2] = useState([]);
   const [attachedFiles3, setAttachedFiles3] = useState([]);
 
-  const attachFile1 = (fileName) => {
-    setAttachedFiles1([...attachedFiles1, fileName]);
-    if (onFileAttach && typeof onFileAttach === 'function') {
-      onFileAttach([...attachedFiles1, fileName]);
-    }
+  const attachFile1 = (fileObject) => {
+    const { course, name, type } = fileObject;
+    const updatedAttachedFiles = [...attachedFiles1, { course, name, type }];
+    setAttachedFiles1(updatedAttachedFiles);
   };
 
-  const attachFile2 = (fileName) => {
-    setAttachedFiles2([...attachedFiles2, fileName]);
-    if (onFileAttach && typeof onFileAttach === 'function') {
-      onFileAttach([...attachedFiles2, fileName]);
-    }
+  const attachFile2 = (fileObject) => {
+    const { course, name, type } = fileObject;
+    const updatedAttachedFiles = [...attachedFiles2, { course, name, type }];
+    setAttachedFiles2(updatedAttachedFiles);
   };
 
-  const attachFile3 = (fileName) => {
-    setAttachedFiles3([...attachedFiles3, fileName]);
-    if (onFileAttach && typeof onFileAttach === 'function') {
-      onFileAttach([...attachedFiles3, fileName]);
-    }
+  const attachFile3 = (fileObject) => {
+    const { course, name, type } = fileObject;
+    const updatedAttachedFiles = [...attachedFiles3, { course, name, type }];
+    setAttachedFiles3(updatedAttachedFiles);
   };
 
   const deleteFile1 = (index) => {
@@ -48,24 +45,36 @@ const HMN101 = ({ onFileAttach }) => {
   const handleFileSelect1 = (event) => {
     const file = event.target.files[0];
     if (file) {
-      const fileName = file.name;
-      attachFile1(fileName);
+      const fileObject = {
+        course: "HMN101",
+        name: file.name,
+        type: file.type,
+      };
+      attachFile1(fileObject);
     }
   };
 
   const handleFileSelect2 = (event) => {
     const file = event.target.files[0];
     if (file) {
-      const fileName = file.name;
-      attachFile2(fileName);
+      const fileObject = {
+        course: "HMN101",
+        name: file.name,
+        type: file.type,
+      };
+      attachFile2(fileObject);
     }
   };
 
   const handleFileSelect3 = (event) => {
     const file = event.target.files[0];
     if (file) {
-      const fileName = file.name;
-      attachFile3(fileName);
+      const fileObject = {
+        course: "HMN101",
+        name: file.name,
+        type: file.type,
+      };
+      attachFile3(fileObject);
     }
   };
 
@@ -78,8 +87,8 @@ const HMN101 = ({ onFileAttach }) => {
       setAttachedFiles1([]);
       setAttachedFiles2([]);
       setAttachedFiles3([]);
-      alert('Files has been submitted');
-    } 
+      alert('Files have been submitted');
+    }
   };
 
   return (
@@ -107,7 +116,7 @@ const HMN101 = ({ onFileAttach }) => {
               </label>
               {attachedFiles1.map((file, index) => (
                 <div key={index} className="attached-file">
-                  <span>Attached File: {file}</span>
+                  <span>Attached File: {file.name}</span>
                   <button className="delete-button" onClick={() => deleteFile1(index)}>Delete</button>
                 </div>
               ))}
@@ -125,25 +134,25 @@ const HMN101 = ({ onFileAttach }) => {
               </label>
               {attachedFiles2.map((file, index) => (
                 <div key={index} className="attached-file">
-                  <span>Attached File: {file}</span>
+                  <span>Attached File: {file.name}</span>
                   <button className="delete-button" onClick={() => deleteFile2(index)}>Delete</button>
                 </div>
               ))}
-            </td> 
+            </td>
           </tr>
           <tr>
             <td>File 3</td>
             <td>Certificate</td>
             <td>May 24, 2024</td>
             <td><span className="pending">Pending...</span></td>
-            <td> 
+            <td>
               <label htmlFor="fileInput3" className="custom-file-upload">
                 Attach File
                 <input id="fileInput3" type="file" onChange={handleFileSelect3} />
               </label>
               {attachedFiles3.map((file, index) => (
                 <div key={index} className="attached-file">
-                  <span>Attached File: {file}</span>
+                  <span>Attached File: {file.name}</span>
                   <button className="delete-button" onClick={() => deleteFile3(index)}>Delete</button>
                 </div>
               ))}

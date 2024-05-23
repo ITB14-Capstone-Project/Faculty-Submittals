@@ -1,31 +1,27 @@
 import React, { useState } from 'react';
 import '../../styles/Course.css';
 
-
-const CCS113 = ({ onFileAttach }) => {
+const CCS113 = () => {
   const [attachedFiles1, setAttachedFiles1] = useState([]);
   const [attachedFiles2, setAttachedFiles2] = useState([]);
   const [attachedFiles3, setAttachedFiles3] = useState([]);
 
   const attachFile1 = (fileObject) => {
-    setAttachedFiles1([...attachedFiles1, fileObject]);
-    if (onFileAttach && typeof onFileAttach === 'function') {
-      onFileAttach([...attachedFiles1, fileObject]);
-    }
+    const { course, name, type } = fileObject;
+    const updatedAttachedFiles = [...attachedFiles1, { course, name, type }];
+    setAttachedFiles1(updatedAttachedFiles);
   };
 
   const attachFile2 = (fileObject) => {
-    setAttachedFiles2([...attachedFiles2, fileObject]);
-    if (onFileAttach && typeof onFileAttach === 'function') {
-      onFileAttach([...attachedFiles2, fileObject]);
-    }
+    const { course, name, type } = fileObject;
+    const updatedAttachedFiles = [...attachedFiles2, { course, name, type }];
+    setAttachedFiles2(updatedAttachedFiles);
   };
 
   const attachFile3 = (fileObject) => {
-    setAttachedFiles3([...attachedFiles3, fileObject]);
-    if (onFileAttach && typeof onFileAttach === 'function') {
-      onFileAttach([...attachedFiles3, fileObject]);
-    }
+    const { course, name, type } = fileObject;
+    const updatedAttachedFiles = [...attachedFiles3, { course, name, type }];
+    setAttachedFiles3(updatedAttachedFiles);
   };
 
   const deleteFile1 = (index) => {
@@ -50,10 +46,9 @@ const CCS113 = ({ onFileAttach }) => {
     const file = event.target.files[0];
     if (file) {
       const fileObject = {
-        course: "CCS112",
+        course: "CCS113",
         name: file.name,
         type: file.type,
-
       };
       attachFile1(fileObject);
     }
@@ -63,7 +58,7 @@ const CCS113 = ({ onFileAttach }) => {
     const file = event.target.files[0];
     if (file) {
       const fileObject = {
-        course: "CCS112",
+        course: "CCS113",
         name: file.name,
         type: file.type,
       };
@@ -75,7 +70,7 @@ const CCS113 = ({ onFileAttach }) => {
     const file = event.target.files[0];
     if (file) {
       const fileObject = {
-        course: "CCS112",
+        course: "CCS113",
         name: file.name,
         type: file.type,
       };
@@ -93,7 +88,7 @@ const CCS113 = ({ onFileAttach }) => {
       setAttachedFiles2([]);
       setAttachedFiles3([]);
       alert('Files have been submitted');
-    } 
+    }
   };
 
   return (
@@ -143,14 +138,14 @@ const CCS113 = ({ onFileAttach }) => {
                   <button className="delete-button" onClick={() => deleteFile2(index)}>Delete</button>
                 </div>
               ))}
-            </td> 
+            </td>
           </tr>
           <tr>
             <td>File 3</td>
             <td>Certificate</td>
             <td>May 24, 2024</td>
             <td><span className="pending">Pending...</span></td>
-            <td> 
+            <td>
               <label htmlFor="fileInput3" className="custom-file-upload">
                 Attach File
                 <input id="fileInput3" type="file" onChange={handleFileSelect3} />
@@ -168,6 +163,6 @@ const CCS113 = ({ onFileAttach }) => {
       <button className="submit-button" onClick={handleSubmit}>Submit</button>
     </div>
   );
-};  
+};
 
 export default CCS113;

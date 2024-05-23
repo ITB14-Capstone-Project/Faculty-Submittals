@@ -21,7 +21,7 @@ const SideBar = ({setCurrentContent}) => {
     return (
         <div className='side-bar'>
             <div className='side-bar-header'>
-                <img src={DeptLogo} />
+                <img src={DeptLogo} alt="DeptLogo"/>
                 <div>
                     <h5>CCS</h5>
                     <h5>Department</h5>
@@ -46,9 +46,10 @@ const SideBar = ({setCurrentContent}) => {
                 </div>
                 <div className={`nav-item has-sub ${rotated ? 'open' : ''}`} onClick={handleClick}>
                     <FaChromecast style={{fontSize: '1.2rem'}} />
-                    <a href='javascript:void(0)'>
-                        <span>my courses</span>
-                    </a>
+                    <span onClick={handleClick} role="button" tabIndex="0">
+                    my courses
+                    </span>
+
                 </div>
                 <div className={`courses-sub-item ${rotated ? 'show' : ''}`}>
                     <Link to='courses/hmn101'>#101 : HMN101</Link>
