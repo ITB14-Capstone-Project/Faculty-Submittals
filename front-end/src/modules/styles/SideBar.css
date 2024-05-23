@@ -94,6 +94,7 @@ nav {
     padding: 1rem;
     color: rgb(108, 117, 125);
     width: 100%;
+    text-transform: capitalize;
 }
 
 .has-sub {

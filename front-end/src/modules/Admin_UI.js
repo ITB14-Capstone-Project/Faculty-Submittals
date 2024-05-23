@@ -5,7 +5,7 @@ import MainContent from './navigation/components/admin_MainContent';
 import SideBar from './navigation/components/admin_SideBar';
 const Admin_UI = () => {
   return (
-    <div>
+    <div className='App'>
        <Header />
         <MainContent />
         <Footer />
