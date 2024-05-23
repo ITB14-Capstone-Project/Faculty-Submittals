@@ -1,12 +1,12 @@
 
 import React, { useState } from 'react';
-import { FaRegBell, FaBell, FaSearch } from "react-icons/fa";
+import { FaRegBell, FaBell } from "react-icons/fa";
 import { BsFilePerson } from "react-icons/bs";
 import { FiUser, FiUnlock } from "react-icons/fi";
 import { MdLogout } from "react-icons/md";
-import '../../styles/admin_Header.css';
+import '../styles/Header.css';
 
-const Header = () => {
+const Header = (props) => {
 
   const [isShow, setIsShow] = useState(false);
   const [isShowNotification, setIsShowNotification] = useState(false);
@@ -31,22 +31,19 @@ const Header = () => {
     <header>
         <div className='header-left-container'>
           <ul className='header-left-info'>
-            <li className='admin-name'>
-              <b>Admin</b>
+            <li className='faculty-name'>
+              <b>{props.currentUsername}</b>
             </li>
-            <li className='admin-number'>
-              <i>Admin ID. 7891011</i>
-            </li>      
+            <li className='faculty-number'>
+              <i>{props.userType}. 123456</i>
+            </li>
+            <li className='faculty-status'>
+              DONE
+            </li>
           </ul>
         </div>
         <div className='header-right-container'>
           <ul className='header-right-info'>
-          <li>
-              <div className="search-container">
-                <input type="text" placeholder="Search..." className="search-input" />
-                <FaSearch className="search-icon" />
-              </div>
-            </li>
             <li className='dropdown' onClick={toggleNotification}>
               {
                 isShowNotification ? 
@@ -55,8 +52,8 @@ const Header = () => {
               }
               <div className={`dropdown-notification ${isShowNotification ? 'show-notification':''}`}>
                 <h4>Notifications</h4>
-                <a href='./'>No New Notifications</a>
-                <a href='./'>See All Notifications</a>
+                <p>No New Notifications</p>
+                <a href='./notification'>See All Notifications</a>
               </div>
             </li>
             <li className='dropdown' onClick={toggleDropDown}>

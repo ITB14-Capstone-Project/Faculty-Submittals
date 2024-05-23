@@ -1,21 +1,16 @@
 import React, { useState } from 'react'
-import '../../styles/SideBar.css'
-import DeptLogo from '../../images/ccs_logo.png'
+import '../styles/SideBar.css'
+import DeptLogo from '../images/ccs_logo.png'
 import { FaChromecast } from 'react-icons/fa'
 import { FiLayout } from "react-icons/fi";
 import { Link } from 'react-router-dom';
 
-const SideBar = ({setCurrentContent}) => {
+const SideBar = (props) => {
 
     const [rotated, setRotated] = useState(false);
 
     const handleClick = () => {
       setRotated(!rotated);
-    };
-
-    const handleNavClick = (e, content) => {
-        e.preventDefault();
-        setCurrentContent(content); 
     };
 
     return (
@@ -46,17 +41,19 @@ const SideBar = ({setCurrentContent}) => {
                 </div>
                 <div className={`nav-item has-sub ${rotated ? 'open' : ''}`} onClick={handleClick}>
                     <FaChromecast style={{fontSize: '1.2rem'}} />
-                    <span onClick={handleClick} role="button" tabIndex="0">
-                    my courses
+                    <span onClick={handleClick}>
+                        {props.listHeader}
                     </span>
 
                 </div>
                 <div className={`courses-sub-item ${rotated ? 'show' : ''}`}>
-                    <Link to='courses/hmn101'>#101 : HMN101</Link>
-                    <Link to='courses/ccs113'>#102 : CCS113</Link>
-                    <Link to='courses/ccs112'>#103 : CCS112</Link>
-                    <Link to='courses/itew4'>#104 : ITEW4</Link>
-
+                    {
+                        props.listMember.map( member => (
+                            <Link to={member.path} key={member.id}>
+                                {`${member.id}: ${member.title}`}
+                            </Link>
+                        ))
+                    }
                 </div>
             </nav>
         </div>
