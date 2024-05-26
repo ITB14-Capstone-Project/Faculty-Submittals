@@ -47,20 +47,21 @@ header {
   line-height: .5rem;
 }
 
-.header-left-info .faculty-name {
+.header-left-info .name {
   text-transform: uppercase;
 }
 
-.header-left-info .faculty-number {
+.header-left-info .userID {
   font-size: .8rem;
 }
 
-.header-left-info .faculty-status {
+.header-left-info .status {
   padding: 0 1rem;
   background-color: #f4f4f4;
   text-align: center;
   color: rgb(244, 121, 58);
   border-radius: .3rem;
+  text-transform: uppercase;
 }
 
 .dropdown-menu, .dropdown-notification {
@@ -90,13 +91,13 @@ header {
 }
 
 .dropdown-notification h4 {
-  padding: 1rem 1rem;
+  padding: 1rem;
   font-weight: 500;
   color: rgb(33, 37, 41);
 }
 
 .dropdown-notification a {
-  padding: 1rem 1rem;
+  padding: 1rem;
   text-decoration: none;
   background-color: rgb(248, 249, 250);
   color: rgb(33, 37, 41);

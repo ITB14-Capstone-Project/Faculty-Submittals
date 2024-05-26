@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import '../styles/SideBar.css'
-import DeptLogo from '../images/ccs_logo.png'
-import { FaChromecast } from 'react-icons/fa'
+import DeptLogo from '../images/ccs-logo.png'
+import { FaChromecast, FaRegClipboard, FaRegFolderOpen } from 'react-icons/fa'
 import { FiLayout } from "react-icons/fi";
 import { Link } from 'react-router-dom';
 
@@ -41,10 +41,9 @@ const SideBar = (props) => {
                 </div>
                 <div className={`nav-item has-sub ${rotated ? 'open' : ''}`} onClick={handleClick}>
                     <FaChromecast style={{fontSize: '1.2rem'}} />
-                    <span onClick={handleClick}>
+                    <span>
                         {props.listHeader}
                     </span>
-
                 </div>
                 <div className={`courses-sub-item ${rotated ? 'show' : ''}`}>
                     {
@@ -55,6 +54,23 @@ const SideBar = (props) => {
                         ))
                     }
                 </div>
+                {
+                    props.type === 'admin' ?
+                    <div className='additional-nav-item'>
+                        <div className='nav-item'>
+                            <FaRegClipboard style={{fontSize: '1.2rem'}} />
+                            <Link to='manage-submittals'>
+                                <span>manage submittals</span>
+                            </Link>
+                        </div>
+                        <div className='nav-item'>
+                            <FaRegFolderOpen style={{fontSize: '1.2rem'}} />
+                            <Link to='manage-repository'>
+                                <span>manage repository</span>
+                            </Link>
+                        </div>
+                    </div> : ''
+                }
             </nav>
         </div>
     )

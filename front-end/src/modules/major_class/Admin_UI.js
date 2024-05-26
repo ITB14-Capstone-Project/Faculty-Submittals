@@ -7,22 +7,24 @@ import SideBar from '../components/SideBar'
 const Admin_UI = () => {
 
   const listMember = [
-    {id: '2001', path: '2001', title: 'Kathleen Equial'},
-    {id: '2002', path: '2002', title: 'Alastair Ferrer'},
-    {id: '2003', path: '2003', title: 'Lander Pelagio'},
+    {id: '2001', path: 'faculty-member/2001', title: 'Kathleen Equial'},
+    {id: '2002', path: 'faculty-member/2002', title: 'Alastair Ferrer'},
+    {id: '2003', path: 'faculty-member/2003', title: 'Lander Pelagio'},
   ]
 
   return (
     <div className='App'>
       <Header 
-        currentUsername = 'Dr. Alice M. Lacorte'
+        currentUsername = 'Dr. Kathleen Equial'
         userType = 'Admin No'
+        type='admin'
       />
       <MainContent />
       <Footer />
       <SideBar 
         listHeader = 'My Faculty Member'
         listMember = {listMember}
+        type='admin'
       />
     </div>
   )

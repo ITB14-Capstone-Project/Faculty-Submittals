@@ -101,6 +101,10 @@ nav {
     padding-top: 0;
 }
 
+.has-sub span {
+    width: 100%;
+}
+
 .nav-item a {
     text-transform: capitalize;
     text-decoration: none;
@@ -109,13 +113,17 @@ nav {
 
 .has-sub::after {
     content: '>';
-    margin-left: 3rem;
+    margin-left: 0rem;
     line-height: 0.7rem;
     transition: transform 0.3s ease;
 }
 
 .open::after {
     transform: rotate(90deg);
+}
+
+.show {
+    margin-bottom: 1rem;
 }
 
 .courses-sub-item {
@@ -139,4 +147,8 @@ nav {
     max-height: 200px; 
     padding: 0.7rem;
     opacity: 1;
+}
+
+.additional-nav-item .nav-item {
+    padding-top: 0;
 }

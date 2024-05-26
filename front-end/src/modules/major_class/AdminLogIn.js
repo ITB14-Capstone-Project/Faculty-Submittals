@@ -1,12 +1,12 @@
-import React from 'react';
-import LoginAdmin from '../admin_login/components/Login-admin';
+import LogIn from "../components/LogIn"
 
-const AdminLogin = () => {
+const AdminLogIn = () => {
   return (
-    <div>
-      < LoginAdmin />
-    </div>
+    <LogIn 
+      userType='admin'
+      path='/admin/dashboard'
+    />
   )
 }
 
-export default AdminLogin
+export default AdminLogIn

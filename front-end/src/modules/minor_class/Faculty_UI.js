@@ -7,22 +7,24 @@ import SideBar from '../components/SideBar'
 const Faculty_UI = () => {
 
   const listMember = [
-    {id: '1001', title: 'CCS112'},
-    {id: '1002', title: 'CCS113'},
-    {id: '1003', title: 'ITEW4'},
+    {id: '1001', path: 'courses/ccs112', title: 'CCS112'},
+    {id: '1002', path: 'courses/ccs113', title: 'CCS113'},
+    {id: '1003', path: 'courses/itew4', title: 'ITEW4'},
   ]
 
   return (
     <div className='App'>
       <Header 
-        currentUsername = 'Joseph D. Cartagenas'
+        currentUsername = 'Lander B. Pelagio'
         userType = 'Faculty No'
+        type='faculty'
       />
       <MainContent />
       <Footer />
       <SideBar 
         listHeader = 'My Courses'
         listMember = {listMember}
+        type='faculty'
       />
     </div>
   )

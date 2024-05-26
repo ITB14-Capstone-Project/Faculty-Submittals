@@ -1,0 +1,27 @@
+.manage-submittals {
+    width: 100%;
+}
+
+.add-new-reminder, .send {
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 1rem;
+    text-transform: capitalize;
+}
+
+.add-new-reminder {
+    background-color: rgb(56, 182, 255);
+}
+
+.manage-submittals table {
+    margin: 1rem 0;
+}
+
+.send-container {
+    width: 100%;
+    display: flex;
+}
+
+.send {
+    background-color: rgb(123, 211, 85);
+}

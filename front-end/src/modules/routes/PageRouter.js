@@ -1,25 +1,39 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Faculty from '../minor_class/Faculty_UI'
-import Dashboard from '../components/Dashboard'
 import CourseList from '../minor_class/CoursesList'
+import FacultyLogIn from '../minor_class/FacultyLogIn'
 import Admin from '../major_class/Admin_UI'
 import FacultyMemberList from '../major_class/FacultyMemberList'
+import AdminLogin from '../major_class/AdminLogIn'
+import ManageSubmittals from '../major_class/ManageSubmittals'
+import ManageRepository from '../major_class/ManageRepository'
+import Dashboard from '../components/Dashboard'
 
 const PageRouter = () => {
   return (
     <Router>
       <Routes>
+        <Route path='faculty/login' element={<FacultyLogIn />} />
+        <Route path='admin/login' element={<AdminLogin />} />
         <Route exact path='/faculty' element={<Faculty />}>
-          <Route path='login/dashboard' element={<Dashboard />} />
-          <Route path='dashboard' element={<Dashboard />} />
-          <Route path='courses/ccs113' element={<CourseList />} />
+          <Route path='dashboard' element={<Dashboard type='faculty'/>} />
+          <Route path='courses'>
+            <Route path='ccs112' element={<CourseList />} />
+            <Route path='ccs113' element={<CourseList />} />
+            <Route path='itew4' element={<CourseList />} />
+          </Route>
         </Route>  
         <Route exact path='/admin' element={<Admin />}>
-          <Route path='login/dashboard' element={<Dashboard />} />
-          <Route path='dashboard' element={<Dashboard />} />
-          <Route path='2001' element={<FacultyMemberList />} />
-        </Route>
+          <Route path='dashboard' element={<Dashboard type='admin'/>} />
+          <Route path='faculty-member'>
+            <Route path='2001' element={<FacultyMemberList />} />
+            <Route path='2002' element={<FacultyMemberList />} />
+            <Route path='2003' element={<FacultyMemberList />} />
+          </Route>
+          <Route path='manage-submittals' element={<ManageSubmittals />} />
+          <Route path='manage-repository' element={<ManageRepository />} />
+        </Route>  
       </Routes>
     </Router>
   );

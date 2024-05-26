@@ -1,168 +1,94 @@
-body {
-    position: relative;
-    font-family: Arial, sans-serif;
-    background-color: #f2f2f2;
-}
-
-body::after {
-    content: "";
+.login-page {
     background-image: url('../images/pnc-image.jpg');
-    background-attachment: cover;
     background-repeat: no-repeat;
+    background-position: center;
     background-size: cover;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    opacity: 0.1; 
-    pointer-events: none; 
+    width: 100vw;
+    height: 100vh;
 }
 
-.container {
-  
-    display: flex;
-    max-width: 900px;
-    width: 100%;
-    background-color: #fff;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-    border-radius: 8px;
-    overflow: hidden;
-    margin: auto; 
-   
-}
-
-.aside-info {
-    background-color: #f4793a;
-    color: #fff;
-    padding: 40px;
-    width: 40%;
+.login-form, .login-form form, .login-header {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-}
-
-.aside-info img {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    margin-bottom: 20px;
-}
-
-.aside-info h1 {
-    margin: 0;
-    font-size: 2.5rem;
-    line-height: 1.2;
-}
-
-.aside-info ul {
-    list-style: none;
-    padding: 0;
-}
-
-.aside-info ul li {
-    margin-bottom: 10px;
+    justify-content: left;
 }
 
 .login-form {
-    padding: 40px;
-    width: 60%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 30rem;
+    width: 30rem;
+    border-radius: 2rem;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1), 0 0 10px rgba(0, 0, 0, 0.3);
+    padding: 1rem;
+    align-items: center;
+    background-color: rgba(244, 121, 58, 0.8);
 }
 
-.login-form h2 {
-    margin: 0 0 20px;
-    font-size: 2rem;
-    color: #333;
+.login-header {
+    align-items: center;
+    background-color: #fff;
+    width: 100%;
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+    padding: 0.5rem;
+}
+
+.login-header h2 {
+    color: rgba(244, 121, 58, 0.8);
+}
+
+.login-header p {
+    font-weight: bold;
+    color: rgb(134, 142, 150);
 }
 
 .login-form form {
-    display: flex;
-    flex-direction: column;
+    width: 100%;
+    margin-top: 1rem;
+    padding: 0 0.5rem;
 }
 
-.login-form label {
-    margin-bottom: 10px;
-    font-size: 1.1rem;
-    color: #666;
+.login-form form * {
+    margin-bottom: 0.6rem;
 }
 
-.login-form input {
-    margin-bottom: 20px;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 1rem;
-}
-
-.login-form button {
-    padding: 12px;
-    background-color: #f4793a;
-    color: #fff;
+.login-form form input, .login-form form a {
+    height: 2.5rem;
     border: none;
-    border-radius: 4px;
-    font-size: 1.1rem;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
+    padding: 0.2rem 0.4rem;
+    font-size: 1rem;
+    border-radius: 0.2rem;
 }
 
-.login-form button:hover {
-    background-color: #cc6430;
-}
-
-.forgot-password-link {
+.login-form form a {
+    padding: 0;
+    margin-top: 1rem;
+    background-color: rgb(248, 195, 21);
     text-decoration: none;
-    color: #cc6430;
-    font-size: 0.9rem;
-    margin-top: 10px;
+    cursor: pointer;
+    transition: opacity ease 0.3s;
 }
 
-.error {
-    color: red;
-    margin-bottom: 20px;
+.login-form form button {
+    color: #000;
+    background-color: transparent;
+    width: 100%;
+    height: 100%;
+    border: none;
+    font-size: 1.3rem;
 }
 
-@media (max-width: 768px) {
-    .container {
-        flex-direction: column;
-    }
-
-    .aside-info, .login-form {
-        width: 100%;
-        padding: 30px;
-    }
-
-    .login-form {
-        padding: 30px;
-    }
+.login-form form a:hover {
+    opacity: 0.8;
 }
 
-@media (max-width: 480px) {
-    .aside-info img {
-        width: 80px;
-        height: 80px;
-    }
+.login-form * {
+    text-transform: capitalize;
+}
 
-    .login-form h2 {
-        font-size: 1.6rem;
-    }
-
-    .login-form label {
-        font-size: 1rem;
-    }
-
-    .login-form input,
-    .login-form button,
-    .forgot-password-link {
-        font-size: 1rem;
-    }
-
-    .error {
-        font-size: 0.9rem;
-    }
+.login-form img {
+    height: 6rem;
 }

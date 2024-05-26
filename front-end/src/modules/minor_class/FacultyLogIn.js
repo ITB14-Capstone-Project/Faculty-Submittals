@@ -1,13 +1,12 @@
-import React from 'react'
-import Login from '../faculty_login/components/Login'
+import LogIn from "../components/LogIn"
+
 
 const FacultyLogIn = () => {
-  
   return (
-
-    <div className='App'>
-  <Login />
-    </div>
+    <LogIn 
+      userType='faculty member'
+      path='/faculty/dashboard'
+    />
   )
 }
 
