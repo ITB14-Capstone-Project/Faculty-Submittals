@@ -1,4 +1,4 @@
-import '../styles/LogIn.css'
+import '../styles/Login.css'
 import LogInImage from '../images/ccs-logo.png'
 import { Link } from 'react-router-dom'
 
@@ -7,7 +7,7 @@ const LogIn = (props) => {
     <div className='login-page'>
       <div className='login-form'>
         <div className='login-header'>
-          <img src={LogInImage}  />
+          <img src={LogInImage} alt='LogInImage' />
           <h2>
             {props.userType}
           </h2>

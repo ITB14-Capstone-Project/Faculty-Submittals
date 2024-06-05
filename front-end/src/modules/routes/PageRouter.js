@@ -15,6 +15,7 @@ const PageRouter = () => {
     <Router>
       <Routes>
         <Route path='faculty/login' element={<FacultyLogIn />} />
+        <Route path='*' element={<FacultyLogIn />} />
         <Route path='admin/login' element={<AdminLogin />} />
         <Route exact path='/faculty' element={<Faculty />}>
           <Route path='dashboard' element={<Dashboard type='faculty'/>} />

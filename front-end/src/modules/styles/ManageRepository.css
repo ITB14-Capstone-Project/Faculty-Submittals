@@ -17,23 +17,35 @@
     border: none;
     text-transform: capitalize;
     cursor: pointer;
-    border-radius: 1rem;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: bold;
 }
 
 .create {
     background-color: rgb(244, 121, 58);
+    color: white;
 }
 
 .delete {
     background-color: rgb(255, 87, 87);
+    color: white;
 }
 
 .view {
     background-color: rgb(56, 182, 255);
+    color: white;
 }
 
 .update {
     background-color: rgb(123, 211, 85);
+    color: white;
+}
+
+.action-container button:hover {
+    transition: 0.2s;
+    transform: translateY(-2px); 
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
 }
 
 .repository-container {
@@ -51,9 +63,15 @@
     border-radius: 0.5rem;
     border-top-left-radius: 4rem;
     text-align: center;
+
 }
 
-.folder h1 {
+.repository-container .folder:hover {
+    transition: 0.2s; 
+    transform: scale(1.05); 
+}
+
+.repository-container .folder h1 {
     text-transform: capitalize;
     color: rgb(108, 117, 125);
 }

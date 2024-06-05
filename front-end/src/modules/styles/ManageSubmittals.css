@@ -2,15 +2,20 @@
     width: 100%;
 }
 
-.add-new-reminder, .send {
+.add-new-reminder,
+.send {
     border: none;
     padding: 0.5rem 1rem;
     border-radius: 1rem;
     text-transform: capitalize;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
 }
 
 .add-new-reminder {
     background-color: rgb(56, 182, 255);
+    color: white;
 }
 
 .manage-submittals table {
@@ -24,4 +29,12 @@
 
 .send {
     background-color: rgb(123, 211, 85);
+    color: white;
+}
+
+.add-new-reminder:hover,
+.send:hover {
+    transition: 0.2s;
+    transform: translateY(-2px); 
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
 }
