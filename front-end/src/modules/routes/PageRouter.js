@@ -9,7 +9,8 @@ import AdminLogin from '../major_class/AdminLogIn'
 import ManageSubmittals from '../major_class/ManageSubmittals'
 import ManageRepository from '../major_class/ManageRepository'
 import Dashboard from '../components/Dashboard'
-import MyFacultyMember from '../major_class/MyFacultyMember';
+import MyFacultyMember from '../major_class/MyFacultyMember'
+import GenerateReports from '../major_class/GenerateReports'
 
 const PageRouter = () => {
   return (
@@ -33,9 +34,11 @@ const PageRouter = () => {
             <Route path='2002' element={<FacultyMemberList />} />
             <Route path='2003' element={<FacultyMemberList />} />
           </Route>
+
           <Route path='my-faculty-members' element={<MyFacultyMember/>}/>
           <Route path='manage-submittals' element={<ManageSubmittals />} />
           <Route path='manage-repository' element={<ManageRepository />} />
+          <Route path="generate-report" element={<GenerateReports/>}/>
         </Route>  
       </Routes>
     </Router>

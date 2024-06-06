@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import '../styles/SideBar.css'
 import DeptLogo from '../images/ccs-logo.png'
-import { FaChromecast, FaRegClipboard, FaRegFolderOpen } from 'react-icons/fa'
+import { FaChromecast, FaRegClipboard, FaRegFolderOpen, FaRegFileAlt } from 'react-icons/fa'
 import { FiLayout } from "react-icons/fi";
 import { Link } from 'react-router-dom';
 
@@ -79,6 +79,13 @@ const SideBar = (props) => {
                                 <span>manage repository</span>
                             </Link>
                         </div>
+                        <div className='nav-item'>
+                            <FaRegFileAlt style={{fontSize: '1.2rem'}} /> 
+                            <Link to='generate-report'>
+                                <span>Generate Report</span>
+                            </Link>
+</div>
+
                     </div>
                 )}
             </nav>
