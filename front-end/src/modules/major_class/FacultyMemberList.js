@@ -1,6 +1,33 @@
-import '../styles/CourseList.css'
+import React, { useState } from 'react';
+import '../styles/CourseList.css';
 
 const FacultyMemberList = () => {
+  const [showModal, setShowModal] = useState(false);
+  const [comment, setComment] = useState('');
+
+  const handleOpenModal = () => {
+    setShowModal(true);
+  };
+
+  const handleCloseModal = () => {
+    setShowModal(false);
+  };
+
+  const handleSubmitComment = () => {
+    let prompMessage = window.confirm("Are you sure you want to submit request?");
+   
+    if(prompMessage)
+      {
+        alert('Resubmission request sent successfully!');
+        setComment('');
+        handleCloseModal();
+      }
+      else 
+      {
+        return;
+      }    
+  
+  };
 
   const documentList = [
     {file: '', requiredFilename: 'OBTLP', duedate: 'May 25, 2024', status: 'Not Yet Submitted'},
@@ -8,14 +35,12 @@ const FacultyMemberList = () => {
     {file: '', requiredFilename: 'Quizzes', duedate: 'May 27, 2024', status: 'Not Yet Submitted'},
     {file: 'Learning Materials', requiredFilename: 'Learning Materials', duedate: 'May 28, 2024', status: 'Submitted'},
     {file: '', requiredFilename: 'Portfolio', duedate: 'May 29, 2024', status: 'Not Yet Submitted'},
-  ]
+  ];
 
   return (
     <div className='course-list'>
       <div className='course-list-header'>
-        <h1>
-          Lander Pelagio
-        </h1>
+        <h1>Lander Pelagio</h1>
       </div>
       <div className='course-list-body'>
         <table>
@@ -26,28 +51,50 @@ const FacultyMemberList = () => {
             </tr>
           </thead>
           <tbody>
-            {
-              documentList.map((document, index) => (
-                <tr key={index}>
-                  <td>
-                    <span className={document.file ? 'has-attach': 'no-attach'}>
+            {documentList.map((document, index) => (
+              <tr key={index}>
+                <td>
+                  <span className={document.file ? 'has-attach': 'no-attach'}>
+                    {document.file ? <a href='/'>{`${document.file}.pdf`}</a> : <i>No Attach File</i>}
+                  </span>
+                </td>
+                <td>
+                  <button className='approve-document' onClick={()=>{
+                    let prompMessage = window.confirm("Are you sure you want to Approve the file?");
+   
+                    if(prompMessage)
                       {
-                        document.file ? <a href='/'>{`${document.file}.pdf`}</a> : <i>No Attach File</i>
+                        alert('Approved successfully!');
                       }
-                    </span>
-                  </td>
-                  <td>
-                    <button className='approve-document'>Approve Document</button>
-                    <button className='request-resubmission'>Request Resubmission</button>
-                  </td>
-                </tr>
-              ))
-            }
+                      else 
+                      {
+                        return;
+                      }    
+
+                  }}>Approve Document</button>
+                  <button className='request-resubmission' onClick={handleOpenModal}>Request Resubmission</button>
+                </td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
+      {showModal && (
+        <div className="modal">
+          <div className="modal-content">
+            <span className="close" onClick={handleCloseModal}>&times;</span>
+            <h2>Resubmission Request</h2>
+            <textarea
+              placeholder="Enter your comment..."
+              value={comment}
+              onChange={(e) => setComment(e.target.value)}
+            />
+            <button onClick={handleSubmitComment}>Submit</button>
+          </div>
+        </div>
+      )}
     </div>
-  )
-}
+  );
+};
 
-export default FacultyMemberList
+export default FacultyMemberList;

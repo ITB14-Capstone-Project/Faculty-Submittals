@@ -1,17 +1,30 @@
-import React from 'react';
-import '../styles/MyFacultyMembers.css'
-
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import '../styles/MyFacultyMembers.css';
 
 const MyFacultyMember = () => {
   const listMember = [
-    { id: '2001', path: 'faculty-member/2001', title: 'Kathleen Equial' },
-    { id: '2002', path: 'faculty-member/2002', title: 'Alastair Ferrer' },
-    { id: '2003', path: 'faculty-member/2003', title: 'Lander Pelagio' },
+    { id: '2001', path: 'admin/faculty-member/2001', title: 'Kathleen Equial' },
+    { id: '2002', path: 'admin/faculty-member/2002', title: 'Alastair Ferrer' },
+    { id: '2003', path: 'admin/faculty-member/2003', title: 'Lander Pelagio' },
   ];
+
+  const [searchTerm, setSearchTerm] = useState('');
+
+  const filteredMembers = listMember.filter(member =>
+    member.title.toLowerCase().includes(searchTerm.toLowerCase())
+  );
 
   return (
     <div className='dashboard-table'>
       <h2 className="faculty-name">Faculty Members</h2>
+      <input
+        type="text"
+        placeholder="Search faculty members..."
+        className="search-bar"
+        value={searchTerm}
+        onChange={e => setSearchTerm(e.target.value)}
+      />
       <table>
         <thead>
           <tr>
@@ -21,11 +34,15 @@ const MyFacultyMember = () => {
           </tr>
         </thead>
         <tbody>
-          {listMember.map((member, index) => (
+          {filteredMembers.map((member, index) => (
             <tr key={index}>
               <td>{member.id}</td>
               <td>{member.title}</td>
-              <td><button onClick={() => console.log(member)}>VIEW FILE</button></td>
+              <td>
+                <Link to={`/${member.path}`}>
+                  <button>VIEW FILE</button>
+                </Link>
+              </td>
             </tr>
           ))}
         </tbody>
