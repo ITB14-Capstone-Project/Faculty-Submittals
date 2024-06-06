@@ -4,11 +4,12 @@ import Faculty from '../minor_class/Faculty_UI'
 import CourseList from '../minor_class/CoursesList'
 import FacultyLogIn from '../minor_class/FacultyLogIn'
 import Admin from '../major_class/Admin_UI'
-import FacultyMemberList from '../major_class/FacultyMemberList'
+// import FacultyMemberList from '../major_class/FacultyMemberList'
 import AdminLogin from '../major_class/AdminLogIn'
 import ManageSubmittals from '../major_class/ManageSubmittals'
 import ManageRepository from '../major_class/ManageRepository'
 import Dashboard from '../components/Dashboard'
+import MyFacultyMember from '../major_class/MyFacultyMember';
 
 const PageRouter = () => {
   return (
@@ -27,11 +28,7 @@ const PageRouter = () => {
         </Route>  
         <Route exact path='/admin' element={<Admin />}>
           <Route path='dashboard' element={<Dashboard type='admin'/>} />
-          <Route path='faculty-member'>
-            <Route path='2001' element={<FacultyMemberList />} />
-            <Route path='2002' element={<FacultyMemberList />} />
-            <Route path='2003' element={<FacultyMemberList />} />
-          </Route>
+          <Route path='my-faculty-members' element={<MyFacultyMember/>}/>
           <Route path='manage-submittals' element={<ManageSubmittals />} />
           <Route path='manage-repository' element={<ManageRepository />} />
         </Route>  

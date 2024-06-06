@@ -26,6 +26,8 @@ const Faculty_UI = () => {
         listMember = {listMember}
         type='faculty'
       />
+
+      
     </div>
   )
 }

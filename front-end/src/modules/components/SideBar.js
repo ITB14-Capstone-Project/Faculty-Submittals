@@ -39,24 +39,34 @@ const SideBar = (props) => {
                         <span>my dashboard</span>
                     </Link>
                 </div>
-                <div className={`nav-item has-sub ${rotated ? 'open' : ''}`} onClick={handleClick}>
-                    <FaChromecast style={{fontSize: '1.2rem'}} />
-                    <span>
-                        {props.listHeader}
-                    </span>
-                </div>
-                <div className={`courses-sub-item ${rotated ? 'show' : ''}`}>
-                    {
-                        props.listMember.map( member => (
-                            <Link to={member.path} key={member.id}>
-                                {`${member.id}: ${member.title}`}
-                            </Link>
-                        ))
-                    }
-                </div>
-                {
-                    props.type === 'admin' ?
+                {props.type !== 'admin' && (
+                    <div className={`nav-item has-sub ${rotated ? 'open' : ''}`} onClick={handleClick}>
+                        <FaChromecast style={{fontSize: '1.2rem'}} />
+                        <span>
+                            {props.listHeader}
+                        </span>
+                    </div>
+                )}
+                {props.type !== 'admin' && (
+                    <div className={`courses-sub-item ${rotated ? 'show' : ''}`}>
+                        {
+                            props.listMember.map( member => (
+                                <Link to={member.path} key={member.id}>
+                                    {`${member.id}: ${member.title}`}
+                                </Link>
+                            ))
+                        }
+                    </div>
+                )}
+
+                {props.type === 'admin' && (
                     <div className='additional-nav-item'>
+                         <div className='nav-item'>
+                            <FaChromecast style={{fontSize: '1.2rem'}} />
+                            <Link to='my-faculty-members'>
+                                <span>my faculty members</span>
+                            </Link>
+                        </div>
                         <div className='nav-item'>
                             <FaRegClipboard style={{fontSize: '1.2rem'}} />
                             <Link to='manage-submittals'>
@@ -69,8 +79,8 @@ const SideBar = (props) => {
                                 <span>manage repository</span>
                             </Link>
                         </div>
-                    </div> : ''
-                }
+                    </div>
+                )}
             </nav>
         </div>
     )

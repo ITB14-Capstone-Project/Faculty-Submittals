@@ -1,6 +1,8 @@
+
 .course-list {
     width: 100%;
 }
+
 
 .course-list-header {
     text-align: center;
@@ -10,10 +12,12 @@
     margin-bottom: 1rem;
 }
 
+
 table {
     width: 100%;
     border-collapse: collapse;
 }
+
 
 th, td {
     padding: 15px;
@@ -32,32 +36,42 @@ tbody tr:hover {
     background-color: #f2f2f2;
 }   
 
+
 input[type='file'] {
     border: none;
 }
+
 
 .no-attach {
     font-size: 0.8rem;
     color: rgb(108, 117, 125);
 }
 
+
 .approve-document, .request-resubmission {
     border: none;
-    padding: 0.3rem 0.6rem;
-    border-radius: 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
     cursor: pointer;
-    transition: opacity ease 0.3s;
-}
-
-.approve-document:hover, .request-resubmission:hover {
-    opacity: 0.8;
-} 
-
-.approve-document {
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    outline: none;
     margin-right: 0.5rem;
-    background-color: rgb(0, 191, 99);
+    background: linear-gradient(135deg, rgba(0, 191, 99, 1) 0%, rgba(0, 191, 99, 0.8) 100%); /* Green gradient */
+    color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .request-resubmission {
-    background-color: rgb(56, 182, 255);
+    background: linear-gradient(135deg, rgba(56, 182, 255, 1) 0%, rgba(56, 182, 255, 0.8) 100%); /* Blue gradient */
+}
+
+
+.approve-document:hover, .request-resubmission:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
 }
