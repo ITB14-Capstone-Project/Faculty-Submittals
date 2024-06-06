@@ -1,4 +1,6 @@
 import React from 'react';
+import '../styles/MyFacultyMembers.css'
+
 
 const MyFacultyMember = () => {
   const listMember = [
@@ -8,11 +10,12 @@ const MyFacultyMember = () => {
   ];
 
   return (
-    <div className="dashboard-card">
+    <div className='dashboard-table'>
       <h2 className="faculty-name">Faculty Members</h2>
       <table>
         <thead>
           <tr>
+            <th>ID</th>
             <th>Name</th>
             <th>Action</th>
           </tr>
@@ -20,6 +23,7 @@ const MyFacultyMember = () => {
         <tbody>
           {listMember.map((member, index) => (
             <tr key={index}>
+              <td>{member.id}</td>
               <td>{member.title}</td>
               <td><button onClick={() => console.log(member)}>VIEW FILE</button></td>
             </tr>
