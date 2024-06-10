@@ -12,7 +12,7 @@
 
 .faculty-name {
   color: black;
-  background-color: aliceblue;
+  background-color: rgba(255, 213, 192, 0.5); 
   padding: 0.3rem;
   text-align: center;
   text-transform: uppercase;

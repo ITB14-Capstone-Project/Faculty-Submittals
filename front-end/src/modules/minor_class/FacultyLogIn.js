@@ -6,6 +6,8 @@ const FacultyLogIn = () => {
     <LogIn 
       userType='faculty member'
       path='/faculty/dashboard'
+      username="faculty"
+      password="faculty123"
     />
   )
 }

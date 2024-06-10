@@ -5,6 +5,8 @@ const AdminLogIn = () => {
     <LogIn 
       userType='admin'
       path='/admin/dashboard'
+      username="admin"
+      password="admin123"
     />
   )
 }

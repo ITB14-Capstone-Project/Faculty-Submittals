@@ -89,7 +89,7 @@ const FacultyMemberList = () => {
               value={comment}
               onChange={(e) => setComment(e.target.value)}
             />
-            <button onClick={handleSubmitComment}>Submit</button>
+            <button id="modal-button" onClick={handleSubmitComment}>REQUEST</button>
           </div>
         </div>
       )}
