@@ -68,7 +68,7 @@
 
 .repository-container .folder:hover {
     transition: 0.2s; 
-    transform: scale(1.05); 
+    transform: scale(1.01); 
 }
 
 .repository-container .folder h1 {

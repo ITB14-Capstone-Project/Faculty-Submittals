@@ -4,6 +4,9 @@ import MainContent from '../components/MainContent'
 import Footer from '../components/Footer'
 import SideBar from '../components/SideBar'
 
+
+
+
 const Faculty_UI = () => {
 
   const listMember = [
@@ -18,6 +21,7 @@ const Faculty_UI = () => {
         currentUsername = 'Lander B. Pelagio'
         userType = 'Faculty No'
         type='faculty'
+        logoutPath='/faculty/login/'
       />
       <MainContent />
       <Footer />

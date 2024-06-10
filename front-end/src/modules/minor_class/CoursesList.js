@@ -1,5 +1,8 @@
 import '../styles/CourseList.css'
 
+/*generic table*/
+// import '../styles/Table.css' 
+
 const CoursesList = () => {
 
   const documentList = [

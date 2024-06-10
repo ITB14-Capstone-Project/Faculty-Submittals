@@ -1,9 +1,10 @@
 
-import React from 'react';
-import Header from '../components/Header';
-import MainContent from '../components/MainContent';
-import Footer from '../components/Footer';
-import SideBar from '../components/SideBar';
+import React from 'react'
+import Header from '../components/Header'
+import MainContent from '../components/MainContent'
+import Footer from '../components/Footer'
+import SideBar from '../components/SideBar'
+import '../styles/Table.css'
 
 
 const Admin_UI = () => {
@@ -14,9 +15,9 @@ const Admin_UI = () => {
         currentUsername='Dr. Kathleen Equial'
         userType='Admin No'
         type='admin'
+        logoutPath='/admin/login/'
       />  
       <MainContent/>    
-
       <Footer />
       <SideBar 
         listHeader='My Faculty Member'

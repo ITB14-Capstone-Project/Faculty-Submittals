@@ -1,3 +1,4 @@
+
 .course-list {
     width: 100%;
 }
@@ -10,40 +11,18 @@
     margin-bottom: 1rem;
 }
 
-table {
-   
-    width: 100%;
-    border-collapse: collapse;
-}
-
-th, td {
-    padding: 15px;
-    text-align: left;
-    border-bottom: 1px solid #ddd;
-}
-
-th {   
-    background-color: #f5f5f5;
-    font-weight: bold;
-    text-transform: uppercase;
-    color: #333;
-}
-tbody tr:hover {
-    background-color: #f2f2f2;
-}
-
 input[type='file'] {
     border: none;
-}
+} 
 
 .no-attach {
     font-size: 0.8rem;
     color: rgb(108, 117, 125);
 }
 
+
 .approve-document, .request-resubmission {
     border: none;
-    padding: 0.5rem 1rem;
     border-radius: 0.5rem;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -68,7 +47,51 @@ input[type='file'] {
     box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
 }
 
-/* Modal styles */
+.reject-document {
+    padding: 0.5rem 1rem;
+    background-color: #ff6347; 
+    color: #fff; 
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+
+
+#reject-document:active {
+    transform: translateY(1px);
+}
+
+#reject-document{
+    background-color: #d43f3a; 
+    margin: 0 6rem;
+}
+#reject-document:hover {
+    background-color: #a18382; 
+}
+
+/*generic button design*/
+button {
+    background-color: #4CAF50; 
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+
 .modal {
     display: flex;
     align-items: center;
@@ -114,22 +137,4 @@ textarea {
 
 #modal-button{
     margin:0 5rem;
-}
-
-button {
-    background-color: #4CAF50; 
-    border: none;
-    color: white;
-    padding: 10px 20px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 16px;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-
-button:hover {
-    background-color: #45a049;
 }

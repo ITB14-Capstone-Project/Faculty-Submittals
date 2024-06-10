@@ -14,11 +14,11 @@ const FacultyMemberList = () => {
   };
 
   const handleSubmitComment = () => {
-    let prompMessage = window.confirm("Are you sure you want to submit request?");
+    let prompMessage = window.confirm("Are you sure you want to reject file?");
    
     if(prompMessage)
       {
-        alert('Resubmission request sent successfully!');
+        alert('Rejected successfully!'); 
         setComment('');
         handleCloseModal();
       }
@@ -27,6 +27,20 @@ const FacultyMemberList = () => {
         return;
       }    
   
+  };
+
+  const handleRequestDocument = () => {
+    let prompMessage = window.confirm("Are you sure you want to request for resubmission?");
+   
+    if(prompMessage)
+      {
+        alert('Document request for resubmit!');
+
+      }
+      else 
+      {
+        return;
+      }    
   };
 
   const documentList = [
@@ -72,7 +86,8 @@ const FacultyMemberList = () => {
                       }    
 
                   }}>Approve Document</button>
-                  <button className='request-resubmission' onClick={handleOpenModal}>Request Resubmission</button>
+                  <button className='request-resubmission' onClick={handleRequestDocument}>Request Resubmission</button>
+                  <button className='reject-document' onClick={handleOpenModal}>Reject Document</button>
                 </td>
               </tr>
             ))}
@@ -83,13 +98,13 @@ const FacultyMemberList = () => {
         <div className="modal">
           <div className="modal-content">
             <span className="close" onClick={handleCloseModal}>&times;</span>
-            <h2>Resubmission Request</h2>
+            <h2>Reason for Rejection</h2>
             <textarea
               placeholder="Enter your comment..."
               value={comment}
               onChange={(e) => setComment(e.target.value)}
             />
-            <button id="modal-button" onClick={handleSubmitComment}>REQUEST</button>
+            <button id="reject-document" onClick={handleSubmitComment}>Reject</button>
           </div>
         </div>
       )}

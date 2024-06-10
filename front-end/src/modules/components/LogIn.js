@@ -13,9 +13,14 @@ const LogIn = (props) => {
 
     if (username === props.username && password === props.password) {
       window.location.href = `${props.path}`; 
-    } else {
-      setError('Username and password are required.');
+      
     }
+    else
+    {
+        setError('Username and password are required.');  
+    }
+
+    
   };
 
   return (

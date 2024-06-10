@@ -1,6 +1,17 @@
-import '../styles/ManageRepository.css'
+import { FaFolder } from 'react-icons/fa';
+import '../styles/ManageRepository.css';
 
 const ManageRepository = () => {
+
+  const repo = [
+    {repo: 'repository 1'},
+    {repo: 'repository 2'},
+    {repo: 'repository 3'},
+    {repo: 'repository 4'},
+    {repo: 'repository 5'},
+    {repo: 'repository 6'},
+  ];
+  
   return (
     <div className='manage-repository'>
       <div className='action-container'>
@@ -10,24 +21,15 @@ const ManageRepository = () => {
         <button className='delete'>delete repository</button>
       </div>
       <div className='repository-container'>
-        <div className='folder'>
-          <h1>repository 1</h1>
-        </div>
-        <div className='folder'>
-          <h1>repository 2</h1>
-        </div>
-        <div className='folder'>
-          <h1>repository 3</h1>
-        </div>
-        <div className='folder'>
-          <h1>repository 4</h1>
-        </div>
-        <div className='folder'>
-          <h1>repository 5</h1>
-        </div>
+        {repo.map((item, index) => (
+          <div className='folder' key={index}>
+            <FaFolder size={50} />
+            <h1>{item.repo}</h1>
+          </div>
+        ))}
       </div>
     </div>
   )
 }
 
-export default ManageRepository
+export default ManageRepository;

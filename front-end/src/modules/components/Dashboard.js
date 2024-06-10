@@ -11,7 +11,7 @@ const Dashboard = (props) => {
       <div className='dashboard-body'>
         <div className='dashboard-card'>
           {props.type === 'admin' ? (
-            <table className='admin-statistics-table'>
+            <table>
               <thead>
                 <tr>
                   <th>Statistics</th>

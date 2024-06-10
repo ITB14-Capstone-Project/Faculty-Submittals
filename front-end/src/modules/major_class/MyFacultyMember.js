@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import '../styles/MyFacultyMembers.css';
 
+
 const MyFacultyMember = () => {
   const listMember = [
     { id: '2001', path: 'admin/faculty-member/2001', title: 'Kathleen Equial' },
