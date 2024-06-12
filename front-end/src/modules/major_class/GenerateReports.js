@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import '../styles/GenerateReports.css';
 
-
 const GenerateReports = () => {
 
   const [isGenerating, setIsGenerating] = useState(false);

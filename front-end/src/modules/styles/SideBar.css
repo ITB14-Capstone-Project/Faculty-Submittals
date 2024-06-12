@@ -177,3 +177,6 @@ nav {
     margin-left: 10px;
     font-size: 1rem;
 }
+.nav-item:hover {
+    background-color: #f2f2f2; 
+}
