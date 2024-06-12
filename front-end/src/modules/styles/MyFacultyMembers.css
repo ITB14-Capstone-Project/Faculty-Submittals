@@ -1,14 +1,5 @@
-.my-faculty-member {
-  background-color: #f9f9f9;
-  border-radius: 10px;
-  padding: 20px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  margin: 0 auto;
-  width: 80%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
+
+
 
 .faculty-name {
   color: black;
@@ -37,6 +28,23 @@
   box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
   outline: none;
 } 
+#view-file-button{
+  background-color: rgb(56, 182, 255);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 1rem;
+  text-transform: capitalize;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+#view-file-button:hover{
+  transition: 0.2s;
+  transform: translateY(-2px); 
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
+}
 
 @media (max-width: 768px) {
   th, td {

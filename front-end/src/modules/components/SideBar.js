@@ -1,16 +1,21 @@
-import React, { useState } from 'react'
-import '../styles/SideBar.css'
-import DeptLogo from '../images/ccs-logo.png'
-import { FaChromecast, FaRegClipboard, FaRegFolderOpen, FaRegFileAlt } from 'react-icons/fa'
+import React, { useState } from 'react';
+import '../styles/SideBar.css';
+import DeptLogo from '../images/ccs-logo.png';
+import { FaChromecast, FaRegClipboard, FaRegFolderOpen, FaRegFileAlt } from 'react-icons/fa';
 import { FiLayout } from "react-icons/fi";
 import { Link } from 'react-router-dom';
 
 const SideBar = (props) => {
 
     const [rotated, setRotated] = useState(false);
+    const [selectedItem, setSelectedItem] = useState('');
 
     const handleClick = () => {
       setRotated(!rotated);
+    };
+
+    const handleNavItemClick = (item) => {
+        setSelectedItem(item);
     };
 
     return (
@@ -33,15 +38,21 @@ const SideBar = (props) => {
                 </h4>
             </div>
             <nav>
-                <div className='nav-item'>
+                <div 
+                    className={`nav-item ${selectedItem === 'my dashboard' ? 'selected' : ''}`} 
+                    onClick={() => handleNavItemClick('my dashboard')}
+                >
                     <FiLayout style={{fontSize: '1.2rem'}} />
                     <Link to='dashboard'>
                         <span>my dashboard</span>
                     </Link>
                 </div>
                 {props.type !== 'admin' && (
-                    <div className={`nav-item has-sub ${rotated ? 'open' : ''}`} onClick={handleClick}>
-                        <FaChromecast style={{fontSize: '1.2rem'}} />
+                    <div 
+                        className={`nav-item has-sub ${rotated ? 'open' : ''} ${selectedItem === 'listHeader' ? 'selected' : ''}`} 
+                        onClick={() => { handleClick(); handleNavItemClick('listHeader'); }}
+                    >
+                        <FaChromecast/>
                         <span>
                             {props.listHeader}
                         </span>
@@ -50,8 +61,13 @@ const SideBar = (props) => {
                 {props.type !== 'admin' && (
                     <div className={`courses-sub-item ${rotated ? 'show' : ''}`}>
                         {
-                            props.listMember.map( member => (
-                                <Link to={member.path} key={member.id}>
+                            props.listMember.map(member => (
+                                <Link 
+                                    to={member.path} 
+                                    key={member.id}
+                                    className={selectedItem === member.id ? 'selected' : ''}
+                                    onClick={() => handleNavItemClick(member.id)}
+                                >
                                     {`${member.id}: ${member.title}`}
                                 </Link>
                             ))
@@ -61,36 +77,47 @@ const SideBar = (props) => {
 
                 {props.type === 'admin' && (
                     <div className='additional-nav-item'>
-                         <div className='nav-item'>
-                            <FaChromecast style={{fontSize: '1.2rem'}} />
+                         <div 
+                             className={`nav-item ${selectedItem === 'my-faculty-members' ? 'selected' : ''}`} 
+                             onClick={() => handleNavItemClick('my-faculty-members')}
+                         >
+                            <FaChromecast />
                             <Link to='my-faculty-members'>
-                                <span>my faculty members</span>
+                                <span >my faculty members</span>
                             </Link>
                         </div>
-                        <div className='nav-item'>
-                            <FaRegClipboard style={{fontSize: '1.2rem'}} />
+                        <div 
+                            className={`nav-item ${selectedItem === 'manage-submittals' ? 'selected' : ''}`} 
+                            onClick={() => handleNavItemClick('manage-submittals')}
+                        >
+                            <FaRegClipboard/>
                             <Link to='manage-submittals'>
                                 <span>manage submittals</span>
                             </Link>
                         </div>
-                        <div className='nav-item'>
-                            <FaRegFolderOpen style={{fontSize: '1.2rem'}} />
+                        <div 
+                            className={`nav-item ${selectedItem === 'manage-repository' ? 'selected' : ''}`} 
+                            onClick={() => handleNavItemClick('manage-repository')}
+                        >
+                            <FaRegFolderOpen />
                             <Link to='manage-repository'>
                                 <span>manage repository</span>
                             </Link>
                         </div>
-                        <div className='nav-item'>
-                            <FaRegFileAlt style={{fontSize: '1.2rem'}} /> 
+                        <div 
+                            className={`nav-item ${selectedItem === 'generate-report' ? 'selected' : ''}`} 
+                            onClick={() => handleNavItemClick('generate-report')}
+                        >
+                            <FaRegFileAlt/> 
                             <Link to='generate-report'>
                                 <span>Generate Report</span>
                             </Link>
-</div>
-
+                        </div>
                     </div>
                 )}
             </nav>
         </div>
-    )
-}
+    );
+};
 
-export default SideBar
+export default SideBar;

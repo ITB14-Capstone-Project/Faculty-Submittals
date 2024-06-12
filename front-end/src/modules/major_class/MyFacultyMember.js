@@ -41,7 +41,7 @@ const MyFacultyMember = () => {
               <td>{member.title}</td>
               <td>
                 <Link to={`/${member.path}`}>
-                  <button>VIEW FILE</button>
+                  <button id='view-file-button'>VIEW FILE</button>
                 </Link>
               </td>
             </tr>

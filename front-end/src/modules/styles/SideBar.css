@@ -151,32 +151,26 @@ nav {
 
 .additional-nav-item .nav-item {
     padding-top: 0;
+    font-size: 15px;
 }
 
-
-.nav-item.generate-report {
-    padding-top: 0; 
-}
-
-.nav-item.generate-report span {
-    width: 100%;
-}
-
-.nav-item.generate-report svg {
-    color: #333;
-    margin-right: 10px;
-}
-
-.nav-item.generate-report:hover {
-    background-color: #f0f0f0;
-}
-
-.nav-item.generate-report a {
-    text-decoration: none;
-    color: #333;
-    margin-left: 10px;
-    font-size: 1rem;
-}
 .nav-item:hover {
-    background-color: #f2f2f2; 
+    background-color: #e8e8e8; 
 }
+
+.nav-item.selected ,
+.courses-sub-item .selected {
+    /* background-color: #f0f0f0;  */
+    color:rgba(244, 121, 58, 0.7);
+    white-space: nowrap;
+    font-size: 17px;
+    transition: .2s ease-in-out;
+}
+.nav-item.selected span{
+    color:rgba(244, 121, 58, 0.7);
+    white-space: nowrap;
+    font-size: 17px;
+    transition: .2s ease-in-out;
+}
+
+
