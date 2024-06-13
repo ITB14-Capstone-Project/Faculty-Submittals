@@ -141,6 +141,7 @@ nav {
     text-decoration: none;
     color: rgb(108, 117, 125);
     padding-left: 2rem;
+    margin-bottom: 8px;
 }
 
 .courses-sub-item.show {
@@ -164,6 +165,10 @@ nav {
     white-space: nowrap;
     font-size: 17px;
     transition: .2s ease-in-out;
+}
+
+#view-reminder{
+margin-bottom: 2rem;
 }
 .nav-item.selected span{
     color:rgba(244, 121, 58, 0.7);

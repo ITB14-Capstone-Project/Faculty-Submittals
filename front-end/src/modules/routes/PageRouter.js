@@ -10,8 +10,10 @@ import ManageSubmittals from '../major_class/ManageSubmittals'
 import ManageRepository from '../major_class/ManageRepository'
 import Dashboard from '../components/Dashboard'
 import MyFacultyMember from '../major_class/MyFacultyMember'
-import GenerateReports from '../major_class/GenerateReports'
+// import GenerateReports from '../major_class/GenerateReports' --------------DRAFT MUNA--------------
 import RegistrationForm from '../components/RegistrationForm'
+import ViewReminder from '../minor_class/ViewReminder';
+import UserManagement from '../major_class/UserManagement';
 
 const PageRouter = () => {
   return (
@@ -30,6 +32,7 @@ const PageRouter = () => {
             <Route path='ccs113' element={<CourseList />} />
             <Route path='itew4' element={<CourseList />} />
           </Route>
+          <Route path="view-reminder" element={<ViewReminder/>}/>
         </Route>  
         <Route exact path='/admin' element={<Admin />}>
           <Route path='dashboard' element={<Dashboard type='admin'/>} />
@@ -40,9 +43,13 @@ const PageRouter = () => {
           </Route>
 
           <Route path='my-faculty-members' element={<MyFacultyMember/>}/>
-          <Route path='manage-submittals' element={<ManageSubmittals />} />
-          <Route path='manage-repository' element={<ManageRepository />} />
-          <Route path="generate-report" element={<GenerateReports/>}/>
+          <Route path='user-management'    element={<UserManagement/>} />
+          <Route path='manage-repository'  element={<ManageRepository />} />
+          <Route path='manage-reminders'  element={<ManageSubmittals />} />
+          {/* <Route path='generate-report'    element={<GenerateReports/>}/> 
+          --------------DRAFT MUNA--------------
+          */}
+          
          
           
         </Route>  

@@ -2,9 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import '../styles/SideBar.css';
 import DeptLogo from '../images/ccs-logo.png';
-import { FaChromecast, FaRegClipboard, FaRegFolderOpen, FaRegFileAlt } from 'react-icons/fa';
+import { FaChromecast, FaRegClipboard, FaRegFolderOpen, FaUserCog  } from 'react-icons/fa';
 import { FiLayout } from "react-icons/fi";
-// import { RiAddCircleLine } from 'react-icons/ri';
+import { MdEventNote } from 'react-icons/md';
 
 const SideBar = (props) => {
     const [rotated, setRotated] = useState(false);
@@ -15,7 +15,7 @@ const SideBar = (props) => {
     }, [props.type, props.listMember]);
 
     const handleClick = () => {
-      setRotated(!rotated);
+        setRotated(!rotated);
     };
 
     const handleNavItemClick = (item) => {
@@ -62,8 +62,11 @@ const SideBar = (props) => {
                         </span>
                     </div>
                 )}
-                {props.type !== 'admin' && (
-                    <div className={`courses-sub-item ${rotated ? 'show' : ''}`}>
+                {props.type === 'faculty' && (
+                    <>
+                    <div 
+                
+                    className={`courses-sub-item ${rotated ? 'show' : ''}`}>
                         {
                             props.listMember.map(member => (
                                 <Link 
@@ -74,9 +77,24 @@ const SideBar = (props) => {
                                 >
                                     {`${member.id}: ${member.title}`}
                                 </Link>
+                                
                             ))
+                            
                         }
+ 
                     </div>
+                    <div 
+                           
+                            className={`nav-item ${selectedItem === 'view-reminder' ? 'selected' : ''}`} 
+                            onClick={() => handleNavItemClick('view-reminder')}
+                        >
+                            <MdEventNote />
+                            <Link to='view-reminder'>
+                                <span>view reminder</span>
+                            </Link>
+                        </div>                    
+                    </>
+                    
                 )}
 
                 {props.type === 'admin' && (
@@ -87,18 +105,21 @@ const SideBar = (props) => {
                          >
                             <FaChromecast />
                             <Link to='my-faculty-members'>
-                                <span >my faculty members</span>
+                                <span>my faculty members</span>
                             </Link>
                         </div>
+
                         <div 
-                            className={`nav-item ${selectedItem === 'manage-submittals' ? 'selected' : ''}`} 
-                            onClick={() => handleNavItemClick('manage-submittals')}
-                        >
-                            <FaRegClipboard/>
-                            <Link to='manage-submittals'>
-                                <span>manage submittals</span>
+                             className={`nav-item ${selectedItem === 'user-management' ? 'selected' : ''}`} 
+                             onClick={() => handleNavItemClick('user-management')}
+                         >
+                            <FaUserCog />
+                            <Link to='user-management'>
+                                <span>user management</span>
                             </Link>
                         </div>
+
+                        
                         <div 
                             className={`nav-item ${selectedItem === 'manage-repository' ? 'selected' : ''}`} 
                             onClick={() => handleNavItemClick('manage-repository')}
@@ -109,7 +130,17 @@ const SideBar = (props) => {
                             </Link>
                         </div>
 
-                     
+                        <div 
+                            className={`nav-item ${selectedItem === 'manage-reminders' ? 'selected' : ''}`} 
+                            onClick={() => handleNavItemClick('manage-reminders')}
+                        >
+                            <FaRegClipboard/>
+                            <Link to='manage-reminders'>
+                                <span>manage reminders</span>
+                            </Link>
+                        </div>
+{/* 
+  --------------DRAFT MUNA--------------
                         <div 
                             className={`nav-item ${selectedItem === 'generate-report' ? 'selected' : ''}`} 
                             onClick={() => handleNavItemClick('generate-report')}
@@ -118,7 +149,8 @@ const SideBar = (props) => {
                             <Link to='generate-report'>
                                 <span>Generate Report</span>
                             </Link>
-                        </div>
+                        </div> */}
+
                     </div>
                 )}
             </nav>
