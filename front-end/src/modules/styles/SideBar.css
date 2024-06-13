@@ -160,7 +160,6 @@ nav {
 
 .nav-item.selected ,
 .courses-sub-item .selected {
-    /* background-color: #f0f0f0;  */
     color:rgba(244, 121, 58, 0.7);
     white-space: nowrap;
     font-size: 17px;

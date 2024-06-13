@@ -1,21 +1,21 @@
 .course-list {
     width: 100%;
-}
-
-.course-list-header {
+  }
+  
+  .course-list-header {
     text-align: center;
     background-color: rgba(255, 213, 192, 0.5); 
     border-radius: 0.3rem;
     padding: 0.5rem 0;
     margin-bottom: 1rem;
-}
-
-.no-attach {
+  }
+  
+  .no-attach {
     font-size: 0.8rem;
     color: rgb(108, 117, 125);
-}
-
-.approve-document, .request-resubmission {
+  }
+  
+  .approve-document, .request-resubmission {
     border: none;
     border-radius: 0.5rem;
     cursor: pointer;
@@ -25,23 +25,23 @@
     letter-spacing: 1px;
     outline: none;
     margin-right: 0.5rem;
-    background: linear-gradient(135deg, rgba(0, 191, 99, 1) 0%, rgba(0, 191, 99, 0.8) 100%); /* Green gradient */
+    background: linear-gradient(135deg, rgba(0, 191, 99, 1) 0%, rgba(0, 191, 99, 0.8) 100%);
     color: white;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.request-resubmission {
-    background: linear-gradient(135deg, rgba(56, 182, 255, 1) 0%, rgba(56, 182, 255, 0.8) 100%); /* Blue gradient */
-}
-
-.approve-document:hover, .request-resubmission:hover,.reject-document:hover,.reject-document-modal:hover {
+  }
+  
+  .request-resubmission {
+    background: linear-gradient(135deg, rgba(56, 182, 255, 1) 0%, rgba(56, 182, 255, 0.8) 100%);
+  }
+  
+  .approve-document:hover, .request-resubmission:hover, .reject-document:hover, .reject-document-modal:hover {
     transition: 0.3s ease;
     opacity: 0.9;
     transform: translateY(-1px);
     box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
-}
-
-.approve-document, .request-resubmission{
+  }
+  
+  .approve-document, .request-resubmission {
     background-color: #009879;
     color: #ffffff;
     border: none; 
@@ -53,8 +53,8 @@
   .approve-document:hover, .reject-document:hover, .reject-document-modal:hover {
     background-color: #007a65;
   }
-
-  .reject-document-modal{
+  
+  .reject-document-modal {
     margin: 0 6rem;
     padding: 8px 12px;
     background-color: #ff6347; 
@@ -64,9 +64,8 @@
     border-radius: 5px;
     transition: background-color 0.3s ease;
   }
-
-
-.reject-document {
+  
+  .reject-document {
     padding: 8px 12px;
     background-color: #ff6347; 
     color: #fff; 
@@ -77,17 +76,17 @@
     cursor: pointer;
     font-size: 1rem;
     font-weight: bold;
-}
-
-.reject-document:active {
+  }
+  
+  .reject-document:active {
     transform: translateY(1px);
-}
-
-.reject-document:hover {
+  }
+  
+  .reject-document:hover {
     background-color: #a18382; 
-}
-
-.modal {
+  }
+  
+  .modal {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -98,43 +97,91 @@
     width: 100%;
     height: 100%;
     background-color: rgba(0, 0, 0, 0.6);
-}
-
-.modal-content {
+  }
+  
+  .modal-content {
     background-color: #fefefe;
     border-radius: 10px;
     padding: 20px;
     width: 300px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
-}
-
-.modal-content h2 {
+  }
+  
+  .modal-content h2 {
     font-size: 20px;
     margin: 0 0 1em;
     text-align: center;
     white-space: nowrap;
-}
-.modal-text-area{
+  }
+  
+  .modal-text-area {
     text-align: center;
-}
-.modal-text-area::placeholder{
+  }
+  
+  .modal-text-area::placeholder {
     text-align: center;
-}
-
-.close {
+  }
+  
+  .close {
     color: #aaa;
     float: right;
     font-size: 20px;
     font-weight: bold;
     cursor: pointer;
-}
-
-.close:hover {
+  }
+  
+  .close:hover {
     color: black;
-}
-
-.modal-text-area {
+  }
+  
+  .modal-text-area {
     width: 100%;
     height: 100px;
     margin-bottom: 20px;
-}
+  }
+  
+  .semester-select {
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+    margin-bottom: 2rem;
+  }
+  
+  .semester-select label {
+    margin-bottom: 5px;
+  }
+  
+  .semester-select select {
+    padding: 5px;
+    font-size: 16px;
+  }
+  
+  @media (max-width: 600px) {
+    .course-list {
+      width: 100%;
+      margin: 0 10px;
+    }
+  
+    .semester-select select {
+      width: 100%;
+    }
+  
+    th, td {
+      padding: 8px;
+    }
+  
+    .course-list-header h1 {
+      font-size: 20px;
+    }
+  
+    .course-list-header h3 {
+      font-size: 16px;
+    }
+  
+    .course-list-controls {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  
+  }
+  

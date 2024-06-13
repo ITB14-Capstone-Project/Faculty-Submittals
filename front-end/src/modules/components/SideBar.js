@@ -3,6 +3,7 @@ import '../styles/SideBar.css';
 import DeptLogo from '../images/ccs-logo.png';
 import { FaChromecast, FaRegClipboard, FaRegFolderOpen, FaRegFileAlt } from 'react-icons/fa';
 import { FiLayout } from "react-icons/fi";
+import { RiAddCircleLine } from 'react-icons/ri';
 import { Link } from 'react-router-dom';
 
 const SideBar = (props) => {
@@ -104,6 +105,16 @@ const SideBar = (props) => {
                                 <span>manage repository</span>
                             </Link>
                         </div>
+
+                        <div 
+                            className={`nav-item ${selectedItem === 'add-requirements' ? 'selected' : ''}`} 
+                            onClick={() => handleNavItemClick('add-requirements')}
+                        >
+                          <RiAddCircleLine/> 
+                            <Link to='add-requirements'>
+                                <span>Add Requirements</span>
+                            </Link>
+                        </div>
                         <div 
                             className={`nav-item ${selectedItem === 'generate-report' ? 'selected' : ''}`} 
                             onClick={() => handleNavItemClick('generate-report')}
@@ -113,6 +124,8 @@ const SideBar = (props) => {
                                 <span>Generate Report</span>
                             </Link>
                         </div>
+
+                      
                     </div>
                 )}
             </nav>
