@@ -1,4 +1,4 @@
-/* ReminderList.css */
+
 .reminder-list {
     margin-top: 20px;
   }
@@ -31,4 +31,5 @@
   .reminder-list td span {
     display: block;
   }
+
   

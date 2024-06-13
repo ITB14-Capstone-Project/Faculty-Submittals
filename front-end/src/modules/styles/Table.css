@@ -39,28 +39,28 @@ tr:hover {
   }
 }
 
-/*version 2 - table*/
-.dashboard-card {
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1), 10px 10px 10px rgba(0, 0, 0, 0.1);
-  max-width: 20rem;
-  padding: 1rem;
-  border-radius: .5rem;
-  background-color: #fff;
-}
+        /*version 2 - table*/
+        .dashboard-card {
+          box-shadow: 0 0 20px rgba(0, 0, 0, 0.1), 10px 10px 10px rgba(0, 0, 0, 0.1);
+          max-width: 20rem;
+          padding: 1rem;
+          border-radius: .5rem;
+          background-color: #fff;
+        }
 
-.dashboard-card p {
-  margin-top: 1rem;
-  font-size: 0.7rem;
-}
+        .dashboard-card p {
+          margin-top: 1rem;
+          font-size: 0.7rem;
+        }
 
-.dashboard-card table {
-  width: 100%;
-  text-align: left;
-  border-collapse: collapse;
-  border: 2px solid;
-}
+        .dashboard-card table {
+          width: 100%;
+          text-align: left;
+          border-collapse: collapse;
+          border: 2px solid;
+        }
 
-.dashboard-card table th, .dashboard-card table td {
-  border: 1px solid;
-  padding: 0.3rem;
-}
+        .dashboard-card table th, .dashboard-card table td {
+          border: 1px solid;
+          padding: 0.3rem;
+        }

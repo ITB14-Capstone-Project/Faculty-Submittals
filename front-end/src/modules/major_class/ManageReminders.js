@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import '../styles/ManageSubmittals.css';
+import '../styles/ManageReminders.css';
 
 const ManageSubmittals = () => {
   const [reminders, setReminders] = useState([
