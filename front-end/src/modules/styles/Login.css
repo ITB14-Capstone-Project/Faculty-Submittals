@@ -1,3 +1,4 @@
+/* Login.css */
 
 .login-page {
     position: relative;
@@ -77,6 +78,91 @@ form label {
     text-align: left;
 }
 
+#login-form button {
+    padding: 10px 15px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    padding: 0.75rem;
+    background-color: #f4793a;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#login-form button:hover {
+    transition: .2s ease-in-out;
+    transform: translateY(-2%);
+    box-shadow: 0 10px 20px 10px rgba(0, 0, 0, 0.1);
+    background-color: #faae88;
+}
+
+
+.login-header img{
+    height: 6rem;
+}
+
+.signup-section {
+    text-align: center;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.signup-section span {
+    color: #333;
+    white-space: nowrap;
+}
+
+.signup-section a {
+    color: #e8692a;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+    white-space: nowrap;
+    margin-left: 5px;
+}
+
+.signup-section a:hover {
+    transition: .2s ease-in-out;
+    transform: scale(1.05);
+}
+
+
+.forgot-password-link {
+    margin-top: 1rem;
+    color: #f4793a;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.forgot-password-link:hover {
+    color: #e8692a;
+    transition: .2s ease-in-out;
+    transform: scale(1.05);
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .login-form {
+        padding: 1rem;
+        width: 90%;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.2), 0 0 10px rgba(0, 0, 0, 0.3);
+        border-radius: 1rem;
+    }
+}
+
+/* generic css style*/
+
 form input {
     width: 100%;
     padding: 0.75rem;
@@ -91,48 +177,3 @@ form input:focus {
     border-color: #f4793a;
     outline: none;
 }
-
-form button {
-    width: 100%;
-    padding: 0.75rem;
-    background-color: #f4793a;
-    border: none;
-    border-radius: 0.5rem;
-    font-size: 1.2rem;
-    font-weight: bold;
-    color: #fff;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-.login-header img{
-    height: 6rem;
-}
-
-form button:hover {
-    background-color: #e8692a;
-}
-
-
-.forgot-password-link {
-    margin-top: 1rem;
-    color: #f4793a;
-    text-decoration: none;
-    font-size: 0.9rem;
-    transition: color 0.3s ease;
-}
-
-.forgot-password-link:hover {
-    color: #e8692a;
-    text-decoration: underline;
-}
-
-@media (max-width: 600px) {
-    .login-form {
-        padding: 1rem;
-        width: 90%;
-        box-shadow: 0 0 20px rgba(0, 0, 0, 0.2), 0 0 10px rgba(0, 0, 0, 0.3);
-        border-radius: 1rem;
-    }
-}
-

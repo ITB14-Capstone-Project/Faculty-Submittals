@@ -11,7 +11,7 @@ import ManageRepository from '../major_class/ManageRepository'
 import Dashboard from '../components/Dashboard'
 import MyFacultyMember from '../major_class/MyFacultyMember'
 import GenerateReports from '../major_class/GenerateReports'
-import AddRequirements from '../major_class/AddRequirements';
+import RegistrationForm from '../components/RegistrationForm'
 
 const PageRouter = () => {
   return (
@@ -20,6 +20,9 @@ const PageRouter = () => {
         <Route path='faculty/login' element={<FacultyLogIn />} />
         <Route path='*' element={<FacultyLogIn />} />
         <Route path='admin/login' element={<AdminLogin />} />
+        <Route path="faculty/registration-form" element={<RegistrationForm/>}/>
+        <Route path='/sign-up' element = {<RegistrationForm/>}/>
+
         <Route exact path='/faculty' element={<Faculty />}>
           <Route path='dashboard' element={<Dashboard type='faculty'/>} />
           <Route path='courses'>
@@ -40,7 +43,8 @@ const PageRouter = () => {
           <Route path='manage-submittals' element={<ManageSubmittals />} />
           <Route path='manage-repository' element={<ManageRepository />} />
           <Route path="generate-report" element={<GenerateReports/>}/>
-          <Route path="add-requirements" element={<AddRequirements/>}/>
+         
+          
         </Route>  
       </Routes>
     </Router>

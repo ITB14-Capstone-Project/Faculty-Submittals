@@ -23,6 +23,7 @@ const Admin_UI = () => {
         listHeader='My Faculty Member'
         type='admin'
       />
+   
     </div>
   );
 }

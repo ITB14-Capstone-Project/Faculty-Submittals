@@ -5,8 +5,6 @@ import Footer from '../components/Footer'
 import SideBar from '../components/SideBar'
 
 
-
-
 const Faculty_UI = () => {
 
   const listMember = [

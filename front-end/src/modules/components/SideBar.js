@@ -1,15 +1,18 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import '../styles/SideBar.css';
 import DeptLogo from '../images/ccs-logo.png';
 import { FaChromecast, FaRegClipboard, FaRegFolderOpen, FaRegFileAlt } from 'react-icons/fa';
 import { FiLayout } from "react-icons/fi";
-import { RiAddCircleLine } from 'react-icons/ri';
-import { Link } from 'react-router-dom';
+// import { RiAddCircleLine } from 'react-icons/ri';
 
 const SideBar = (props) => {
-
     const [rotated, setRotated] = useState(false);
     const [selectedItem, setSelectedItem] = useState('');
+
+    useEffect(() => {
+        setSelectedItem('');
+    }, [props.type, props.listMember]);
 
     const handleClick = () => {
       setRotated(!rotated);
@@ -106,15 +109,7 @@ const SideBar = (props) => {
                             </Link>
                         </div>
 
-                        <div 
-                            className={`nav-item ${selectedItem === 'add-requirements' ? 'selected' : ''}`} 
-                            onClick={() => handleNavItemClick('add-requirements')}
-                        >
-                          <RiAddCircleLine/> 
-                            <Link to='add-requirements'>
-                                <span>Add Requirements</span>
-                            </Link>
-                        </div>
+                     
                         <div 
                             className={`nav-item ${selectedItem === 'generate-report' ? 'selected' : ''}`} 
                             onClick={() => handleNavItemClick('generate-report')}
@@ -124,8 +119,6 @@ const SideBar = (props) => {
                                 <span>Generate Report</span>
                             </Link>
                         </div>
-
-                      
                     </div>
                 )}
             </nav>
