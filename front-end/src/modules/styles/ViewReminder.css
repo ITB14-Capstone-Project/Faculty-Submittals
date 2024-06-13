@@ -1,0 +1,34 @@
+/* ReminderList.css */
+.reminder-list {
+    margin-top: 20px;
+  }
+  
+  .reminder-list h2 {
+    background-color: rgba(255, 213, 192, 0.5); 
+    padding: 1rem 1rem;
+    font-weight: bold;
+    font-size: 30px;
+    text-transform: capitalize;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+  .reminder-list table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .reminder-list th, .reminder-list td {
+    border: 1px solid #e0e0e0;
+    padding: 10px;
+    text-align: left;
+  }
+  
+  .reminder-list th {
+    background-color: #f0f0f0;
+  }
+  
+  .reminder-list td span {
+    display: block;
+  }
+  

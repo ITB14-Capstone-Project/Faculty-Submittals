@@ -13,7 +13,7 @@
     font-weight: bold;
 }
 
-.add-new-reminder {
+.send-container button{
     background-color: rgb(56, 182, 255);
     color: white;
 }
@@ -22,8 +22,13 @@
     margin: 1rem 0;
 }
 
-.send-container {
-    width: 100%;
+.send-container button {
+    padding: 1rem 1rem; 
+    border-radius: 1rem;
+    text-transform: capitalize;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
     display: flex;
 }
 
@@ -38,3 +43,132 @@
     transform: translateY(-2px); 
     box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
 }
+
+
+#reminder-modal {
+    display: none; 
+    position: fixed; 
+    z-index: 1; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgba(0, 0, 0, 0.5); 
+    padding-top: 60px;
+  }
+  
+  #reminder-modal-content {
+    background-color: #fff;
+    margin: 5% auto; 
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    width: 50%; 
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  }
+  
+  #reminder-close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+  }
+  
+  #reminder-close:hover,
+  #reminder-close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  
+  #reminder-modal.show {
+    display: block;
+  }
+  
+  .manage-submittals-header{
+    background-color: rgba(255, 213, 192, 0.5); 
+    padding: 0.3rem;
+    text-align: center;
+    text-transform: uppercase;
+    border-radius: 0.3rem;
+    letter-spacing: 0.2rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .add-new-reminder-button {
+    color: white;
+    background-color: rgb(123, 211, 85);
+    border: none;
+    padding: 1rem 1rem;
+    border-radius: 1rem;
+    text-transform: capitalize;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+  }
+
+  #add-reminder-modal{
+    color: white;
+    background-color: rgb(123, 211, 85);
+    border: none;
+    padding: 1rem 44px;
+    border-radius: 1rem;
+    text-transform: capitalize;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+  }
+
+  #add-reminder-modal:hover{
+    background-color: rgb(102, 151, 83);
+    transform: translateY(-4%);
+    transition: .2s;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
+  }
+
+  #cancel-reminder-modal{
+    color: white;
+    background-color: rgb(250, 79, 116);
+    border: none;
+    padding: 1rem 2rem;
+    margin-top: 10px;
+    border-radius: 1rem;
+    text-transform: capitalize;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+  }
+
+  #cancel-reminder-modal:hover{
+    background-color: rgb(255, 137, 163);
+    transform: translateY(-4%);
+    transition: .2s;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
+  }
+
+  
+  
+  .add-new-reminder-button:hover, #save-reminder-button:hover, #cancel-reminder-button:hover {
+    transition: 0.2s;
+    transform: translateY(-2px); 
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
+  }
+  
+  form button#save-reminder-button {
+    background-color: #4CAF50; 
+    color: white;
+  }
+  
+  form button#save-reminder-button:hover {
+    background-color: #45a049;
+  }
+  
+  form button#cancel-reminder-button {
+    background-color: #f44336; 
+  }
+  
+  form button#cancel-reminder-button:hover {
+    background-color: #e53935;
+  }
+  
