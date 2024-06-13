@@ -1,12 +1,12 @@
 // import React, { useState } from 'react';
 import '../styles/MyAccount.css';
-import sampleImage from '../images/girl-image.jpg'
+import sampleImage from '../images/boy-sample-image.png'
 
 const MyAccount = () => {
   const personalInfo = {
-    studentNumber: '123123123',
-    name: 'KATHLEEN EQUIAL',
-    sex: 'FEMALE',
+    facultyNumber: '123123123',
+    name: 'LANDER PELAGIO',
+    sex: 'MALE',
     civilStatus: 'SINGLE',
     nationality: 'FILIPINO',
     religion: 'IV-A',
@@ -22,12 +22,12 @@ const MyAccount = () => {
         <div className="profile-header">
           <img src={personalInfo.profilePicture} alt="Profile" className="profile-picture" />
           <h2>{personalInfo.name}</h2>
-          <p className="profile-role">Student</p>
+          <p className="profile-role">Faculty Member</p>
         </div>
         <div className="profile-details">
           <div className="profile-row">
-            <span className="profile-label">Student Number:</span>
-            <span className="profile-value">{personalInfo.studentNumber}</span>
+            <span className="profile-label">Faculty Number:</span>
+            <span className="profile-value">{personalInfo.facultyNumber}</span>
           </div>
           <div className="profile-row">
             <span className="profile-label">Sex:</span>

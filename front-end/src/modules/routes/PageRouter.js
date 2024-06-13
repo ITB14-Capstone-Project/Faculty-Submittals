@@ -22,13 +22,13 @@ const PageRouter = () => {
       <Routes>
         <Route path='faculty/login' element={<FacultyLogIn />} />
         <Route path='*' element={<FacultyLogIn />} />
-
         <Route path='admin/login' element={<AdminLogin />} />
         <Route path="faculty/registration-form" element={<RegistrationForm/>}/>
         <Route path='/sign-up' element = {<RegistrationForm/>}/>
     
         <Route exact path='/faculty' element={<Faculty />}>
           <Route path='dashboard' element={<Dashboard type='faculty'/>} />
+          <Route path='my-account' element={<MyAccount/>}/>
             <Route path='courses'>
               <Route path='ccs112' element={<CourseList />} />
               <Route path='ccs113' element={<CourseList />} />
@@ -37,7 +37,6 @@ const PageRouter = () => {
           <Route path="view-reminder" element={<ViewReminder/>}/>
         </Route>  
         <Route exact path='/admin' element={<Admin />}>
-          <Route path='my-account' element={<MyAccount/>}/>
           <Route path='dashboard' element={<Dashboard type='admin'/>} />
           <Route path='faculty-member'>
             <Route path='2001' element={<FacultyMemberList />} />

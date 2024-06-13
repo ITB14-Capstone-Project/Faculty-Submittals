@@ -18,7 +18,6 @@ body::after {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
 }
 
 .profile-card {
@@ -29,6 +28,8 @@ body::after {
   width: 50rem;
   text-align: center;
   text-transform: capitalize;
+
+  
 }
 
 .profile-header {
@@ -83,7 +84,6 @@ body::after {
   border-radius: 5px;
   margin: 20px;
   cursor: pointer;
-
 }
 
 .update-profile-button:hover {
@@ -92,7 +92,6 @@ body::after {
   transform: translateY(-5%);
   box-shadow: 0 20px 40px 20px rgba(0, 0, 0, 0.1); 
 }
-
 
 @media (max-width: 600px) {
   .profile-card {

@@ -67,11 +67,11 @@ const Header = (props) => {
             <li className='dropdown' onClick={toggleDropDown}>
               <BsFilePerson style={{fontSize: '1.7rem'}} />
               <div className={`dropdown-menu ${isShow ? 'show':''}`}>
-                  { props.type === 'admin' &&
+                  { props.type === 'faculty' &&
                     <Link to="my-account"><FiUser className='dropdown-menu-icon' /> My Account</Link> 
                   }
 
-                  { props.type === 'admin' &&
+                  { props.type === 'faculty' &&
                     <Link to="change-password"><FiUnlock className='dropdown-menu-icon' /> Change Password</Link>
                   }
                  
