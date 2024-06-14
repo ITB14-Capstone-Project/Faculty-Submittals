@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import '../styles/ManageReminders.css';
 
-const ManageSubmittals = () => {
+const ManageReminders = () => {
   const [reminders, setReminders] = useState([
     { filename: 'OBTLP', dueDate: '2024-06-01' },
     { filename: 'Exam', dueDate: '2024-06-02' },
@@ -38,8 +38,6 @@ const ManageSubmittals = () => {
   };
 
   const handleSendToFaculty = () => {
-    // Here you could potentially perform actions related to sending reminders to faculty
-    // For now, let's just log it to show that reminders would be sent
     console.log('Sending reminders to faculty:', reminders);
   };
 
@@ -115,4 +113,4 @@ const ManageSubmittals = () => {
   );
 };
 
-export default ManageSubmittals;
+export default ManageReminders;

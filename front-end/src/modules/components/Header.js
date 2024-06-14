@@ -9,6 +9,13 @@ import { Link } from 'react-router-dom';
 const Header = (props) => {
   const [isShow, setIsShow] = useState(false);
   const [isShowNotification, setIsShowNotification] = useState(false);
+  const notifications= [
+    { id: 1, message: 'OBTLP is due on 2024-06-01', link: '#' },
+    { id: 2, message: 'Exam is due on 2024-06-02', link: '#' },
+    { id: 3, message: 'Quizzes is due on 2024-06-03', link: '#' },
+    { id: 4, message: 'Learning Materials is due on 2024-06-04', link: '#' },
+    { id: 5, message: 'Portfolio is due on 2024-06-05', link: '#' }
+  ];
 
   const toggleDropDown = () => {
     setIsShow(!isShow);
@@ -58,8 +65,16 @@ const Header = (props) => {
                 }
                 <div className={`dropdown-notification ${isShowNotification ? 'show-notification':''}`}>
                   <h4>Notifications</h4>
-                  <Link to="/notifications">No New Notifications</Link>
-                  <Link to="/all-notifications">See All Notifications</Link>
+                  {notifications.length === 0 ? (
+                    <Link to="/notifications">No New Notifications</Link>
+                  ) : (
+                    <>
+                      {notifications.map(notification => (
+                        <Link key={notification.id} to={notification.link}>{notification.message}</Link>
+                      ))}
+                      <Link to="view-reminder">See All New Notifications</Link>
+                    </>
+                  )}
                 </div>
               </li>
           }

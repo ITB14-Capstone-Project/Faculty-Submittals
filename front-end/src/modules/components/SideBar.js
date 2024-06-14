@@ -4,7 +4,6 @@ import '../styles/SideBar.css';
 import DeptLogo from '../images/ccs-logo.png';
 import { FaChromecast, FaRegClipboard, FaRegFolderOpen, FaUserCog  } from 'react-icons/fa';
 import { FiLayout } from "react-icons/fi";
-import { MdEventNote } from 'react-icons/md';
 
 const SideBar = (props) => {
     const [rotated, setRotated] = useState(false);
@@ -23,6 +22,7 @@ const SideBar = (props) => {
     };
 
     return (
+    
         <div className='side-bar'>
             <div className='side-bar-header'>
                 <img src={DeptLogo} alt="DeptLogo"/>
@@ -63,7 +63,7 @@ const SideBar = (props) => {
                     </div>
                 )}
                 {props.type === 'faculty' && (
-                    <>
+                   
                     <div 
                 
                     className={`courses-sub-item ${rotated ? 'show' : ''}`}>
@@ -83,17 +83,9 @@ const SideBar = (props) => {
                         }
  
                     </div>
-                    <div 
-                           
-                            className={`nav-item ${selectedItem === 'view-reminder' ? 'selected' : ''}`} 
-                            onClick={() => handleNavItemClick('view-reminder')}
-                        >
-                            <MdEventNote />
-                            <Link to='view-reminder'>
-                                <span>view reminder</span>
-                            </Link>
-                        </div>                    
-                    </>
+
+                                    
+                   
                     
                 )}
 

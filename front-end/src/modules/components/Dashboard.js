@@ -1,6 +1,20 @@
 import React from 'react';
 import '../styles/Dashboard.css';
 
+
+const ProgressBar = ({ value, total }) => {
+  const percentage = (value / total) * 100;
+  const status = value === total ? 'submitted' : 'pending';
+  const gradientColor = `linear-gradient(90deg, #4CAF50 ${percentage}%, #f87f2e ${percentage}%)`;
+
+  return (
+    <div className={`progress-bar ${status}`} style={{ background: gradientColor }}>
+      <div className='progress-label'>{percentage.toFixed(1)}%</div>
+    </div>
+  );
+};
+
+// Dashboard Component
 const Dashboard = ({ type }) => {
   const adminData = [
     { name: 'Total Documents Submitted', value: 30, total: 50 },
@@ -30,13 +44,7 @@ const Dashboard = ({ type }) => {
             <div className='bar-container'>
               {data.map((item, index) => (
                 <div className='bar' key={index}>
-                  <div
-                    className={`bar-inner ${item.value === item.total ? 'submitted' : 'pending'}`}        
-                  >
-                    <div className='bar-text'>
-                      {((item.value / item.total) * 100).toFixed(1)}%
-                    </div>
-                  </div>
+                  <ProgressBar value={item.value} total={item.total} />
                   <div className='bar-label'>{item.name}</div>
                 </div>
               ))}

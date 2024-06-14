@@ -6,7 +6,7 @@ import FacultyLogIn from '../minor_class/FacultyLogIn'
 import Admin from '../major_class/Admin_UI'
 import FacultyMemberList from '../major_class/FacultyMemberList'
 import AdminLogin from '../major_class/AdminLogIn'
-import ManageSubmittals from '../major_class/ManageReminders'
+import ManageReminders from '../major_class/ManageReminders'
 import ManageRepository from '../major_class/ManageRepository'
 import Dashboard from '../components/Dashboard'
 import MyFacultyMember from '../major_class/MyFacultyMember'
@@ -47,7 +47,7 @@ const PageRouter = () => {
           <Route path='my-faculty-members' element={<MyFacultyMember/>}/>
           <Route path='user-management'    element={<UserManagement/>} />
           <Route path='manage-repository'  element={<ManageRepository />} />
-          <Route path='manage-reminders'  element={<ManageSubmittals />} />
+          <Route path='manage-reminders'  element={<ManageReminders />} />
           {/* <Route path='generate-report'    element={<GenerateReports/>}/> 
           --------------DRAFT MUNA--------------
           */}
