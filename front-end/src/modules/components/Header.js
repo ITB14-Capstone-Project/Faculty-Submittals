@@ -64,15 +64,15 @@ const Header = (props) => {
                   <FaRegBell style={{fontSize: '1.2rem'}} />
                 }
                 <div className={`dropdown-notification ${isShowNotification ? 'show-notification':''}`}>
-                  <h4>Notifications</h4>
+                  <h4>Reminders</h4>
                   {notifications.length === 0 ? (
                     <Link to="/notifications">No New Notifications</Link>
                   ) : (
                     <>
-                      {notifications.map(notification => (
-                        <Link key={notification.id} to={notification.link}>{notification.message}</Link>
+                      {notifications.map(reminder => (
+                        <Link key={reminder.id} to={reminder.link}>{reminder.message}</Link>
                       ))}
-                      <Link to="view-reminder">See All New Notifications</Link>
+                      <Link to="view-reminder">See All New Reminder</Link>
                     </>
                   )}
                 </div>
