@@ -1,99 +1,160 @@
-/*generic css */
-        body::after {
-          content: "";
-          background-image: url('../images/pnc-image.jpg');
-          background-attachment: cover;
-          background-repeat: no-repeat;
-          background-size: cover;
-          position: fixed;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          z-index: -1;
-          opacity: 0.1; 
-          pointer-events: none; 
-        }
+body::after {
+  content: "";
+  background-image: url('../images/pnc-image.jpg');
+  background-attachment: cover;
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.1; 
+  pointer-events: none; 
+}
 
-        .dashboard {
-          width: 100%;
-        }
+.dashboard {
+  width: 100%;
+}
 
-        .dashboard-header {
-          background-color: rgba(255, 213, 192, 0.5); 
-          padding: 0.3rem;
-          text-align: center;
-          text-transform: uppercase;
-          border-radius: 0.3rem;
-          letter-spacing: 0.2rem;
-          margin-bottom: 1.5rem;
-        }
+.dashboard-header {
+  background-color: rgba(255, 213, 192, 0.5); 
+  padding: 0.3rem;
+  text-align: center;
+  text-transform: uppercase;
+  border-radius: 0.3rem;
+  letter-spacing: 0.2rem;
+  margin-bottom: 1.5rem;
+}
 
-        .check-mark {
-          color: rgb(0, 147, 64);
-        }
+.grid-dashboard {
+  padding: 0 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
 
-        .cross-mark {
-          color: rgb(255, 87, 87);
-        }
+.dashboard-body, .dashboard-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 30%;
+}
 
-        .grid-dashboard {
-          padding: 0 1rem;
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 1rem;
-        }
+/* 
+-----------DRAFT MUNA-----------------
 
-        .faculty-name {
-          background-color: rgb(244, 121, 58);
-          width: 100%;
-          padding: 0.3rem 0;
-          text-align: center;
-          margin-bottom: 0.5rem;
-          border-radius: 0.3rem;
-          font-weight: bold;
-          color: #fff;
-        }
+.check-mark {
+  color: rgb(0, 147, 64);
+}
 
-        .dashboard-body, .dashboard-card {
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          align-items: center;
-        }
+.cross-mark {
+  color: rgb(255, 87, 87);
+}
+
+.faculty-name {
+  background-color: rgb(244, 121, 58);
+  width: 100%;
+  padding: 0.3rem 0;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  border-radius: 0.3rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.statistics-dashboard {
+  padding: 0 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+  justify-content: center;
+}
+
+.dashboard-statistic {
+  background: #424242;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1), 10px 10px 10px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  flex: 1;
+  min-width: 250px;
+  text-align: center;
+  max-width: 20rem;
+  transition: transform .2s; 
+}
+
+.dashboard-statistic h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.2em;
+  color: #555;
+}
+
+.dashboard-statistic p {
+  font-size: 1.1em;
+  color: #666;
+}
+
+.dashboard-statistic:hover {
+  transform: scale(1.1); 
+} */
 
 
-        .statistics-dashboard {
-          padding: 0 1rem;
-          display: flex;
-          flex-wrap: wrap;
-          gap: 3rem;
-          justify-content: center;
-        }
+.legend {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
 
-        .dashboard-statistic {
-          background: #fff;
-          border-radius: 0.5rem;
-          box-shadow: 0 0 20px rgba(0, 0, 0, 0.1), 10px 10px 10px rgba(0, 0, 0, 0.1);
-          padding: 1rem;
-          flex: 1;
-          min-width: 250px;
-          text-align: center;
-          max-width: 20rem;
-          transition: transform .2s; 
-        }
+.legend-item {
+  display: flex;
+  align-items: center;
+  margin-right: 20px;
+}
 
-        .dashboard-statistic h2 {
-          margin-bottom: 0.5rem;
-          font-size: 1.2em;
-          color: #555;
-        }
+.legend-color {
+  display: inline-block;
+  width: 20px;
+  height: 10px;
+  margin-right: 5px;
+}
 
-        .dashboard-statistic p {
-          font-size: 1.1em;
-          color: #666;
-        }
+.legend-text {
+  font-size: 14px;
+}
 
-        .dashboard-statistic:hover {
-          transform: scale(1.1); 
-        }
+
+.bar-inner.pending {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  transition: height 0.5s ease;
+  background: linear-gradient(to top, #FF4E55, #FF8C55); 
+  border-radius: 5px; 
+}
+
+.bar-inner.submitted {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  transition: height 0.5s ease;
+  background: linear-gradient(to top, #55a03f, #91da83);
+  border-radius: 5px; 
+}
+
+
+.bar-text {
+  font-size: 12px; 
+  color: #fff; 
+  margin-bottom: 5px; 
+}
+
+.bar-label {
+  font-size: 14px;
+  color: #333; 
+  text-align: center; 
+}
+
+

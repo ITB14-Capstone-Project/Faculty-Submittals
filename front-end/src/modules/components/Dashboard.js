@@ -1,86 +1,69 @@
 import React from 'react';
 import '../styles/Dashboard.css';
-import { FaCheckCircle, FaTimesCircle } from "react-icons/fa";
 
-const Dashboard = (props) => {
+const Dashboard = ({ type }) => {
+  const adminData = [
+    { name: 'Total Documents Submitted', value: 30, total: 50 },
+    { name: 'Pending Documents', value: 20, total: 50 },
+    { name: 'Faculty Members Completed', value: 10, total: 15 },
+    { name: 'Faculty Members Pending', value: 5, total: 15 }
+  ];
+
+  const facultyData = [
+    { name: 'OBTLP', value: 2, total: 5 },
+    { name: 'Exam', value: 1, total: 5 },
+    { name: 'Quizzes', value: 2, total: 5 },
+    { name: 'Learning Materials', value: 1, total: 5 },
+    { name: 'Portfolio', value: 0, total: 5 }
+  ];
+
+  const data = type === 'admin' ? adminData : facultyData;
+
   return (
     <div className='dashboard'>
       <div className='dashboard-header'>
-        <h1>{props.type === 'admin' ? 'Summary' : 'Your Dashboard'}</h1>
+        <h1>{type === 'admin' ? 'Summary' : 'Your Dashboard'}</h1>
       </div>
       <div className='dashboard-body'>
         <div className='dashboard-card'>
-          {props.type === 'admin' ? (
-            <table>
-              <thead>
-                <tr>
-                  <th>Statistics</th>
-                  <th>Count</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Total Documents Submitted</td>
-                  <td>30/50</td>
-                </tr>
-                <tr>
-                  <td>Pending Documents</td>
-                  <td>20/50</td>
-                </tr>
-                <tr>
-                  <td>Faculty Members Completed</td>
-                  <td>10/15</td>
-                </tr>
-                <tr>
-                  <td>Faculty Members Pending</td>
-                  <td>5/15</td>
-                </tr>
-              </tbody>
-            </table>
+          <div className='bar-chart'>
+            <div className='bar-container'>
+              {data.map((item, index) => (
+                <div className='bar' key={index}>
+                  <div
+                    className={`bar-inner ${item.value === item.total ? 'submitted' : 'pending'}`}        
+                  >
+                    <div className='bar-text'>
+                      {((item.value / item.total) * 100).toFixed(1)}%
+                    </div>
+                  </div>
+                  <div className='bar-label'>{item.name}</div>
+                </div>
+              ))}
+            </div>
+            <div className='legend'>
+              <div className='legend-item'>
+                <span className='legend-color' style={{ backgroundColor: '#4CAF50' }}></span>
+                <span className='legend-text'>Submitted</span>
+              </div>
+              <div className='legend-item'>
+                <span className='legend-color' style={{ backgroundColor: '#f87f2e' }}></span>
+                <span className='legend-text'>Pending</span>
+              </div>
+            </div>
+          </div>
+          {type === 'admin' ? (
+            <>
+              <p className='dashboard-note'>
+                <b><i>Note:</i></b> Please review the pending documents and follow up with faculty members if necessary.
+              </p>
+              <p className='admin-summary'>
+                <b><i>Summary:</i></b> Out of five (5) documents, you have successfully submitted two (2) documents and three (3) documents are not yet submitted.
+              </p>
+            </>
           ) : (
-            <table className='documents-table'>
-              <thead>
-                <tr>
-                  <th>Document</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><span>OBTLP</span></td>
-                  <td><FaTimesCircle className='cross-mark' /></td>
-                </tr>
-                <tr>
-                  <td><span>Exam</span></td>
-                  <td><FaCheckCircle className='check-mark' /></td>
-                </tr>
-                <tr>
-                  <td><span>Quizzes</span></td>
-                  <td><FaTimesCircle className='cross-mark' /></td>
-                </tr>
-                <tr>
-                  <td><span>Learning Materials</span></td>
-                  <td><FaCheckCircle className='check-mark' /></td>
-                </tr>
-                <tr>
-                  <td><span>Portfolio</span></td>
-                  <td><FaTimesCircle className='cross-mark' /></td>
-                </tr>
-              </tbody>
-            </table>
-          )}
-          {props.type === 'admin' ? (
-            <p className='admin-note'>
-              <b><i>Note:</i></b> Please review the pending documents and follow up with faculty members if necessary.
-            </p>
-          ) : (
-            <p className='user-note'>
+            <p className='dashboard-note'>
               <b><i>Note:</i></b> Please submit all the documents before the deadline.
-            </p>
-          )}
-          {props.type === 'admin' && (
-            <p className='admin-summary'>
-              <b><i>Summary:</i></b> Out of five (5) documents, you have successfully submitted two (2) documents and three (3) documents are not yet submitted.
             </p>
           )}
         </div>
