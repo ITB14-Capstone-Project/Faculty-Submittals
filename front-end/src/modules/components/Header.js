@@ -10,11 +10,11 @@ const Header = (props) => {
   const [isShow, setIsShow] = useState(false);
   const [isShowNotification, setIsShowNotification] = useState(false);
   const notifications= [
-    { id: 1, message: 'OBTLP is due on 2024-06-01', link: '#' },
-    { id: 2, message: 'Exam is due on 2024-06-02', link: '#' },
-    { id: 3, message: 'Quizzes is due on 2024-06-03', link: '#' },
-    { id: 4, message: 'Learning Materials is due on 2024-06-04', link: '#' },
-    { id: 5, message: 'Portfolio is due on 2024-06-05', link: '#' }
+    { id: 1, message: 'OBTLP is due on June 1, 2024', link: '#' },
+    { id: 2, message: 'Exam is due on June 2, 2024', link: '#' },
+    { id: 3, message: 'Quizzes is due on June 3, 2024', link: '#' },
+    { id: 4, message: 'Learning Materials is due on June 4, 2024', link: '#' },
+    { id: 5, message: 'Portfolio is due on June 5, 2024', link: '#' }
   ];
 
   const toggleDropDown = () => {
@@ -66,7 +66,7 @@ const Header = (props) => {
                 <div className={`dropdown-notification ${isShowNotification ? 'show-notification':''}`}>
                   <h4>Reminders</h4>
                   {notifications.length === 0 ? (
-                    <Link to="/notifications">No New Notifications</Link>
+                    <p>No New Notifications</p>
                   ) : (
                     <>
                       {notifications.map(reminder => (
