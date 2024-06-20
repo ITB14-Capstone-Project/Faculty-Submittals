@@ -97,10 +97,6 @@ nav {
     text-transform: capitalize;
 }
 
-.has-sub {
-    padding-top: 0;
-}
-
 .has-sub span {
     width: 100%;
 }
@@ -131,27 +127,22 @@ nav {
     flex-direction: column;
     gap: .3rem;
     background-color: rgb(243, 243, 243);
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
     opacity: 0;
 }
 
 .courses-sub-item a {
     text-decoration: none;
     color: rgb(108, 117, 125);
-    padding-left: 2rem;
-    margin-bottom: 8px;
+    padding: .5rem 0 .5rem 2rem;
+    border-radius: .2rem;
 }
 
 .courses-sub-item.show {
-    max-height: 200px; 
     padding: 0.7rem;
     opacity: 1;
 }
 
 .additional-nav-item .nav-item {
-    padding-top: 0;
     font-size: 15px;
 }
 
@@ -162,6 +153,7 @@ nav {
 .nav-item.selected ,
 .courses-sub-item .selected {
     color:rgba(244, 121, 58, 0.7);
+    background-color: #e8e8e8;
     white-space: nowrap;
     font-size: 17px;
     transition: .2s ease-in-out;

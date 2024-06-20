@@ -57,43 +57,50 @@ const Header = (props) => {
         <ul className='header-right-info'>
           {
             props.type === 'faculty' &&
-              <li className='dropdown' onClick={toggleNotification}>
+            <li className='dropdown' onClick={toggleNotification}>
+              {
+                isShowNotification ? 
+                <FaBell style={{fontSize: '1.2rem'}} /> 
+                :
+                <FaRegBell style={{fontSize: '1.2rem'}} />
+              }
+              <div className={`dropdown-notification ${isShowNotification ? 'show-notification':''}`}>
+                <h4>Reminders</h4>
                 {
-                  isShowNotification ? 
-                  <FaBell style={{fontSize: '1.2rem'}} /> :
-                  <FaRegBell style={{fontSize: '1.2rem'}} />
-                }
-                <div className={`dropdown-notification ${isShowNotification ? 'show-notification':''}`}>
-                  <h4>Reminders</h4>
-                  {notifications.length === 0 ? (
-                    <p>No New Notifications</p>
-                  ) : (
+                  notifications.length === 0 ? <p>No New Notifications</p> : 
+                  (
                     <>
-                      {notifications.map(reminder => (
-                        <Link key={reminder.id} to={reminder.link}>{reminder.message}</Link>
-                      ))}
+                      {
+                        notifications.map(reminder => (
+                          <Link key={reminder.id} to={reminder.link}>{reminder.message}</Link>
+                        ))
+                      }
                       <Link to="view-reminder">See All New Reminder</Link>
                     </>
-                  )}
-                </div>
-              </li>
+                  )
+                }
+              </div>
+            </li>
           }
          
             <li className='dropdown' onClick={toggleDropDown}>
               <BsFilePerson style={{fontSize: '1.7rem'}} />
               <div className={`dropdown-menu ${isShow ? 'show':''}`}>
-                  { props.type === 'faculty' &&
-                    <Link to="my-account"><FiUser className='dropdown-menu-icon' /> My Account</Link> 
-                  }
-
-                  { props.type === 'faculty' &&
-                    <Link to="change-password"><FiUnlock className='dropdown-menu-icon' /> Change Password</Link>
-                  }
+                { 
+                  props.type === 'faculty' &&
+                  <>
+                    <Link to="my-account">
+                      <FiUser className='dropdown-menu-icon' /> My Account
+                    </Link> 
+                    <Link to="change-password">
+                      <FiUnlock className='dropdown-menu-icon' /> Change Password
+                    </Link>
+                  </>
+                }
                  
                 <a href={props.logoutPath} onClick={handleLogout}><MdLogout className='dropdown-menu-icon' /> Logout</a>
               </div>
             </li>
-          
         </ul>
       </div>
     </header>

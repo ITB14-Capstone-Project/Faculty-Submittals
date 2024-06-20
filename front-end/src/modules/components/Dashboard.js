@@ -16,6 +16,9 @@ const ProgressBar = ({ value, total }) => {
 
 // Dashboard Component
 const Dashboard = ({ type }) => {
+
+  const isAdmin = type === 'admin' ? true : false;
+
   const adminData = [
     { name: 'Total Documents Submitted', value: 30, total: 50 },
     { name: 'Pending Documents', value: 20, total: 50 },
@@ -31,23 +34,25 @@ const Dashboard = ({ type }) => {
     { name: 'Portfolio', value: 0, total: 5 }
   ];
 
-  const data = type === 'admin' ? adminData : facultyData;
+  const data = isAdmin ? adminData : facultyData;
 
   return (
     <div className='dashboard'>
       <div className='dashboard-header'>
-        <h1>{type === 'admin' ? 'Summary' : 'Your Dashboard'}</h1>
+        <h1>{isAdmin ? 'Summary' : 'Your Dashboard'}</h1>
       </div>
       <div className='dashboard-body'>
         <div className='dashboard-card'>
           <div className='bar-chart'>
             <div className='bar-container'>
-              {data.map((item, index) => (
-                <div className='bar' key={index}>
-                  <ProgressBar value={item.value} total={item.total} />
-                  <div className='bar-label'>{item.name}</div>
-                </div>
-              ))}
+              {
+                data.map((item, index) => (
+                  <div className='bar' key={index}>
+                    <ProgressBar value={item.value} total={item.total} />
+                    <div className='bar-label'>{item.name}</div>
+                  </div>
+                ))
+              }
             </div>
             <div className='legend'>
               <div className='legend-item'>
@@ -60,20 +65,25 @@ const Dashboard = ({ type }) => {
               </div>
             </div>
           </div>
-          {type === 'admin' ? (
-            <>
+          {
+            isAdmin ? 
+            (
+              <>
+                <p className='dashboard-note'>
+                  <b><i>Note:</i></b> Please review the pending documents and follow up with faculty members if necessary.
+                </p>
+                <p className='admin-summary'>
+                  <b><i>Summary:</i></b> Out of five (5) documents, you have successfully submitted two (2) documents and three (3) documents are not yet submitted.
+                </p>
+              </>
+            ) 
+            : 
+            (
               <p className='dashboard-note'>
-                <b><i>Note:</i></b> Please review the pending documents and follow up with faculty members if necessary.
+                <b><i>Note:</i></b> Please submit all the documents before the deadline.
               </p>
-              <p className='admin-summary'>
-                <b><i>Summary:</i></b> Out of five (5) documents, you have successfully submitted two (2) documents and three (3) documents are not yet submitted.
-              </p>
-            </>
-          ) : (
-            <p className='dashboard-note'>
-              <b><i>Note:</i></b> Please submit all the documents before the deadline.
-            </p>
-          )}
+            )
+          }
         </div>
       </div>
     </div>

@@ -13,6 +13,11 @@ const Faculty_UI = () => {
     {id: '1003', path: 'courses/itew4', title: 'ITEW4'},
   ]
 
+  const sideBarOptions = {
+    myDashboard: 'my dashboard',
+    myCourses: 'my courses'
+  }
+
   return (
     <div className='App'>
       <Header 
@@ -24,12 +29,10 @@ const Faculty_UI = () => {
       <MainContent />
       <Footer />
       <SideBar 
-        listHeader = 'My Courses'
+        sideBarOptions = {sideBarOptions}
         listMember = {listMember}
         type='faculty'
       />
-
-      
     </div>
   )
 }

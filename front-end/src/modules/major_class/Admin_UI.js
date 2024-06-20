@@ -9,6 +9,29 @@ import '../styles/Table.css'
 
 const Admin_UI = () => {
 
+  const sideBarOptions = {
+    myDashboard: {
+      title: 'my dashboard',
+      path: 'dashboard'
+    },
+    myFacultyMembers: {
+      title: 'my faculty members',
+      path: 'my-faculty-members'
+    },
+    userManagement: {
+      title: 'user management',
+      path: 'user-management'
+    },
+    manageRepository: {
+      title: 'manage repository',
+      path: 'manage-repository'
+    },
+    manageReminders: {
+      title: 'manage reminders',
+      path: 'manage-reminders'
+    }
+  }
+
   return (
     <div className='App'>
       <Header 
@@ -20,7 +43,7 @@ const Admin_UI = () => {
       <MainContent/>    
       <Footer />
       <SideBar 
-        listHeader='My Faculty Member'
+        sideBarOptions = {sideBarOptions}
         type='admin'
       />
    

@@ -1,0 +1,15 @@
+.reminder-management {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.reminder-management > button {
+    flex: 1;
+    padding: 1rem 0;
+    font-size: 1.5rem;
+    background-color: rgb(123, 211, 85);
+    border: none;
+    border-radius: 1rem;
+    cursor: pointer;
+}
