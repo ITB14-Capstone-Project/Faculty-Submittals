@@ -15,7 +15,7 @@ import RegistrationForm from '../components/RegistrationForm'
 import ViewReminder from '../minor_class/ViewReminder';
 import UserManagement from '../major_class/UserManagement';
 import MyAccount from '../components/MyAccount';
-import ManageReminders2 from '../major_class/ManageReminders2';
+// import ManageReminders2 from '../major_class/ManageReminders2';
 
 const PageRouter = () => {
   return (
@@ -48,8 +48,8 @@ const PageRouter = () => {
           <Route path='my-faculty-members' element={<MyFacultyMember/>}/>
           <Route path='user-management'    element={<UserManagement/>} />
           <Route path='manage-repository'  element={<ManageRepository />} />
-          {/* <Route path='manage-reminders'  element={<ManageReminders />} /> */}
-          <Route path='manage-reminders'  element={<ManageReminders2 />} />
+          <Route path='manage-reminders'  element={<ManageReminders />} />
+          {/* <Route path='manage-reminders'  element={<ManageReminders2 />} /> */}
           {/* <Route path='generate-report'    element={<GenerateReports/>}/> 
           --------------DRAFT MUNA--------------
           */}

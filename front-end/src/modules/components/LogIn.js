@@ -7,54 +7,88 @@ const LogIn = (props) => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [isModal, setIsModal] = useState(true); 
 
   const handleSubmit = (event) => {
     event.preventDefault();
 
- 
     if (username === props.username && password === props.password) {
-      window.location.href = `${props.path}`; 
+      window.location.href = `${props.path}`;
     } else {
-      setError('Username and password are required.');  
+      setError('Incorrect username or password.');
     }
   };
 
+  const chooseAdminRole = (role) => {
+
+    if(role === "departmentChair")
+    {
+      setIsModal(false);
+    }
+    else if(role === "dean")
+    {
+      setIsModal(false);
+    }
+    else if(role === "secretary")
+    { 
+      setIsModal(false);
+    }
+  }
   return (
     <div className='login-page'>
       <div className='login-form'>
         <div className='login-header'>
-          <img src={LogInImage} alt='DeptLogo'/>       
-          <h2>{props.userType} Login</h2>    
-          <p>Document Submittals Monitoring System</p>      
+          <img src={LogInImage} alt='DeptLogo' />
+          <h2>{props.userType} Login</h2>
+          <p>Document Submittals Monitoring System</p>
         </div>
-        <form id="login-form" onSubmit={handleSubmit}>
+
+        {props.adminRole && (
+        <div className={`modal ${isModal ? 'show' : {}}`}>
+          <div className='modal-content'>
+            <h2>Select Admin Role</h2>
+            <div className='admin-role-cards'>
+              {props.adminRole.map((value) => (
+                <div className='admin-role-card'>
+                  <h3>
+                    <button onClick={()=>{chooseAdminRole(value.role)}} >
+                    {value.role}
+                    </button>
+                    </h3>
+          </div>
+        ))} 
+      </div>
+    </div>
+  </div>
+)}
+        <form id='login-form' onSubmit={handleSubmit}>
           {error && <div className='error-message'>{error}</div>}
-      
-          <input 
-            type='text' 
-            placeholder='Enter your username' 
+
+          <input
+            type='text'
+            placeholder='Enter your username'
             id='username'
             value={username}
-            onChange={(e) => setUsername(e.target.value)} 
-            required 
+            onChange={(event) => setUsername(event.target.value)}
+            required
           />
-      
-          <input 
-            type='password' 
-            placeholder='Enter your password' 
-            id='password' 
+
+          <input
+            type='password'
+            placeholder='Enter your password'
+            id='password'
             value={password}
-            onChange={(e) => setPassword(e.target.value)} 
-            required 
+            onChange={(event) => setPassword(event.target.value)}
+            required
           />
           <button type='submit'>Login</button>
         </form>
-        <Link to='/forgot-password' className='forgot-password-link'> 
+        <Link to='/forgot-password' className='forgot-password-link'>
           Forgot Password?
         </Link>
-       
+
         {props.userType === 'faculty member' && (
-          <div className="signup-section">
+          <div className='signup-section'>
             <p>Don't have an account?</p>
             <Link to='/sign-up' className='signup-link'>
               Sign Up
@@ -64,6 +98,6 @@ const LogIn = (props) => {
       </div>
     </div>
   );
-}
+};
 
 export default LogIn;

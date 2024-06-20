@@ -4,9 +4,10 @@ import '../styles/ReminderManagement.css';
 const ManageReminders2 = () => {
   return (
     <div className='reminder-management'>
-        <button>
-            Set courses to be handle.
-        </button>
+      <a target="_blank" href = "https://drive.google.com/drive/folders/1MQ0eSRzEecLrmQV9SgRWMeSRRuWw37Bt">       
+                Set courses to be handle.
+       </a>
+       
         <button>
             Set documents to be submit.
         </button>
