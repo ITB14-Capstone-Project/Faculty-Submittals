@@ -6,6 +6,11 @@ import { FaChromecast, FaRegClipboard, FaRegFolderOpen, FaUserCog  } from 'react
 import { FiLayout } from "react-icons/fi";
 
 const SideBar = (props) => {
+    const semesters = [
+        {sem: 'First Semester', schoolYear:' A.Y. 2023-2024'},
+        {sem:'Second Semester', schoolYear:'A.Y. 2024-2025'},
+        {sem:'First Semester', schoolYear:' A.Y. 2024-2025'},
+    ];
 
     const [rotated, setRotated] = useState(false);
     const [selectedItem, setSelectedItem] = useState('');
@@ -36,12 +41,12 @@ const SideBar = (props) => {
             <div className='system-name'>
                 <h5>Document Submittals Monitoring System</h5>
             </div>
-            <div className='semestral-info'>
-                <h4>
-                    Second Semester
-                    <br/>
-                    <span>A.Y. 2024-2025</span>
-                </h4>
+            <div className='semestral-info'>        
+                        <h4>
+                          {semesters[0].sem}
+                        </h4>                            
+                    <span >{semesters[0].schoolYear}</span>
+                
             </div>
             <nav>
                 {

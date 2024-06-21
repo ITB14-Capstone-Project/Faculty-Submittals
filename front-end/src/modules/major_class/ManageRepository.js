@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import '../styles/ManageRepository.css';
 import { FaFolder, FaFolderPlus } from "react-icons/fa";
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { IoSearch } from "react-icons/io5";
 
 const ManageRepository = () => {

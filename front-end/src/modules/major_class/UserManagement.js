@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import '../styles/UserManagement.css';
+import '../styles/UserManagement.css'; // Ensure correct path to your CSS file
 import sampleImage from '../images/boy-sample-image.png';
+import { FaPlus } from 'react-icons/fa'; // Importing FontAwesome Plus icon
 
 const UserManagement = () => {
   const [userList, setUserList] = useState([
@@ -10,87 +11,148 @@ const UserManagement = () => {
   ]);
 
   const [modalIsOpen, setModalIsOpen] = useState(false);
-  const [previewModalIsOpen, setPreviewModalIsOpen] = useState(false);
-  const [currentUserIndex, setCurrentUserIndex] = useState(null);
-  const [currentUserInfo, setCurrentUserInfo] = useState({});
+  const [userInfo, setUserInfo] = useState({
+    id: '',
+    image: sampleImage,
+    name: '',
+    email: '',
+    facultyNumber: '',
+    sex: '',
+    civilStatus: '',
+    nationality: '',
+    religion: '',
+    dateOfBirth: '',
+    placeOfBirth: '',
+    residency: ''
+  });
+  const [isEditMode, setIsEditMode] = useState(false); // State to track whether in edit mode
+  const [modalTitle, setModalTitle] = useState('Add New User');
 
-  const openModal = (userIndex) => {
-    setCurrentUserIndex(userIndex);
-    setCurrentUserInfo(userList[userIndex]);
+  const openModal = (userIndex, mode = 'edit') => {
+    setIsEditMode(mode === 'edit');
+    setModalTitle(mode === 'edit' ? 'Edit User' : 'Add New User');
+    
+    if (mode === 'edit') {
+      const userToEdit = userList[userIndex];
+      setUserInfo({
+        id: userToEdit.id,
+        image: userToEdit.image,
+        name: userToEdit.name,
+        email: userToEdit.email,
+        facultyNumber: userToEdit.facultyNumber,
+        sex: userToEdit.sex,
+        civilStatus: userToEdit.civilStatus,
+        nationality: userToEdit.nationality,
+        religion: userToEdit.religion,
+        dateOfBirth: userToEdit.dateOfBirth,
+        placeOfBirth: userToEdit.placeOfBirth,
+        residency: userToEdit.residency
+      });
+    } else {
+      setUserInfo({
+        id: '',
+        image: sampleImage,
+        name: '',
+        email: '',
+        facultyNumber: '',
+        sex: '',
+        civilStatus: '',
+        nationality: '',
+        religion: '',
+        dateOfBirth: '',
+        placeOfBirth: '',
+        residency: ''
+      });
+    }
+    
     setModalIsOpen(true);
-  };
-
-  const openPreviewModal = (userIndex) => {
-    setCurrentUserIndex(userIndex);
-    setCurrentUserInfo(userList[userIndex]);
-    setPreviewModalIsOpen(true);
   };
 
   const closeModal = () => {
     setModalIsOpen(false);
-    setPreviewModalIsOpen(false);
-    setCurrentUserIndex(null);
-    setCurrentUserInfo({});
   };
 
-  const handleInputChange = (event) => {
+  const handleUserInputChange = (event) => {
     const { name, value } = event.target;
-    setCurrentUserInfo({ ...currentUserInfo, [name]: value });
+    setUserInfo({ ...userInfo, [name]: value });
   };
 
-  const saveChanges = () => {
-    const updatedUsers = [...userList];
-    updatedUsers[currentUserIndex] = currentUserInfo;
-    setUserList(updatedUsers);
+  const saveUser = () => {
+    if (isEditMode) {
+      const updatedUsers = [...userList];
+      const indexToUpdate = userList.findIndex(user => user.id === userInfo.id);
+      if (indexToUpdate !== -1) {
+        updatedUsers[indexToUpdate] = userInfo;
+        setUserList(updatedUsers);
+      }
+    } else {
+      const newUser = {
+        id: String(Date.now()),
+        image: sampleImage,
+        ...userInfo
+      };
+      setUserList([...userList, newUser]);
+    }
     closeModal();
   };
 
   const deleteUser = (userId) => {
     const updatedUsers = userList.filter(user => user.id !== userId);
     setUserList(updatedUsers);
+    closeModal();
   };
 
   return (
     <div>
       <h2 id='dashboard-header'>Manage Users</h2>
-      <table id="user-table">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {userList.map((user, userIndex) => (
-            <tr key={user.id}>
-              <td>{user.id}</td>
-              <td>{user.name}</td>
-              <td>{user.email}</td>
-              <td>
-                <button className="edit-button" onClick={() => openModal(userIndex)}>Edit</button>
-                <button className="delete-button" onClick={() => deleteUser(user.id)}>Delete</button>
-                <button className="view-button" onClick={() => openPreviewModal(userIndex)}>View</button>
-              </td>
+
+      <div style={{ marginBottom: '10px' }}>
+        <button onClick={() => openModal(null, 'add')} className="add-user-button">
+          <FaPlus style={{ marginRight: '8px' }} />
+          Add New User
+        </button>
+      </div>
+
+      <div id="User-table-container">
+        <table id="User-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Actions</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {userList.map((user, userIndex) => (
+              <tr key={user.id}>
+                <td>{user.id}</td>
+                <td>{user.name}</td>
+                <td>{user.email}</td>
+                <td>
+                  <button className="edit-button" onClick={() => openModal(userIndex, 'edit')}>Edit</button>
+                  <button className="delete-button" onClick={() => deleteUser(user.id)}>Delete</button>
+                  <button className="view-button" onClick={() => openModal(userIndex, 'view')}>View</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
       {modalIsOpen && (
         <div id="edit-user-modal" className="modal show">
           <div id="edit-user-modal-content" className="modal-content">
             <span id="edit-user-close" className="close" onClick={closeModal}>&times;</span>
-            <h2>Edit User</h2>
+            <h2>{modalTitle}</h2>
             <form>
               <label>
                 Name:
                 <input
                   type="text"
                   name="name"
-                  value={currentUserInfo.name || ''}
-                  onChange={handleInputChange}
+                  value={userInfo.name}
+                  onChange={handleUserInputChange}
                 />
               </label>
               <label>
@@ -98,8 +160,8 @@ const UserManagement = () => {
                 <input
                   type="email"
                   name="email"
-                  value={currentUserInfo.email || ''}
-                  onChange={handleInputChange}
+                  value={userInfo.email}
+                  onChange={handleUserInputChange}
                 />
               </label>
               <label>
@@ -107,8 +169,8 @@ const UserManagement = () => {
                 <input
                   type="text"
                   name="facultyNumber"
-                  value={currentUserInfo.facultyNumber || ''}
-                  onChange={handleInputChange}
+                  value={userInfo.facultyNumber}
+                  onChange={handleUserInputChange}
                 />
               </label>
               <label>
@@ -116,8 +178,8 @@ const UserManagement = () => {
                 <input
                   type="text"
                   name="sex"
-                  value={currentUserInfo.sex || ''}
-                  onChange={handleInputChange}
+                  value={userInfo.sex}
+                  onChange={handleUserInputChange}
                 />
               </label>
               <label>
@@ -125,8 +187,8 @@ const UserManagement = () => {
                 <input
                   type="text"
                   name="civilStatus"
-                  value={currentUserInfo.civilStatus || ''}
-                  onChange={handleInputChange}
+                  value={userInfo.civilStatus}
+                  onChange={handleUserInputChange}
                 />
               </label>
               <label>
@@ -134,8 +196,8 @@ const UserManagement = () => {
                 <input
                   type="text"
                   name="nationality"
-                  value={currentUserInfo.nationality || ''}
-                  onChange={handleInputChange}
+                  value={userInfo.nationality}
+                  onChange={handleUserInputChange}
                 />
               </label>
               <label>
@@ -143,8 +205,8 @@ const UserManagement = () => {
                 <input
                   type="text"
                   name="religion"
-                  value={currentUserInfo.religion || ''}
-                  onChange={handleInputChange}
+                  value={userInfo.religion}
+                  onChange={handleUserInputChange}
                 />
               </label>
               <label>
@@ -152,8 +214,8 @@ const UserManagement = () => {
                 <input
                   type="text"
                   name="dateOfBirth"
-                  value={currentUserInfo.dateOfBirth || ''}
-                  onChange={handleInputChange}
+                  value={userInfo.dateOfBirth}
+                  onChange={handleUserInputChange}
                 />
               </label>
               <label>
@@ -161,8 +223,8 @@ const UserManagement = () => {
                 <input
                   type="text"
                   name="placeOfBirth"
-                  value={currentUserInfo.placeOfBirth || ''}
-                  onChange={handleInputChange}
+                  value={userInfo.placeOfBirth}
+                  onChange={handleUserInputChange}
                 />
               </label>
               <label>
@@ -170,37 +232,13 @@ const UserManagement = () => {
                 <input
                   type="text"
                   name="residency"
-                  value={currentUserInfo.residency || ''}
-                  onChange={handleInputChange}
+                  value={userInfo.residency}
+                  onChange={handleUserInputChange}
                 />
               </label>
             </form>
-            <button type="button" id="save-button" onClick={saveChanges}>Save</button>
-            <button type="button" id="cancel-button" onClick={closeModal}>Cancel</button>
-          </div>
-        </div>
-      )}
-
-      {previewModalIsOpen && (
-        <div id="preview-user-modal" className="modal show">
-          <div id="preview-user-modal-content" className="modal-content">
-            <span id="preview-user-close" className="close" onClick={closeModal}>&times;</span>
-            <h2>User Information</h2>
-            <div className="user-info-container">
-              <img src={currentUserInfo.image} width="100px" alt="User" className="user-image" />
-              <div className="user-details">
-                <p><b>Name:</b> {currentUserInfo.name}</p>
-                <p><b>Email:</b> {currentUserInfo.email}</p>
-                <p><b>Faculty Number:</b> {currentUserInfo.facultyNumber}</p>
-                <p><b>Sex:</b> {currentUserInfo.sex}</p>
-                <p><b>Civil Status:</b> {currentUserInfo.civilStatus}</p>
-                <p><b>Nationality:</b> {currentUserInfo.nationality}</p>
-                <p><b>Religion:</b> {currentUserInfo.religion}</p>
-                <p><b>Date of Birth:</b> {currentUserInfo.dateOfBirth}</p>
-                <p><b>Place of Birth:</b> {currentUserInfo.placeOfBirth}</p>
-                <p><b>Residency:</b>{currentUserInfo.residency}</p>
-              </div>
-            </div>
+            <button id="save-button" type="button" onClick={saveUser}>{isEditMode ? 'Save Changes' : 'Save'}</button>
+            <button id="cancel-button" type="button" onClick={closeModal}>Cancel</button>
           </div>
         </div>
       )}

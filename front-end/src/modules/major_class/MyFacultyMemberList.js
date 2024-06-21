@@ -1,37 +1,29 @@
 import React, { useState } from 'react';
-import '../styles/CourseList.css';
+import '../styles/MyFacultyMemberList.css';
 
-const FacultyMemberList = () => {
+const MyFacultyMemberList = () => {
   const [showModal, setShowModal] = useState(false);
   const [comment, setComment] = useState('');
 
   const handleOpenModal = () => {
-    setShowModal(true);
-  };
+     setShowModal(true);  
+  }
 
   const handleCloseModal = () => {
     setShowModal(false);
   };
 
   const handleSubmitComment = () => {
-
     if (!comment) {
       alert('Please input a comment first!');
       return;
     }
     
-    let prompMessage = window.confirm("Are you sure you want to reject the file?");
-    if (prompMessage) {
+    let confirmMessage = window.confirm("Are you sure you want to reject the file?");
+    if (confirmMessage) {
       alert('Rejected successfully!');
       setComment('');
       handleCloseModal();
-    }
-  };
-
-  const handleRequestDocument = () => {
-    let prompMessage = window.confirm("Are you sure you want to request a resubmission?");
-    if (prompMessage) {
-      alert('Document requested for resubmission!');
     }
   };
 
@@ -44,12 +36,12 @@ const FacultyMemberList = () => {
   ];
 
   return (
-    <div className='course-list'>
-      <div className='course-list-header'>
+    <div>
+      <div className='faculty-member-list-header'>
         <h1>Lander Pelagio</h1>
       </div>
-      <div className='course-list-body'>
-        <table>
+      <div>
+        <table id='MyFacultyMemberlist-table'>
           <thead>
             <tr>
               <th>Document</th>
@@ -66,13 +58,12 @@ const FacultyMemberList = () => {
                 </td>
                 <td>
                   <button className='approve-document' onClick={() => {
-                    let prompMessage = window.confirm("Are you sure you want to approve the file?");
-                    if (prompMessage) {
+                    let confirmMessage = window.confirm("Are you sure you want to approve the file?");
+                    if (confirmMessage) {
                       alert('Approved successfully!');
                     }
                   }}>Approve Document</button>
-                  <button className='request-resubmission' onClick={handleRequestDocument}>Request Resubmission</button>
-                  <button className='reject-document' onClick={handleOpenModal}>Reject Document</button>
+                  <button className='request-resubmission' onClick={handleOpenModal}>Request Resubmission</button>
                 </td>
               </tr>
             ))}
@@ -80,17 +71,17 @@ const FacultyMemberList = () => {
         </table>
       </div>
       {showModal && (
-        <div className="modal">
-          <div className="modal-content">
-            <span className="close" onClick={handleCloseModal}>&times;</span>
+        <div className="faculty-member-list-modal">
+          <div className="faculty-member-list-modal-content">
+            <span className="faculty-member-list-close" onClick={handleCloseModal}>&times;</span>
             <h2>Reason for Rejection</h2>
             <textarea
-              className='modal-text-area'
+              className='faculty-member-list-modal-text-area'
               placeholder="Add your reason here..."
               value={comment}
               onChange={(e) => setComment(e.target.value)}
             />
-            <button className="reject-document-modal" onClick={handleSubmitComment}>Reject</button>
+            <button className="faculty-member-list-reject-document-modal" onClick={handleSubmitComment}>Reject</button>
           </div>
         </div>
       )}
@@ -98,4 +89,4 @@ const FacultyMemberList = () => {
   );
 };
 
-export default FacultyMemberList;
+export default MyFacultyMemberList;

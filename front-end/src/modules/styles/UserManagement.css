@@ -1,3 +1,43 @@
+
+#User-table-container {
+  margin-top: 20px;
+  width: 100%;
+  overflow-x: auto; 
+}
+
+#User-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: rgba(255, 255, 255, 0.8); 
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); 
+ 
+}
+
+#User-table th {
+  background-color: rgba(244, 121, 58, 0.7); 
+  color: #fff;
+  padding: 12px;
+  text-align: left;
+  text-transform: uppercase;
+  border: 1px solid rgba(130, 81, 57, 0.4); 
+}
+
+#User-table td {
+  padding: 12px;
+  text-align: left;
+  border: 1px solid rgba(152, 152, 151, 0.4); 
+}
+
+
+#User-table tbody tr:nth-child(even) {
+  background-color: rgba(250, 250, 250, 0.8); 
+}
+
+#User-table tbody tr:hover {
+  background-color: rgba(242, 242, 242, 0.8); 
+}
+
+
 #dashboard-header {
   background-color: rgba(255, 213, 192, 0.5);
   padding: 0.3rem;
@@ -7,25 +47,12 @@
   letter-spacing: 0.2rem;
   margin-bottom: 1.5rem;
 }
-
-#user-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-#user-table th,
-#user-table td {
-  padding: 8px;
-  text-align: left;
-  border-bottom: 1px solid #ddd;
-}
-
+.add-user-button,
 .edit-button,
 .delete-button,
 .view-button,
 #save-button,
 #cancel-button {
-  padding: 1rem 1rem; 
   margin-right: 8px;
   cursor: pointer;
   border: none;
@@ -43,13 +70,29 @@
 #cancel-button {
   margin: 5px;
 }
+.add-user-button{
+  background-color: #1a41c3;
+  color: white;
+  padding: 10px 10px;
+}
+
 .edit-button, #save-button {
   background-color: rgb(123, 211, 85);
   color: white;
 }
 
+.add-user-button:hover{
+  background-color: #133192;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
+}
 .edit-button:hover, #save-button:hover {
   background-color: #4CAF50;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
+}
+
+.view-button:hover {
+  background-color: #1a41c3;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
 }
 
 .delete-button, #cancel-button{
@@ -58,7 +101,8 @@
 }
 
 .delete-button:hover, #cancel-button:hover{
-  background-color: #e53935;
+  background-color: #c3312e;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
 }
 
 /* Modal styles */
@@ -93,8 +137,8 @@
 }
 
 #edit-user-close:hover,
+
 #edit-user-close:focus {
-  color: black;
   text-decoration: none;
   cursor: pointer;
 }
@@ -106,10 +150,6 @@
 .view-button{
   background-color: #2555f3;
   color: white;
-}
-
-.view-button:hover{
-  background-color: #5465ff;
 }
 
 .user-details{

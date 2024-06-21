@@ -4,7 +4,7 @@ import Faculty from '../minor_class/Faculty_UI'
 import CourseList from '../minor_class/CoursesList'
 import FacultyLogIn from '../minor_class/FacultyLogIn'
 import Admin from '../major_class/Admin_UI'
-import FacultyMemberList from '../major_class/FacultyMemberList'
+import MyFacultyMemberList from '../major_class/MyFacultyMemberList'
 import AdminLogin from '../major_class/AdminLogIn'
 import ManageReminders from '../major_class/ManageReminders'
 import ManageRepository from '../major_class/ManageRepository'
@@ -40,9 +40,9 @@ const PageRouter = () => {
         <Route exact path='/admin' element={<Admin />}>
           <Route path='dashboard' element={<Dashboard type='admin'/>} />
           <Route path='faculty-member'>
-            <Route path='2001' element={<FacultyMemberList />} />
-            <Route path='2002' element={<FacultyMemberList />} />
-            <Route path='2003' element={<FacultyMemberList />} />
+            <Route path='2001' element={<MyFacultyMemberList />} />
+            <Route path='2002' element={<MyFacultyMemberList />} />
+            <Route path='2003' element={<MyFacultyMemberList />} />
           </Route>
           <Route path='my-faculty-members' element={<MyFacultyMember/>}/>
           <Route path='user-management'    element={<UserManagement/>} />

@@ -5,7 +5,7 @@ import { FaExclamationCircle } from "react-icons/fa";
 import { FaCircleCheck } from "react-icons/fa6";
 
 const CoursesList = () => {
-  const [selectedSemester, setSelectedSemester] = useState('Second Semester A.Y. 2023-2024');
+
   const isSubmitted = true;
 
   const documentList = [
@@ -23,12 +23,6 @@ const CoursesList = () => {
       value.toString().toLowerCase().includes(searchDocument.toLowerCase())
     );
   });
-
-  const semesters = [
-    'First Semester A.Y. 2023-2024',
-    'Second Semester A.Y. 2023-2024',
-    'Summer Term A.Y. 2023-2024',
-  ];
 
   return (
     <div className='course-list'>
