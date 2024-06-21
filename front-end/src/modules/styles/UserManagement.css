@@ -66,6 +66,40 @@
 
 }
 
+
+#input-userInfo,
+#input-email,
+#input-facultyNumber, 
+#input-sex, 
+#input-civilStatus,
+#input-nationality,
+#input-religion,
+#input-dateOfBirth,
+#input-placeOfBirth,
+#input-residency{
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #ccc;
+  font-size: 1rem; 
+}
+
+#input-userInfo:hover,
+#input-email:hover,
+#input-facultyNumber:hover, 
+#input-sex:hover, 
+#input-civilStatus:hover,
+#input-nationality:hover,
+#input-religion:hover,
+#input-dateOfBirth:hover,
+#input-placeOfBirth:hover,
+#input-residency:hover{
+  transition: 0.3s ease;
+  border-color: #f4793a;
+  outline: none;
+}
+
 #save-button,
 #cancel-button {
   margin: 5px;

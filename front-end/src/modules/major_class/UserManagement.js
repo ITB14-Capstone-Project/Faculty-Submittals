@@ -149,6 +149,7 @@ const UserManagement = () => {
               <label>
                 Name:
                 <input
+                  id='input-userInfo'
                   type="text"
                   name="name"
                   value={userInfo.name}
@@ -158,6 +159,7 @@ const UserManagement = () => {
               <label>
                 Email:
                 <input
+                  id='input-email'
                   type="email"
                   name="email"
                   value={userInfo.email}
@@ -167,6 +169,7 @@ const UserManagement = () => {
               <label>
                 Faculty Number:
                 <input
+                  id='input-facultyNumber'
                   type="text"
                   name="facultyNumber"
                   value={userInfo.facultyNumber}
@@ -176,6 +179,7 @@ const UserManagement = () => {
               <label>
                 Sex:
                 <input
+                  id='input-sex'
                   type="text"
                   name="sex"
                   value={userInfo.sex}
@@ -185,6 +189,7 @@ const UserManagement = () => {
               <label>
                 Civil Status:
                 <input
+                  id='input-civilStatus'
                   type="text"
                   name="civilStatus"
                   value={userInfo.civilStatus}
@@ -194,6 +199,7 @@ const UserManagement = () => {
               <label>
                 Nationality:
                 <input
+                  id='input-nationality'
                   type="text"
                   name="nationality"
                   value={userInfo.nationality}
@@ -203,6 +209,7 @@ const UserManagement = () => {
               <label>
                 Religion:
                 <input
+                  id='input-religion'
                   type="text"
                   name="religion"
                   value={userInfo.religion}
@@ -212,6 +219,7 @@ const UserManagement = () => {
               <label>
                 Date of Birth:
                 <input
+                  id='input-dateOfBirth'
                   type="text"
                   name="dateOfBirth"
                   value={userInfo.dateOfBirth}
@@ -221,6 +229,7 @@ const UserManagement = () => {
               <label>
                 Place of Birth:
                 <input
+                  id='input-placeOfBirth'
                   type="text"
                   name="placeOfBirth"
                   value={userInfo.placeOfBirth}
@@ -230,6 +239,7 @@ const UserManagement = () => {
               <label>
                 Residency:
                 <input
+                  id='input-residency'
                   type="text"
                   name="residency"
                   value={userInfo.residency}

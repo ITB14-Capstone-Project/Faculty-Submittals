@@ -67,7 +67,7 @@ const LogIn = (props) => {
           <input
             type='text'
             placeholder='Enter your username'
-            id='username'
+            id='input-username'
             value={username}
             onChange={(event) => setUsername(event.target.value)}
             required
@@ -76,7 +76,7 @@ const LogIn = (props) => {
           <input
             type='password'
             placeholder='Enter your password'
-            id='password'
+            id='input-password'
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             required
