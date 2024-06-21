@@ -44,7 +44,6 @@ const PageRouter = () => {
             <Route path='2002' element={<FacultyMemberList />} />
             <Route path='2003' element={<FacultyMemberList />} />
           </Route>
-
           <Route path='my-faculty-members' element={<MyFacultyMember/>}/>
           <Route path='user-management'    element={<UserManagement/>} />
           <Route path='manage-repository'  element={<ManageRepository />} />
