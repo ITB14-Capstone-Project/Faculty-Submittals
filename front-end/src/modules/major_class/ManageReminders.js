@@ -1,14 +1,24 @@
 import React, { useState } from 'react';
-import '../styles/ManageReminders.css';
+import '../styles/ManageReminders.css'; // Ensure this imports your CSS file
 
 const ManageReminders = () => {
-  const [reminders, setReminders] = useState([
+  const [courses, setCourses] = useState([
+    { course: 'CCS112' },
+    { course: 'CCS113' },
+    { course: 'ITEW4' },
+  ]);
+
+  const [newCourse, setNewCourse] = useState('');
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedCourse, setSelectedCourse] = useState('');
+
+  const reminders = [
     { filename: 'OBTLP', dueDate: '2024-06-01' },
     { filename: 'Exam', dueDate: '2024-06-02' },
     { filename: 'Quizzes', dueDate: '2024-06-03' },
     { filename: 'Learning Materials', dueDate: '2024-06-04' },
-    { filename: 'Portfolio', dueDate: '2024-06-05' }
-  ]);
+    { filename: 'Portfolio', dueDate: '2024-06-05' },
+  ];
 
   const listMember = [
     { id: '2001', path: 'admin/faculty-member/2001', title: 'Kathleen Equial' },
@@ -16,60 +26,59 @@ const ManageReminders = () => {
     { id: '2003', path: 'admin/faculty-member/2003', title: 'Lander Pelagio' },
   ];
 
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [newReminder, setNewReminder] = useState(reminders);
-
-  const addReminder = (reminder) => {
-    setReminders([...reminders, reminder]);
-    setIsModalOpen(false);
-    setNewReminder({ filename: '', dueDate: '' });
+  const handleCourseChange = (event) => {
+    setSelectedCourse(event.target.value);
   };
 
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setNewReminder({ ...newReminder, [name]: value });
+  const handleAddCourse = () => {
+    if (newCourse.trim() !== '') {
+      setCourses([...courses, { course: newCourse }]);
+      setNewCourse('');
+    }
   };
 
   const formatDate = (dateString) => {
     const date = new Date(dateString);
     const months = [
-      "January", "February", "March", "April", "May", "June",
-      "July", "August", "September", "October", "November", "December"
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December',
     ];
-    
+
     const month = months[date.getMonth()];
     const day = date.getDate();
     const year = date.getFullYear();
-    
+
     return `${month} ${day}, ${year}`;
   };
 
   const handleSendToFaculty = () => {
-    console.log('Sending reminders to faculty:', reminders);
+    alert(`Sending reminders to faculty: ${reminders.map((r) => r.filename).join(', ')}`);
   };
 
   return (
     <div className='manage-submittals'>
       <div className='manage-submittals-button-container'>
         <button id='add-new-reminder-button' onClick={() => setIsModalOpen(true)}>
-       set course to be handle.
+          Add New Reminder
         </button>
       </div>
-      <table>
+      <table className='manage-submittals-table'>
         <thead>
           <tr>
+            <th>Course</th>
             <th>Required Filename</th>
             <th>Due Date</th>
           </tr>
         </thead>
         <tbody>
-          {reminders.map((reminder, index) => (
+          {courses.map((course, index) => (
             <tr key={index}>
+              <td>{course.course}</td>
               <td>
-                <span>{reminder.filename}</span>
+                <span>{reminders[index].filename}</span>
               </td>
               <td>
-                <span>{formatDate(reminder.dueDate)}</span>
+                <span>{formatDate(reminders[index].dueDate)}</span>
               </td>
             </tr>
           ))}
@@ -81,35 +90,54 @@ const ManageReminders = () => {
         </button>
       </div>
       {isModalOpen && (
-        <div id="reminder-modal" className="show">
-          <div id="reminder-modal-content">
-            <span id="reminder-close" onClick={() => setIsModalOpen(false)}></span>
-            <h2>Add New Reminder</h2>
-            <form onSubmit={(e) => {
-              e.preventDefault();
-              addReminder(newReminder);
-            }}>
-              <label>
-                Faculty Member:
-                <br/>
-                <select
-                  name="filename"
-                  onChange={handleInputChange}
-                  required
-                >
-                  <option value="">Select Faculty Member</option>
-                  {listMember.map(member => (
-                    <option>{member.title}</option>
-                  ))}
-                </select>
-              </label>
-            
-              <input type="submit" id="add-reminder-modal" value="Add"/>
-              <input type="button" id="cancel-reminder-modal" onClick={() => setIsModalOpen(false)}value="Cancel"/>
-            </form> 
-          </div>
+  <div id='reminder-modal' className='show'>
+    <div id='reminder-modal-content'>
+      <span id='reminder-close' onClick={() => setIsModalOpen(false)}>
+        &times;
+      </span>
+      <h2>Set Course to Handle</h2>
+      <form onSubmit={handleAddCourse}>
+        <label htmlFor='faculty-select'>
+          Faculty Member:
+          <br />
+          <select
+            id='faculty-select'
+            name='filename'
+            value={selectedCourse}
+            onChange={handleCourseChange}
+            required
+          >
+            <option value=''>Select Faculty Member</option>
+            {listMember.map((member) => (
+              <option key={member.id} value={member.title}>
+                {member.title}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label htmlFor='add-course-input'>
+          Add Course:
+          <br />
+          <input
+            id='add-course-input'
+            type='text'
+            value={newCourse}
+            onChange={(e) => setNewCourse(e.target.value)}
+          />
+        </label>
+        <div className='button-group'>
+          <button type='submit' id='add-reminder-modal'>
+            Add Course
+          </button>
+          <button type='button' id='cancel-reminder-modal' onClick={() => setIsModalOpen(false)}>
+            Cancel
+          </button>
         </div>
-      )}
+      </form>
+    </div>
+  </div>
+)}
+
     </div>
   );
 };
