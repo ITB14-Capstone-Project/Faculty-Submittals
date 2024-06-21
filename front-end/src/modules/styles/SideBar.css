@@ -127,7 +127,7 @@ nav {
     flex-direction: column;
     gap: .3rem;
     background-color: rgb(243, 243, 243);
-    opacity: 0;
+    transform: scaleY(0);
 }
 
 .courses-sub-item a {
@@ -139,7 +139,7 @@ nav {
 
 .courses-sub-item.show {
     padding: 0.7rem;
-    opacity: 1;
+    transform: scaleY(1);
 }
 
 .additional-nav-item .nav-item {

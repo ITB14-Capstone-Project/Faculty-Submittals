@@ -1,164 +1,116 @@
- .course-list {
-    width: 100%;
-  }
-  
-  .course-list-header {
-    text-align: center;
-    background-color: rgba(255, 213, 192, 0.5); 
-    border-radius: 0.3rem;
-    padding: 0.5rem 0;
-    margin-bottom: 1rem;
-  }
-  
-  .no-attach {
-    font-size: 0.8rem;
-    color: rgb(108, 117, 125);
-  }
-  
-  .approve-document,.request-resubmission, .reject-document{
-    border: none;
-    border-radius: 0.5rem;
-    cursor: pointer;
-    padding: 7px;
-    font-size: 1rem;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    outline: none;
-    margin-right: 0.5rem;
-    color: white;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  }
-  .approve-document
-  {
-    background-color: rgb(123, 211, 85);
-  }
+.course-list {
+  width: 100%;
+}
 
-  .request-resubmission
-  {
-    background-color: #2555f3;
-  }
+.search-course-list {
+  display: flex;
+  align-items: center;
+  margin-bottom: .5rem;
+  gap: .2rem;
+}
 
-  .reject-document {
-    background-color: #f44336;
-  }
-  
-  .approve-document:hover, .request-resubmission:hover, .reject-document:hover, .reject-document-modal:hover {
-    transition: 0.3s ease;
-    opacity: 0.9;
-    transform: translateY(-1px);
-    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
-  }
+.search-course-list input {
+  border: 1px solid rgba(255, 213, 192, 0.5);
+  border-radius: .2rem;
+  padding: .3rem;
+}
 
-  .reject-document-modal {
-    margin: 0 6rem;
-    padding: 8px 12px;
-    background-color: #ff6347; 
-    color: #fff; 
-    border: none;
-    cursor: pointer;
-    border-radius: 5px;
-    transition: background-color 0.3s ease;
-  }
-  
- 
-  
-  .modal {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: fixed;
-    z-index: 1;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.6);
-  }
-  
-  .modal-content {
-    background-color: #fefefe;
-    border-radius: 10px;
-    padding: 20px;
-    width: 300px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
-  }
-  
-  .modal-content h2 {
-    font-size: 20px;
-    margin: 0 0 1em;
-    text-align: center;
-    white-space: nowrap;
-  }
-  
-  .modal-text-area {
-    text-align: center;
-  }
-  
-  .modal-text-area::placeholder {
-    text-align: center;
-  }
-  
-  .close {
-    color: #aaa;
-    float: right;
-    font-size: 20px;
-    font-weight: bold;
-    cursor: pointer;
-  }
-  
-  .close:hover {
-    color: black;
-  }
-  
-  .modal-text-area {
-    width: 100%;
-    height: 100px;
-    margin-bottom: 20px;
-  }
-  
-  .semester-select {
-    display: flex;
-    flex-direction: column;
-    margin-top: 10px;
-    margin-bottom: 2rem;
-  }
-  
-  .semester-select label {
-    margin-bottom: 5px;
-  }
-  
-  .semester-select select {
-    padding: 5px;
-    font-size: 16px;
-  }
-  
-  @media (max-width: 600px) {
-    .course-list {
-      width: 100%;
-      margin: 0 10px;
-    }
-  
-    .semester-select select {
-      width: 100%;
-    }
-  
-    th, td {
-      padding: 8px;
-    }
-  
-    .course-list-header h1 {
-      font-size: 20px;
-    }
-  
-    .course-list-header h3 {
-      font-size: 16px;
-    }
-  
-    .course-list-controls {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-  
-  }
-  
+.search-course-list input:focus {
+  outline: 1px solid rgb(244, 121, 58);
+  border-radius: .2rem;
+}
+
+.search-course-list input::placeholder {
+  font-size: .7rem;
+}
+
+.course-list-header {
+  text-align: center;
+  background-color: rgba(255, 213, 192, 0.5); 
+  border-radius: 0.3rem;
+  padding: 0.5rem 0;
+  margin-bottom: 1rem;
+}
+
+.course-document-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.document-card {
+  box-shadow: 0 0 10px rgba(108, 117, 125, .5);
+  padding: .7rem 1rem 1rem 1rem;
+  border-radius: .2rem;
+  color: rgb(33, 33, 33);
+}
+
+.document-card span {
+  color: rgb(244, 121, 58);
+}
+
+.top-card {
+  display: flex;
+  justify-content: space-between;
+}
+
+.top-left-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.top-left-card p {
+  font-size: .8rem;
+}
+
+.top-right-card {
+  display: flex;
+  align-items: center;
+}
+
+.top-right-card .danger {
+  font-size: 2rem;
+  color: rgb(255, 87, 87);
+}
+
+.top-right-card .check {
+  font-size: 2rem;
+  color: rgb(0, 147, 64);
+}
+
+.mid-card {
+  display: flex;
+  gap: .5rem;
+  margin: .3rem 0;
+}
+
+.mid-card input {
+  flex: 1;
+  border: 1px solid rgb(244, 121, 58);
+  padding: .3rem;
+  background-color: rgb(255, 255, 255);
+}
+
+.mid-card input:hover {
+  cursor: not-allowed;
+}
+
+.mid-card button {
+  border: none;
+  padding: .3rem .6rem;
+  background-color: rgb(244, 121, 58);
+  color: rgb(255, 255, 255);
+  cursor: pointer;
+}
+
+.mid-card button:hover {
+  background-color: rgba(244, 121, 58, .9);
+}
+
+.bottom-card {
+  text-align: right;
+}
+
+.bottom-card p {
+  font-size: .7rem;
+}

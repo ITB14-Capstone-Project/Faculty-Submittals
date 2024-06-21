@@ -60,7 +60,7 @@ const SideBar = (props) => {
                         className={`nav-item has-sub ${rotated ? 'open' : ''} ${selectedItem === props.sideBarOptions.myCourses ? 'selected' : ''}`} 
                         onClick={() => { handleClick(); handleNavItemClick({title: props.sideBarOptions.myCourses}); }}
                         >
-                            <FaChromecast/>
+                            <FaChromecast style={{fontSize: '1.2rem'}} />
                             <span>
                                 {props.sideBarOptions.myCourses}
                             </span>
