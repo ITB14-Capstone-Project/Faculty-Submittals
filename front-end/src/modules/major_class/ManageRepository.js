@@ -41,6 +41,41 @@ const ManageRepository = () => {
       createdBy: 'Department Chair',
       link: 'https://drive.google.com/drive/folders/1yOxPcf2viclLjimbTU1o1yVwrb7FfyQg?fbclid=IwZXh0bgNhZW0CMTAAAR3c0Nh9qWl1mhrbJuOh0F3Nyf9tQbMvHauKUgXUxFO6zTBqXJOLNxKd61o_aem_AYaGpli4lukrMDd52PjgEC70YU_27vvJcbJa2nArFL3yL8Xp97khguI59MnrPjOOpcOG1txpEqCtKU4LCBsVI0Cp',
     },
+    {
+      id: 6,
+      folderName: 'OBTL',
+      dateCreated: 'June 06, 2024',
+      createdBy: 'Department Chair',
+      link: 'https://drive.google.com/drive/folders/1yOxPcf2viclLjimbTU1o1yVwrb7FfyQg?fbclid=IwZXh0bgNhZW0CMTAAAR3c0Nh9qWl1mhrbJuOh0F3Nyf9tQbMvHauKUgXUxFO6zTBqXJOLNxKd61o_aem_AYaGpli4lukrMDd52PjgEC70YU_27vvJcbJa2nArFL3yL8Xp97khguI59MnrPjOOpcOG1txpEqCtKU4LCBsVI0Cp',
+    },
+    {
+      id: 7,
+      folderName: 'OBTL',
+      dateCreated: 'June 06, 2024',
+      createdBy: 'Department Chair',
+      link: 'https://drive.google.com/drive/folders/1yOxPcf2viclLjimbTU1o1yVwrb7FfyQg?fbclid=IwZXh0bgNhZW0CMTAAAR3c0Nh9qWl1mhrbJuOh0F3Nyf9tQbMvHauKUgXUxFO6zTBqXJOLNxKd61o_aem_AYaGpli4lukrMDd52PjgEC70YU_27vvJcbJa2nArFL3yL8Xp97khguI59MnrPjOOpcOG1txpEqCtKU4LCBsVI0Cp',
+    },
+    {
+      id: 8,
+      folderName: 'Examination',
+      dateCreated: 'June 06, 2024',
+      createdBy: 'Department Chair',
+      link: 'https://drive.google.com/drive/folders/1yOxPcf2viclLjimbTU1o1yVwrb7FfyQg?fbclid=IwZXh0bgNhZW0CMTAAAR3c0Nh9qWl1mhrbJuOh0F3Nyf9tQbMvHauKUgXUxFO6zTBqXJOLNxKd61o_aem_AYaGpli4lukrMDd52PjgEC70YU_27vvJcbJa2nArFL3yL8Xp97khguI59MnrPjOOpcOG1txpEqCtKU4LCBsVI0Cp',
+    },
+    {
+      id: 9,
+      folderName: 'Learning Materials',
+      dateCreated: 'June 06, 2024',
+      createdBy: 'Department Chair',
+      link: 'https://drive.google.com/drive/folders/1yOxPcf2viclLjimbTU1o1yVwrb7FfyQg?fbclid=IwZXh0bgNhZW0CMTAAAR3c0Nh9qWl1mhrbJuOh0F3Nyf9tQbMvHauKUgXUxFO6zTBqXJOLNxKd61o_aem_AYaGpli4lukrMDd52PjgEC70YU_27vvJcbJa2nArFL3yL8Xp97khguI59MnrPjOOpcOG1txpEqCtKU4LCBsVI0Cp',
+    },
+    {
+      id: 10,
+      folderName: 'Quizzes',
+      dateCreated: 'June 06, 2024',
+      createdBy: 'Department Chair',
+      link: 'https://drive.google.com/drive/folders/1yOxPcf2viclLjimbTU1o1yVwrb7FfyQg?fbclid=IwZXh0bgNhZW0CMTAAAR3c0Nh9qWl1mhrbJuOh0F3Nyf9tQbMvHauKUgXUxFO6zTBqXJOLNxKd61o_aem_AYaGpli4lukrMDd52PjgEC70YU_27vvJcbJa2nArFL3yL8Xp97khguI59MnrPjOOpcOG1txpEqCtKU4LCBsVI0Cp',
+    },
   ]);
 
   const [searchRepository, setSearchRepository] = useState('');
@@ -58,6 +93,7 @@ const ManageRepository = () => {
       createdBy: 'Department Chair',
       link: newLink,
     };
+    console.log(newRepository.link);
     setRepositories([...repositories, newRepository]);
     setNewFolderName('');
     setNewLink('');
@@ -167,7 +203,7 @@ const ManageRepository = () => {
                 type="text"
                 value={newFolderName}
                 onChange={(e) => setNewFolderName(e.target.value)}
-                placeholder="Folder Name"
+                placeholder="Input here..."
                 id='folderName'
               />
               <label htmlFor='link'>Google Drive Link</label>
@@ -175,7 +211,7 @@ const ManageRepository = () => {
                 type="text"
                 value={newLink}
                 onChange={(e) => setNewLink(e.target.value)}
-                placeholder="Link"
+                placeholder="Input here..."
                 id='link'
               />
               <div>
