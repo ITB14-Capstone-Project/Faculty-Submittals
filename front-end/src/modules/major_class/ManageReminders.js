@@ -113,32 +113,42 @@ const ManageReminders = () => {
       <table id='ManageReminder-table'>
         <thead>
           <tr>
-            <th>Course</th>
             <th>Required Filename</th>
             <th>Due Date</th>
             <th>Required Extension</th>
-            <th>Maximum File Size</th>
+          </tr>
+        </thead>
+        <tbody>
+          {reminders.map((reminder, index) => (
+            <tr key={index}>
+              <td>{reminder.filename}</td>
+              <td>{formatDate(reminders[index].dueDate)}</td>
+              <td>{reminder.extension}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <table id='ManageReminder-table'
+      style={{"width":"36.5%"}}>
+        <thead>
+          <tr>
+            <th>Course</th>
           </tr>
         </thead>
         <tbody>
           {courses.map((course, index) => (
             <tr key={index}>
               <td>{course.course}</td>
-              <td>{reminders[index].filename}</td>
-              <td>{formatDate(reminders[index].dueDate)}</td>
-              <td>{reminders[index].extension}</td>
-              <td>{reminders[index].maxSize}</td>
             </tr>
           ))}
         </tbody>
       </table>
 
+
       {isSetCourseModalOpen && (
         <div id='set-course-modal' className='modal'>
-          <div id='set-course-modal-content' className='modal-content'>
-            <span id='reminder-close' onClick={handleCloseSetCourseModal}>
-              &times;
-            </span>
+          <div id='set-course-modal-content' className='modal-content'>  
             <h2>Set Course to Handle</h2>
             <form onSubmit={handleAddCourse}>
               <label>
@@ -146,7 +156,6 @@ const ManageReminders = () => {
                 <br />
                 <select
                   multiple
-                  
                   value={selectedFaculty}
                   onChange={handleFacultyChange}
                   className='select-faculty-member'
@@ -190,10 +199,7 @@ const ManageReminders = () => {
 
       {isAssignDocumentsModalOpen && (
         <div id='set-documents-modal' className='modal'>
-          <div id='set-documents-modal-content' className='modal-content'>
-            <span id='reminder-close' onClick={handleCloseAssignDocumentsModal}>
-              &times;
-            </span>
+          <div id='set-documents-modal-content' className='modal-content'>       
             <h2>Set Documents to Handle</h2>
             <form>
               <label>
@@ -212,30 +218,25 @@ const ManageReminders = () => {
                   ))}
                 </select>
               </label>
-                
-              
-              {selectedFaculty.length > 0 && (
+
+              {selectedFaculty.length > 0 ? (
                 <>
                   <label>
                     Select Course:
                     <br />
                     <select
-
-                        value={selectedCourse}
-                        onChange={handleCourseChange}
-                        className='select-course'
-                        
-                      >
-                        {courses.map((course) => (
-                        
-                          <option key={course.id} value={course.course}>
-                            {course.course}
-                          </option>
-                        ))}
+                      value={selectedCourse}
+                      onChange={handleCourseChange}
+                      className='select-course'
+                    >
+                      {courses.map((course) => (
+                        <option key={course.id} value={course.course}>
+                          {course.course}
+                        </option>
+                      ))}
                     </select>
-                   
                   </label>
-                  
+
                   {selectedCourse && (
                     <>
                       <label>
@@ -248,6 +249,19 @@ const ManageReminders = () => {
                           placeholder='Enter due date (e.g., January 1, 2024)'
                           required
                           className='input-dueDate'
+                        />
+                      </label>
+
+                      <label>
+                        Document Name:
+                        <br />
+                        <input
+                          type='text'
+                          value={maximumFileSize}
+                          onChange={(e) => setMaximumFileSize(e.target.value)}
+                          placeholder="Enter document's name"
+                          required
+                          className='input-document-name'   
                         />
                       </label>
                       <label>
@@ -274,18 +288,7 @@ const ManageReminders = () => {
                           className='input-extension'                
                         />
                       </label>
-                      <label>
-                        Maximum File Size:
-                        <br />
-                        <input
-                          type='text'
-                          value={maximumFileSize}
-                          onChange={(e) => setMaximumFileSize(e.target.value)}
-                          placeholder='Enter maximum file size'
-                          required
-                          className='input-max-file'   
-                        />
-                      </label>
+                     
                     </>
                   )}
                   <div className='button-group'>
@@ -299,10 +302,16 @@ const ManageReminders = () => {
                     </button>
                   </div>
                 </>
-              )}
+              ):
+              <div className='button-group'>
+                <button type='button' onClick={handleCloseAssignDocumentsModal} className='cancel-button'>
+                  Cancel
+                </button>
+              </div>
+              }
             </form>
           </div>
-        </div>  
+        </div>
       )}
     </div>
   );
