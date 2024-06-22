@@ -89,7 +89,6 @@
     background-color: #faae88;
 }
 
-
 .login-header img{
     height: 6rem;
 }
@@ -122,7 +121,6 @@
     transform: scale(1.05);
 }
 
-
 .forgot-password-link {
     margin-top: 1rem;
     color: #f4793a;
@@ -137,7 +135,6 @@
     transform: scale(1.05);
     text-decoration: underline;
 }
-
 
 /* Modal Styles */
 .modal {
@@ -214,7 +211,22 @@
   margin-bottom: 10px;
 }
 
-/* Media queries for responsive adjustments */
+#input-username, #input-password{
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #ccc;
+  font-size: 1rem; 
+}
+
+#input-username:focus, #input-password:hover {
+  transition: 0.3s ease;
+  border-color: #f4793a;
+  outline: none;
+}
+
+
 @media screen and (max-width: 1024px) {
   .admin-role-cards {
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -254,20 +266,5 @@
   }
 }
 
-
-#input-username, #input-password{
-  width: 100%;
-  padding: 0.75rem;
-  margin-bottom: 1rem;
-  border-radius: 0.5rem;
-  border: 1px solid #ccc;
-  font-size: 1rem; 
-}
-
-#input-username:focus, #input-password:hover {
-  transition: 0.3s ease;
-  border-color: #f4793a;
-  outline: none;
-}
 
 

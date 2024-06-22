@@ -111,12 +111,17 @@ const ManageRepository = () => {
     <div className='manage-repository' id='manage-repository'>
       <div className='manage-repository-header'>
         <div className='filter-repository'>
+
+        <IoSearch style={{"position": "absolute",
+                          "margin": "13px",
+                          "pointer-events": "none"}}/>
           <input 
             value={searchRepository}
             onChange={e => setSearchRepository(e.target.value)}
             type='text' 
-            placeholder='Search'/>
-          <IoSearch style={{'fontSize': '1.5rem'}}/>
+            style={{"padding": "5px 30px"}}
+             placeholder='Search'/>
+          
         </div>
         <div className='add-repository-container'>
           <button onClick={() => openModal()}>

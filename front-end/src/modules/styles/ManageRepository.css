@@ -18,12 +18,13 @@
 }
 
 .filter-repository input {
-    border: 1px solid rgb(244, 121, 58);
+    border: 1px solid #ccc;
     border-radius: .3rem;
     padding: .3rem .6rem;
 }
 
 .filter-repository input:focus {
+    border: 1px solid rgb(244, 121, 58);
     outline: 1px solid rgb(244, 121, 58);
 }
 

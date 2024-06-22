@@ -25,7 +25,7 @@ const UserManagement = () => {
     placeOfBirth: '',
     residency: ''
   });
-  const [isEditMode, setIsEditMode] = useState(false); // State to track whether in edit mode
+  const [isEditMode, setIsEditMode] = useState(false); 
   const [modalTitle, setModalTitle] = useState('Add New User');
 
   const openModal = (userIndex, mode = 'edit') => {
@@ -143,7 +143,6 @@ const UserManagement = () => {
       {modalIsOpen && (
         <div id="edit-user-modal" className="modal show">
           <div id="edit-user-modal-content" className="modal-content">
-            <span id="edit-user-close" className="close" onClick={closeModal}>&times;</span>
             <h2>{modalTitle}</h2>
             <form>
               <label>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import '../styles/MyFacultyMembers.css'; 
+import '../styles/MyFacultyMember.css'; 
+import { IoSearch } from 'react-icons/io5';
 
 const MyFacultyMember = () => {
   const listMember = [
@@ -18,9 +19,10 @@ const MyFacultyMember = () => {
   return (
     <div id="MyFaculyMembers-table-container"> 
       <h2 className="faculty-name">Faculty Members</h2>
+      <IoSearch className="search-icon" />
       <input
         type="text"
-        placeholder="Search faculty members..."
+        placeholder='Search faculty members...'
         className="search-bar"
         value={searchTerm}
         onChange={e => setSearchTerm(e.target.value)}
@@ -40,7 +42,7 @@ const MyFacultyMember = () => {
               <td>{member.title}</td>
               <td>
                 <Link to={`/${member.path}`}>
-                  <button id='view-file-button'>view documents</button>
+                  <button id='view-documets-button'>view documents</button>
                 </Link>
               </td>
             </tr>

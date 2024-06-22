@@ -1,7 +1,7 @@
 .dashboard {
   padding: 20px;
-  /* background-color: #f4f4f4; */
   border-radius: 8px;
+  background-color: #fff;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   max-width: 600px;
   margin: auto;
@@ -22,26 +22,18 @@
   color: #333;
 }
 
-.dashboard-body {
-  display: flex;
-  justify-content: center;
-}
-
 .dashboard-card {
-  background-color: #fff;
   padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   width: 100%;
 }
 
 .pie-chart-container {
   position: relative;
-  height: 350px; /* Increased height for better visibility */
-  width: 350px;  /* Increased width for better visibility */
+  height: 500px; 
+  width: 500px; 
   margin: auto;
-  padding: 20px; /* Added padding for better spacing */
-  border-radius: 8px; /* Added border-radius for rounded corners */
+  padding: 20px; 
+  border-radius: 8px; 
 }
 
 .dashboard-note {

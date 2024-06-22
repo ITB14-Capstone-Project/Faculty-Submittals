@@ -64,26 +64,37 @@ const Dashboard = ({ type }) => {
       <div className='dashboard-header'>
         <h1>{isAdmin ? 'Summary' : 'Your Dashboard'}</h1>
       </div>
-      <div className='dashboard-body'>
         <div className='dashboard-card'>
           <div className='pie-chart-container'>
             <Pie data={pieData} options={options} />     
           </div>
           {isAdmin ? (
-            <>
+            <div>
               <p className='dashboard-note'>
                 <b><i>Note:</i></b> Please review the pending documents and follow up with faculty members if necessary.
               </p>
-              <p className='admin-summary'>
-                <b><i>Summary:</i></b> Out of five (5) documents, you have successfully submitted two (2) documents and three (3) documents are not yet submitted.
-              </p>
-            </>
+                <p className={submittedCount === 2 ? 'admin-summary good' : 'admin-summary'}>
+                  <b><i>Summary:
+                    </i></b> Out of ({adminData.reduce((acc, item) => acc + item.value, 0)}) documents,            
+                                    ({submittedCount}) {submittedCount === 1 ? 'document' : 'documents'} submitted successfully,
+                                    ({pendingCount}) {pendingCount === 1 ? 'document' : 'documents'} pending, and
+                                    ({resubmissionCount}) {resubmissionCount === 1 ? 'document is' : 'documents are'} in resubmission.
+                </p>
+            </div>
           ) : (
-            <p className='dashboard-note'>
-              <b><i>Note:</i></b> Please submit all the documents before the deadline.
-            </p>
-          )}
-        </div>
+            <div>
+              <p className='dashboard-note'>
+                <b><i>Note:</i></b> Please review the pending documents and follow up with faculty members if necessary.
+              </p>
+                <p className={submittedCount === 2 ? 'admin-summary good' : 'admin-summary'}>
+                  <b><i>Summary:
+                    </i></b> Out of ({facultyData.reduce((acc, item) => acc + item.value, 0)}) documents,            
+                                    ({submittedCount}) {submittedCount === 1 ? 'document' : 'documents'} submitted successfully,
+                                    ({pendingCount}) {pendingCount === 1 ? 'document' : 'documents'} pending, and
+                                    ({resubmissionCount}) {resubmissionCount === 1 ? 'document is' : 'documents are'} in resubmission.
+                </p>
+            </div>
+          )} 
       </div>
     </div>
   );
