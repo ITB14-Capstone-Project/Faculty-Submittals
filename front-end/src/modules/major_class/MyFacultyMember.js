@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import '../styles/MyFacultyMembers.css'; // Import your CSS file
+import '../styles/MyFacultyMembers.css'; 
 
 const MyFacultyMember = () => {
   const listMember = [
@@ -16,7 +16,7 @@ const MyFacultyMember = () => {
   );
 
   return (
-    <div id="MyFaculyMembers-table-container"> {/* Apply container ID */}
+    <div id="MyFaculyMembers-table-container"> 
       <h2 className="faculty-name">Faculty Members</h2>
       <input
         type="text"
@@ -25,7 +25,7 @@ const MyFacultyMember = () => {
         value={searchTerm}
         onChange={e => setSearchTerm(e.target.value)}
       />
-      <table id="MyFaculyMembers-table"> {/* Apply table ID */}
+      <table id="MyFaculyMembers-table"> 
         <thead>
           <tr>
             <th>ID</th>

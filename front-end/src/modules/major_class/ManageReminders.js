@@ -163,7 +163,7 @@ const ManageReminders = () => {
                   <label>
                     New Course:
                     <input
-                      id='input-new-course'
+                      className='input-new-course'
                       type='text'
                       value={newCourse}
                       onChange={(e) => setNewCourse(e.target.value)}
