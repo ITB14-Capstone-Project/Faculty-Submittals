@@ -27,7 +27,7 @@ const ViewReminder = () => {
   return (
     <div className='reminder-list'>
       <h2>All Reminders</h2>
-      <table>
+      <table id='ManageReminder-table'>
         <thead>
           <tr>
             <th>Required Filename</th>

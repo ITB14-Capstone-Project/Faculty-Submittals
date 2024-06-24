@@ -19,9 +19,9 @@ const MyFacultyMemberList = () => {
       return;
     }
     
-    let confirmMessage = window.confirm("Are you sure you want to reject the file?");
+    let confirmMessage = window.confirm("Are you sure you want to resubmit the file?");
     if (confirmMessage) {
-      alert('Rejected successfully!');
+      alert('Resubmit successfully!');
       setComment('');
       handleCloseModal();
     }
@@ -74,14 +74,14 @@ const MyFacultyMemberList = () => {
         <div className="faculty-member-list-modal">
           <div className="faculty-member-list-modal-content">
             <span className="faculty-member-list-close" onClick={handleCloseModal}>&times;</span>
-            <h2>Reason for Rejection</h2>
+            <h2>Reason for Resubmission</h2>
             <textarea
               className='faculty-member-list-modal-text-area'
               placeholder="Add your reason here..."
               value={comment}
               onChange={(e) => setComment(e.target.value)}
             />
-            <button className="faculty-member-list-reject-document-modal" onClick={handleSubmitComment}>Reject</button>
+            <button className="faculty-member-list-reject-document-modal" onClick={handleSubmitComment}>Resubmit</button>
           </div>
         </div>
       )}

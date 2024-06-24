@@ -10,11 +10,11 @@ const Header = (props) => {
   const [isShow, setIsShow] = useState(false);
   const [isShowNotification, setIsShowNotification] = useState(false);
   const notifications= [
-    { id: 1, message: 'OBTLP is due on June 1, 2024', link: '#' },
-    { id: 2, message: 'Exam is due on June 2, 2024', link: '#' },
-    { id: 3, message: 'Quizzes is due on June 3, 2024', link: '#' },
-    { id: 4, message: 'Learning Materials is due on June 4, 2024', link: '#' },
-    { id: 5, message: 'Portfolio is due on June 5, 2024', link: '#' }
+    { id: 1, message: 'OBTLP', dueDate: ' is due on June 1, 2024', link: '#' },
+    { id: 2, message: 'Exam', dueDate: ' is due on June 2, 2024', link: '#' },
+    { id: 3, message: 'Quizzes', dueDate: ' is due on June 3, 2024', link: '#' },
+    { id: 4, message: 'Learning Materials', dueDate: ' is due on June 4, 2024', link: '#' },
+    { id: 5, message: 'Portfolio', dueDate:' is due on June 5, 2024', link: '#' }
   ];
 
   const toggleDropDown = () => {
@@ -72,7 +72,8 @@ const Header = (props) => {
                     <>
                       {
                         notifications.map(reminder => (
-                          <Link key={reminder.id} to={reminder.link}>{reminder.message}</Link>
+                          <Link key={reminder.id} to={reminder.link}><b>{reminder.message}</b>
+                          {reminder.dueDate}</Link>
                         ))
                       }
                       <Link to="view-reminder">See All New Reminder</Link>
