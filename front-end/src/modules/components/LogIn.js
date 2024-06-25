@@ -24,14 +24,17 @@ const LogIn = (props) => {
     if(role === "departmentChair")
     {
       setIsModal(false);
+      localStorage.setItem('adminRole', role);
     }
     else if(role === "dean")
     {
       setIsModal(false);
+      localStorage.setItem('adminRole', role);
     }
     else if(role === "secretary")
     { 
       setIsModal(false);
+      localStorage.setItem('adminRole', role);
     }
   }
   return (
@@ -47,17 +50,17 @@ const LogIn = (props) => {
         <div className={`modal ${isModal ? 'show' : {}}`}>
           <div className='modal-content'>
             <h2>Select Admin Role</h2>
-            <div className='admin-role-cards'>
-              {props.adminRole.map((value) => (
-                <div className='admin-role-card'>
-                  <h3>
-                    <button onClick={()=>{chooseAdminRole(value.role)}} >
-                    {value.role}
-                    </button>
-                    </h3>
-          </div>
-        ))} 
-      </div>
+              <div className='admin-role-cards'>
+                {props.adminRole.map((value) => (
+                  <div className='admin-role-card'>
+                    <h3>
+                      <button onClick={()=>{chooseAdminRole(value.role)}} >
+                      {value.role}
+                      </button>
+                      </h3>
+                    </div>
+                ))} 
+            </div>
     </div>
   </div>
 )}

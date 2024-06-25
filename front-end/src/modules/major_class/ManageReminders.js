@@ -5,23 +5,23 @@ import '../styles/ManageReminders.css';
 const ManageReminders = () => {
   const [isSetCourseModalOpen, setIsSetCourseModalOpen] = useState(false);
   const [isAssignDocumentsModalOpen, setIsAssignDocumentsModalOpen] = useState(false);
-  const [newCourse, setNewCourse] = useState('');
+
+
   const [selectedFaculty, setSelectedFaculty] = useState([]);
-  const [selectedCourse, setSelectedCourse] = useState('');
+  const [selectedCourse, setSelectedCourse] = useState([]);
   const [dueDate, setDueDate] = useState('');
   const [requiredFilename, setRequiredFilename] = useState('');
   const [requiredExtension, setRequiredExtension] = useState('');
-  const [reminders, setReminders] = useState([
-    { id: '2001',  filename: 'OBTLP', dueDate: '2024-06-01', extension: 'pdf' },
-    { id: '2002',  filename: 'Exam', dueDate: '2024-06-02', extension: 'docx' },
-    { id: '2003',  filename: 'Quizzes', dueDate: '2024-06-03', extension: 'pdf' },
-  ]);
   
-  const [listFacultyMember, setListFacultyMember] = useState([
-    { assignedFaculty: ["Alastair Ferrer", "Joe"], course: 'CCS112' },
-    { assignedFaculty: ["Kathleen Equial"], course: 'CCS113' },
-    { assignedFaculty: ["Lander Pelagio"], course: 'ITEW4' },
-  ]);
+  const [reminders, setReminders] = useState([]);
+
+  const [remindedFacultyMembers, setRemindedFacultyMembers] = useState([]);
+
+  const listFacultyMembers = [
+    { faculty: 'Alastair Ferrer', existCourse: 'CCS112' },
+    { faculty: 'Kathleen Equial', existCourse: 'CCS113' },
+    { faculty: 'Lander Pelagio', existCourse: 'ITEW4' },
+  ];
 
   const handleSetCourseModalOpen = () => {
     setIsSetCourseModalOpen(true);
@@ -30,7 +30,7 @@ const ManageReminders = () => {
   const handleCloseSetCourseModal = () => {
     setIsSetCourseModalOpen(false);
     setSelectedFaculty([]);
-    setNewCourse('');
+
   };
 
   const handleAssignDocumentsModalOpen = () => {
@@ -39,41 +39,51 @@ const ManageReminders = () => {
 
   const handleCloseAssignDocumentsModal = () => {
     setIsAssignDocumentsModalOpen(false);
-    setSelectedCourse('');
     setSelectedFaculty([]);
+    setSelectedCourse('');
     setDueDate('');
     setRequiredFilename('');
     setRequiredExtension('');
   };
 
-  const handleCourseChange = (event) => {
-    setSelectedCourse(event.target.value);
-  };
-
   const handleAddCourse = (event) => {
     event.preventDefault();
 
-    setListFacultyMember([...listFacultyMember, {
-      course: newCourse,
-      assignedFaculty: selectedFaculty.map(faculty => faculty.assignedFaculty),
-    }]);
-    setNewCourse('');
+
+    setRemindedFacultyMembers([
+      ...remindedFacultyMembers,
+      { 
+        assignedCourse: selectedCourse.map((course)=>course.existCourse).join(','), 
+        assignedFaculty: selectedFaculty.map(faculty => faculty.faculty).join(',') 
+      }
+    ]);
+
+  
     setIsSetCourseModalOpen(false);
   };
 
   const handleSetDocuments = (event) => {
     event.preventDefault();
 
-    setReminders([...reminders, {
-      assignedFaculty: selectedFaculty.map((faculty) => (faculty.assignedFaculty)),
-      course: selectedCourse,
-      filename: requiredFilename,
-      dueDate: dueDate,
-      extension: requiredExtension,
-    }]);
+    setReminders([
+      ...reminders,
+      {
+        filename: requiredFilename,
+        dueDate: dueDate,
+        extension: requiredExtension,
+      }
+    ],
+    setRemindedFacultyMembers([...remindedFacultyMembers,
+      {
+        assignedFaculty: selectedFaculty,
+        assignedCourse: selectedCourse,
+      }
+    ])
+  );
+
     setIsAssignDocumentsModalOpen(false);
     setSelectedFaculty([]);
-    setSelectedCourse('');
+    setSelectedCourse([]);
     setDueDate('');
     setRequiredFilename('');
     setRequiredExtension('');
@@ -117,8 +127,8 @@ const ManageReminders = () => {
         <tbody>
           {reminders.map((reminder, index) => (
             <tr key={index}>
-              <td>{listFacultyMember[index % listFacultyMember.length].assignedFaculty.join(", ")}</td>
-              <td>{listFacultyMember[index % listFacultyMember.length].course}</td>
+              <td>{remindedFacultyMembers[index % remindedFacultyMembers.length].assignedFaculty}</td>
+              <td>{remindedFacultyMembers[index % remindedFacultyMembers.length].assignedCourse}</td>
               <td>{reminder.filename}</td>
               <td>{formatDate(reminder.dueDate)}</td>
               <td>{reminder.extension}</td>
@@ -127,7 +137,7 @@ const ManageReminders = () => {
         </tbody>
       </table>
 
-      {isSetCourseModalOpen && (
+      {isSetCourseModalOpen  && (
         <div id='set-course-modal' className='modal'>
           <div id='set-course-modal-content' className='modal-content'>
             <h2>Set Course to Handle</h2>
@@ -135,25 +145,21 @@ const ManageReminders = () => {
             <form onSubmit={handleAddCourse}>
               <label>Select Faculty Members:</label>
               <MultiSelect
-                options={listFacultyMember}
-                selectedValues={selectedFaculty}
+                options={listFacultyMembers}
                 onSelect={(selectedList) => setSelectedFaculty(selectedList)}
                 onRemove={(selectedList) => setSelectedFaculty(selectedList)}
-                displayValue='assignedFaculty'
+                displayValue='faculty'
                 placeholder='Select faculty members'
               />
               <br />
-              <label>
-                New Course:
-                <input
-                  className='input-new-course'
-                  type='text'
-                  value={newCourse}
-                  onChange={(e) => setNewCourse(e.target.value)}
-                  placeholder='Enter new course name'
-                  required
-                />
-              </label>
+              <label>Select Course:</label>
+              <MultiSelect
+                options={listFacultyMembers}
+                onSelect={(selectedList) => setSelectedCourse(selectedList)}
+                onRemove={(selectedList) => setSelectedCourse(selectedList)}
+                displayValue='existCourse'
+                placeholder='Select course'
+              />
               <br />
 
               <div className='button-group'>
@@ -177,27 +183,14 @@ const ManageReminders = () => {
             <form onSubmit={handleSetDocuments}>
               <label>Select Faculty Members:</label>
               <MultiSelect
-                options={listFacultyMember}
+                options={remindedFacultyMembers}
                 onSelect={(selectedList) => setSelectedFaculty(selectedList)}
                 onRemove={(selectedList) => setSelectedFaculty(selectedList)}
                 displayValue='assignedFaculty'
                 placeholder='Select faculty members'
               />
-              <label>
-                Select Course:
-                <br />
-                <select
-                  value={selectedCourse}
-                  onChange={handleCourseChange}
-                  className='select-course'
-                >
-                  {listFacultyMember.map((faculty, index) => (
-                    <option key={index} value={faculty.course}>
-                      {faculty.course}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <br />
+             
 
               {selectedCourse && (
                 <>

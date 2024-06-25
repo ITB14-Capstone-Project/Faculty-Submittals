@@ -138,9 +138,8 @@
 
 /* Modal Styles */
 .modal {
-  display: none;
+  /* display: none; */
   position: fixed;
-  z-index: 1;
   left: 0;
   top: 0;
   width: 100%;
@@ -192,10 +191,11 @@
 }
 .admin-role-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
   gap: 20px;
   justify-content: center;
   padding: 20px;
+  
 }
 
 .admin-role-cards button {
@@ -209,6 +209,7 @@
   text-align: center;
   width: 100%;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+
 }
 
 .admin-role-cards button:hover {
@@ -225,35 +226,14 @@
   margin-bottom: 10px;
 }
 
-@media screen and (max-width: 1000px) {
-  .admin-role-cards {
-    width: 100rem ;
-    gap: 15px;
+@media (max-width: 50rem){
+  .admin-role-cards button{
+    font-size: 20px;
   }
 }
-
-@media screen and (max-width: 768px) {
-  .admin-role-cards {
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 10px;
+@media (max-width: 100rem){
+  .admin-role-cards button{
+    font-size: 8px;
   }
 }
-
-@media screen and (max-width: 480px) {
-  .admin-role-cards {
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-    gap: 8px;
-  }
-
-  .admin-role-cards button {
-    padding: 10px;
-    font-size: 10px;
-  }
-
-  .admin-role-card h3 {
-    font-size: 1.2rem;
-  }
-}
-
-
 
