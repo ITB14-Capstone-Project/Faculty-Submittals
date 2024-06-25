@@ -4,6 +4,7 @@ import '../styles/RegistrationForm.css';
 const RegistrationForm = () => {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
+  const [gender, setGender] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -57,6 +58,20 @@ const RegistrationForm = () => {
             required
           />
         </div>
+        <div className='form-group'>
+            <select
+              value={gender}  
+              id='gender'
+              placeholder='Input your Gender...'
+              onChange={(e) => setGender(e.target.value)}
+              required
+            >
+              <option value="">Select your gender</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>    
+            </select>
+          </div>
+
         <div className='form-group'>
           <input
             type='email'

@@ -1,19 +1,16 @@
 import React, { useState } from 'react';
 import '../styles/CourseList.css';
 import { IoSearch } from "react-icons/io5";
-import { FaExclamationCircle } from "react-icons/fa";
-import { FaCircleCheck } from "react-icons/fa6";
+import { FaExclamationCircle, FaCheckCircle, FaQuestionCircle } from "react-icons/fa"; 
 
 const CoursesList = () => {
-
-  const isSubmitted = true;
 
   const documentList = [
     { requiredFilename: 'OBTLP-CCS112-Cartagenas', postedDate: '1 day ago', assignedBy: 'Department Chair', document: 'OBTLP', duedate: 'May 25, 2024', status: 'Not Yet Submitted' },
     { requiredFilename: 'Exam-CCS112-Cartagenas', postedDate: '1 day ago', assignedBy: 'Department Chair', document: 'Exam', duedate: 'May 26, 2024', status: 'Submitted' },
     { requiredFilename: 'Quizzes-CCS112-Cartagenas', postedDate: '1 day ago', assignedBy: 'Department Chair', document: 'Quizzes', duedate: 'May 27, 2024', status: 'Not Yet Submitted' },
     { requiredFilename: 'Learning-Materials-CCS112-Cartagenas', postedDate: '1 day ago', assignedBy: 'Department Chair', document: 'Learning Materials', duedate: 'May 28, 2024', status: 'Submitted' },
-    { requiredFilename: 'Portfolio-CCS112-Cartagenas', postedDate: '1 day ago', assignedBy: 'Department Chair', document: 'Portfolio', duedate: 'May 29, 2024', status: 'Not Yet Submitted' },
+    { requiredFilename: 'Portfolio-CCS112-Cartagenas', postedDate: '1 day ago', assignedBy: 'Department Chair', document: 'Portfolio', duedate: 'May 29, 2024', status: 'Resubmission' }, // Example of 'Resubmission' status
   ];
 
   const [searchDocument, setSearchDocument] = useState('');
@@ -23,6 +20,19 @@ const CoursesList = () => {
       value.toString().toLowerCase().includes(searchDocument.toLowerCase())
     );
   });
+
+  const getStatusIcon = (status) => {
+    switch (status) {
+      case 'Submitted':
+        return <FaCheckCircle className='check' />;
+      case 'Not Yet Submitted':
+        return <FaExclamationCircle className='danger' />;
+      case 'Resubmission':
+        return <FaQuestionCircle className='resubmit' style={{color: 'rgb(59, 130, 241)', fontSize: '2rem'}}/>;  
+      default:
+        return '';
+    }
+  };
 
   return (
     <div className='course-list'>
@@ -50,9 +60,7 @@ const CoursesList = () => {
                   <p><span><b>Due Date:</b></span> {document.duedate}</p>  
                 </div>
                 <div className='top-right-card'>
-                  {
-                    isSubmitted ? <FaCircleCheck className='check'/> : <FaExclamationCircle className='danger'/>
-                  }
+                  {getStatusIcon(document.status)}
                 </div>
               </div>
               <div className='mid-card'>
