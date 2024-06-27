@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import '../styles/UserManagement.css'; // Ensure correct path to your CSS file
+import '../styles/UserManagement.css'; 
 import sampleImage from '../images/boy-sample-image.png';
-import { FaPlus } from 'react-icons/fa'; // Importing FontAwesome Plus icon
+import { FaPlus } from 'react-icons/fa'; 
 
 const UserManagement = () => {
   const [userList, setUserList] = useState([

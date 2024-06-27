@@ -7,36 +7,35 @@ const LogIn = (props) => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
-  const [isModal, setIsModal] = useState(true); 
+  const [isAdmin, setIsAdminModal] = useState(true);
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
 
-    if (username === props.username && password === props.password) {
-      window.location.href = `${props.path}`;
-    } else {
-      setError('Incorrect username or password.');
+  const chooseAdminRole = (role) => {
+    switch (role) {
+      case "departmentChair":
+      case "dean":  
+      case "secretary":
+        localStorage.setItem('adminRole', role);
+        setIsAdminModal(false);
+        break;
+        
+      default:
+        localStorage.removeItem('adminRole');
+        setIsAdminModal(true);
+        break;
     }
   };
 
-  const chooseAdminRole = (role) => {
+  const handleSubmit = (event) => { 
+      event.preventDefault();
 
-    if(role === "departmentChair")
-    {
-      setIsModal(false);
-      localStorage.setItem('adminRole', role);
-    }
-    else if(role === "dean")
-    {
-      setIsModal(false);
-      localStorage.setItem('adminRole', role);
-    }
-    else if(role === "secretary")
-    { 
-      setIsModal(false);
-      localStorage.setItem('adminRole', role);
-    }
-  }
+      if (username === props.username && password === props.password) {
+       window.location.href = props.path;
+      } else {
+        setError('Incorrect username or password.');
+      }
+  };
+
   return (
     <div className='login-page'>
       <div className='login-form'>
@@ -46,24 +45,25 @@ const LogIn = (props) => {
           <p>Document Submittals Monitoring System</p>
         </div>
 
-        {props.adminRole && (
-        <div className={`modal ${isModal ? 'show' : {}}`}>
-          <div className='modal-content'>
-            <h2>Select Admin Role</h2>
+        {props.userType === 'admin' && isAdmin && (
+          
+          <div className='modal show'>
+            <div className='modal-content'>
+              <h2>Select Admin Role</h2>
               <div className='admin-role-cards'>
-                {props.adminRole.map((value) => (
-                  <div className='admin-role-card'>
-                    <h3>
-                      <button onClick={()=>{chooseAdminRole(value.role)}} >
+                {props.adminRole.map((value, index) => (
+                  <div className='admin-role-card' key={index}>
+                    <button onClick={()=>{chooseAdminRole(value.role)}}>
                       {value.role}
-                      </button>
-                      </h3>
-                    </div>
-                ))} 
+                    </button>
+                  </div>
+                ))}
+              </div>
             </div>
-    </div>
-  </div>
-)}
+          </div>
+        )}
+    
+      
         <form id='login-form' onSubmit={handleSubmit}>
           {error && <div className='error-message'>{error}</div>}
 
@@ -84,20 +84,20 @@ const LogIn = (props) => {
             onChange={(event) => setPassword(event.target.value)}
             required
           />
+
           <button type='submit'>Login</button>
         </form>
+
         <Link to='/forgot-password' className='forgot-password-link'>
           Forgot Password?
         </Link>
 
-        {props.userType === 'faculty member' && (
-          <div className='signup-section'>
-            <p>Don't have an account?</p>
-            <Link to='/sign-up' className='signup-link'>
-              Sign Up
-            </Link>
-          </div>
-        )}
+        <div className='signup-section'>
+          <p>Don't have an account?</p>
+          <Link to='/sign-up' className='signup-link'>
+            Sign Up
+          </Link>
+        </div>
       </div>
     </div>
   );

@@ -87,18 +87,14 @@ const Header = (props) => {
             <li className='dropdown' onClick={toggleDropDown}>
               <BsFilePerson style={{fontSize: '1.7rem'}} />
               <div className={`dropdown-menu ${isShow ? 'show':''}`}>
-                { 
-                  props.type === 'faculty' &&
-                  <>
+                             
                     <Link to="my-account">
                       <FiUser className='dropdown-menu-icon' /> My Account
                     </Link> 
                     <Link to="change-password">
                       <FiUnlock className='dropdown-menu-icon' /> Change Password
                     </Link>
-                  </>
-                }
-                 
+                   
                 <a href={props.logoutPath} onClick={handleLogout}><MdLogout className='dropdown-menu-icon' /> Logout</a>
               </div>
             </li>

@@ -28,10 +28,9 @@
   border: 1px solid rgba(176, 119, 90, 0.4); 
 }
 
-/* Responsive Styling */
 @media (max-width: 768px) {
   #MyFacultyMemberlist-table {
-    font-size: 14px; /* Smaller font size for smaller screens */
+    font-size: 14px; 
   }
 }
 
@@ -66,6 +65,7 @@
   .request-resubmission:hover {
     background-color: #1a3aa2;
   }
+
   .faculty-member-list-header {
     text-align: center;
     background-color: rgba(255, 213, 192, 0.5);
@@ -73,6 +73,29 @@
     padding: 0.5rem 0;
     margin-bottom: 1rem;
   }
+
+  
+  #MyFacultyMemberList-back-button
+  {
+    margin-top: 8px;
+    cursor: pointer;
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
+    padding: 1rem 1rem; 
+    text-transform: capitalize;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    background-color: #f44336;
+    color: white;
+  }
+
+ #MyFacultyMemberList-back-button:hover{
+  background-color: #c3312e;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
+  }
+
   
   /* dito mga modal */
   .faculty-member-list-modal {

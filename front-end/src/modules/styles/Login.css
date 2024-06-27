@@ -208,7 +208,7 @@
   padding: 15px;
   text-align: center;
   width: 100%;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: 0.3s ease-in-out;
 
 }
 
@@ -226,14 +226,18 @@
   margin-bottom: 10px;
 }
 
-@media (max-width: 50rem){
-  .admin-role-cards button{
-    font-size: 20px;
+
+@media (max-width: 768px) {
+  .admin-role-cards button {
+      font-size: 10px; 
   }
 }
-@media (max-width: 100rem){
-  .admin-role-cards button{
-    font-size: 8px;
+
+@media (min-width: 768px) {
+  .admin-role-cards button {
+      font-size: 10px; 
   }
 }
+
+
 

@@ -1,4 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState} from 'react';
+import { Link } from 'react-router-dom';
+import { FaArrowLeft } from 'react-icons/fa';
+
+
 import '../styles/MyFacultyMemberList.css';
 
 const MyFacultyMemberList = () => {
@@ -41,6 +45,7 @@ const MyFacultyMemberList = () => {
         <h1>Lander Pelagio</h1>
       </div>
       <div>
+     
         <table id='MyFacultyMemberlist-table'>
           <thead>
             <tr>
@@ -69,6 +74,7 @@ const MyFacultyMemberList = () => {
             ))}
           </tbody>
         </table>
+                       
       </div>
       {showModal && (
         <div className="faculty-member-list-modal">
@@ -85,6 +91,13 @@ const MyFacultyMemberList = () => {
           </div>
         </div>
       )}
+     <Link to='/admin/my-faculty-members'> 
+     
+        <button id='MyFacultyMemberList-back-button'>
+        <FaArrowLeft/> Back</button>
+      </Link>
+                
+       
     </div>
   );
 };
