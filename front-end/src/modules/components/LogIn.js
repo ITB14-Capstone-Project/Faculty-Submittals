@@ -15,12 +15,12 @@ const LogIn = (props) => {
       case "departmentChair":
       case "dean":  
       case "secretary":
-        localStorage.setItem('adminRole', role);
+        localStorage.setItem('Role', role);
         setIsAdminModal(false);
         break;
         
       default:
-        localStorage.removeItem('adminRole');
+        localStorage.removeItem('Role');
         setIsAdminModal(true);
         break;
     }
