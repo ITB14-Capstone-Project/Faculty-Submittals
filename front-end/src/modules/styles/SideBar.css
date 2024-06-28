@@ -11,6 +11,8 @@
     align-items: center;
 }
 
+
+
 .side-bar-header {
     padding: .8rem 0;
     border-bottom: 2px solid rgba(244, 121, 58, 0.7);
@@ -168,3 +170,22 @@ margin-bottom: 2rem;
     font-size: 17px;
     transition: .2s ease-in-out;
 }
+
+@media (max-width: 50rem)
+{
+    .side-bar{
+        transition: .2s ease-in-out;
+        transform: translateX(-260px); 
+    }
+    main{   
+        margin-left: -250px;
+    }
+    header{
+        margin-left: -250px;
+       white-space: nowrap;
+    }
+    footer{
+        margin-left: -250px;
+    }
+}
+

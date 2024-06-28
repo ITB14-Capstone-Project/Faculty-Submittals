@@ -1,13 +1,52 @@
 import React, { useState } from 'react';
-import '../styles/UserManagement.css'; 
+import '../styles/UserManagement.css';
 import sampleImage from '../images/boy-sample-image.png';
-import { FaPlus } from 'react-icons/fa'; 
+import { FaPlus } from 'react-icons/fa';
 
 const UserManagement = () => {
   const [userList, setUserList] = useState([
-    { id: '2001', image: sampleImage, name: 'Kathleen Equial', email: 'kathleen@example.com', facultyNumber: '123123123', sex: 'FEMALE', civilStatus: 'SINGLE', nationality: 'FILIPINO', religion: 'ROMAN CATHOLIC', dateOfBirth: 'March 5, 1990', placeOfBirth: 'Manila, Philippines', residency: 'Philippines' },
-    { id: '2002', image: sampleImage, name: 'Alastair Ferrer', email: 'alastair@example.com', facultyNumber: '123123124', sex: 'MALE', civilStatus: 'MARRIED', nationality: 'FILIPINO', religion: 'CHRISTIAN', dateOfBirth: 'June 12, 1985', placeOfBirth: 'Cebu, Philippines', residency: 'Philippines' },
-    { id: '2003', image: sampleImage, name: 'Lander Pelagio', email: 'lander@example.com', facultyNumber: '123123125', sex: 'MALE', civilStatus: 'SINGLE', nationality: 'FILIPINO', religion: 'MUSLIM', dateOfBirth: 'January 20, 1995', placeOfBirth: 'Davao, Philippines', residency: 'Philippines' }
+    {
+      id: '2001',
+      image: sampleImage,
+      name: 'Kathleen Equial',
+      email: 'kathleen@example.com',
+      facultyNumber: '123123123',
+      sex: 'FEMALE',
+      civilStatus: 'SINGLE',
+      nationality: 'FILIPINO',
+      religion: 'ROMAN CATHOLIC',
+      dateOfBirth: 'March 5, 1990',
+      placeOfBirth: 'Manila, Philippines',
+      residency: 'Philippines'
+    },
+    {
+      id: '2002',
+      image: sampleImage,
+      name: 'Alastair Ferrer',
+      email: 'alastair@example.com',
+      facultyNumber: '123123124',
+      sex: 'MALE',
+      civilStatus: 'MARRIED',
+      nationality: 'FILIPINO',
+      religion: 'CHRISTIAN',
+      dateOfBirth: 'June 12, 1985',
+      placeOfBirth: 'Cebu, Philippines',
+      residency: 'Philippines'
+    },
+    {
+      id: '2003',
+      image: sampleImage,
+      name: 'Lander Pelagio',
+      email: 'lander@example.com',
+      facultyNumber: '123123125',
+      sex: 'MALE',
+      civilStatus: 'SINGLE',
+      nationality: 'FILIPINO',
+      religion: 'MUSLIM',
+      dateOfBirth: 'January 20, 1995',
+      placeOfBirth: 'Davao, Philippines',
+      residency: 'Philippines'
+    }
   ]);
 
   const [modalIsOpen, setModalIsOpen] = useState(false);
@@ -25,13 +64,16 @@ const UserManagement = () => {
     placeOfBirth: '',
     residency: ''
   });
-  const [isEditMode, setIsEditMode] = useState(false); 
+  const [isEditMode, setIsEditMode] = useState(false);
   const [modalTitle, setModalTitle] = useState('Add New User');
+
+  const [viewModalOpen, setViewModalOpen] = useState(false);
+  const [selectedUser, setSelectedUser] = useState(null);
 
   const openModal = (userIndex, mode = 'edit') => {
     setIsEditMode(mode === 'edit');
     setModalTitle(mode === 'edit' ? 'Edit User' : 'Add New User');
-    
+
     if (mode === 'edit') {
       const userToEdit = userList[userIndex];
       setUserInfo({
@@ -64,12 +106,19 @@ const UserManagement = () => {
         residency: ''
       });
     }
-    
+
     setModalIsOpen(true);
+  };
+
+  const openViewModal = (userId) => {
+    const user = userList.find(user => user.id === userId);
+    setSelectedUser(user);
+    setViewModalOpen(true);
   };
 
   const closeModal = () => {
     setModalIsOpen(false);
+    setViewModalOpen(false); 
   };
 
   const handleUserInputChange = (event) => {
@@ -132,7 +181,7 @@ const UserManagement = () => {
                 <td>
                   <button className="edit-button" onClick={() => openModal(userIndex, 'edit')}>Edit</button>
                   <button className="delete-button" onClick={() => deleteUser(user.id)}>Delete</button>
-                  <button className="view-button" onClick={() => openModal(userIndex, 'view')}>View</button>
+                  <button className="view-button" onClick={() => openViewModal(user.id)}>View</button>
                 </td>
               </tr>
             ))}
@@ -248,6 +297,53 @@ const UserManagement = () => {
             </form>
             <button id="save-button" type="button" onClick={saveUser}>{isEditMode ? 'Save Changes' : 'Save'}</button>
             <button id="cancel-button" type="button" onClick={closeModal}>Cancel</button>
+          </div>
+        </div>
+      )}
+
+      {viewModalOpen && (
+        <div id="viewManagement" className="modal show">
+          <div className="view-modal-content">
+            <button className="close-button" onClick={() => setViewModalOpen(false)}>&times;</button>
+            {selectedUser && (
+              <div>
+                {/* <img src={selectedUser.image} alt="User" /> */}
+                <div id='ViewManagement-table-container'> 
+                <table id='ViewManagement-table'>
+                    <thead>
+                      <th><strong>ID</strong></th>
+                      <th><strong>Name</strong></th>
+                      <th><strong>Email</strong></th>
+                      <th><strong>Faculty Number</strong></th>
+                      <th><strong>Sex</strong></th>
+                      <th><strong>Civil Status</strong></th>
+                      <th><strong>Nationality</strong></th>
+                      <th><strong>Religion</strong></th>
+                      <th><strong>Date of Birth</strong></th>
+                      <th><strong>Place of Birth</strong></th>
+                      <th><strong>Residency</strong></th>
+                    </thead>
+                   
+                      {userList.map((user)=>(
+                    <tbody>
+                          <td>{user.id}</td>
+                          <td>{user.name}</td>
+                          <td>{user.email}</td>
+                          <td>{user.facultyNumber}</td>
+                          <td>{user.sex}</td>
+                          <td>{user.civilStatus}</td>
+                          <td>{user.nationality}</td>
+                          <td>{user.religion}</td>
+                          <td>{user.dateOfBirth}</td>
+                          <td>{user.placeOfBirth}</td>
+                          <td>{user.residency}</td>
+                    </tbody>
+                      ))}
+              
+                </table>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}
