@@ -53,7 +53,7 @@ const LogIn = (props) => {
               <div className='admin-role-cards'>
                 {props.adminRole.map((value, index) => (
                   <div className='admin-role-card' key={index}>
-                    <button onClick={()=>{chooseAdminRole(value.role)}}>
+                    <button style={{fontSize: '8.5px'}} onClick={()=>{chooseAdminRole(value.role)}}>
                       {value.role}
                     </button>
                   </div>

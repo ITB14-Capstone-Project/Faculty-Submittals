@@ -144,7 +144,7 @@ const ManageRepository = () => {
   });
 
   return (
-    <div className='manage-repository' id='manage-repository'>
+    <div className='manage-repository'>
       <div className='manage-repository-header'>
         <div className='filter-repository'>
 

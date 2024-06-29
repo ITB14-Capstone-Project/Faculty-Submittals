@@ -1,4 +1,4 @@
-body::after {
+.profile-container:after{
   content: "";
   background-image: url('../images/pnc-image.jpg');
   background-attachment: cover;
@@ -28,8 +28,6 @@ body::after {
   width: 50rem;
   text-align: center;
   text-transform: capitalize;
-
-  
 }
 
 .profile-header {

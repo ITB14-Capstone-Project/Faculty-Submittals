@@ -152,7 +152,7 @@ const UserManagement = () => {
   };
 
   return (
-    <div>
+    <div className='User-Management'>
       <h2 id='dashboard-header'>Manage Users</h2>
 
       <div style={{ marginBottom: '10px' }}>

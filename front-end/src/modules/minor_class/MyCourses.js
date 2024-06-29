@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import '../styles/CourseList.css';
+import '../styles/MyCourses.css';
 import { IoSearch } from "react-icons/io5";
 import { FaExclamationCircle, FaCheckCircle, FaQuestionCircle } from "react-icons/fa"; 
 

@@ -1,4 +1,19 @@
 
+.reminder-list:after{
+    content: "";
+    background-image: url('../images/pnc-image.jpg');
+    background-attachment: cover;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.1; 
+    pointer-events: none; 
+}
 .reminder-list {
     margin-top: 20px;
   }

@@ -1,7 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Faculty from '../minor_class/Faculty_UI'
-import CourseList from '../minor_class/CoursesList'
+import CourseList from '../minor_class/MyCourses'
 import FacultyLogIn from '../minor_class/FacultyLogIn'
 import Admin from '../major_class/Admin_UI'
 import MyFacultyMemberList from '../major_class/MyFacultyMemberList'

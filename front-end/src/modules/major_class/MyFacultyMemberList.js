@@ -40,7 +40,7 @@ const MyFacultyMemberList = () => {
   ];
 
   return (
-    <div>
+    <div className="faculty-member-list"> 
       <div className='faculty-member-list-header'>
         <h1>Lander Pelagio</h1>
       </div>
