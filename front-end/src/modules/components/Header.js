@@ -49,7 +49,7 @@ const Header = (props) => {
             <i>{props.userType}. 123456</i>
           </li>
           <li className='status'>
-            {props.type}
+            {localStorage.getItem('Role')}
           </li>
         </ul>
       </div>
@@ -66,12 +66,10 @@ const Header = (props) => {
               }
               <div className={`dropdown-notification ${isShowNotification ? 'show-notification':''}`}>
                 <h4>Reminders</h4>
-                {
-                  notifications.length === 0 ? <p>No New Notifications</p> : 
+                {notifications.length === 0 ? <p>No New Notifications</p> : 
                   (
                     <>
-                      {
-                        notifications.map(reminder => (
+                      {notifications.map(reminder => (
                           <Link key={reminder.id} to={reminder.link}><b>{reminder.message}</b>
                           {reminder.dueDate}</Link>
                         ))

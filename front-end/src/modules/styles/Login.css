@@ -7,6 +7,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    background-color: rgba(70, 67, 66, 0.8);
 }
 
 .login-page::before {

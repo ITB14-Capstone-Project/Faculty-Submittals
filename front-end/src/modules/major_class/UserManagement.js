@@ -179,8 +179,8 @@ const UserManagement = () => {
                 <td>{user.name}</td>
                 <td>{user.email}</td>
                 <td>
-                  <button className="edit-button" onClick={() => openModal(userIndex, 'edit')}>Edit</button>
-                  <button className="delete-button" onClick={() => deleteUser(user.id)}>Delete</button>
+                 {localStorage.getItem('Role') !== 'secretary' && <button className="edit-button" onClick={() => openModal(userIndex, 'edit')}>Edit</button>} 
+                 {localStorage.getItem('Role') !== 'secretary' && <button className="delete-button" onClick={() => deleteUser(user.id)}>Delete</button>}
                   <button className="view-button" onClick={() => openViewModal(user.id)}>View</button>
                 </td>
               </tr>

@@ -39,6 +39,7 @@ const PageRouter = () => {
         </Route>  
         <Route exact path='/admin' element={<Admin />}>
           <Route path='dashboard' element={<Dashboard type='admin'/>} />
+          <Route path='my-account' element={<MyAccount/>}/>
           <Route path='faculty-member'>
             <Route path='2001' element={<MyFacultyMemberList />} />
             <Route path='2002' element={<MyFacultyMemberList />} />

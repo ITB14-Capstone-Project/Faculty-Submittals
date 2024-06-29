@@ -98,6 +98,8 @@ const SideBar = (props) => {
                             </Link>
                         </div>
                         <div className='additional-nav-item'>
+                            {localStorage.getItem('Role') !== 'secretary' && (
+
                             <div 
                                 className={`nav-item ${selectedItem === props.sideBarOptions.myFacultyMembers.title ? 'selected' : ''}`} 
                                 onClick={() => handleNavItemClick(props.sideBarOptions.myFacultyMembers)}
@@ -107,6 +109,7 @@ const SideBar = (props) => {
                                     <span>{props.sideBarOptions.myFacultyMembers.title}</span>
                                 </Link>
                             </div>
+                            )}
 
                             <div 
                                 className={`nav-item ${selectedItem === props.sideBarOptions.userManagement.title ? 'selected' : ''}`} 
@@ -128,16 +131,20 @@ const SideBar = (props) => {
                                     <span>{props.sideBarOptions.manageRepository.title}</span>
                                 </Link>
                             </div>
-
-                            <div 
-                                className={`nav-item ${selectedItem === props.sideBarOptions.manageReminders.title ? 'selected' : ''}`} 
-                                onClick={() => handleNavItemClick(props.sideBarOptions.manageReminders)}
-                            >
-                                <FaRegClipboard/>
-                                <Link to={props.sideBarOptions.manageReminders.path}>
-                                    <span>{props.sideBarOptions.manageReminders.title}</span>
-                                </Link>
-                            </div>
+                            {localStorage.getItem('Role') !== 'secretary' && (
+                                <div 
+                                    className={`nav-item ${selectedItem === props.sideBarOptions.manageReminders.title ? 'selected' : ''}`} 
+                                    onClick={() => handleNavItemClick(props.sideBarOptions.manageReminders)}
+                                >
+                                                                 
+                                        <FaRegClipboard/> 
+                                        <Link to={props.sideBarOptions.manageReminders.path}>
+                                            <span>{props.sideBarOptions.manageReminders.title}</span>
+                                        </Link>
+                                  
+                                </div>
+                            )}
+                            
                             {
                             /* 
                             --------------DRAFT MUNA--------------

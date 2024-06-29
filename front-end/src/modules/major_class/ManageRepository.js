@@ -159,11 +159,15 @@ const ManageRepository = () => {
              placeholder='Search'/>
           
         </div>
-        <div className='add-repository-container'>
-          <button onClick={() => openModal()}>
-            Add New Folder
-          </button>
-        </div>
+
+        {localStorage.getItem("Role") === 'secretary' ? ''
+        : <div className='add-repository-container'>
+            <button onClick={() => openModal()}>
+              Add New Folder
+            </button>
+          </div>
+        }
+        
       </div>
       <div className='repository-container'>
         {
@@ -177,21 +181,30 @@ const ManageRepository = () => {
                 <p><span><b>Date Created:</b></span> {item.dateCreated}</p>
                 <p><span><b>Created By:</b></span> {item.createdBy}</p>
               </div>
+              {localStorage.getItem('Role') !== 'secretary' && 
+
               <div className='folder-action'>
-                <Link target='_blank' className='view' to={item.link}>
+                 <Link target='_blank' className='view' to={item.link}>
                   View
                 </Link>
+
                 <button className='update' onClick={() => openModal(item)}>update</button>
                 <button className='delete' onClick={() => handleDeleteRepository(item.id)}>delete</button>
               </div>
+              }
+
             </div>
           ))
         }
+
+      {localStorage.getItem('Role') !== 'secretary' && 
         <div className='folder add-new-repo'>
           <button onClick={() => openModal()}>
             <FaFolderPlus className='add-icon'/>
           </button>
         </div>
+      }
+      
       </div>
       {
         isModalOpen && (
