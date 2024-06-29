@@ -6,15 +6,13 @@ const ManageReminders = () => {
   const [isSetCourseModalOpen, setIsSetCourseModalOpen] = useState(false);
   const [isAssignDocumentsModalOpen, setIsAssignDocumentsModalOpen] = useState(false);
 
-
   const [selectedFaculty, setSelectedFaculty] = useState([]);
   const [selectedCourse, setSelectedCourse] = useState([]);
   const [dueDate, setDueDate] = useState('');
   const [requiredFilename, setRequiredFilename] = useState('');
   const [requiredExtension, setRequiredExtension] = useState('');
-  
-  const [reminders, setReminders] = useState([]);
 
+  const [reminders, setReminders] = useState([]);
   const [remindedFacultyMembers, setRemindedFacultyMembers] = useState([]);
 
   const listFacultyMembers = [
@@ -30,7 +28,6 @@ const ManageReminders = () => {
   const handleCloseSetCourseModal = () => {
     setIsSetCourseModalOpen(false);
     setSelectedFaculty([]);
-
   };
 
   const handleAssignDocumentsModalOpen = () => {
@@ -40,7 +37,7 @@ const ManageReminders = () => {
   const handleCloseAssignDocumentsModal = () => {
     setIsAssignDocumentsModalOpen(false);
     setSelectedFaculty([]);
-    setSelectedCourse('');
+    setSelectedCourse([]);
     setDueDate('');
     setRequiredFilename('');
     setRequiredExtension('');
@@ -49,37 +46,39 @@ const ManageReminders = () => {
   const handleAddCourse = (event) => {
     event.preventDefault();
 
+    if (selectedFaculty.length === 0 || selectedCourse.length === 0) {
+      alert("Please select faculty members and course.");
+      setIsSetCourseModalOpen(true);
+      return;
+    }
 
     setRemindedFacultyMembers([
       ...remindedFacultyMembers,
-      { 
-        assignedCourse: selectedCourse.map((course)=>course.existCourse).join(','), 
-        assignedFaculty: selectedFaculty.map(faculty => faculty.faculty).join(',') 
+      {
+        assignedFaculty: selectedFaculty.map(faculty => faculty.faculty),
+        assignedCourse: selectedCourse.map(course => course.existCourse),
       }
     ]);
 
-  
     setIsSetCourseModalOpen(false);
   };
 
   const handleSetDocuments = (event) => {
     event.preventDefault();
 
+    if (selectedFaculty.length === 0 || selectedCourse.length === 0 || !dueDate || !requiredFilename || !requiredExtension) {
+      alert("Please fill all required fields.");
+      return;
+    }
+
     setReminders([
       ...reminders,
       {
-        filename: requiredFilename,
         dueDate: dueDate,
+        filename: requiredFilename,  
         extension: requiredExtension,
       }
-    ],
-    setRemindedFacultyMembers([...remindedFacultyMembers,
-      {
-        assignedFaculty: selectedFaculty,
-        assignedCourse: selectedCourse,
-      }
-    ])
-  );
+    ]);
 
     setIsAssignDocumentsModalOpen(false);
     setSelectedFaculty([]);
@@ -126,9 +125,17 @@ const ManageReminders = () => {
         </thead>
         <tbody>
           {reminders.map((reminder, index) => (
-            <tr key={index}>
-              <td>{remindedFacultyMembers[index % remindedFacultyMembers.length].assignedFaculty}</td>
-              <td>{remindedFacultyMembers[index % remindedFacultyMembers.length].assignedCourse}</td>
+            <tr>
+              <td>
+                {remindedFacultyMembers[index].assignedFaculty.map((faculty) => (
+                  <div>{faculty}</div>
+                ))}
+              </td>
+              <td>
+                {remindedFacultyMembers[index].assignedCourse.map((course) => (
+                  <div>{course}</div>
+                ))}
+              </td>
               <td>{reminder.filename}</td>
               <td>{formatDate(reminder.dueDate)}</td>
               <td>{reminder.extension}</td>
@@ -137,7 +144,7 @@ const ManageReminders = () => {
         </tbody>
       </table>
 
-      {isSetCourseModalOpen  && (
+      {isSetCourseModalOpen && (
         <div id='set-course-modal' className='modal'>
           <div id='set-course-modal-content' className='modal-content'>
             <h2>Set Course to Handle</h2>
@@ -161,11 +168,12 @@ const ManageReminders = () => {
                 placeholder='Select course'
               />
               <br />
-
               <div className='button-group'>
-                <button type='submit' className='submit-button'>
-                  Add Course
-                </button>
+        
+                   <button type='submit' className='submit-button'>
+                      Add Course
+                    </button>
+        
                 <button type='button' onClick={handleCloseSetCourseModal} className='cancel-button'>
                   Cancel
                 </button>
@@ -190,9 +198,7 @@ const ManageReminders = () => {
                 placeholder='Select faculty members'
               />
               <br />
-             
-
-              {selectedCourse && (
+              {selectedFaculty.length > 0 && (
                 <>
                   <label>
                     Due Date:
@@ -206,7 +212,6 @@ const ManageReminders = () => {
                       className='input-dueDate'
                     />
                   </label>
-
                   <label>
                     Document Name:
                     <br />
@@ -234,7 +239,7 @@ const ManageReminders = () => {
                 </>
               )}
               <div className='button-group'>
-                {selectedCourse && selectedFaculty.length > 0 && (
+                {dueDate && requiredExtension && (
                   <button type='submit' className='submit-button'>
                     Set Documents
                   </button>

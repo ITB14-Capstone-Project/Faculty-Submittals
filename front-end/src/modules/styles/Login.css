@@ -12,16 +12,16 @@
 
 .login-page::before {
     content: "";
-    background-image: url('../images/pnc-image.jpg');
+    /* background-image: url('../images/pnc-image.jpg'); */
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
     opacity: 0.3;
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
-    width: 100%;
-    height: 100%;
+    width: 150%;
+    height: 150%;
     z-index: -1;
 }
 
@@ -227,17 +227,6 @@
 }
 
 
-@media (max-width: 768px) {
-  .admin-role-cards button {
-      font-size: 10px; 
-  }
-}
-
-@media (min-width: 768px) {
-  .admin-role-cards button {
-      font-size: 10px; 
-  }
-}
 
 
 

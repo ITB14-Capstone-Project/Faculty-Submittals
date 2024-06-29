@@ -28,6 +28,16 @@
   border: 1px solid rgba(176, 119, 90, 0.4); 
 }
 
+#manage-reminder-error-message {
+  font-size: 10px;
+  color: red;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+  width: 100%;
+  text-align: left;
+}
+
 #set-course-button, #set-documents-button {
   margin-right: 8px;
   cursor: pointer;
