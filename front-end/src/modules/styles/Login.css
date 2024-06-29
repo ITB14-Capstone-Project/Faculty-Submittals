@@ -226,7 +226,12 @@
   margin-bottom: 10px;
 }
 
+ @media (max-width: 50rem)
+{
+  .login-form
+  {
+   margin-top: 30rem;
+   font-size: 10px;
+  }
 
-
-
-
+} 
