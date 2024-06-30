@@ -20,7 +20,7 @@ const LogIn = (props) => {
         break;
         
       default:
-        localStorage.removeItem('Role');
+        localStorage.setItem('Role', props.userType);
         setIsAdminModal(true);
         break;
     }
@@ -45,7 +45,7 @@ const LogIn = (props) => {
           <p>Document Submittals Monitoring System</p>
         </div>
 
-        {props.userType === 'admin' && isAdmin && (
+        {props.userType === 'admin' ?  isAdmin && (
           
           <div className='modal show'>
             <div className='modal-content'>
@@ -61,7 +61,7 @@ const LogIn = (props) => {
               </div>
             </div>
           </div>
-        )}
+        ): localStorage.setItem('Role', props.userType)}
     
       
         <form id='login-form' onSubmit={handleSubmit}>

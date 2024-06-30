@@ -35,6 +35,7 @@ const Header = (props) => {
     event.preventDefault(); 
     setTimeout(() => {
       window.location.href = props.logoutPath;
+      localStorage.removeItem("Role");
     }, 1000); 
   };
 
@@ -49,7 +50,7 @@ const Header = (props) => {
             <i>{props.userType}. 123456</i>
           </li>
           <li className='status'>
-            {localStorage.getItem('Role')}
+            {props.type === 'faculty' ? 'faculty' : localStorage.getItem('Role')}
           </li>
         </ul>
       </div>

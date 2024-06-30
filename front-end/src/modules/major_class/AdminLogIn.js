@@ -8,13 +8,14 @@ const AdminLogIn = () => {
     {role: "secretary"},
   ];
   return (
-    <LogIn 
-      userType='admin'
-      path='/admin/dashboard'
-      username="admin"
-      password="admin123"
-      adminRole={adminRole}
-    />
+
+       <LogIn 
+        userType='admin'
+        path='/admin/dashboard'
+        username="admin"
+        password="admin123"
+        adminRole={adminRole}
+      />
   )
 }
 
