@@ -133,12 +133,6 @@ const RegistrationForm = () => {
             type='text'
             id='firstName'
             placeholder='Input your First Name...'
-            value={
-              deptChair ? deptChair.deptFirstName :
-              dean ? dean.deanFirstName :
-              secretary ? secretary.secFirstName :
-              facultyMember && facultyMember.FacultyFirstName
-            }
             onChange={(e) => {
               if (deptChair) setDeptChairData({ ...deptChair, deptFirstName: e.target.value });
               else if (dean) setDeanRegistration({ ...dean, deanFirstName: e.target.value });
@@ -153,13 +147,7 @@ const RegistrationForm = () => {
             type='text'
             id='lastName'
             placeholder='Input your Last Name...'
-            name='lastname'
-            value={
-              deptChair ? deptChair.deptLastName :
-              dean ? dean.deanLastName :
-              secretary ? secretary.secLastName :
-              facultyMember && facultyMember.FacultyLastName
-            }
+            name='lastname'   
             onChange={(e) => {
               if (deptChair) setDeptChairData({ ...deptChair, deptLastName: e.target.value });
               else if (dean) setDeanRegistration({ ...dean, deanLastName: e.target.value });
@@ -170,13 +158,7 @@ const RegistrationForm = () => {
           />
         </div>
         <div className='form-group'>
-          <select
-            value={
-              deptChair ? deptChair.deptGender :
-              dean ? dean.deanGender :
-              secretary ? secretary.secGender :
-              facultyMember && facultyMember.FacultyGender
-            }
+          <select 
             id='gender'
             placeholder='Input your Gender...'
             onChange={(e) => {
@@ -198,12 +180,6 @@ const RegistrationForm = () => {
             type='email'
             id='email'
             placeholder='Input your Email...'
-            value={
-              deptChair ? deptChair.deptEmail :
-              dean ? dean.deanEmail :
-              secretary ? secretary.secEmail :
-              facultyMember && facultyMember.FacultyEmail
-            }
             onChange={(e) => {
               if (deptChair) setDeptChairData({ ...deptChair, deptEmail: e.target.value });
               else if (dean) setDeanRegistration({ ...dean, deanEmail: e.target.value });
@@ -218,12 +194,6 @@ const RegistrationForm = () => {
             type='password'
             id='password'
             placeholder='Input your Password...'
-            value={
-              deptChair ? deptChair.deptPassword :
-              dean ? dean.deanPassword :
-              secretary ? secretary.secPassword :
-              facultyMember && facultyMember.FacultyPassword
-            }
             onChange={(e) => {
               if (deptChair) setDeptChairData({ ...deptChair, deptPassword: e.target.value });
               else if (dean) setDeanRegistration({ ...dean, deanPassword: e.target.value });
@@ -238,12 +208,6 @@ const RegistrationForm = () => {
             type='password'
             id='confirmPassword'
             placeholder='Confirm your Password...'
-            value={
-              deptChair ? deptChair.deptConfirmPassword :
-              dean ? dean.deanConfirmPassword :
-              secretary ? secretary.secConfirmPassword :
-              facultyMember && facultyMember.FacultyConfirmPassword
-            }
             onChange={(e) => {
               if (deptChair) setDeptChairData({ ...deptChair, deptConfirmPassword: e.target.value });
               else if (dean) setDeanRegistration({ ...dean, deanConfirmPassword: e.target.value });

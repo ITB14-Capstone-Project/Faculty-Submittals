@@ -29,11 +29,23 @@ const LogIn = (props) => {
   const handleSubmit = (event) => { 
       event.preventDefault();
 
-      if (username === props.username && password === props.password) {
-       window.location.href = props.path;
-      } else {
-        setError('Incorrect username or password.');
-      }
+      if(props.userType === 'faculty member')
+        {
+          localStorage.setItem('Role',  props.userType)
+          if (username === props.username && password === props.password) {
+            window.location.href = props.path;
+           } else {
+             setError('Incorrect username or password.');
+           }
+        } else {
+
+          if (username === props.username && password === props.password) {
+            window.location.href = props.path;
+           } else {
+             setError('Incorrect username or password.');
+           }
+        }
+     
   };
 
   return (
@@ -45,7 +57,7 @@ const LogIn = (props) => {
           <p>Document Submittals Monitoring System</p>
         </div>
 
-        {props.userType === 'admin' ?  isAdmin && (
+        {props.userType === 'admin' &&  isAdmin && (
           
           <div className='modal show'>
             <div className='modal-content'>
@@ -61,7 +73,7 @@ const LogIn = (props) => {
               </div>
             </div>
           </div>
-        ): localStorage.setItem('Role', props.userType)}
+        )}
     
       
         <form id='login-form' onSubmit={handleSubmit}>
@@ -71,7 +83,6 @@ const LogIn = (props) => {
             type='text'
             placeholder='Enter your username'
             id='input-username'
-            value={username}
             onChange={(event) => setUsername(event.target.value)}
             required
           />
@@ -80,7 +91,6 @@ const LogIn = (props) => {
             type='password'
             placeholder='Enter your password'
             id='input-password'
-            value={password}
             onChange={(event) => setPassword(event.target.value)}
             required
           />

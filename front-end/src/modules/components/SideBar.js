@@ -30,7 +30,7 @@ const SideBar = (props) => {
     };
 
     return (
-        <div className='side-bar'>
+        <div className='side-bar' style={{zIndex: 1}}>
             <div className='side-bar-header'>
                 <img src={DeptLogo} alt="DeptLogo"/>
                 <div>

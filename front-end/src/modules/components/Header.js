@@ -40,7 +40,7 @@ const Header = (props) => {
   };
 
   return (
-    <header>
+    <header style={{zIndex: 1}}>
       <div className='header-left-container'>
         <ul className='header-left-info'>
           <li className='name'>

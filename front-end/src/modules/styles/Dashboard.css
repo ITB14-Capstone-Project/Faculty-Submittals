@@ -3,64 +3,90 @@
   border-radius: 8px;
   background-color: #fff;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  max-width: 600px;
+  max-width: 50rem;  
   margin: auto;
-
 }
 
-.dashboard:after{
+.dashboard::after {
   content: "";
   background-image: url('../images/pnc-image.jpg');
-  background-attachment: cover;
-  background-repeat: no-repeat;
   background-size: cover;
-  position: fixed;
+  background-repeat: no-repeat;
+  position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
   z-index: -1;
-  opacity: 0.1; 
-  pointer-events: none; 
+  opacity: 0.1;
+  pointer-events: none;
 }
 
 .dashboard-header {
   background-color: rgba(255, 213, 192, 0.8);
-  padding: 10px;
+  padding: 12px 20px; 
   text-align: center;
   text-transform: uppercase;
-  border-radius: 8px 8px 0 0; 
+  border-radius: 8px 8px 0 0;
   letter-spacing: 0.1rem;
   margin-bottom: 20px;
 }
-	
+
 .dashboard-header h1 {
   font-size: 24px;
   color: #333;
+  margin: 0; 
 }
 
 .dashboard-card {
   padding: 20px;
-  width: 100%;
+  margin-bottom: 20px;
 }
 
 .pie-chart-container {
-  position: relative;
-  height: 500px; 
-  width: 500px; 
-  margin: auto;
-  padding: 20px; 
-  border-radius: 8px; 
+  transition: .5s ease-in-out;
+  width: 100%; 
+  max-width: 600px; 
+  margin: auto; 
+  padding: 20px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
 }
 
-.dashboard-note {
-  margin-top: 20px;
-  font-size: 14px;
-  color: #666;
-}
 
+.dashboard-note,
 .admin-summary {
-  margin-top: 10px;
   font-size: 14px;
   color: #666;
+  margin-top: 10px;
+}
+
+
+@media (max-width: 768px) {
+  .dashboard {
+    padding: 10px;
+  }
+
+  .dashboard-header {
+    padding: 8px 15px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 20px;
+  }
+
+  .dashboard-card {
+    padding: 15px;
+  }
+
+  .pie-chart-container {
+    height: 250px;
+    padding: 15px;
+  }
+
+  .dashboard-note,
+  .admin-summary {
+    font-size: 12px;
+  }
 }

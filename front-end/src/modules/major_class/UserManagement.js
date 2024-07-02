@@ -301,52 +301,60 @@ const UserManagement = () => {
         </div>
       )}
 
-      {viewModalOpen && (
-        <div id="viewManagement" className="modal show">
-          <div className="view-modal-content">
-            <button className="close-button" onClick={() => setViewModalOpen(false)}>&times;</button>
-            {selectedUser && (
-              <div>
-                {/* <img src={selectedUser.image} alt="User" /> */}
-                <div id='ViewManagement-table-container'> 
-                <table id='ViewManagement-table'>
-                    <thead>
-                      <th><strong>ID</strong></th>
-                      <th><strong>Name</strong></th>
-                      <th><strong>Email</strong></th>
-                      <th><strong>Faculty Number</strong></th>
-                      <th><strong>Sex</strong></th>
-                      <th><strong>Civil Status</strong></th>
-                      <th><strong>Nationality</strong></th>
-                      <th><strong>Religion</strong></th>
-                      <th><strong>Date of Birth</strong></th>
-                      <th><strong>Place of Birth</strong></th>
-                      <th><strong>Residency</strong></th>
-                    </thead>
-                   
-                      {userList.map((user)=>(
-                    <tbody>
-                          <td>{user.id}</td>
-                          <td>{user.name}</td>
-                          <td>{user.email}</td>
-                          <td>{user.facultyNumber}</td>
-                          <td>{user.sex}</td>
-                          <td>{user.civilStatus}</td>
-                          <td>{user.nationality}</td>
-                          <td>{user.religion}</td>
-                          <td>{user.dateOfBirth}</td>
-                          <td>{user.placeOfBirth}</td>
-                          <td>{user.residency}</td>
-                    </tbody>
-                      ))}
-              
-                </table>
-                </div>
-              </div>
-            )}
+{viewModalOpen && (
+  <div id="viewManagement" className="modal show">
+    <div className="view-modal-content">
+      <button className="close-button" onClick={() => setViewModalOpen(false)}>
+        &times;
+      </button>
+      {selectedUser && (
+        <>
+          <div id="image-avatar-container">
+            <img src={selectedUser.image} alt="User"/>
           </div>
-        </div>
+            <h2 id="detail-description">User Details</h2>
+            <div id="detail-item">
+              <b>ID:</b> 
+              <label>{selectedUser.id}</label>
+            </div>
+            <div id="detail-item">
+              <b>Name:</b> {selectedUser.name}
+            </div>
+            <div id="detail-item">
+              <b>Email:</b> {selectedUser.email}
+            </div>
+            <div id="detail-item">
+              <b>Faculty Number:</b> {selectedUser.facultyNumber}
+            </div>
+            <div id="detail-item">
+              <b>Sex:</b> {selectedUser.sex}
+            </div>
+            <div id="detail-item">
+              <b>Civil Status:</b> {selectedUser.civilStatus}
+            </div>
+            <div id="detail-item">
+              <b>Nationality:</b> {selectedUser.nationality}
+            </div>
+            <div id="detail-item">
+              <b>Religion:</b> {selectedUser.religion}
+            </div>
+            <div id="detail-item">
+              <b>Date of Birth:</b> {selectedUser.dateOfBirth}
+            </div>
+            <div id="detail-item">
+              <b>Place of Birth:</b> {selectedUser.placeOfBirth}
+            </div>
+            <div id="detail-item">
+              <b>Residency:</b> {selectedUser.residency}
+            </div>
+         
+        </>
       )}
+    </div>
+  </div>
+)}
+
+
     </div>
   );
 }

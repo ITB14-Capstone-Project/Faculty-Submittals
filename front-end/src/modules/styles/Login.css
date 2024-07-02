@@ -1,7 +1,6 @@
 /* Login.css */
 
 .login-page {
-    position: relative;
     width: 100vw;
     height: 100vh;
     display: flex;
@@ -29,8 +28,7 @@
     padding: 2rem;
     border-radius: 1rem;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.2), 0 0 10px rgba(0, 0, 0, 0.3);
-    width: 100%;
-    max-width: 400px;
+    max-width: 25rem;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -225,12 +223,12 @@
   margin-bottom: 10px;
 }
 
- @media (max-width: 50rem)
-{
-  .login-form
-  {
-   margin-top: 30rem;
-   font-size: 10px;
-  }
 
-} 
+@media (max-width: 20rem)
+{
+  .login-form{
+    font-size: 10px;
+    max-height: 100%;
+    overflow-y: auto;
+  }
+}

@@ -17,7 +17,6 @@
 #User-table-container {
   margin-top: 20px;
   width: 100%;
-  overflow-x: auto; 
 }
 
 #User-table {
@@ -25,23 +24,31 @@
   border-collapse: collapse;
   background-color: rgba(255, 255, 255, 0.8); 
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); 
- 
+ z-index: 1;
 }
 
-#User-table th {
+#User-table th, #detail-description{
   background-color: rgba(244, 121, 58, 0.7); 
   color: #fff;
   padding: 12px;
-  text-align: left;
   text-transform: uppercase;
   border: 1px solid rgba(130, 81, 57, 0.4); 
+  
 }
 
-#User-table td {
+#User-table td{
   padding: 12px;
   text-align: left;
   border: 1px solid rgba(152, 152, 151, 0.4); 
 }
+
+#detail-item{
+  padding: 12px;
+  margin-top: 5px;
+  width: 100%;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); 
+}
+
 
 
 #User-table tbody tr:nth-child(even) {
@@ -203,7 +210,6 @@
 /*modal for viewManagement*/
 
 
-
 #viewManagement {
   position: fixed;
   top: 0;
@@ -219,9 +225,9 @@
 
 .view-modal-content {
   background-color: white;
-  padding: 20px;
-  max-width: 60%;
-  max-height: 70%;
+  padding: 100px;
+  max-width: 85%;
+  max-height: 75%;
   overflow: auto;
   border-radius: 8px;
   position: relative;
@@ -261,8 +267,7 @@
 /* for table*/
 #ViewManagement-table-container {
   margin-top: 20px;
-  width: 100%;
-  overflow-x: auto; 
+  width: 200%;
 }
 
 #ViewManagement-table {
@@ -270,7 +275,6 @@
   border-collapse: collapse;
   background-color: rgba(255, 255, 255, 0.8); 
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); 
- 
 }
 
 #ViewManagement-table th {
@@ -288,3 +292,11 @@
   border: 1px solid rgba(176, 119, 90, 0.4); 
 }
 
+#image-avatar-container {
+  width: 120px; 
+  height: 120px;
+  overflow:hidden;
+  border-radius: 50%; 
+  margin-left: 30%;
+  background-color: rgba(244, 121, 58, 0.7);
+}
