@@ -1,27 +1,38 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import '../styles/Login.css';
 import LogInImage from '../images/ccs-logo.png';
 
 const LogIn = (props) => {
+
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
-  const [isAdmin, setIsAdminModal] = useState(true);
+  const [isAdmin, setIsAdminModal] = useState(false);
 
+  let containerLocalStorage =  localStorage.getItem('Role') || null;
 
+    useEffect(()=>{
+      if(props.userType === 'admin')
+        {
+          setIsAdminModal(true);
+        }
+        containerLocalStorage = localStorage.setItem('Role', props.userType);
+    },[])
+
+   
   const chooseAdminRole = (role) => {
+    
     switch (role) {
       case "departmentChair":
       case "dean":  
       case "secretary":
-        localStorage.setItem('Role', role);
-        setIsAdminModal(false);
+        containerLocalStorage = localStorage.setItem('Role', role); 
+        setIsAdminModal(false);     
         break;
         
       default:
-        localStorage.setItem('Role', props.userType);
-        setIsAdminModal(true);
+        containerLocalStorage = localStorage.setItem('Role', props.userType);
         break;
     }
   };
@@ -29,21 +40,10 @@ const LogIn = (props) => {
   const handleSubmit = (event) => { 
       event.preventDefault();
 
-      if(props.userType === 'faculty member')
-        {
-          localStorage.setItem('Role',  props.userType)
           if (username === props.username && password === props.password) {
             window.location.href = props.path;
            } else {
              setError('Incorrect username or password.');
-           }
-        } else {
-
-          if (username === props.username && password === props.password) {
-            window.location.href = props.path;
-           } else {
-             setError('Incorrect username or password.');
-           }
         }
      
   };
@@ -57,9 +57,8 @@ const LogIn = (props) => {
           <p>Document Submittals Monitoring System</p>
         </div>
 
-        {props.userType === 'admin' &&  isAdmin && (
-          
-          <div className='modal show'>
+        {isAdmin && (
+          <div className='modal'>
             <div className='modal-content'>
               <h2>Select Admin Role</h2>
               <div className='admin-role-cards'>
@@ -73,7 +72,7 @@ const LogIn = (props) => {
               </div>
             </div>
           </div>
-        )}
+        ) }
     
       
         <form id='login-form' onSubmit={handleSubmit}>

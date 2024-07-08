@@ -148,3 +148,19 @@ header {
   font-size: 1.2rem;
   color: rgb(108, 117, 125);
 }
+
+@media (max-width: 30rem){
+    .header-left-container ul{
+     display: inline-block; 
+     font-size: 8px;   
+     overflow-x:visible;
+    }
+    .header-right-container ul{
+      display: grid;
+      grid-template-columns: 30px 1fr; 
+    }
+
+    header{
+      margin-bottom: 30px;
+    }
+}
