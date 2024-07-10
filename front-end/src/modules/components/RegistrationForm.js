@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import '../styles/RegistrationForm.css';
+import RegistrationCSS from '../styles/RegistrationForm.module.css';
 
 const RegistrationForm = () => {
 
@@ -122,49 +122,48 @@ const RegistrationForm = () => {
   };
 
   return (
-    <div id='registration'>
-        <div id='registration-form-container'>
-          <h2 id='registration-form-title'>Create an Account</h2>
+    <div id={RegistrationCSS['registration']}>
+        <div id={RegistrationCSS['registration-form-container']}>
+          <h2 id={RegistrationCSS['registration-form-title']}>Create an Account</h2>
           
           {/*-----DRAFT {error && <div id='error-message'>{error}</div>} */}
 
           <form onSubmit={handleSubmit}>
-            <div className='form-group'>
-              <input
-                type='text'
-                id='firstName'
-                placeholder='Input your First Name...'
-                onChange={(e) => (
-                  <>
-                    {deptChair ? setDeptChairData({ ...deptChair, deptFirstName: e.target.value }): 
-                    dean ? setDeanRegistration({ ...dean, deanFirstName: e.target.value }):
-                    secretary ? setSecretaryRegistration({ ...secretary, secFirstName: e.target.value }):
-                    facultyMember ? setFacultyMemberRegistration({ ...facultyMember, FacultyFirstName: e.target.value }): ''}
-                    {alert(deptChair.toString())}
-                  </>
+            <div className={RegistrationCSS['form-group']}>
+              <div className={RegistrationCSS['section-1']}>         
+                <input
+                  type='text'
+                  id={RegistrationCSS['firstName']}
+                  placeholder='Input your First Name...'
+                  onChange={(e) => (
+                    <>
+                      {deptChair ? setDeptChairData({ ...deptChair, deptFirstName: e.target.value }): 
+                      dean ? setDeanRegistration({ ...dean, deanFirstName: e.target.value }):
+                      secretary ? setSecretaryRegistration({ ...secretary, secFirstName: e.target.value }):
+                      facultyMember ? setFacultyMemberRegistration({ ...facultyMember, FacultyFirstName: e.target.value }): ''}
+                    </>
 
-                )}
-                required
-              />
-            </div>
-            <div className='form-group'>
-              <input
-                type='text'
-                id='lastName'
-                placeholder='Input your Last Name...'
-                name='lastname'   
-                onChange={(e) => {
-                  if (deptChair) setDeptChairData({ ...deptChair, deptLastName: e.target.value });
-                  else if (dean) setDeanRegistration({ ...dean, deanLastName: e.target.value });
-                  else if (secretary) setSecretaryRegistration({ ...secretary, secLastName: e.target.value });
-                  else if (facultyMember) setFacultyMemberRegistration({ ...facultyMember, FacultyLastName: e.target.value });
-                }}
-                required
-              />
-            </div>
-            <div className='form-group'>
+                  )}
+                  required
+                />
+                
+                <input
+                  type='text'
+                  id={RegistrationCSS['lastName']}
+                  placeholder='Input your Last Name...'
+                  name='lastname'   
+                  onChange={(e) => {
+                    if (deptChair) setDeptChairData({ ...deptChair, deptLastName: e.target.value });
+                    else if (dean) setDeanRegistration({ ...dean, deanLastName: e.target.value });
+                    else if (secretary) setSecretaryRegistration({ ...secretary, secLastName: e.target.value });
+                    else if (facultyMember) setFacultyMemberRegistration({ ...facultyMember, FacultyLastName: e.target.value });
+                  }}
+                  required
+                />
+              </div>
+            
               <select 
-                id='gender'
+                id={RegistrationCSS['gender']}
                 placeholder='Input your Gender...'
                 onChange={(e) => {
                   if (deptChair) setDeptChairData({ ...deptChair, deptGender: e.target.value });
@@ -178,12 +177,10 @@ const RegistrationForm = () => {
                 <option value="male">Male</option>
                 <option value="female">Female</option>
               </select>
-            </div>
-
-            <div className='form-group'>
+ 
               <input
                 type='email'
-                id='email'
+                id={RegistrationCSS['email']}
                 placeholder='Input your Email...'
                 onChange={(e) => {
                   if (deptChair) setDeptChairData({ ...deptChair, deptEmail: e.target.value });
@@ -193,11 +190,10 @@ const RegistrationForm = () => {
                 }}
                 required
               />
-            </div>
-            <div className='form-group'>
+
               <input
                 type='password'
-                id='password'
+                id={RegistrationCSS['password']}
                 placeholder='Input your Password...'
                 onChange={(e) => {
                   if (deptChair) setDeptChairData({ ...deptChair, deptPassword: e.target.value });
@@ -207,11 +203,10 @@ const RegistrationForm = () => {
                 }}
                 required
               />
-            </div>
-            <div className='form-group'>
+
               <input
                 type='password'
-                id='confirmPassword'
+                id={RegistrationCSS['confirmPassword']}
                 placeholder='Confirm your Password...'
                 onChange={(e) => {
                   if (deptChair) setDeptChairData({ ...deptChair, deptConfirmPassword: e.target.value });
@@ -222,8 +217,8 @@ const RegistrationForm = () => {
                 required
               />
             </div>
-            <button id="register-button" type='submit'>Register</button>
-            <button id="back-button" onClick={handleBack}>BACK</button>
+            <button id={RegistrationCSS["register-button"]} type='submit'>Register</button>
+            <button id={RegistrationCSS["back-button"]} onClick={handleBack}>BACK</button>
           </form>
         </div>
     </div>

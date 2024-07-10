@@ -1,8 +1,11 @@
 /* Login.css */
 
 .login-page {
-    width: 100vw;
-    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -10,23 +13,26 @@
 }
 
 .login-page::before {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     content: "";
     background-image: url('../images/pnc-image.jpg');
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
     opacity: 0.2;
-    position: fixed;
-    width: 150%;
-    height: 150%;
+    
 }
 
 .login-form {
     background-color: #fff;
     padding: 2rem;
     border-radius: 1rem;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2), 0 0 10px rgba(0, 0, 0, 0.3);
-    max-width: 25rem;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    width: 25rem;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -162,7 +168,6 @@
   margin-top: 10px;
 }
 
-
 #input-username, #input-password{
   cursor: pointer;
   width: 100%;
@@ -180,8 +185,8 @@
 }
 .admin-role-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-  gap: 20px;
+  grid-template-columns: 1fr;
+  row-gap: 20px;
   justify-content: center;
   padding: 20px;
 }
@@ -199,7 +204,6 @@
   transition: 0.3s ease-in-out;
 
 }
-
 .admin-role-cards button:hover {
   transform: translateY(-5px);
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
@@ -223,8 +227,4 @@
     overflow-y: auto;
   }
 
-  .signup-section{
-    display: flex;
-    flex-direction: column;
-  }
 }

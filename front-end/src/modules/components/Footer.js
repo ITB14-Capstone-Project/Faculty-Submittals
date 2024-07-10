@@ -1,12 +1,12 @@
 import React from 'react'
 import DeptLogo from '../images/ccs-logo.png'
 import UniLogo from '../images/pnc-logo.png'
-import '../styles/Footer.css'
+import FooterCSS from '../styles/Footer.module.css'
 
 const Footer = () => {
   return (
-    <footer>
-        <div className=''>
+    <footer className={FooterCSS['footer']}>
+        <div>
             <img src={DeptLogo} alt='DeptLogo'/>
             <span> | CCS Department: Document Submittals Monitoring System</span>
         </div>

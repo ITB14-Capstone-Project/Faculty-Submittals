@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import '../styles/Login.css';
+import LoginCSS from '../styles/Login.module.css';
 import LogInImage from '../images/ccs-logo.png';
 
 const LogIn = (props) => {
@@ -10,15 +10,14 @@ const LogIn = (props) => {
   const [error, setError] = useState('');
   const [isAdmin, setIsAdminModal] = useState(false);
 
-  let containerLocalStorage =  localStorage.getItem('Role') || null;
 
     useEffect(()=>{
       if(props.userType === 'admin')
         {
           setIsAdminModal(true);
         }
-        containerLocalStorage = localStorage.setItem('Role', props.userType);
-    },[])
+        localStorage.setItem('Role', props.userType);
+    },[props.userType])
 
    
   const chooseAdminRole = (role) => {
@@ -27,12 +26,12 @@ const LogIn = (props) => {
       case "departmentChair":
       case "dean":  
       case "secretary":
-        containerLocalStorage = localStorage.setItem('Role', role); 
+        localStorage.setItem('Role', role); 
         setIsAdminModal(false);     
         break;
         
       default:
-        containerLocalStorage = localStorage.setItem('Role', props.userType);
+        localStorage.setItem('Role', props.userType);
         break;
     }
   };
@@ -49,21 +48,21 @@ const LogIn = (props) => {
   };
 
   return (
-    <div className='login-page'>
-      <div className='login-form'>
-        <div className='login-header'>
+    <div className={LoginCSS['login-page']}>
+      <div className={LoginCSS['login-form']}>
+        <div className={LoginCSS['login-header']}>
           <img src={LogInImage} alt='DeptLogo' />
           <h2>{props.userType} Login</h2>
           <p>Document Submittals Monitoring System</p>
         </div>
 
         {isAdmin && (
-          <div className='modal'>
-            <div className='modal-content'>
+          <div className={LoginCSS['modal']}>
+            <div className={LoginCSS['modal-content']}>
               <h2>Select Admin Role</h2>
-              <div className='admin-role-cards'>
+              <div className={LoginCSS['admin-role-cards']}>
                 {props.adminRole.map((value, index) => (
-                  <div className='admin-role-card' key={index}>
+                  <div className={LoginCSS['admin-role-card']} key={index}>
                     <button style={{fontSize: '8.5px'}} onClick={()=>{chooseAdminRole(value.role)}}>
                       {value.role}
                     </button>
@@ -75,13 +74,13 @@ const LogIn = (props) => {
         ) }
     
       
-        <form id='login-form' onSubmit={handleSubmit}>
-          {error && <div className='error-message'>{error}</div>}
+        <form id={LoginCSS['login-form']} onSubmit={handleSubmit}>
+          {error && <div className={LoginCSS['error-message']}>{error}</div>}
 
           <input
             type='text'
             placeholder='Enter your username'
-            id='input-username'
+            id={LoginCSS['input-username']}
             onChange={(event) => setUsername(event.target.value)}
             required
           />
@@ -89,7 +88,7 @@ const LogIn = (props) => {
           <input
             type='password'
             placeholder='Enter your password'
-            id='input-password'
+            id={LoginCSS['input-password']}
             onChange={(event) => setPassword(event.target.value)}
             required
           />
@@ -97,13 +96,13 @@ const LogIn = (props) => {
           <button type='submit'>Login</button>
         </form>
 
-        <Link to='/forgot-password' className='forgot-password-link'>
+        <Link to='/forgot-password' className={LoginCSS['forgot-password-link']}>
           Forgot Password?
         </Link>
 
-        <div className='signup-section'>
+        <div className={LoginCSS['signup-section']}>
           <p>Don't have an account?</p>
-          <Link to='/sign-up' className='signup-link'>
+          <Link to='/sign-up' className={LoginCSS['signup-link']}>
             Sign Up
           </Link>
         </div>

@@ -3,7 +3,7 @@ import { FaRegBell, FaBell } from "react-icons/fa";
 import { BsFilePerson } from "react-icons/bs";
 import { FiUser, FiUnlock } from "react-icons/fi";
 import { MdLogout } from "react-icons/md";
-import '../styles/Header.css';
+import HeaderCSS from '../styles/Header.module.css';
 import { Link } from 'react-router-dom';
 
 const Header = (props) => {
@@ -40,32 +40,32 @@ const Header = (props) => {
   };
 
   return (
-    <header style={{zIndex: 1}}>
-      <div className='header-left-container'>
-        <ul className='header-left-info'>
-          <li className='name'>
+    <header className ={HeaderCSS['header']}>
+      <div className={HeaderCSS['header-left-container']}>
+        <ul className={HeaderCSS['header-left-info']}>
+          <li className={HeaderCSS['name']}>
             <b>{props.currentUsername}</b>
           </li>
-          <li className='userID'>
+          <li className={HeaderCSS['userID']}>
             <i>{props.userType}. 123456</i>
           </li>
-          <li className='status'>
+          <li className={HeaderCSS['status']}>
             {props.type === 'faculty' ? 'faculty' : localStorage.getItem('Role')}
           </li>
         </ul>
       </div>
-      <div className='header-right-container'>
-        <ul className='header-right-info'>
+      <div className={HeaderCSS['header-right-container']}>
+        <ul className={HeaderCSS['header-right-info']}>
           {
             props.type === 'faculty' &&
-            <li className='dropdown' onClick={toggleNotification}>
+            <li className= {HeaderCSS['dropdown']} onClick={toggleNotification}>
               {
                 isShowNotification ? 
                 <FaBell style={{fontSize: '1.2rem'}} /> 
                 :
                 <FaRegBell style={{fontSize: '1.2rem'}} />
               }
-              <div className={`dropdown-notification ${isShowNotification ? 'show-notification':''}`}>
+              <div className={` ${HeaderCSS['dropdown-notification']} ${isShowNotification ? `${HeaderCSS['show-notification']}` :''}`}>
                 <h4>Reminders</h4>
                 {notifications.length === 0 ? <p>No New Notifications</p> : 
                   (
@@ -83,18 +83,18 @@ const Header = (props) => {
             </li>
           }
          
-            <li className='dropdown' onClick={toggleDropDown}>
+            <li className={HeaderCSS['dropdown']} onClick={toggleDropDown}>
               <BsFilePerson style={{fontSize: '1.7rem'}} />
-              <div className={`dropdown-menu ${isShow ? 'show':''}`}>
+              <div className={`${HeaderCSS['dropdown-menu']} ${isShow ? HeaderCSS['show'] :''}`}>
                              
                     <Link to="my-account">
-                      <FiUser className='dropdown-menu-icon' /> My Account
+                      <FiUser className={HeaderCSS['dropdown-menu-icon']} /> My Account
                     </Link> 
                     <Link to="change-password">
-                      <FiUnlock className='dropdown-menu-icon' /> Change Password
+                      <FiUnlock className={HeaderCSS['dropdown-menu-icon']} /> Change Password
                     </Link>
                    
-                <a href={props.logoutPath} onClick={handleLogout}><MdLogout className='dropdown-menu-icon' /> Logout</a>
+                <a href={props.logoutPath} onClick={handleLogout}><MdLogout className={HeaderCSS['dropdown-menu-icon']} /> Logout</a>
               </div>
             </li>
         </ul>

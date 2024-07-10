@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pie } from 'react-chartjs-2';
 import 'chart.js/auto';
-import '../styles/Dashboard.css';
+import DashboardCSS from '../styles/Dashboard.module.css';
 
 const Dashboard = ({ type }) => {
   const isAdmin = type === 'admin';
@@ -60,20 +60,20 @@ const Dashboard = ({ type }) => {
   };
 
   return (
-    <div className='dashboard'>
-      <div className='dashboard-header'>
+    <div className={DashboardCSS['dashboard']}>
+      <div className={DashboardCSS['dashboard-header']}>
         <h1>{isAdmin ? 'Summary' : 'Your Dashboard'}</h1>
       </div>
-        <div className='dashboard-card'>
-          <div className='pie-chart-container'>
+        <div className={DashboardCSS['dashboard-card']}>
+          <div className={DashboardCSS['pie-chart-container']}>
             <Pie data={pieData} options={options} />     
           </div>
           {isAdmin ? (
             <div>
-              <p className='dashboard-note'>
+              <p className={DashboardCSS['dashboard-note']}>
                 <b><i>Note:</i></b> Please review the pending documents and follow up with faculty members if necessary.
               </p>
-                <p className={submittedCount === 2 ? 'admin-summary good' : 'admin-summary'}>
+                <p className={submittedCount === 2 && DashboardCSS['admin-summary']}>
                   <b><i>Summary:
                     </i></b> Out of ({adminData.reduce((acc, item) => acc + item.value, 0)}) documents,            
                                     ({submittedCount}) {submittedCount === 1 ? 'document' : 'documents'} submitted successfully,
@@ -83,10 +83,10 @@ const Dashboard = ({ type }) => {
             </div>
           ) : (
             <div>
-              <p className='dashboard-note'>
+              <p className={DashboardCSS['dashboard-note']}>
                 <b><i>Note:</i></b> Please review the pending documents and follow up with faculty members if necessary.
               </p>
-                <p className={submittedCount === 2 ? 'admin-summary good' : 'admin-summary'}>
+                <p className={submittedCount === 2  &&  DashboardCSS['admin-summary']}>
                   <b><i>Summary:
                     </i></b> Out of ({facultyData.reduce((acc, item) => acc + item.value, 0)}) documents,            
                                     ({submittedCount}) {submittedCount === 1 ? 'document' : 'documents'} submitted successfully,
