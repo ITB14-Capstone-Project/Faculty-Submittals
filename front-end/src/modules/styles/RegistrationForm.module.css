@@ -81,7 +81,6 @@
   font-weight: bold;
   color: #fff;
   cursor: pointer;
-  transition: background-color 0.3s ease;
 }
 
 #back-button:hover {
@@ -116,8 +115,7 @@
 .form-group input:hover, .form-group select:hover{
   border: solid;
   border-width: 1px;
-  border-color:#f4793a;
-
+  border-color:#f4793a; 
 }
 
 .form-group input::placeholder, .form-group select{

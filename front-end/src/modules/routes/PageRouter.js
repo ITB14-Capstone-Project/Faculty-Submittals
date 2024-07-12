@@ -16,6 +16,7 @@ import ViewReminder from '../minor_class/ViewReminder';
 import UserManagement from '../major_class/UserManagement';
 import MyAccount from '../components/MyAccount';
 import ForgotPassword from '../components/ForgotPassword';
+import ChangePassword from '../components/ChangePassword';
 // import ManageReminders2 from '../major_class/ManageReminders2'--------------DRAFT MUNA--------------;
 
 const PageRouter = () => {
@@ -32,7 +33,8 @@ const PageRouter = () => {
         <Route exact path='/faculty' element={<Faculty />}>
           <Route path='dashboard' element={<Dashboard type='faculty'/>} />
           <Route path='my-account' element={<MyAccount/>}/>
-          {/* <Route path='change-password' element ={<ChangePassword type='faculty'/>}/> */}
+          <Route path='change-password' element ={<ChangePassword type='faculty'/>}/>
+ 
             <Route path='courses'>
               <Route path='ccs112' element={<CourseList />} />
               <Route path='ccs113' element={<CourseList />} />

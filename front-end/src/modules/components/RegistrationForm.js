@@ -99,8 +99,8 @@ const RegistrationForm = () => {
   const handleSubmit = (event) => {
     event.preventDefault();
    
-    switch (localStorage.getItem('adminRole')) {
-      case 'deptChair':
+    switch (localStorage.getItem('Role')) {
+      case 'departmentChair':
         window.location.href = "/admin/login"; 
         break;
       case 'dean':
@@ -109,7 +109,7 @@ const RegistrationForm = () => {
       case 'secretary':
         window.location.href = "/admin/login"; 
         break;
-      case 'facultyMember':
+      case 'faculty member':
         window.location.href = "/faculty/login"; 
         break;
       default:

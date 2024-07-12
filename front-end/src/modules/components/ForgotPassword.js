@@ -38,9 +38,9 @@ const ForgotPassword = (props) => {
 
   return (
     <section>
-      <div className={ForgotPasswordCSS['change-password-form']}>
+      <div className={ForgotPasswordCSS['forgot-password-form']}>
         <div className={ForgotPasswordCSS['overlay']}>
-          <div className={ForgotPasswordCSS['change-password-form-content']}>
+          <div className={ForgotPasswordCSS['forgot-password-form-content']}>
             <h1 className={ForgotPasswordCSS['heading']}>Change your Password</h1>
             <form onSubmit={forgotPassword}>
 
@@ -71,8 +71,18 @@ const ForgotPassword = (props) => {
                 onChange={(event) => { setTypedPassword(event.target.value) }}
               />
 
-              <button type="submit">Save</button>
+              <button 
+              className={ForgotPasswordCSS["save-button"]} 
+              type="submit"
+              >Save</button>
+
+              <button 
+              className={ForgotPasswordCSS['back-button']} 
+              type="button" 
+              >Back</button>
+
             </form>
+
           </div>
         </div>
       </div>
