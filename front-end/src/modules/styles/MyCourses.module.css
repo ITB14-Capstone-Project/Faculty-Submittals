@@ -94,6 +94,11 @@
   color: rgb(0, 147, 64);
 }
 
+.resubmit {
+  color: rgb(59, 130, 241);
+  font-size: 2rem;
+}
+
 .mid-card {
   display: flex;
   gap: .5rem;

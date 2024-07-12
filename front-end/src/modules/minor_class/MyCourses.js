@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import '../styles/MyCourses.css';
+import MyCoursesCSS from '../styles/MyCourses.module.css';
 import { IoSearch } from "react-icons/io5";
 import { FaExclamationCircle, FaCheckCircle, FaQuestionCircle } from "react-icons/fa"; 
 
@@ -24,19 +24,19 @@ const CoursesList = () => {
   const getStatusIcon = (status) => {
     switch (status) {
       case 'Submitted':
-        return <FaCheckCircle className='check' />;
+        return <FaCheckCircle className={MyCoursesCSS['check']} />;
       case 'Not Yet Submitted':
-        return <FaExclamationCircle className='danger' />;
+        return <FaExclamationCircle className={MyCoursesCSS['danger']} />;
       case 'Resubmission':
-        return <FaQuestionCircle className='resubmit' style={{color: 'rgb(59, 130, 241)', fontSize: '2rem'}}/>;  
+        return <FaQuestionCircle className={MyCoursesCSS['resubmit']}/>;  
       default:
         return '';
     }
   };
 
   return (
-    <div className='course-list'>
-      <div className='search-course-list'>
+    <div className={MyCoursesCSS['course-list']}>
+      <div className={MyCoursesCSS['search-course-list']}>
         <input 
           type='text' 
           placeholder='Search'
@@ -45,29 +45,29 @@ const CoursesList = () => {
         />
         <IoSearch style={{'fontSize': '1.5rem'}}/>
       </div>
-      <div className='course-list-header'>
+      <div className={MyCoursesCSS['course-list-header']}>
         <h1>CCS112</h1>
         <h3>Applications Development and Emerging Technologies</h3>
       </div>
-      <div className='course-document-cards'>
+      <div className={MyCoursesCSS['course-document-cards']}>
         {
           filteredDocumentList.map((document, i) => (
-            <div className='document-card' key={i}>
-              <div className='top-card'>
-                <div className='top-left-card'>
+            <div className={MyCoursesCSS['document-card']} key={i}>
+              <div className={MyCoursesCSS['top-card']}>
+                <div className={MyCoursesCSS['top-left-card']}>
                   <h1>{document.document}</h1>
                   <p><span><b>Required Filename:</b></span> {document.requiredFilename}</p>  
                   <p><span><b>Due Date:</b></span> {document.duedate}</p>  
                 </div>
-                <div className='top-right-card'>
+                <div className={MyCoursesCSS['top-right-card']}>
                   {getStatusIcon(document.status)}
                 </div>
               </div>
-              <div className='mid-card'>
+              <div className={MyCoursesCSS['mid-card']}>
                 <input type='text' placeholder='Your file will show here...' disabled/>
                 <button>Choose File</button>
               </div>
-              <div className='bottom-card'>
+              <div className={MyCoursesCSS['bottom-card']}>
                 <h4><span>Assigned By:</span> {document.assignedBy}</h4>
                 <p><span>Posted Date:</span> {document.postedDate}</p>
               </div>

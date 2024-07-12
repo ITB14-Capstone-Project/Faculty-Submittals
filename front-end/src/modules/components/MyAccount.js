@@ -1,5 +1,5 @@
 import React from 'react';
-import '../styles/MyAccount.css';
+import MyAccountCSS from '../styles/MyAccount.module.css';
 import sampleImage from '../images/boy-sample-image.png';
 
 const MyAccount = (props) => {
@@ -77,48 +77,48 @@ const MyAccount = (props) => {
 
   return (
 
-    <div className="profile-container">
-     <div className="profile-card">
-        <div className="profile-header">
-          <img src={accountDetails.profilePicture} alt="Profile" className="profile-picture" />
+    <div className={MyAccountCSS["profile-container"]}>
+     <div className={MyAccountCSS["profile-card"]}>
+        <div className={MyAccountCSS["profile-header"]}>
+          <img src={accountDetails.profilePicture} alt="Profile" className={MyAccountCSS["profile-picture"]} />
           <h2>{localStorage.getItem('Role') === 'faculty member' ? accountDetails.name : accountDetails.name}</h2>
-          <p className="profile-role">{localStorage.getItem('Role') === 'faculty member' ? 'Faculty Member' : 'Admin'}</p>
+          <p className={MyAccountCSS["profile-role"]}>{localStorage.getItem('Role') === 'faculty member' ? 'Faculty Member' : 'Admin'}</p>
         </div>
-        <div className="profile-details">
-          <div className="profile-row">
-            <span className="profile-label">{localStorage.getItem('Role') === 'faculty member' ? 'Faculty Number:' : 'Admin ID:'}</span>
-            <span className="profile-value">{localStorage.getItem('Role') === 'faculty member' ? accountDetails.facultyNumber : accountDetails.adminID}</span>
+        <div className={MyAccountCSS["profile-details"]}>
+          <div className={MyAccountCSS["profile-row"]}>
+            <span className={MyAccountCSS["profile-label"]}>{localStorage.getItem('Role') === 'faculty member' ? 'Faculty Number:' : 'Admin ID:'}</span>
+            <span className={MyAccountCSS["profile-value"]}>{localStorage.getItem('Role') === 'faculty member' ? accountDetails.facultyNumber : accountDetails.adminID}</span>
           </div>
-          <div className="profile-row">
-            <span className="profile-label">Sex:</span>
-            <span className="profile-value">{accountDetails.sex}</span>
+          <div className={MyAccountCSS["profile-row"]}>
+            <span className={MyAccountCSS["profile-label"]}>Sex:</span>
+            <span className={MyAccountCSS["profile-value"]}>{accountDetails.sex}</span>
           </div>
-          <div className="profile-row">
-            <span className="profile-label">Civil Status:</span>
-            <span className="profile-value">{accountDetails.civilStatus}</span>
+          <div className={MyAccountCSS["profile-row"]}>
+            <span className={MyAccountCSS["profile-label"]}>Civil Status:</span>
+            <span className={MyAccountCSS["profile-value"]}>{accountDetails.civilStatus}</span>
           </div>
-          <div className="profile-row">
-            <span className="profile-label">Nationality:</span>
-            <span className="profile-value">{accountDetails.nationality}</span>
+          <div className={MyAccountCSS["profile-row"]}>
+            <span className={MyAccountCSS["profile-label"]}>Nationality:</span>
+            <span className={MyAccountCSS["profile-value"]}>{accountDetails.nationality}</span>
           </div>
-          <div className="profile-row">
-            <span className="profile-label">Religion:</span>
-            <span className="profile-value">{accountDetails.religion}</span>
+          <div className={MyAccountCSS["profile-row"]}>
+            <span className={MyAccountCSS["profile-label"]}>Religion:</span>
+            <span className={MyAccountCSS["profile-value"]}>{accountDetails.religion}</span>
           </div>
-          <div className="profile-row">
-            <span className="profile-label">Date of Birth:</span>
-            <span className="profile-value">{accountDetails.dateOfBirth}</span>
+          <div className={MyAccountCSS["profile-row"]}>
+            <span className={MyAccountCSS["profile-label"]}>Date of Birth:</span>
+            <span className={MyAccountCSS["profile-value"]}>{accountDetails.dateOfBirth}</span>
           </div>
-          <div className="profile-row">
-            <span className="profile-label">Place of Birth:</span>
-            <span className="profile-value">{accountDetails.placeOfBirth}</span>
+          <div className={MyAccountCSS["profile-row"]}>
+            <span className={MyAccountCSS["profile-label"]}>Place of Birth:</span>
+            <span className={MyAccountCSS["profile-value"]}>{accountDetails.placeOfBirth}</span>
           </div>
-          <div className="profile-row">
-            <span className="profile-label">Residency:</span>
-            <span className="profile-value">{accountDetails.residency}</span>
+          <div className={MyAccountCSS["profile-row"]}>
+            <span className={MyAccountCSS["profile-label"]}>Residency:</span>
+            <span className={MyAccountCSS["profile-value"]}>{accountDetails.residency}</span>
           </div>
         </div>
-        <button className="update-profile-button">Update Profile</button>
+        <button className={MyAccountCSS["update-profile-button"]}>Update Profile</button>
       </div>
     </div>
   );

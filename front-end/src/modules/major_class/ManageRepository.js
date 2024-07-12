@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import '../styles/ManageRepository.css';
+import ManageRepositoryCSS from '../styles/ManageRepository.module.css';
 import { FaFolder, FaFolderPlus } from "react-icons/fa";
 import { Link } from 'react-router-dom';
 import { IoSearch } from "react-icons/io5";
@@ -144,24 +144,23 @@ const ManageRepository = () => {
   });
 
   return (
-    <div className='manage-repository'>
-      <div className='manage-repository-header'>
-        <div className='filter-repository'>
+    <div className={ManageRepositoryCSS['manage-repository']}>
+      <div className={ManageRepositoryCSS['manage-repository-header']}>
+        <div className={ManageRepositoryCSS['filter-repository']}>
 
         <IoSearch style={{"position": "absolute",
-                          "margin": "13px",
-                          "pointer-events": "none"}}/>
+                          "margin-left": "10px"}}/>
           <input 
             value={searchRepository}
             onChange={e => setSearchRepository(e.target.value)}
             type='text' 
             style={{"padding": "5px 30px"}}
-             placeholder='Search'/>
+            placeholder='Search'/>
           
         </div>
 
         {localStorage.getItem("Role") === 'secretary' ? ''
-        : <div className='add-repository-container'>
+        : <div className={ManageRepositoryCSS['add-repository-container']}>
             <button onClick={() => openModal()}>
               Add New Folder
             </button>
@@ -169,27 +168,27 @@ const ManageRepository = () => {
         }
         
       </div>
-      <div className='repository-container'>
+      <div className={ManageRepositoryCSS['repository-container']}>
         {
           filteredRepositories.map((item) => (
-            <div className='folder' key={item.id}>
-              <div className='folder-header'>
-                <FaFolder className='folder-icon'/>
+            <div className={ManageRepositoryCSS['folder']} key={item.id}>
+              <div className={ManageRepositoryCSS['folder-header']}>
+                <FaFolder className={ManageRepositoryCSS['folder-icon']}/>
                 <h2>{item.folderName}</h2>
               </div>
-              <div className='folder-body'>
+              <div className={ManageRepositoryCSS['folder-body']}>
                 <p><span><b>Date Created:</b></span> {item.dateCreated}</p>
                 <p><span><b>Created By:</b></span> {item.createdBy}</p>
               </div>
               {localStorage.getItem('Role') !== 'secretary' && 
 
-              <div className='folder-action'>
-                 <Link target='_blank' className='view' to={item.link}>
+              <div className={ManageRepositoryCSS['folder-action']}>
+                 <Link target='_blank' className={ManageRepositoryCSS['view']} to={item.link}>
                   View
                 </Link>
 
-                <button className='update' onClick={() => openModal(item)}>update</button>
-                <button className='delete' onClick={() => handleDeleteRepository(item.id)}>delete</button>
+                <button className={ManageRepositoryCSS['update']} onClick={() => openModal(item)}>update</button>
+                <button className={ManageRepositoryCSS['delete']} onClick={() => handleDeleteRepository(item.id)}>delete</button>
               </div>
               }
 
@@ -198,9 +197,9 @@ const ManageRepository = () => {
         }
 
       {localStorage.getItem('Role') !== 'secretary' && 
-        <div className='folder add-new-repo'>
+        <div className={`${ManageRepositoryCSS['folder']} ${ManageRepositoryCSS['add-new-repo']}`}>
           <button onClick={() => openModal()}>
-            <FaFolderPlus className='add-icon'/>
+            <FaFolderPlus className={ManageRepositoryCSS['add-icon']}/>
           </button>
         </div>
       }
@@ -208,24 +207,24 @@ const ManageRepository = () => {
       </div>
       {
         isModalOpen && (
-          <div className='modal-overlay'>
-            <div className='repository-modal'>
+          <div className={ManageRepositoryCSS['modal-overlay']}>
+            <div className={ManageRepositoryCSS['repository-modal']}>
               <h2>{isEditing ? 'Update Repository' : 'Add New Repository'}</h2>
-              <label htmlFor='folderName'>Folder Name</label>
+              <label>Folder Name</label>
               <input
                 type="text"
                 value={newFolderName}
                 onChange={(e) => setNewFolderName(e.target.value)}
                 placeholder="Input here..."
-                id='folderName'
+                id={ManageRepositoryCSS['folderName']}
               />
-              <label htmlFor='link'>Google Drive Link</label>
+              <label>Google Drive Link</label>
               <input
                 type="text"
                 value={newLink}
                 onChange={(e) => setNewLink(e.target.value)}
                 placeholder="Input here..."
-                id='link'
+                id={ManageRepositoryCSS['link']}
               />
               <div>
                 <button onClick={isEditing ? handleUpdateRepository : handleCreateRepository}>

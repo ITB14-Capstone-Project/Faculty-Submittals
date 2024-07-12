@@ -1,9 +1,7 @@
 import React, { useState} from 'react';
 import { Link } from 'react-router-dom';
 import { FaArrowLeft } from 'react-icons/fa';
-
-
-import '../styles/MyFacultyMemberList.css';
+import MyFacultyMemberListCSS from '../styles/MyFacultyMemberList.module.css';
 
 const MyFacultyMemberList = () => {
   const [showModal, setShowModal] = useState(false);
@@ -40,13 +38,13 @@ const MyFacultyMemberList = () => {
   ];
 
   return (
-    <div className="faculty-member-list"> 
-      <div className='faculty-member-list-header'>
+    <div className={MyFacultyMemberListCSS["faculty-member-list"]}> 
+      <div className={MyFacultyMemberListCSS['faculty-member-list-header']}>
         <h1>Lander Pelagio</h1>
       </div>
       <div>
      
-        <table id='MyFacultyMemberlist-table'>
+        <table id={MyFacultyMemberListCSS['MyFacultyMemberlist-table']}>
           <thead>
             <tr>
               <th>Document</th>
@@ -57,18 +55,18 @@ const MyFacultyMemberList = () => {
             {documentList.map((document, index) => (
               <tr key={index}>
                 <td>
-                  <span className={document.file ? 'has-attach' : 'no-attach'}>
+                  <span className={document.file ? MyFacultyMemberListCSS['has-attach'] : MyFacultyMemberListCSS['no-attach']}>
                     {document.file ? <a href='/'>{`${document.file}.pdf`}</a> : <i>No Attach File</i>}
                   </span>
                 </td>
                 <td>
-                  <button className='approve-document' onClick={() => {
+                  <button className={MyFacultyMemberListCSS['approve-document']} onClick={() => {
                     let confirmMessage = window.confirm("Are you sure you want to approve the file?");
                     if (confirmMessage) {
                       alert('Approved successfully!');
                     }
                   }}>Approve Document</button>
-                  <button className='request-resubmission' onClick={handleOpenModal}>Request Resubmission</button>
+                  <button className={MyFacultyMemberListCSS['request-resubmission']} onClick={handleOpenModal}>Request Resubmission</button>
                 </td>
               </tr>
             ))}
@@ -77,23 +75,22 @@ const MyFacultyMemberList = () => {
                        
       </div>
       {showModal && (
-        <div className="faculty-member-list-modal">
-          <div className="faculty-member-list-modal-content">
-            <span className="faculty-member-list-close" onClick={handleCloseModal}>&times;</span>
+        <div className={MyFacultyMemberListCSS["faculty-member-list-modal"]}>
+          <div className={MyFacultyMemberListCSS["faculty-member-list-modal-content"]}>
+            <span className={MyFacultyMemberListCSS["faculty-member-list-close"]} onClick={handleCloseModal}>&times;</span>
             <h2>Reason for Resubmission</h2>
             <textarea
-              className='faculty-member-list-modal-text-area'
+              className={MyFacultyMemberListCSS['faculty-member-list-modal-text-area']}
               placeholder="Add your reason here..."
               value={comment}
               onChange={(e) => setComment(e.target.value)}
             />
-            <button className="faculty-member-list-reject-document-modal" onClick={handleSubmitComment}>Resubmit</button>
+            <button className={MyFacultyMemberListCSS["faculty-member-list-reject-document-modal"]} onClick={handleSubmitComment}>Resubmit</button>
           </div>
         </div>
       )}
      <Link to='/admin/my-faculty-members'> 
-     
-        <button id='MyFacultyMemberList-back-button'>
+        <button id={MyFacultyMemberListCSS['MyFacultyMemberList-back-button']}>
         <FaArrowLeft/> Back</button>
       </Link>
                 

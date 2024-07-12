@@ -1,5 +1,5 @@
 import React from 'react';
-import '../styles/ViewReminder.css';
+import ViewReminderCSS from '../styles/ViewReminder.module.css';
 
 const ViewReminder = () => {
   const reminders = [
@@ -25,9 +25,9 @@ const ViewReminder = () => {
   };
 
   return (
-    <div className='reminder-list'>
+    <div className={ViewReminderCSS['reminder-list']}>
       <h2>All Reminders</h2>
-      <table id='ManageReminder-table'>
+      <table id={ViewReminderCSS['ManageReminder-table']}>
         <thead>
           <tr>
             <th>Required Filename</th>

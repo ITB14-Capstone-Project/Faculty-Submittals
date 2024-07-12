@@ -130,7 +130,7 @@ const UserManagement = () => {
     if (isEditMode) {
       const updatedUsers = [...userList];
       const indexToUpdate = userList.findIndex(user => user.id === userInfo.id);
-      if (indexToUpdate !== -1) {
+      if (indexToUpdate >= 0) {
         updatedUsers[indexToUpdate] = userInfo;
         setUserList(updatedUsers);
       }
@@ -146,14 +146,15 @@ const UserManagement = () => {
   };
 
   const deleteUser = (userId) => {
-    const updatedUsers = userList.filter(user => user.id !== userId);
-    setUserList(updatedUsers);
+    setUserList(userList.splice( user => user.id !== userId ));
     closeModal();
   };
 
   return (
     <div className={UserManagementCSS['User-Management']}>
       <h2 id={UserManagementCSS['dashboard-header']}>Manage Users</h2>
+
+    {localStorage.getItem('Role') === 'secretary' && 
 
       <div style={{ marginBottom: '10px' }}>
         <button onClick={() => openModal(null, 'add')} className={UserManagementCSS["add-user-button"]}>
@@ -162,6 +163,7 @@ const UserManagement = () => {
         </button>
       </div>
 
+    }
       <div id={UserManagementCSS["User-table-container"]}>
         <table id={UserManagementCSS["User-table"]}>
           <thead>

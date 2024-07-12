@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import MultiSelect from 'multiselect-react-dropdown';
-import '../styles/ManageReminders.css';
+import ManageReminderCSS from '../styles/ManageReminders.module.css';
 
 const ManageReminders = () => {
   const [isSetCourseModalOpen, setIsSetCourseModalOpen] = useState(false);
@@ -103,19 +103,19 @@ const ManageReminders = () => {
   };
 
   return (
-    <div className='manage-reminders'>
-      <div className='manage-reminders-button-container'>
-        <button id='set-course-button' onClick={handleSetCourseModalOpen}>
+    <div className={ManageReminderCSS['manage-reminders']}>
+      <div className={ManageReminderCSS['manage-reminders-button-container']}>
+        <button id={ManageReminderCSS['set-course-button']} onClick={handleSetCourseModalOpen}>
           Set Course
         </button>
-        <button id='set-documents-button' onClick={handleAssignDocumentsModalOpen}>
+        <button id={ManageReminderCSS['set-documents-button']} onClick={handleAssignDocumentsModalOpen}>
           Set Documents
         </button>
       </div>
 
-      <div className='tabular-container'>
-        <h1 className='reminder-table-header-documents'>Set Requirements to Faculty Member</h1>
-        <table id='ManageReminder-table'>
+      <div className={ManageReminderCSS['tabular-container']}>
+        <h1 className={ManageReminderCSS['reminder-table-header-documents']}>Set Requirements to Faculty Member</h1>
+        <table id={ManageReminderCSS['ManageReminder-table']}>
           <thead>
             <tr>
               <th>Name of Faculty Member</th>
@@ -148,13 +148,14 @@ const ManageReminders = () => {
       </div>
       
       {isSetCourseModalOpen && (
-        <div id='set-course-modal' className='modal'>
-          <div id='set-course-modal-content' className='modal-content'>
+        <div id={ManageReminderCSS['set-course-modal']} className={ManageReminderCSS['modal']}>
+          <div id={ManageReminderCSS['set-course-modal-content']} className={ManageReminderCSS['modal-content']}>
             <h2>Set Course to Handle</h2>
             <br />
             <form onSubmit={handleAddCourse}>
               <label>Select Faculty Members:</label>
               <MultiSelect
+                 style={{cursor:'pointer'}}
                 options={listFacultyMembers}
                 onSelect={(selectedList) => setSelectedFaculty(selectedList)}
                 onRemove={(selectedList) => setSelectedFaculty(selectedList)}
@@ -164,6 +165,7 @@ const ManageReminders = () => {
               <br />
               <label>Select Course:</label>
               <MultiSelect
+                style={{cursor:'pointer'}}
                 options={listFacultyMembers}
                 onSelect={(selectedList) => setSelectedCourse(selectedList)}
                 onRemove={(selectedList) => setSelectedCourse(selectedList)}
@@ -171,13 +173,13 @@ const ManageReminders = () => {
                 placeholder='Select course'
               />
               <br />
-              <div className='button-group'>
+              <div className={ManageReminderCSS['button-group']}>
         
-                   <button type='submit' className='submit-button'>
+                   <button type='submit' className={ManageReminderCSS['submit-button']}>
                       Add Course
                     </button>
         
-                <button onClick={handleCloseSetCourseModal} className='cancel-button'>
+                <button onClick={handleCloseSetCourseModal} className={ManageReminderCSS['cancel-button']}>
                   Cancel
                 </button>
               </div>
@@ -187,13 +189,14 @@ const ManageReminders = () => {
       )}
 
       {isAssignDocumentsModalOpen && (
-        <div id='set-documents-modal' className='modal'>
-          <div id='set-documents-modal-content' className='modal-content'>
+        <div id={ManageReminderCSS['set-documents-modal']} className={ManageReminderCSS['modal']}>
+          <div id={ManageReminderCSS['set-documents-modal-content']} className={ManageReminderCSS['modal-content']}>
             <h2>Set Documents to Handle</h2>
             <br />
             <form onSubmit={handleSetDocuments}>
               <label>Select Faculty Members:</label>
               <MultiSelect
+                style={{cursor:'pointer'}}
                 options={remindedFacultyMembers}
                 onSelect={(selectedList) => setSelectedFaculty(selectedList)}
                 onRemove={(selectedList) => setSelectedFaculty(selectedList)}
@@ -212,7 +215,7 @@ const ManageReminders = () => {
                       onChange={(e) => setDueDate(e.target.value)}
                       placeholder='Enter due date (e.g., January 1, 2024)'
                       required
-                      className='input-dueDate'
+                      className={ManageReminderCSS['input-dueDate']}
                     />
                   </label>
                   <label>
@@ -224,7 +227,7 @@ const ManageReminders = () => {
                       onChange={(e) => setRequiredFilename(e.target.value)}
                       placeholder='Enter document name'
                       required
-                      className='input-document-name'
+                    className={ManageReminderCSS['input-document-name']}
                     />
                   </label>
                   <label>
@@ -236,21 +239,22 @@ const ManageReminders = () => {
                       onChange={(e) => setRequiredExtension(e.target.value)}
                       placeholder='Enter required extension'
                       required
-                      className='input-extension'
+                      className={ManageReminderCSS['input-extension']}
                     />
                   </label>
                 </>
               )}
-              <div className='button-group'>
+              <div className={ManageReminderCSS['button-group']}>
                 {dueDate && requiredExtension && (
-                  <button type='submit' className='submit-button'>
+                  <button type='submit' className={ManageReminderCSS['submit-button']}>
                     Set Documents
                   </button>
                 )}
-                <button type='button' onClick={handleCloseAssignDocumentsModal} className='cancel-button'>
-                  Cancel
-                </button>
-              </div>
+                
+                    <button onClick={handleCloseAssignDocumentsModal} className={ManageReminderCSS['cancel-button']}>
+                      Cancel
+                    </button>
+                </div>
             </form>
           </div>
         </div>

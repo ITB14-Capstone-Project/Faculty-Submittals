@@ -83,6 +83,7 @@
     cursor: pointer;
 }
 
+
 .add-new-repo button .add-icon:hover {
     color: rgb(244, 121, 58);
     transform: scale(1.2);

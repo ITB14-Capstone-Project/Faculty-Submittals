@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import '../styles/MyFacultyMember.css'; 
+import FacultyMemberCSS from '../styles/MyFacultyMember.module.css'; 
 import { IoSearch } from 'react-icons/io5';
 
 const MyFacultyMember = () => {
@@ -17,17 +17,17 @@ const MyFacultyMember = () => {
   );
 
   return (
-    <div id="MyFaculyMembers-table-container"> 
-      <h2 className="faculty-name">Faculty Members</h2>
-      <IoSearch className="search-icon" />
+    <div id={FacultyMemberCSS["MyFaculyMembers-table-container"]}> 
+      <h2 className={FacultyMemberCSS["faculty-name"]}>Faculty Members</h2>
+      <IoSearch className={FacultyMemberCSS["search-icon"]} />
       <input
         type="text"
-        placeholder='Search faculty members...'
-        className="search-bar"
+        placeholder='Search...'
+        className={FacultyMemberCSS["search-bar"]}
         value={searchTerm}
         onChange={e => setSearchTerm(e.target.value)}
       />
-      <table id="MyFaculyMembers-table"> 
+      <table id={FacultyMemberCSS["MyFaculyMembers-table"]}> 
         <thead>
           <tr>
             <th>ID</th>
@@ -42,7 +42,7 @@ const MyFacultyMember = () => {
               <td>{member.title}</td>
               <td>
                 <Link to={`/${member.path}`}>
-                  <button id='view-documets-button'>view documents</button>
+                  <button id={FacultyMemberCSS['view-documets-button']}>view documents</button>
                 </Link>
               </td>
             </tr>

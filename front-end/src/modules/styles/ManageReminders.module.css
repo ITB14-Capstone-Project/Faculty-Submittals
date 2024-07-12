@@ -121,21 +121,21 @@
     transition: background-color 0.3s ease;
   }
 
-  .button-group button:first-child {
+  .submit-button{
     background-color: #4caf50;
     color: white;
   }
 
-  .button-group button:first-child:hover {
+  .submit-button:hover {
     background-color: #45a049;
   }
 
-  .button-group button:last-child {
+  .cancel-button{
     background-color: #f44336;
     color: white;
   }
 
-  .button-group button:last-child:hover {
+  .cancel-button:hover {
     background-color: #e53935;
   }
 
