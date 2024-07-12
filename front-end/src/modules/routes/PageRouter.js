@@ -15,6 +15,7 @@ import RegistrationForm from '../components/RegistrationForm'
 import ViewReminder from '../minor_class/ViewReminder';
 import UserManagement from '../major_class/UserManagement';
 import MyAccount from '../components/MyAccount';
+import ChangePassword from '../components/ChangePassword';
 // import ManageReminders2 from '../major_class/ManageReminders2';
 
 const PageRouter = () => {
@@ -25,11 +26,13 @@ const PageRouter = () => {
         <Route path='*' element={<FacultyLogIn />} />
         <Route path='admin/login' element={<AdminLogin />} />
         <Route path="faculty/registration-form" element={<RegistrationForm/>}/>
-        <Route path='/sign-up' element = {<RegistrationForm/>}/>
+        <Route path='sign-up' element = {<RegistrationForm/>}/>
+        <Route path='forgot-password' element ={<ChangePassword type='forgotPassword'/>}/>
     
         <Route exact path='/faculty' element={<Faculty />}>
           <Route path='dashboard' element={<Dashboard type='faculty'/>} />
           <Route path='my-account' element={<MyAccount/>}/>
+          <Route path='change-password' element ={<ChangePassword type='faculty'/>}/>
             <Route path='courses'>
               <Route path='ccs112' element={<CourseList />} />
               <Route path='ccs113' element={<CourseList />} />
@@ -39,7 +42,8 @@ const PageRouter = () => {
         </Route>  
         <Route exact path='/admin' element={<Admin />}>
           <Route path='dashboard' element={<Dashboard type='admin'/>} />
-          <Route path='my-account' element={<MyAccount/>}/>
+          <Route path='my-account' element={<MyAccount/>}/> 
+          <Route path='change-password' element ={<ChangePassword type='admin'/>}/>
           <Route path='faculty-member'>
             <Route path='2001' element={<MyFacultyMemberList />} />
             <Route path='2002' element={<MyFacultyMemberList />} />

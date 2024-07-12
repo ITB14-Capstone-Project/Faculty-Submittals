@@ -112,38 +112,41 @@ const ManageReminders = () => {
           Set Documents
         </button>
       </div>
-      <h1 className='reminder-table-header-documents'>Set Requirements to Faculty Member</h1>
-      <table id='ManageReminder-table'>
-        <thead>
-          <tr>
-            <th>Name of Faculty Member</th>
-            <th>Assigned Course</th>
-            <th>Required Filename</th>
-            <th>Due Date</th>
-            <th>Required Extension</th>
-          </tr>
-        </thead>
-        <tbody>
-          {reminders.map((reminder, index) => (
-            <tr>
-              <td>
-                {remindedFacultyMembers[index].assignedFaculty.map((faculty) => (
-                  <div>{faculty}</div>
-                ))}
-              </td>
-              <td>
-                {remindedFacultyMembers[index].assignedCourse.map((course) => (
-                  <div>{course}</div>
-                ))}
-              </td>
-              <td>{reminder.filename}</td>
-              <td>{formatDate(reminder.dueDate)}</td>
-              <td>{reminder.extension}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
 
+      <div className='tabular-container'>
+        <h1 className='reminder-table-header-documents'>Set Requirements to Faculty Member</h1>
+        <table id='ManageReminder-table'>
+          <thead>
+            <tr>
+              <th>Name of Faculty Member</th>
+              <th>Assigned Course</th>
+              <th>Required Filename</th>
+              <th>Due Date</th>
+              <th>Required Extension</th>
+            </tr>
+          </thead>
+          <tbody>
+            {reminders.map((reminder, index) => (
+              <tr>
+                <td>
+                  {remindedFacultyMembers[index].assignedFaculty.map((faculty) => (
+                    <div>{faculty}</div>
+                  ))}
+                </td>
+                <td>
+                  {remindedFacultyMembers[index].assignedCourse.map((course) => (
+                    <div>{course}</div>
+                  ))}
+                </td>
+                <td>{reminder.filename}</td>
+                <td>{formatDate(reminder.dueDate)}</td>
+                <td>{reminder.extension}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      
       {isSetCourseModalOpen && (
         <div id='set-course-modal' className='modal'>
           <div id='set-course-modal-content' className='modal-content'>
@@ -174,7 +177,7 @@ const ManageReminders = () => {
                       Add Course
                     </button>
         
-                <button type='button' onClick={handleCloseSetCourseModal} className='cancel-button'>
+                <button onClick={handleCloseSetCourseModal} className='cancel-button'>
                   Cancel
                 </button>
               </div>

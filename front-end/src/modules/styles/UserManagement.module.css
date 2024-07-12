@@ -209,7 +209,6 @@
 
 /*modal for viewManagement*/
 
-
 #viewManagement {
   position: fixed;
   top: 0;
@@ -231,6 +230,7 @@
   overflow: auto;
   border-radius: 8px;
   position: relative;
+  top: 20px;
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.2); 
 }
 

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import '../styles/UserManagement.css';
+import UserManagementCSS from '../styles/UserManagement.module.css';
 import sampleImage from '../images/boy-sample-image.png';
 import { FaPlus } from 'react-icons/fa';
 
@@ -152,18 +152,18 @@ const UserManagement = () => {
   };
 
   return (
-    <div className='User-Management'>
-      <h2 id='dashboard-header'>Manage Users</h2>
+    <div className={UserManagementCSS['User-Management']}>
+      <h2 id={UserManagementCSS['dashboard-header']}>Manage Users</h2>
 
       <div style={{ marginBottom: '10px' }}>
-        <button onClick={() => openModal(null, 'add')} className="add-user-button">
+        <button onClick={() => openModal(null, 'add')} className={UserManagementCSS["add-user-button"]}>
           <FaPlus style={{ marginRight: '8px' }} />
           Add New User
         </button>
       </div>
 
-      <div id="User-table-container">
-        <table id="User-table">
+      <div id={UserManagementCSS["User-table-container"]}>
+        <table id={UserManagementCSS["User-table"]}>
           <thead>
             <tr>
               <th>ID</th>
@@ -179,9 +179,9 @@ const UserManagement = () => {
                 <td>{user.name}</td>
                 <td>{user.email}</td>
                 <td>
-                 {localStorage.getItem('Role') !== 'secretary' && <button className="edit-button" onClick={() => openModal(userIndex, 'edit')}>Edit</button>} 
-                 {localStorage.getItem('Role') !== 'secretary' && <button className="delete-button" onClick={() => deleteUser(user.id)}>Delete</button>}
-                  <button className="view-button" onClick={() => openViewModal(user.id)}>View</button>
+                 {localStorage.getItem('Role') !== 'secretary' && <button className={UserManagementCSS["edit-button"]} onClick={() => openModal(userIndex, 'edit')}>Edit</button>} 
+                 {localStorage.getItem('Role') !== 'secretary' && <button className={UserManagementCSS["delete-button"]} onClick={() => deleteUser(user.id)}>Delete</button>}
+                  <button className={UserManagementCSS["view-button"]} onClick={() => openViewModal(user.id)}>View</button>
                 </td>
               </tr>
             ))}
@@ -190,14 +190,14 @@ const UserManagement = () => {
       </div>
 
       {modalIsOpen && (
-        <div id="edit-user-modal" className="modal show">
-          <div id="edit-user-modal-content" className="modal-content">
+        <div id={UserManagementCSS["edit-user-modal"]} className={UserManagementCSS["modal"] || UserManagementCSS["show"]}>
+          <div id={UserManagementCSS["edit-user-modal-content"]} className={UserManagementCSS["modal-content"]}>
             <h2>{modalTitle}</h2>
             <form>
               <label>
                 Name:
                 <input
-                  id='input-userInfo'
+                  id={UserManagementCSS['input-userInfo']}
                   type="text"
                   name="name"
                   value={userInfo.name}
@@ -207,7 +207,7 @@ const UserManagement = () => {
               <label>
                 Email:
                 <input
-                  id='input-email'
+                  id={UserManagementCSS['input-email']}
                   type="email"
                   name="email"
                   value={userInfo.email}
@@ -217,7 +217,7 @@ const UserManagement = () => {
               <label>
                 Faculty Number:
                 <input
-                  id='input-facultyNumber'
+                  id={UserManagementCSS['input-facultyNumber']}
                   type="text"
                   name="facultyNumber"
                   value={userInfo.facultyNumber}
@@ -227,7 +227,7 @@ const UserManagement = () => {
               <label>
                 Sex:
                 <input
-                  id='input-sex'
+                  id={UserManagementCSS['input-sex']}
                   type="text"
                   name="sex"
                   value={userInfo.sex}
@@ -237,7 +237,7 @@ const UserManagement = () => {
               <label>
                 Civil Status:
                 <input
-                  id='input-civilStatus'
+                  id={UserManagementCSS['input-civilStatus']}
                   type="text"
                   name="civilStatus"
                   value={userInfo.civilStatus}
@@ -247,7 +247,7 @@ const UserManagement = () => {
               <label>
                 Nationality:
                 <input
-                  id='input-nationality'
+                  id={UserManagementCSS['input-nationality']}
                   type="text"
                   name="nationality"
                   value={userInfo.nationality}
@@ -257,7 +257,7 @@ const UserManagement = () => {
               <label>
                 Religion:
                 <input
-                  id='input-religion'
+                  id={UserManagementCSS['input-religion']}
                   type="text"
                   name="religion"
                   value={userInfo.religion}
@@ -267,7 +267,7 @@ const UserManagement = () => {
               <label>
                 Date of Birth:
                 <input
-                  id='input-dateOfBirth'
+                  id={UserManagementCSS['input-dateOfBirth']}
                   type="text"
                   name="dateOfBirth"
                   value={userInfo.dateOfBirth}
@@ -277,7 +277,7 @@ const UserManagement = () => {
               <label>
                 Place of Birth:
                 <input
-                  id='input-placeOfBirth'
+                  id={UserManagementCSS['input-placeOfBirth']}
                   type="text"
                   name="placeOfBirth"
                   value={userInfo.placeOfBirth}
@@ -287,7 +287,7 @@ const UserManagement = () => {
               <label>
                 Residency:
                 <input
-                  id='input-residency'
+                  id={UserManagementCSS['input-residency']}
                   type="text"
                   name="residency"
                   value={userInfo.residency}
@@ -295,56 +295,56 @@ const UserManagement = () => {
                 />
               </label>
             </form>
-            <button id="save-button" type="button" onClick={saveUser}>{isEditMode ? 'Save Changes' : 'Save'}</button>
-            <button id="cancel-button" type="button" onClick={closeModal}>Cancel</button>
+            <button id={UserManagementCSS["save-button"]} type="button" onClick={saveUser}>{isEditMode ? 'Save Changes' : 'Save'}</button>
+            <button id={UserManagementCSS["cancel-button"]} type="button" onClick={closeModal}>Cancel</button>
           </div>
         </div>
       )}
 
 {viewModalOpen && (
-  <div id="viewManagement" className="modal show">
-    <div className="view-modal-content">
-      <button className="close-button" onClick={() => setViewModalOpen(false)}>
+<div id={UserManagementCSS["viewManagement"]} className={UserManagementCSS["modal"] || UserManagementCSS["show"]}>
+    <div className={UserManagementCSS["view-modal-content"]}>
+      <button className={UserManagementCSS["close-button"]} onClick={() => setViewModalOpen(false)}>
         &times;
       </button>
       {selectedUser && (
         <>
-          <div id="image-avatar-container">
+        <div id={UserManagementCSS["image-avatar-container"]}>
             <img src={selectedUser.image} alt="User"/>
           </div>
-            <h2 id="detail-description">User Details</h2>
-            <div id="detail-item">
+          <h2 id={UserManagementCSS["detail-description"]}>User Details</h2>
+            <div id={UserManagementCSS["detail-item"]}>
               <b>ID:</b> 
               <label>{selectedUser.id}</label>
             </div>
-            <div id="detail-item">
+            <div id={UserManagementCSS["detail-item"]}>
               <b>Name:</b> {selectedUser.name}
             </div>
-            <div id="detail-item">
+          <div id={UserManagementCSS["detail-item"]}>
               <b>Email:</b> {selectedUser.email}
             </div>
-            <div id="detail-item">
+            <div id={UserManagementCSS["detail-item"]}>
               <b>Faculty Number:</b> {selectedUser.facultyNumber}
             </div>
-            <div id="detail-item">
+            <div id={UserManagementCSS["detail-item"]}>
               <b>Sex:</b> {selectedUser.sex}
             </div>
-            <div id="detail-item">
+            <div id={UserManagementCSS["detail-item"]}>
               <b>Civil Status:</b> {selectedUser.civilStatus}
             </div>
-            <div id="detail-item">
+            <div id={UserManagementCSS["detail-item"]}>
               <b>Nationality:</b> {selectedUser.nationality}
             </div>
-            <div id="detail-item">
+            <div id={UserManagementCSS["detail-item"]}>
               <b>Religion:</b> {selectedUser.religion}
             </div>
-            <div id="detail-item">
+            <div id={UserManagementCSS["detail-item"]}>
               <b>Date of Birth:</b> {selectedUser.dateOfBirth}
             </div>
-            <div id="detail-item">
+            <div id={UserManagementCSS["detail-item"]}>
               <b>Place of Birth:</b> {selectedUser.placeOfBirth}
             </div>
-            <div id="detail-item">
+            <div id={UserManagementCSS["detail-item"]}>
               <b>Residency:</b> {selectedUser.residency}
             </div>
          
