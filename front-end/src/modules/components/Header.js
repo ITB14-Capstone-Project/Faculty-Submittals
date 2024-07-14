@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { FaRegBell, FaBell } from "react-icons/fa";
 import { BsFilePerson } from "react-icons/bs";
-import { FiUser, FiUnlock } from "react-icons/fi";
+import { FiUser, FiUnlock, FiMenu} from "react-icons/fi";
 import { MdLogout } from "react-icons/md";
 import HeaderCSS from '../styles/Header.module.css';
 import { Link } from 'react-router-dom';
 
 const Header = (props) => {
+  const[isHamburger, setHamburger] = useState(false);
   const [isShow, setIsShow] = useState(false);
   const [isShowNotification, setIsShowNotification] = useState(false);
   const notifications= [
@@ -16,6 +17,16 @@ const Header = (props) => {
     { id: 4, message: 'Learning Materials', dueDate: ' is due on June 4, 2024', link: '#' },
     { id: 5, message: 'Portfolio', dueDate:' is due on June 5, 2024', link: '#' }
   ];
+ 
+  const toggleHamburgerIcon = () => {
+   
+        setHamburger(!isHamburger);  
+        localStorage.setItem('toggleHamburger', isHamburger);
+      
+  }
+
+ 
+
 
   const toggleDropDown = () => {
     setIsShow(!isShow);
@@ -40,7 +51,9 @@ const Header = (props) => {
   };
 
   return (
-    <header className ={HeaderCSS['header']}>
+    <header className ={ HeaderCSS['header']}>
+
+      <FiMenu className={HeaderCSS['hamburger-icon']} values={isHamburger} onClick={toggleHamburgerIcon}/>
       <div className={HeaderCSS['header-left-container']}>
         <ul className={HeaderCSS['header-left-info']}>
           <li className={HeaderCSS['name']}>

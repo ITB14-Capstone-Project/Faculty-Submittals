@@ -33,7 +33,7 @@ const PageRouter = () => {
         <Route exact path='/faculty' element={<Faculty />}>
           <Route path='dashboard' element={<Dashboard type='faculty'/>} />
           <Route path='my-account' element={<MyAccount/>}/>
-          <Route path='change-password' element ={<ChangePassword type='faculty'/>}/>
+          <Route path='change-password' element ={<ChangePassword/>}/>
  
             <Route path='courses'>
               <Route path='ccs112' element={<CourseList />} />
@@ -45,7 +45,7 @@ const PageRouter = () => {
         <Route exact path='/admin' element={<Admin />}>
           <Route path='dashboard' element={<Dashboard type='admin'/>} />
           <Route path='my-account' element={<MyAccount/>}/> 
-          {/* <Route path='change-password' element ={<ChangePassword type='admin'/>}/> */}
+          <Route path='change-password' element ={<ChangePassword/>}/>
           <Route path='faculty-member'>
             <Route path='2001' element={<MyFacultyMemberList />} />
             <Route path='2002' element={<MyFacultyMemberList />} />
@@ -59,9 +59,7 @@ const PageRouter = () => {
           {/* <Route path='generate-report'    element={<GenerateReports/>}/> 
           --------------DRAFT MUNA--------------
           */}
-          
-         
-          
+
         </Route>  
       </Routes>
     </Router>

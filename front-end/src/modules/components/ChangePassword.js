@@ -10,6 +10,7 @@ const ChangePassword = () => {
       <div className='change-password'>
         <div className='overlay'>
           <form onSubmit={handleSubmitChangePassword}>
+          <input type='text' placeholder='Type your Id'/>
               <input type='password' placeholder='Type your old Password...'/>
                 <input type='password' placeholder='Type your new Password...'/>
                    <input type='password' placeholder='Re-type your new Password...'/>

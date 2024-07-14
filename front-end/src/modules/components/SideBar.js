@@ -20,17 +20,19 @@ const SideBar = (props) => {
         setSelectedItem('');
     }, [props.type, props.listMember]);
 
+
     const handleClick = () => {
         setRotated(!rotated);
     };
-
+   
     const handleNavItemClick = (item) => {
         setSelectedItem(item.title);
         navigate(item.path);
     };
 
     return (
-        <div className={SideBarCSS['side-bar']}>
+<div className={`${SideBarCSS['side-bar']} ${localStorage.getItem('toggleHamburger') === 'true' && SideBarCSS['hide']}`}>
+
             <div className={SideBarCSS['side-bar-header']}>
                 <img src={DeptLogo} alt="DeptLogo" />
                 <div>
