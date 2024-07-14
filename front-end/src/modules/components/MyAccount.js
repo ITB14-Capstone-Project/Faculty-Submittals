@@ -2,7 +2,7 @@ import React from 'react';
 import MyAccountCSS from '../styles/MyAccount.module.css';
 import sampleImage from '../images/boy-sample-image.png';
 
-const MyAccount = (props) => {
+const MyAccount = () => {
   const facultyMemberAccount = {
     facultyNumber: '123123123',
     name: 'LANDER PELAGIO',

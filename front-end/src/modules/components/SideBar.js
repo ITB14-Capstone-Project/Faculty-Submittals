@@ -31,7 +31,7 @@ const SideBar = (props) => {
     };
 
     return (
-<div className={`${SideBarCSS['side-bar']} ${localStorage.getItem('toggleHamburger') === 'true' && SideBarCSS['hide']}`}>
+<div className={`${SideBarCSS['side-bar']} ${localStorage.getItem('toggleHamburger') === 'true' ? SideBarCSS['hide'] : ''}`}>
 
             <div className={SideBarCSS['side-bar-header']}>
                 <img src={DeptLogo} alt="DeptLogo" />

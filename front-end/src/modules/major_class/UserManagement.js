@@ -146,7 +146,7 @@ const UserManagement = () => {
   };
 
   const deleteUser = (userId) => {
-    setUserList(userList.splice( user => user.id !== userId ));
+    setUserList(userList.filter( user => user.id !== userId ));
     closeModal();
   };
 
