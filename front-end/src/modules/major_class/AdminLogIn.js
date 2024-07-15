@@ -7,16 +7,18 @@ const AdminLogIn = () => {
     {role: "dean"},
     {role: "secretary"},
   ];
-  return (
 
-       <LogIn 
-        userType='admin'
-        path='/admin/dashboard'
-        username="admin"
-        password="admin123"
-        adminRole={adminRole}
-      />
-  )
+  return (
+   
+        <LogIn 
+          userType='admin'
+          path='/admin/dashboard'
+          username="admin"
+          password="admin123"
+          adminRole={adminRole}
+        />
+   
+  )        
 }
 
 export default AdminLogIn

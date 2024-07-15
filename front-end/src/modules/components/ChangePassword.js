@@ -1,15 +1,20 @@
 import React from 'react'
-import '../styles/ChangePassword.css'
+import ChangePasswordCSS  from '../styles/ChangePassword.module.css'
 
-const ChangePassword = () => {
+const ChangePassword = (props) => {
+
+  const handleBackButton = () => {
+    // alert(window.location.href = `${props.userType}/login`);
+  }
+
   const handleSubmitChangePassword = (event) =>{
     event.PreventDefault();
   }
   return (
     <>   
-      <div className='change-password'>
+      <div className={ChangePasswordCSS['change-password']}>
     
-          <div className='change-password-form'> 
+          <div className={ChangePasswordCSS['change-password-form']}> 
             <form onSubmit={handleSubmitChangePassword}>
             <input type='text' placeholder='Type your Id'/>
                 <input type='password' placeholder='Type your old Password...'/>
@@ -18,10 +23,10 @@ const ChangePassword = () => {
                 
                   <button 
                   type='submit' 
-                  className='submit-password'
+                  className={ChangePasswordCSS['submit-password']}
                   >Change Password</button>
 
-                <button className='back-button'>Back</button>
+              <button onClick={handleBackButton} className={ChangePasswordCSS['back-button']}>Back</button>
             </form> 
         </div>
       </div>

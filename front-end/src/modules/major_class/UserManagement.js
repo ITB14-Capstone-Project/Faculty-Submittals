@@ -154,7 +154,7 @@ const UserManagement = () => {
     <div className={UserManagementCSS['User-Management']}>
       <h2 id={UserManagementCSS['dashboard-header']}>Manage Users</h2>
 
-    {localStorage.getItem('Role') === 'secretary' && 
+    {localStorage.getItem('Role') !== 'secretary' && 
 
       <div style={{ marginBottom: '10px' }}>
         <button onClick={() => openModal(null, 'add')} className={UserManagementCSS["add-user-button"]}>
