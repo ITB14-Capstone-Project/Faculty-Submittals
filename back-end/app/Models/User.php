@@ -1,0 +1,21 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Foundation\Auth\User as Authenticable;
+
+class User extends Authenticable
+{
+    use HasFactory, HasApiTokens;
+
+    protected $fillable = 
+    [
+        "facultyName",
+        "facultyEmail",
+        'facultyPassword'
+    ];
+    
+}

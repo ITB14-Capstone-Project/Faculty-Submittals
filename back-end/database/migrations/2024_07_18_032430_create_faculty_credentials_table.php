@@ -11,11 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('faculty_credentials', function (Blueprint $table) {
+        Schema::create('Users', function (Blueprint $table) {
             $table->id();
             $table->string('facultyName');
             $table->string('facultyEmail')->unique();
-            $table->string('password');
+            $table->string('facultyPassword');
             $table->timestamps();
         });
     }
@@ -25,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('faculty_credentials');
+        Schema::dropIfExists('Users');
     }
 };
