@@ -10,13 +10,12 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-    {
-        Schema::create('Users', function (Blueprint $table) {
-            $table->id();
-            $table->string('facultyName');
-            $table->string('facultyEmail')->unique();
-            $table->string('facultyPassword');
-            $table->timestamps();
+    {      
+         Schema::create('sessions', function (Blueprint $table) {
+            $table->string('id')->unique();
+            $table->unsignedInteger('user_id')->nullable();
+            $table->text('payload');
+            $table->integer('last_activity');
         });
     }
 
@@ -25,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('Users');
+        Schema::dropIfExists('sessions');
     }
 };
