@@ -7,7 +7,9 @@ import HeaderCSS from '../styles/Header.module.css';
 import { Link } from 'react-router-dom';
 
 const Header = (props) => {
-  const[isHamburger, setHamburger] = useState(false);
+
+ /* ---SUBJECT TO DEBUG const[isHamburger, setHamburger] = useState(false); */
+
   const [isShow, setIsShow] = useState(false);
   const [isShowNotification, setIsShowNotification] = useState(false);
   const notifications= [
@@ -17,15 +19,15 @@ const Header = (props) => {
     { id: 4, message: 'Learning Materials', dueDate: ' is due on June 4, 2024', link: '#' },
     { id: 5, message: 'Portfolio', dueDate:' is due on June 5, 2024', link: '#' }
   ];
- 
+  
+ /* ---SUBJECT TO DEBUG
   const toggleHamburgerIcon = () => {
    
         setHamburger(!isHamburger);  
         localStorage.setItem('toggleHamburger', isHamburger);
       
   }
-
- 
+  */      
 
 
   const toggleDropDown = () => {
@@ -51,9 +53,10 @@ const Header = (props) => {
   };
 
   return (
-    <header className ={ HeaderCSS['header']}>
+    <header className ={HeaderCSS['header']}>
 
-      <FiMenu className={HeaderCSS['hamburger-icon']} values={isHamburger} onClick={toggleHamburgerIcon}/>
+      {/* ---SUBJECT TO DEBUG <FiMenu className={HeaderCSS['hamburger-icon']} onClick={toggleHamburgerIcon}/> */}
+      
       <div className={HeaderCSS['header-left-container']}>
         <ul className={HeaderCSS['header-left-info']}>
           <li className={HeaderCSS['name']}>
@@ -70,15 +73,18 @@ const Header = (props) => {
       <div className={HeaderCSS['header-right-container']}>
         <ul className={HeaderCSS['header-right-info']}>
           {
-            props.type === 'faculty' &&
-            <li className= {HeaderCSS['dropdown']} onClick={toggleNotification}>
+            props.type === 'faculty' && 
+         
+              <li className= {HeaderCSS['dropdown']} onClick={toggleNotification}>
               {
-                isShowNotification ? 
-                <FaBell style={{fontSize: '1.2rem'}} /> 
-                :
-                <FaRegBell style={{fontSize: '1.2rem'}} />
+                isShowNotification ?               
+                   <FaBell style={{fontSize: '1.2rem'}} /> : <FaRegBell style={{fontSize: '1.2rem'}} />          
               }
-              <div className={` ${HeaderCSS['dropdown-notification']} ${isShowNotification ? `${HeaderCSS['show-notification']}` :''}`}>
+             <li className={notifications.length === 0 ? HeaderCSS['hide'] : HeaderCSS['dropdown-notification-count']}>
+                {notifications.length > 0 && notifications.length}
+            </li>
+
+              <div className={`${HeaderCSS['dropdown-notification']} ${isShowNotification ? `${HeaderCSS['show-notification']}` :''}`}>
                 <h4>Reminders</h4>
                 {notifications.length === 0 ? <p>No New Notifications</p> : 
                   (

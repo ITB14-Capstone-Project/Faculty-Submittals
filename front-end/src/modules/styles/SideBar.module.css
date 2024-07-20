@@ -12,10 +12,12 @@
     z-index: 1;
 }
 
-.side-bar .toggle{
-    transition: .2s ease;
-    transform: translate(-360px);
+/* ---SUBJECT TO DEBUG
+ .toggle{
+    transition: .2s ease-in-out;
+    transform: translateX(-260px); 
 }
+*/
 
 .side-bar-header {
     padding: .8rem 0;

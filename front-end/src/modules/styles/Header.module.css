@@ -31,7 +31,24 @@ header {
 }
 
 .header-right-info {
+  position: relative;
   float: right;
+}
+
+.dropdown-notification-count{
+  position: absolute;
+  top: 10px;
+  left:10px;
+  padding: 4px 7px 2px;
+  border-radius: 10px;
+  background-color: red;
+  color: white;
+  font-weight: bolder;
+  font-size: 11px;
+}
+
+.hide{
+ display: none;
 }
 
 .header-left-info li, .header-right-info li {
@@ -75,19 +92,21 @@ header {
 }
 
 .dropdown-menu {
-  right: 1.4rem;
+  top: 45px;
+  right: 7.2px;
+  white-space: nowrap;
   margin-top: .5rem;
   padding: .5rem;
 }
 
 .dropdown-notification {
-  right: 4.9rem;
+  right: 3.9rem;
   margin-top: .8rem;
   min-width: 17rem;
 }
 
-.dropdown-menu.show, .dropdown-notification.show-notification {
-  display: flex;
+.dropdown-menu.show, .dropdown-notification.show-notification{
+  display: flex;  
 }
 
 .dropdown-notification h4 {
@@ -96,14 +115,20 @@ header {
   color: rgb(33, 37, 41);
 }
 
+
 .dropdown-notification a {
   padding: 1rem;
   text-decoration: none;
+  white-space: nowrap;
   background-color: rgb(248, 249, 250);
   color: rgb(33, 37, 41);
-  text-align: center;
+  text-align: left;
   font-size: 0.8rem;
 }
+.dropdown-notification a:last-child{
+  text-align: center;
+} 
+
 
 .dropdown-notification a:not(a:last-child) {
   border-top: 1px solid rgb(238, 241, 242);
@@ -159,6 +184,15 @@ header {
   }
 }
 @media (max-width: 30rem){
+  .dropdown-notification-number{
+    position: absolute;
+    top:10px;
+    left:8px; 
+  }
+  .dropdown-notification {
+    right: 2.6rem;
+  }
+  
     .header-left-container ul{
      display: inline-block; 
      font-size: 8px;   

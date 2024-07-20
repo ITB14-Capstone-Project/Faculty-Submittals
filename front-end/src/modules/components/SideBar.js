@@ -14,12 +14,27 @@ const SideBar = (props) => {
 
     const [rotated, setRotated] = useState(false);
     const [selectedItem, setSelectedItem] = useState('');
+    // ---SUBJECT TO DEBUG const [toggleHamburger, setToggleHamburger] = useState(false);
     const navigate = useNavigate();
 
     useEffect(() => {
         setSelectedItem('');
+  
     }, [props.type, props.listMember]);
 
+    /* ---SUBJECT TO DEBUG
+    useEffect(()=>{
+        if(localStorage.getItem('toggleHamburger') === 'true'){
+            setToggleHamburger(true);
+            // alert(toggleHamburger);
+        } else if(localStorage.getItem('toggleHamburger') === 'false'){
+            setToggleHamburger(false);
+            // alert(toggleHamburger);
+
+        }
+    }, [])
+
+    */
 
     const handleClick = () => {
         setRotated(!rotated);
@@ -30,9 +45,9 @@ const SideBar = (props) => {
         navigate(item.path);
     };
 
-    return (
-<div className={`${SideBarCSS['side-bar']} ${localStorage.getItem('toggleHamburger') === 'true' ? SideBarCSS['hide'] : ''}`}>
 
+    return (
+        <div className={SideBarCSS['side-bar']}>
             <div className={SideBarCSS['side-bar-header']}>
                 <img src={DeptLogo} alt="DeptLogo" />
                 <div>
