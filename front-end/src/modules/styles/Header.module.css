@@ -125,6 +125,12 @@ header {
   text-align: left;
   font-size: 0.8rem;
 }
+
+.dropdown-notification button {
+  text-decoration: none;
+  border-style: none;
+  background-color: rgb(248, 249, 250);
+}
 .dropdown-notification a:last-child{
   text-align: center;
 } 

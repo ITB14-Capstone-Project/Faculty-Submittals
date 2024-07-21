@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { FaRegBell, FaBell } from "react-icons/fa";
 import { BsFilePerson } from "react-icons/bs";
-import { FiUser, FiUnlock, FiMenu} from "react-icons/fi";
+import { FiUser, FiUnlock} from "react-icons/fi";
 import { MdLogout } from "react-icons/md";
 import HeaderCSS from '../styles/Header.module.css';
 import { Link } from 'react-router-dom';
@@ -12,13 +12,14 @@ const Header = (props) => {
 
   const [isShow, setIsShow] = useState(false);
   const [isShowNotification, setIsShowNotification] = useState(false);
-  const notifications= [
+
+  const [notifications, setNotifications] = useState([
     { id: 1, message: 'OBTLP', dueDate: ' is due on June 1, 2024', link: '#' },
     { id: 2, message: 'Exam', dueDate: ' is due on June 2, 2024', link: '#' },
     { id: 3, message: 'Quizzes', dueDate: ' is due on June 3, 2024', link: '#' },
     { id: 4, message: 'Learning Materials', dueDate: ' is due on June 4, 2024', link: '#' },
     { id: 5, message: 'Portfolio', dueDate:' is due on June 5, 2024', link: '#' }
-  ];
+  ]);
   
  /* ---SUBJECT TO DEBUG
   const toggleHamburgerIcon = () => {
@@ -43,6 +44,12 @@ const Header = (props) => {
       setIsShow(false);
     }
   }
+
+  const handleClickedNotification = (reminderId) =>  {
+    setNotifications(notifications.filter((_,index)=> index !== reminderId));
+  };
+
+  
 
   const handleLogout = (event) => {
     event.preventDefault(); 
@@ -84,14 +91,19 @@ const Header = (props) => {
                 {notifications.length > 0 && notifications.length}
             </li>
 
-              <div className={`${HeaderCSS['dropdown-notification']} ${isShowNotification ? `${HeaderCSS['show-notification']}` :''}`}>
+              <div className={`${HeaderCSS['dropdown-notification']} ${isShowNotification ? `${HeaderCSS['show-notification']}` :''}`}
+>
                 <h4>Reminders</h4>
-                {notifications.length === 0 ? <p>No New Notifications</p> : 
+                {notifications.length === 0 ? <Link>No New Notifications</Link> : 
                   (
                     <>
-                      {notifications.map(reminder => (
-                          <Link key={reminder.id} to={reminder.link}><b>{reminder.message}</b>
-                          {reminder.dueDate}</Link>
+                      {notifications.map((reminder, index) => (
+                          <Link to={reminder.link} >       
+                            <button onClick={()=> {handleClickedNotification(index)}}>
+                              <b>{reminder.message}</b>
+                              {reminder.dueDate}
+                            </button>
+                          </Link>
                         ))
                       }
                       <Link to="view-reminder">See All New Reminder</Link>
