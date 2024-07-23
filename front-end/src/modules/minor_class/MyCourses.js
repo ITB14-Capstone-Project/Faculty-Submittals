@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import MyCoursesCSS from '../styles/MyCourses.module.css';
 import { IoSearch } from "react-icons/io5";
-import { FaExclamationCircle, FaCheckCircle, FaQuestionCircle } from "react-icons/fa"; 
+import { FaExclamationCircle, FaCheckCircle, FaQuestionCircle, FaTrash  } from "react-icons/fa"; 
 
 const CoursesList = () => {
 
@@ -12,6 +12,24 @@ const CoursesList = () => {
     { requiredFilename: 'Learning-Materials-CCS112-Cartagenas', postedDate: '1 day ago', assignedBy: 'Department Chair', document: 'Learning Materials', duedate: 'May 28, 2024', status: 'Submitted' },
     { requiredFilename: 'Portfolio-CCS112-Cartagenas', postedDate: '1 day ago', assignedBy: 'Department Chair', document: 'Portfolio', duedate: 'May 29, 2024', status: 'Resubmission' }, // Example of 'Resubmission' status
   ];
+
+  const [submittedFile, setSubmittedFile] = useState({});
+
+  const handleSubmitFile = (event, index) => {
+    const file = event.target.files[0];
+    setSubmittedFile(prevState => ({
+      ...prevState,
+      [index]: file,
+    }));
+  }
+
+  const handleClearFile = (index) => {
+    setSubmittedFile(prevState => {
+      const newState = { ...prevState };
+      delete newState[index];
+      return newState;
+    });
+  }
 
   const [searchDocument, setSearchDocument] = useState('');
 
@@ -37,13 +55,14 @@ const CoursesList = () => {
   return (
     <div className={MyCoursesCSS['course-list']}>
       <div className={MyCoursesCSS['search-course-list']}>
+      <IoSearch className={MyCoursesCSS['magnify-search']}/>
         <input 
           type='text' 
           placeholder='Search'
           value={searchDocument}
           onChange={e => {setSearchDocument(e.target.value)}}
         />
-        <IoSearch style={{'fontSize': '1.5rem'}}/>
+       
       </div>
       <div className={MyCoursesCSS['course-list-header']}>
         <h1>CCS112</h1>
@@ -64,8 +83,23 @@ const CoursesList = () => {
                 </div>
               </div>
               <div className={MyCoursesCSS['mid-card']}>
-                <input type='text' placeholder='Your file will show here...' disabled/>
-                <button>Choose File</button>
+                <input value={submittedFile[i] ? submittedFile[i].name : ''} type='text' placeholder='Your file will show here...' disabled/>
+                {submittedFile[i] ? (
+                  <button 
+                    className={MyCoursesCSS['delete-file-button']}
+                    onClick={() => handleClearFile(i)}
+                  >
+                    <FaTrash style={{display : 'flex', alignItems : 'center'}} />
+                  </button>
+                ): 
+              <label className={MyCoursesCSS['mid-card-button']}>
+              Choose File  
+                <input 
+                    type='file' 
+                    onChange={(e)=> handleSubmitFile(e,i)}                
+                  />
+              </label>
+              }
               </div>
               <div className={MyCoursesCSS['bottom-card']}>
                 <h4><span>Assigned By:</span> {document.assignedBy}</h4>

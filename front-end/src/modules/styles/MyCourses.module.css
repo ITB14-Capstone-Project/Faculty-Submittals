@@ -26,9 +26,10 @@
 }
 
 .search-course-list input {
-  border: 1px solid rgba(255, 213, 192, 0.5);
+  border: 1px solid #ccc;
   border-radius: .2rem;
-  padding: .3rem;
+  padding: .2rem 20px; 
+  max-width: 190px;
 }
 
 .search-course-list input:focus {
@@ -38,6 +39,11 @@
 
 .search-course-list input::placeholder {
   font-size: .7rem;
+}
+
+.magnify-search{
+  position:absolute;
+  margin-left:2px;
 }
 
 .course-list-header {
@@ -116,18 +122,40 @@
   cursor: not-allowed;
 }
 
-.mid-card button {
+.mid-card-button {
   border: none;
   padding: .3rem .6rem;
-  background-color: rgb(244, 121, 58);
+  background-color: rgb(244, 121, 58), ;
   color: rgb(255, 255, 255);
   cursor: pointer;
 }
 
-.mid-card button:hover {
+.mid-card-button{
   background-color: rgba(244, 121, 58, .9);
 }
 
+.delete-file-button{
+  background-color: #f44336;
+  color: white;
+  margin-right: 8px;
+  cursor: pointer;
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
+  padding: 1px 1rem; 
+  text-transform: capitalize;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.mid-card-button input[type="file"]{
+  display: none;
+}
+
+.mid-card-button:hover{
+  background-color: rgba(243, 82, 1, 0.9);
+}
 .bottom-card {
   text-align: right;
 }
