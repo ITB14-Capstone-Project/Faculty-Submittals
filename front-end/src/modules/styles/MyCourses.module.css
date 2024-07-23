@@ -105,24 +105,10 @@
   font-size: 2rem;
 }
 
-.mid-card {
-  display: flex;
-  gap: .5rem;
-  margin: .3rem 0;
-}
-
-.mid-card input {
-  flex: 1;
-  border: 1px solid rgb(244, 121, 58);
-  padding: .3rem;
-  background-color: rgb(255, 255, 255);
-}
-
-.mid-card input:hover {
-  cursor: not-allowed;
-}
 
 .mid-card-button {
+  display: flex;
+  align-items: center;
   border: none;
   padding: .3rem .6rem;
   background-color: rgb(244, 121, 58), ;
@@ -135,9 +121,47 @@
 }
 
 .delete-file-button{
-  background-color: #f44336;
-  color: white;
+  position: absolute;
+  margin-top: 6px;
+  margin-left: 10px;
+  color: #f44336;
   margin-right: 8px;
+  cursor: pointer;
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
+  text-transform: capitalize;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.delete-file-button:hover{
+  transition: .1s ease-in-out;
+  transform: scale(1.10)rotate(-20deg);
+}
+
+.mid-card {
+  display: flex; 
+  flex-shrink: 0;
+  justify-content: space-between; 
+  margin: .3rem 0;
+}
+
+.mid-card input{
+  flex:1;
+  border: 1px solid rgb(244, 121, 58);
+  padding: .3rem;
+  margin-right: .5rem;
+  background-color: rgb(255, 255, 255);
+}
+
+.mid-card input:hover {
+  cursor: not-allowed;
+}
+
+.submit-file-button, .resubmit-file-button{
+  color: white;
   cursor: pointer;
   border: none;
   border-radius: 1rem;
@@ -147,6 +171,22 @@
   cursor: pointer;
   font-size: 1rem;
   font-weight: bold;
+}
+
+.submit-file-button{
+  background-color: #2fc22f;
+}
+
+.resubmit-file-button{
+  background-color: #1e9ed1;
+}
+
+.submit-file-button:hover{
+  background-color: #228f22;
+}
+
+.resubmit-file-button:hover{
+  background-color: #167ca5;
 }
 
 .mid-card-button input[type="file"]{

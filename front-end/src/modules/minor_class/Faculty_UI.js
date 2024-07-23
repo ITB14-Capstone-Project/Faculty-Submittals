@@ -8,9 +8,9 @@ import SideBar from '../components/SideBar'
 const Faculty_UI = () => {
 
   const listMember = [
-    {id: '1001', path: 'courses/ccs112', title: 'CCS112'},
-    {id: '1002', path: 'courses/ccs113', title: 'CCS113'},
-    {id: '1003', path: 'courses/itew4', title: 'ITEW4'},
+    {id: '1001', path: 'courses/ccs112', title: 'CCS112', description: 'Application Development and Emerging Technology'},
+    {id: '1002', path: 'courses/ccs113', title: 'CCS113', description: 'Information Assurance and Security'},
+    {id: '1003', path: 'courses/itew4', title: 'ITEW4', description: 'Responsive Web Design'},
   ]
 
   const sideBarOptions = {

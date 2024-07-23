@@ -4,6 +4,7 @@ import SideBarCSS from '../styles/SideBar.module.css';
 import DeptLogo from '../images/ccs-logo.png';
 import { FaChromecast, FaRegClipboard, FaRegFolderOpen, FaUserCog } from 'react-icons/fa';
 import { FiLayout } from 'react-icons/fi';
+import MyCourses from '../minor_class/MyCourses'
 
 const SideBar = (props) => {
     const semesters = [
@@ -43,6 +44,8 @@ const SideBar = (props) => {
     const handleNavItemClick = (item) => {
         setSelectedItem(item.title);
         navigate(item.path);
+        
+        <MyCourses title={item.title} description ={item.description} />
     };
 
 
@@ -95,7 +98,7 @@ const SideBar = (props) => {
                                     to={member.path}
                                     key={member.id}
                                     className={selectedItem === member.id ? SideBarCSS['selected'] : ''}
-                                    onClick={() => handleNavItemClick({ title: member.id, path: member.path })}
+                                    onClick={() => handleNavItemClick({ title: member.id, path: member.path, courseCode: member.title, description: member.description  })}
                                 >
                                     {`${member.id}: ${member.title}`}
                                 </Link>
