@@ -3,7 +3,9 @@ import MyCoursesCSS from '../styles/MyCourses.module.css';
 import { IoSearch } from "react-icons/io5";
 import { FaExclamationCircle, FaCheckCircle, FaQuestionCircle, FaTrash  } from "react-icons/fa"; 
 
-const CoursesList = (props) => {
+
+const CoursesList = () => {
+
 
   const [documentList,  setDocumentList] = useState([
     { requiredFilename: 'OBTLP-CCS112-Cartagenas', postedDate: '1 day ago', assignedBy: 'Department Chair', document: 'OBTLP', duedate: 'May 25, 2024', status: 'Not Yet Submitted' },
@@ -89,7 +91,7 @@ const CoursesList = (props) => {
       </div>
       <div className={MyCoursesCSS['course-list-header']}>
         <h1>CCS112</h1>
-        <h3>Applications Development and Emerging Technologies</h3>
+        <h3>Application Development and Emerging Technologies</h3>
       </div>
       <div className={MyCoursesCSS['course-document-cards']}>
         {

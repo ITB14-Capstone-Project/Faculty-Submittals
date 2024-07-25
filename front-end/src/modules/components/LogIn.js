@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
+import { FaUserGraduate  } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import LoginCSS from '../styles/Login.module.css';
 import LogInImage from '../images/ccs-logo.png';
+
 
 const LogIn = (props) => {
 
@@ -62,11 +64,9 @@ const LogIn = (props) => {
               <h2>Select Admin Role</h2>
               <div className={LoginCSS['admin-role-cards']}>
                 {props.adminRole.map((value, index) => (
-                  <div className={LoginCSS['admin-role-card']} key={index}>
-                    <button style={{fontSize: '8.5px'}} onClick={()=>{chooseAdminRole(value.role)}}>
-                      {value.role}
+                    <button onClick={()=>{chooseAdminRole(value.role)}}>
+                      <FaUserGraduate key={index}/>{value.role}
                     </button>
-                  </div>
                 ))}
               </div>
             </div>
