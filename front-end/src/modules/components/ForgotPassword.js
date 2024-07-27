@@ -1,8 +1,16 @@
 import React, { useState } from 'react';
 import ForgotPasswordCSS from '../styles/ForgotPassword.module.css';
 
-const ForgotPassword = (props) => {
+const ForgotPassword = () => {
   
+  const handleBack = () => {
+
+    if(localStorage.getItem('Role') === 'faculty'){
+      window.location.href = 'faculty/login';
+    } else {
+         window.location.href = 'admin/login';
+    }
+  }
   const [finalPassword, setFinalPassword] = useState({
     id: 1001,
     username: 'anonymous',
@@ -38,8 +46,7 @@ const ForgotPassword = (props) => {
 
   return (
     <section>
-      <div className={ForgotPasswordCSS['forgot-password-form']}>
-        <div className={ForgotPasswordCSS['overlay']}>
+      <div className={ForgotPasswordCSS['forgot-password']}>
           <div className={ForgotPasswordCSS['forgot-password-form-content']}>
             <h1 className={ForgotPasswordCSS['heading']}>Change your Password</h1>
             <form onSubmit={forgotPassword}>
@@ -79,12 +86,13 @@ const ForgotPassword = (props) => {
               <button 
               className={ForgotPasswordCSS['back-button']} 
               type="button" 
+              onClick={handleBack}
               >Back</button>
 
             </form>
 
           </div>
-        </div>
+   
       </div>
     </section>
   );

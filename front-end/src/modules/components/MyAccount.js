@@ -56,7 +56,7 @@ const MyAccount = () => {
   };
 
   let accountDetails = {};
-  if (localStorage.getItem('Role') === 'faculty member') {
+  if (localStorage.getItem('Role') === 'faculty') {
     accountDetails = facultyMemberAccount;
   } else {
     const localStorageRole = localStorage.getItem('Role');
@@ -81,13 +81,13 @@ const MyAccount = () => {
      <div className={MyAccountCSS["profile-card"]}>
         <div className={MyAccountCSS["profile-header"]}>
           <img src={accountDetails.profilePicture} alt="Profile" className={MyAccountCSS["profile-picture"]} />
-          <h2>{localStorage.getItem('Role') === 'faculty member' ? accountDetails.name : accountDetails.name}</h2>
-          <p className={MyAccountCSS["profile-role"]}>{localStorage.getItem('Role') === 'faculty member' ? 'Faculty Member' : 'Admin'}</p>
+          <h2>{localStorage.getItem('Role') === 'faculty' ? accountDetails.name : accountDetails.name}</h2>
+          <p className={MyAccountCSS["profile-role"]}>{localStorage.getItem('Role') === 'faculty' ? 'Faculty' : 'Admin'}</p>
         </div>
         <div className={MyAccountCSS["profile-details"]}>
           <div className={MyAccountCSS["profile-row"]}>
-            <span className={MyAccountCSS["profile-label"]}>{localStorage.getItem('Role') === 'faculty member' ? 'Faculty Number:' : 'Admin ID:'}</span>
-            <span className={MyAccountCSS["profile-value"]}>{localStorage.getItem('Role') === 'faculty member' ? accountDetails.facultyNumber : accountDetails.adminID}</span>
+            <span className={MyAccountCSS["profile-label"]}>{localStorage.getItem('Role') === 'faculty' ? 'Faculty Number:' : 'Admin ID:'}</span>
+            <span className={MyAccountCSS["profile-value"]}>{localStorage.getItem('Role') === 'faculty' ? accountDetails.facultyNumber : accountDetails.adminID}</span>
           </div>
           <div className={MyAccountCSS["profile-row"]}>
             <span className={MyAccountCSS["profile-label"]}>Sex:</span>

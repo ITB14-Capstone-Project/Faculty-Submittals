@@ -25,7 +25,7 @@ const RegistrationForm = () => {
    
   const handleBack = () => {
     const role = localStorage.getItem('Role');
-    const url = role === 'faculty member' ? '/faculty/login' : '/admin/login';
+    const url = role === 'faculty' ? '/faculty/login' : '/admin/login';
 
     window.location.href = url;
   };

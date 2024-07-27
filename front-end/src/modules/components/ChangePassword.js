@@ -1,10 +1,16 @@
 import React from 'react'
 import ChangePasswordCSS  from '../styles/ChangePassword.module.css'
 
-const ChangePassword = (props) => {
+const ChangePassword = () => {
 
   const handleBackButton = () => {
-    // alert(window.location.href = `${props.userType}/login`);
+
+    if(localStorage.getItem('Role') === 'faculty')
+    {
+      window.location.href = 'dashboard';
+    } else {
+      window.location.href = 'dashboard';
+    }
   }
 
   const handleSubmitChangePassword = (event) =>{
@@ -15,7 +21,7 @@ const ChangePassword = (props) => {
       <div className={ChangePasswordCSS['change-password']}>
     
           <div className={ChangePasswordCSS['change-password-form']}> 
-            <form onSubmit={handleSubmitChangePassword}>
+          {/* <form className={ChangePasswordCSS['form']}onSubmit={handleSubmitChangePassword}> */}
             <input type='text' placeholder='Type your Id'/>
                 <input type='password' placeholder='Type your old Password...'/>
                   <input type='password' placeholder='Type your new Password...'/>
@@ -24,10 +30,10 @@ const ChangePassword = (props) => {
                   <button 
                   type='submit' 
                   className={ChangePasswordCSS['submit-password']}
-                  >Change Password</button>
+                  >Change Password</button> 
+            {/* </form>  */}
 
-              <button onClick={handleBackButton} className={ChangePasswordCSS['back-button']}>Back</button>
-            </form> 
+            <button onClick={handleBackButton} className={ChangePasswordCSS['back-button']}>Back</button>
         </div>
       </div>
     </>
