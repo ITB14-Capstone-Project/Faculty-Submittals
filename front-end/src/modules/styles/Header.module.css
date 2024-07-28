@@ -179,17 +179,15 @@ header {
   color: rgb(108, 117, 125);
 }
 
-.hamburger-icon{
-  display: none;
-  color: white;
-}
-
-@media(max-width: 58rem){
-  .hamburger-icon{
-    display: flex;
+@media (max-width: 60rem){
+  .dropdown-notification-number{
+    width: 10px;  
   }
 }
-@media (max-width: 30rem){
+@media (max-width: 44rem){
+  .dropdown-notification{
+    max-width: 11rem;
+  }
   .dropdown-notification-number{
     position: absolute;
     top:10px;
@@ -208,7 +206,4 @@ header {
       grid-template-columns: 30px 1fr; 
     }
 
-    header{
-      margin-bottom: 30px;
-    }
 }

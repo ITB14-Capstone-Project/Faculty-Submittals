@@ -81,7 +81,7 @@ const LogIn = (props) => {
             type='text'
             placeholder='Enter your username'
             id={LoginCSS['input-username']}
-            onChange={(event) => setUsername(event.target.value)}
+            onChange={(event) => setUsername(event.target.value.trim())}
             required
           />
 
@@ -89,7 +89,7 @@ const LogIn = (props) => {
             type='password'
             placeholder='Enter your password'
             id={LoginCSS['input-password']}
-            onChange={(event) => setPassword(event.target.value)}
+            onChange={(event) => setPassword(event.target.value.trim())}
             required
           />
 

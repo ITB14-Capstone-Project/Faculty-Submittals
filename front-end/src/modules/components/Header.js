@@ -8,7 +8,6 @@ import { Link } from 'react-router-dom';
 
 const Header = (props) => {
 
- /* ---SUBJECT TO DEBUG const[isHamburger, setHamburger] = useState(false); */
 
   const [isShow, setIsShow] = useState(false);
   const [isShowNotification, setIsShowNotification] = useState(false);
@@ -21,16 +20,7 @@ const Header = (props) => {
     { id: 5, message: 'Portfolio', dueDate:' is due on June 5, 2024', link: '#' }
   ]);
   
- /* ---SUBJECT TO DEBUG
-  const toggleHamburgerIcon = () => {
-   
-        setHamburger(!isHamburger);  
-        localStorage.setItem('toggleHamburger', isHamburger);
-      
-  }
-  */      
-
-
+  
   const toggleDropDown = () => {
     setIsShow(!isShow);
     if (isShowNotification) {
@@ -62,8 +52,6 @@ const Header = (props) => {
   return (
     <header className ={HeaderCSS['header']}>
 
-      {/* ---SUBJECT TO DEBUG <FiMenu className={HeaderCSS['hamburger-icon']} onClick={toggleHamburgerIcon}/> */}
-      
       <div className={HeaderCSS['header-left-container']}>
         <ul className={HeaderCSS['header-left-info']}>
           <li className={HeaderCSS['name']}>

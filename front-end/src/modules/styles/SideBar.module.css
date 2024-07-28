@@ -12,13 +12,6 @@
     z-index: 1;
 }
 
-/* ---SUBJECT TO DEBUG
- .toggle{
-    transition: .2s ease-in-out;
-    transform: translateX(-260px); 
-}
-*/
-
 .side-bar-header {
     padding: .8rem 0;
     border-bottom: 2px solid rgba(244, 121, 58, 0.7);
@@ -41,7 +34,9 @@
     background-color: #fff;
     padding: 0 1rem;
 }
-
+.icons{
+    font-size: 1.2rem;
+}
 .side-bar-header div * {
     margin-top: 0.5rem;
     text-align: center;
@@ -154,10 +149,6 @@ nav {
     font-size: 15px;
 }
 
-.nav-item:hover {
-    background-color: #e8e8e8; 
-}
-
 .nav-item.selected ,
 .courses-sub-item .selected {
     color:rgba(244, 121, 58, 0.7);
@@ -168,8 +159,9 @@ nav {
 }
 
 #view-reminder{
-margin-bottom: 2rem;
+    margin-bottom: 2rem;
 }
+
 .nav-item.selected span{
     color:rgba(244, 121, 58, 0.7);
     white-space: nowrap;
@@ -177,21 +169,65 @@ margin-bottom: 2rem;
     transition: .2s ease-in-out;
 }
 
-@media (max-width: 60rem)
-{
+@media (max-width: 60rem){
     .side-bar{
-        transition: .2s ease-in-out;
-        transform: translateX(-260px); 
+        overflow-x: auto;
+        width: 190px;
     }
     main{      
-        margin-left: -250px;
+        margin-left: -3rem;
     }
     header{
-        margin-left: -250px;
+        margin-left: -3rem;
+        white-space: nowrap;
+     }
+     footer{
+         margin-left: -3rem;
+     }
+}
+
+@media (max-width: 40rem)
+{
+    .side-bar{
+        overflow-x: auto;
+        width: 58px;
+        transition: .3s ease-in-out;    
+    }
+    .side-bar-header, .system-name, .semestral-info{
+        display: none;
+    }
+    .courses-sub-item a{
+        padding: 0;
+        margin-left: -8px;
+        font-size: 8px;
+        white-space: nowrap;
+    }
+    .courses-sub-item .selected {
+        padding: 1px;
+        width: 50px;
+        font-size: 8px;
+    }
+    .nav-item{
+        gap: 0;
+    } 
+    .hide{
+        display: none;
+    } 
+    .icons{
+       width: 100rem;
+    }
+
+    main{      
+        margin-left: -12rem;
+    }
+    header{
+       margin-left: -12rem;
        white-space: nowrap;
     }
     footer{
-        margin-left: -250px;
+        margin-left: -12rem;
     }
 }
+
+
 
