@@ -21,7 +21,7 @@ const ChangePassword = () => {
       <div className={ChangePasswordCSS['change-password']}>
     
           <div className={ChangePasswordCSS['change-password-form']}> 
-          {/* <form className={ChangePasswordCSS['form']}onSubmit={handleSubmitChangePassword}> */}
+          <form className={ChangePasswordCSS['form']}onSubmit={handleSubmitChangePassword}>
             <input type='text' placeholder='Type your Id'/>
                 <input type='password' placeholder='Type your old Password...'/>
                   <input type='password' placeholder='Type your new Password...'/>
@@ -31,7 +31,7 @@ const ChangePassword = () => {
                   type='submit' 
                   className={ChangePasswordCSS['submit-password']}
                   >Change Password</button> 
-            {/* </form>  */}
+            </form> 
 
             <button onClick={handleBackButton} className={ChangePasswordCSS['back-button']}>Back</button>
         </div>

@@ -205,5 +205,9 @@ header {
       display: grid;
       grid-template-columns: 30px 1fr; 
     }
+    .faculty-header-right-container ul{
+      display: grid;
+      grid-template-columns: 59px 1fr; 
+    }
 
 }

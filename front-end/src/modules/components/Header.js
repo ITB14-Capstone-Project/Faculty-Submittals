@@ -65,7 +65,7 @@ const Header = (props) => {
           </li>
         </ul>
       </div>
-      <div className={HeaderCSS['header-right-container']}>
+      <div className={localStorage.getItem('Role') === 'faculty' ? HeaderCSS['header-right-container'] : HeaderCSS['faculty-header-right-container']}>
         <ul className={HeaderCSS['header-right-info']}>
           {
             props.type === 'faculty' && 

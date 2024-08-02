@@ -113,40 +113,36 @@ const ManageReminders = () => {
         </button>
       </div>
 
-      <div className={ManageReminderCSS['tabular-container']}>
         <h1 className={ManageReminderCSS['reminder-table-header-documents']}>Set Requirements to Faculty Member</h1>
-        <table id={ManageReminderCSS['ManageReminder-table']}>
-          <thead>
-            <tr>
-              <th>Name of Faculty Member</th>
-              <th>Assigned Course</th>
-              <th>Required Filename</th>
-              <th>Due Date</th>
-              <th>Required Extension</th>
-            </tr>
-          </thead>
-          <tbody>
-            {reminders.map((reminder, index) => (
-              <tr>
-                <td>
-                  {remindedFacultyMembers[index].assignedFaculty.map((faculty) => (
-                    <div>{faculty}</div>
-                  ))}
-                </td>
-                <td>
-                  {remindedFacultyMembers[index].assignedCourse.map((course) => (
-                    <div>{course}</div>
-                  ))}
-                </td>
-                <td>{reminder.filename}</td>
-                <td>{formatDate(reminder.dueDate)}</td>
-                <td>{reminder.extension}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      
+          <table className={ManageReminderCSS['ManageReminder-table']}>
+            <thead>
+                <th>Name of Faculty Member</th>
+                <th>Assigned Course</th>
+                <th>Required Filename</th>
+                <th>Due Date</th>
+                <th>Required Extension</th>
+            </thead>
+            <tbody>
+              {reminders.map((reminder, index) => (
+                <tr>
+                  <td>
+                    {remindedFacultyMembers[index].assignedFaculty.map((faculty) => (
+                      <div>{faculty}</div>
+                    ))}
+                  </td>
+                  <td>
+                    {remindedFacultyMembers[index].assignedCourse.map((course) => (
+                      <div>{course}</div>
+                    ))}
+                  </td>
+                  <td>{reminder.filename}</td>
+                  <td>{formatDate(reminder.dueDate)}</td>
+                  <td>{reminder.extension}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
       {isSetCourseModalOpen && (
         <div id={ManageReminderCSS['set-course-modal']} className={ManageReminderCSS['modal']}>
           <div id={ManageReminderCSS['set-course-modal-content']} className={ManageReminderCSS['modal-content']}>

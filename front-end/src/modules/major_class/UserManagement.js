@@ -155,16 +155,14 @@ const UserManagement = () => {
       <h2 id={UserManagementCSS['dashboard-header']}>Manage Users</h2>
 
     {localStorage.getItem('Role') !== 'secretary' && 
-
-      <div style={{ marginBottom: '10px' }}>
+ 
         <button onClick={() => openModal(null, 'add')} className={UserManagementCSS["add-user-button"]}>
-          <FaPlus style={{ marginRight: '8px' }} />
+          <FaPlus style={{marginRight: '8px' }} />
           Add New User
         </button>
-      </div>
 
     }
-      <div id={UserManagementCSS["User-table-container"]}>
+      <div className={UserManagementCSS["User-table-container"]}>
         <table id={UserManagementCSS["User-table"]}>
           <thead>
             <tr>
@@ -306,14 +304,16 @@ const UserManagement = () => {
 {viewModalOpen && (
 <div id={UserManagementCSS["viewManagement"]} className={UserManagementCSS["modal"] || UserManagementCSS["show"]}>
     <div className={UserManagementCSS["view-modal-content"]}>
+    <div id={UserManagementCSS["image-avatar-container"]}>
+            <img src={selectedUser.image} alt="User"/>  
+          </div>
       <button className={UserManagementCSS["close-button"]} onClick={() => setViewModalOpen(false)}>
         &times;
       </button>
+  
       {selectedUser && (
         <>
-        <div id={UserManagementCSS["image-avatar-container"]}>
-            <img src={selectedUser.image} alt="User"/>
-          </div>
+       
           <h2 id={UserManagementCSS["detail-description"]}>User Details</h2>
             <div id={UserManagementCSS["detail-item"]}>
               <b>ID:</b> 

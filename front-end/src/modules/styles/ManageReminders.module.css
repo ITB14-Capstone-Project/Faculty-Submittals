@@ -1,7 +1,7 @@
-.manage-reminders::after{
+
+.manage-reminders::before{
   content: "";
   background-image: url('../images/pnc-image.jpg');
-  background-attachment: cover;
   background-repeat: no-repeat;
   background-size: cover;
   position: fixed;
@@ -14,32 +14,21 @@
   pointer-events: none; 
 }
 
+
 .manage-reminders-button-container{
-  height: 30%;
-  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-.tabular-container div{
-  display: flex;
-  align-items: center;
-  width: 50%;
-  height: 100%;
-  flex-direction: column;
-  white-space: nowrap;
-  font-weight: 500;
-  font-size: 10px;
-}
-#ManageReminder-table {
+.ManageReminder-table  {
   height: 100%;
   width: 100%;
   background-color: rgba(255, 255, 255, 0.8); 
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); 
 }
 
-#ManageReminder-table th {
+.ManageReminder-table th {
   background-color: rgba(244, 121, 58, 0.7); 
   color: #fff;
   padding: 12px;
@@ -48,9 +37,9 @@
   border: 1px solid rgba(130, 81, 57, 0.4); 
 }
 
-#ManageReminder-table td {
+.ManageReminder-table td {
   padding: 12px;
-  text-align: left;
+  word-break: break-word;
   border: 1px solid rgba(176, 119, 90, 0.4); 
 }
 
@@ -101,7 +90,6 @@
 
   .manage-reminders table {
     margin: 1rem 0;
-    width: 100%;
     border-collapse: collapse;
   }
 
@@ -201,6 +189,8 @@
     border-radius: 8px 8px 0 0; 
     letter-spacing: 0.1rem;
     margin-top: 20px;
+    font-weight: bold;
+
   }
   .select-faculty-member,
   .select-course,
@@ -237,5 +227,17 @@
     to {
       opacity: 1;
       transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 30rem){
+  
+    .reminder-table-header-documents{
+      font-size:10px;
+    }
+      
+    .ManageReminder-table th, td {
+      font-size:10px;
+      max-width: 30px;
     }
   }

@@ -1,55 +1,59 @@
-.User-Management:after
-{
-  content: "";
-  background-image: url('../images/pnc-image.jpg');
-  background-attachment: cover;
-  background-repeat: no-repeat;
-  background-size: cover;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
+.User-Management{
   height: 100%;
-  z-index: -1;
-  opacity: 0.1; 
-  pointer-events: none; 
-}
-#User-table-container {
-  margin-top: 20px;
   width: 100%;
 }
 
+.User-Management::after {
+  content: "";
+  background-image: url('../images/pnc-image.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.User-table-container {
+  margin-top: 20px;
+}
+
 #User-table {
+  height: 100%;
   width: 100%;
   border-collapse: collapse;
   background-color: rgba(255, 255, 255, 0.8); 
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); 
- z-index: 1;
 }
 
-#User-table th, #detail-description{
+#User-table th, #detail-description {
   background-color: rgba(244, 121, 58, 0.7); 
   color: #fff;
-  padding: 12px;
+  padding: 12px;  
   text-transform: uppercase;
   border: 1px solid rgba(130, 81, 57, 0.4); 
-  
 }
 
-#User-table td{
+#User-table td {
   padding: 12px;
-  text-align: left;
   border: 1px solid rgba(152, 152, 151, 0.4); 
 }
 
-#detail-item{
+#detail-item {
   padding: 12px;
   margin-top: 5px;
-  width: 100%;
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); 
 }
 
-
+.add-user-button {
+  display: flex;
+  align-items: center;
+}
 
 #User-table tbody tr:nth-child(even) {
   background-color: rgba(250, 250, 250, 0.8); 
@@ -59,16 +63,17 @@
   background-color: rgba(242, 242, 242, 0.8); 
 }
 
-
 #dashboard-header {
   background-color: rgba(255, 213, 192, 0.5);
   padding: 0.3rem;
+  width: 100%;
   text-align: center;
   text-transform: uppercase;
   border-radius: 0.3rem;
   letter-spacing: 0.2rem;
   margin-bottom: 1.5rem;
 }
+
 .add-user-button,
 .edit-button,
 .delete-button,
@@ -80,14 +85,11 @@
   border: none;
   border-radius: 1rem;
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
-  padding: 1rem 1rem; 
+  padding: 1rem;
   text-transform: capitalize;
-  cursor: pointer;
   font-size: 1rem;
   font-weight: bold;
-
 }
-
 
 #input-userInfo,
 #input-email,
@@ -98,8 +100,7 @@
 #input-religion,
 #input-dateOfBirth,
 #input-placeOfBirth,
-#input-residency{
-  width: 100%;
+#input-residency {
   padding: 0.75rem;
   margin-bottom: 1rem;
   border-radius: 0.5rem;
@@ -116,7 +117,7 @@
 #input-religion:hover,
 #input-dateOfBirth:hover,
 #input-placeOfBirth:hover,
-#input-residency:hover{
+#input-residency:hover {
   transition: 0.3s ease;
   border-color: #f4793a;
   outline: none;
@@ -126,10 +127,11 @@
 #cancel-button {
   margin: 5px;
 }
-.add-user-button{
+
+.add-user-button {
   background-color: #1a41c3;
   color: white;
-  padding: 10px 10px;
+  padding: 10px;
 }
 
 .edit-button, #save-button {
@@ -137,10 +139,11 @@
   color: white;
 }
 
-.add-user-button:hover{
+.add-user-button:hover {
   background-color: #133192;
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
 }
+
 .edit-button:hover, #save-button:hover {
   background-color: #4CAF50;
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
@@ -151,19 +154,19 @@
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
 }
 
-.delete-button, #cancel-button{
+.delete-button, #cancel-button {
   background-color: #f44336;
   color: white;
 }
 
-.delete-button:hover, #cancel-button:hover{
+.delete-button:hover, #cancel-button:hover {
   background-color: #c3312e;
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
 }
 
 /* Modal styles */
 
-#edit-user-modal{
+#edit-user-modal {
   display: none;
   position: fixed;
   z-index: 1;
@@ -176,6 +179,7 @@
 }
 
 #edit-user-modal-content {
+  align-items: center;
   background-color: #fff;
   margin: 5% auto;
   padding: 20px;
@@ -185,6 +189,11 @@
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
 }
 
+#edit-user-modal-content form input {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
 
 #edit-user-close:hover,
 #edit-user-close:focus {
@@ -196,41 +205,38 @@
   display: block;
 }
 
-.view-button{
+.view-button {
   background-color: #2555f3;
   color: white;
 }
 
-.user-details{
+.user-details {
   white-space: nowrap;
 }
 
-
-
-/*modal for viewManagement*/
+/* Modal for viewManagement */
 
 #viewManagement {
   position: fixed;
-  top: 0;
+  top: 30px;
   left: 0;
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100vh;
   background-color: rgba(0, 0, 0, 0.5);
   display: flex;
   justify-content: center;
   align-items: center;
-
 }
 
 .view-modal-content {
   background-color: white;
-  padding: 100px;
-  max-width: 85%;
-  max-height: 75%;
+  padding: 50px;
+  height: 75%;
+  width: 75%;
   overflow: auto;
-  border-radius: 8px;
   position: relative;
   top: 20px;
+  left: 150px;
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.2); 
 }
 
@@ -264,14 +270,13 @@
   display: flex;
 }
 
-/* for table*/
+/* For table */
+
 #ViewManagement-table-container {
   margin-top: 20px;
-  width: 200%;
 }
 
 #ViewManagement-table {
-  width: 100%;
   border-collapse: collapse;
   background-color: rgba(255, 255, 255, 0.8); 
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); 
@@ -293,10 +298,79 @@
 }
 
 #image-avatar-container {
+  position: absolute;
+  top: 0;
   width: 120px; 
   height: 120px;
-  overflow:hidden;
+  overflow: hidden;
   border-radius: 50%; 
   margin-left: 30%;
   background-color: rgba(244, 121, 58, 0.7);
+}
+
+@media (max-width: 60rem) {
+
+  .view-modal-content {
+    max-width: 80%;
+    top: 10px;
+    left: 0;
+    transform: none;
+    transition: transform .3s ease-in-out;
+  }
+
+  #image-avatar-container {
+    width: 100px;
+    height: 100px;
+  }
+
+  #User-table td {
+    padding: 8px;
+  }
+
+  #dashboard-header {
+    font-size: 0.9rem;
+    padding: 0.2rem;
+  }
+}
+
+
+@media (max-width: 30rem) {
+
+  .view-modal-content {
+    top: 10px;
+    left: 30px;
+    max-width: 90%;
+    transform: none;
+    transition: transform .3s ease-in-out;
+  }
+
+  #image-avatar-container {
+    width: 80px;
+    height: 80px;
+  }
+
+  #User-table th, #User-table td {
+    font-size: 0.9rem;
+    padding: 8px;
+    max-width: 60px;
+  }
+
+  #User-table td:nth-child(3), #User-table td:nth-child(2){
+    word-break: break-word; 
+  }
+
+  
+  #User-table td:nth-child(4){
+    font-size:1px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    max-width:150px;
+  }
+
+  .add-user-button, .edit-button, .delete-button, .view-button, #save-button, #cancel-button {
+    font-size: 0.9rem;
+    padding: 0.75rem;
+  }
 }

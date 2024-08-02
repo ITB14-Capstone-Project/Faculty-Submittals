@@ -236,7 +236,7 @@ const ManageRepository = () => {
           </div>
         )
       }
-    </div>
+    </div>  
   );
 }
 

@@ -1,9 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import { FaUserGraduate  } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
-import LoginCSS from '../styles/Login.module.css';
-import LogInImage from '../images/ccs-logo.png';
-
+import React, { useState, useEffect } from 'react'
+import { FaUserGraduate  } from 'react-icons/fa'
+import { Link } from 'react-router-dom'
+import LoginCSS from '../styles/Login.module.css'
+import LogInImage from '../images/ccs-logo.png'
 
 const LogIn = (props) => {
 
@@ -81,7 +80,7 @@ const LogIn = (props) => {
             type='text'
             placeholder='Enter your username'
             id={LoginCSS['input-username']}
-            onChange={(event) => setUsername(event.target.value.trim())}
+            onChange={(event) => setUsername(event.target.value.trim().toLowerCase())}
             required
           />
 
@@ -89,7 +88,7 @@ const LogIn = (props) => {
             type='password'
             placeholder='Enter your password'
             id={LoginCSS['input-password']}
-            onChange={(event) => setPassword(event.target.value.trim())}
+            onChange={(event) => setPassword(event.target.value.trim().toLowerCase())}
             required
           />
 

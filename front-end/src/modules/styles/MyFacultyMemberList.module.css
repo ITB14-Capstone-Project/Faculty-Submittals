@@ -17,12 +17,12 @@
 
 #MyFacultyMemberlist-table-container {
   margin-top: 20px;
-  width: 100%;
   overflow-x: auto; 
 }
 
 #MyFacultyMemberlist-table {
   width: 100%;
+
   border-collapse: collapse;
   background-color: rgba(255, 255, 255, 0.8); 
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); 
@@ -48,7 +48,6 @@
     font-size: 14px; 
   }
 }
-
 
 
 
@@ -110,7 +109,6 @@
   background-color: #c3312e;
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
   }
-
   
   /* dito mga modal */
   .faculty-member-list-modal {

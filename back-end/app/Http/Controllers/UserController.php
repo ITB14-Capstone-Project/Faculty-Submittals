@@ -73,23 +73,18 @@ class UserController extends Controller
                 return response()->json(
                     ['status' => 422 , 
                     'message' => $validator->messages()] , 422);
-            }           
-             
-            $findRole = $request->input('role');
+            }
 
-            $authAttempt = Auth::attempt($request->only('email', 'password'));
+            $findEmail = User::where('email', $request->input('email'));
 
-            $user = Auth::user();
+            $verifiedCredentials = Auth::attempt($request->only('email' , 'password'));
 
-            if ($user && $user->role === $findRole) {
-                return response()->json([
-                    'status' => 401,
-                    'message' => "Authentication Successful",
-                    'user' => $user,
-                    'token' => $credentials->createToken('token')->plainTextToken,
-                ], 200);
+            $getRole = Auth::User();
+
+            if($verifiedCredentials &&  $findEmail && $getRole->role === $request->input('role')){
+                return response()->json(['status' => 200, 'message' => 'Successfully Logged In!', 'token' => $getRole->createToken('token')->plainTextToken], 200);
             } else {
-                return response()->json(['status' => 401, 'message' => 'Unauthenticated!'], 401);
+                return response()->json(['status' => 401, "message" => 'Unauthenticated!'], 401);
             }
       
 

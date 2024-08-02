@@ -169,30 +169,13 @@ nav {
     transition: .2s ease-in-out;
 }
 
-@media (max-width: 60rem){
-    .side-bar{
-        overflow-x: auto;
-        width: 190px;
-    }
-    main{      
-        margin-left: -3rem;
-    }
-    header{
-        margin-left: -3rem;
-        white-space: nowrap;
-     }
-     footer{
-         margin-left: -3rem;
-     }
-}
-
-@media (max-width: 40rem)
+@media (max-width: 60rem)
 {
     .side-bar{
         overflow-x: auto;
         width: 58px;
         transition: .3s ease-in-out;    
-    }
+    }   
     .side-bar-header, .system-name, .semestral-info{
         display: none;
     }
@@ -218,7 +201,7 @@ nav {
     }
 
     main{      
-        margin-left: -12rem;
+        margin-left: -11rem;
     }
     header{
        margin-left: -12rem;
@@ -226,6 +209,26 @@ nav {
     }
     footer{
         margin-left: -12rem;
+    }
+}
+
+@media screen and (max-width: 25rem){
+    .side-bar{
+        transform: translateX(-40%);
+    }
+    .icons{
+        margin-left: 15px;
+        width: 1rem;
+     }
+     header{
+        margin-left: -14rem;
+        white-space: nowrap;
+     }
+     main{      
+        margin-left: -13rem;
+    }
+    footer{
+        margin-left: -13rem;
     }
 }
 
