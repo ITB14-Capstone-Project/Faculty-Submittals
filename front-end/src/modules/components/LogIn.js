@@ -3,12 +3,12 @@ import { FaUserGraduate  } from 'react-icons/fa'
 import { Link } from 'react-router-dom'
 import LoginCSS from '../styles/Login.module.css'
 import LogInImage from '../images/ccs-logo.png'
+import { useLogin } from '../hooks/useLogin'
 
 const LogIn = (props) => {
-
+  const { login, isAuthenticated ,  error } = useLogin();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
   const [isAdmin, setIsAdminModal] = useState(false);
 
 
@@ -20,6 +20,7 @@ const LogIn = (props) => {
         localStorage.setItem('Role', props.userType);
     },[props.userType])
 
+  
    
   const chooseAdminRole = (role) => {
     
@@ -33,20 +34,24 @@ const LogIn = (props) => {
         
       default:
         localStorage.setItem('Role', props.userType);
-        break;
+        break;  
     }
   };
 
-  const handleSubmit = (event) => { 
+  const handleSubmit = async (event) => { 
       event.preventDefault();
-
-          if (username === props.username && password === props.password) {
-            window.location.href = props.path;
-           } else {
-             setError('Incorrect username or password.');
-        }
-     
+      await login(username, password);
+  
   };
+
+  useEffect(()=>{
+    if(isAuthenticated){
+      window.location.href = props.path;
+     } else {
+      return;
+     }
+  },[isAuthenticated])
+
 
   return (
     <div className={LoginCSS['login-page']}>

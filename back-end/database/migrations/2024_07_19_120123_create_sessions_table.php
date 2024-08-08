@@ -14,6 +14,8 @@ return new class extends Migration
          Schema::create('sessions', function (Blueprint $table) {
             $table->string('id')->unique();
             $table->unsignedInteger('user_id')->nullable();
+            $table->string('user_agent')->nullable();
+            $table->string('ip_address')->nullable(); 
             $table->text('payload');
             $table->integer('last_activity');
         });

@@ -14,27 +14,32 @@ abstract class Controller {
 
 class UserController extends Controller
 {
-    function view() {
+    function view(Request $Request) {
         try {
-            $findRole = $request->input('role');
+            // $findRole = $request->input('role');
             
-            if($findRole){
-                $model = User::where('role', $request->input('role'));
-            } else {
-                $default = 'faculty member';
-                $model = User::where('role', $request->$default);
+            // if($findRole){
+            //     $model = User::where('role', $request->input('role'));
+            // } else {
+            //     $default = 'faculty';
+            //     $model = User::where('role', $request->$default);
+            // }
+
+            // return response()->json(['status' => 200, 'data' => $model] , 200);
+
+            $findUser = Auth::user();
+
+            if($findUser->role === $request->input('Role')){
+                return response()->json(['status' => 200, 'data' => $findUser]);
             }
-
-            return response()->json(['status' => 200, 'data' => $model] , 200);
-
         }catch(\Throwable $th){
-            return response()->json(['status' => 200, 'message' => $th->getMessage()]);
+            return response()->json(['status' => 500, 'message' => $th->getMessage()]);
         }
     }
 
     function register(Request $request) {
         try{
-            $rule = ['name' => 'required' , 'email' => 'required|email|unique:users', 'password' => 'required'];
+            $rule = ['firstName' => 'required' , 'lastName' => 'required' , 'gender' => 'required',  'email' => 'required|email|unique:users', 'password' => 'required'];
             $validator = Validator::make($request->all(), $rule);
     
             if($validator->fails()){
@@ -44,7 +49,9 @@ class UserController extends Controller
             }
 
                $make = User::create([
-                'name' => $request->input('name') ,
+                'firstName' => $request->input('firstName') ,
+                'lastName' => $request->input('lastName') ,
+                'gender' => $request->input('gender') ,
                 'email' => $request->input('email') ,
                 'password' => Hash::make($request->input('password')) ,
                 'role' =>  $request->input('role'),
@@ -111,3 +118,6 @@ class UserController extends Controller
                            
         }
 }
+
+
+

@@ -3,7 +3,6 @@ export const useRegister = () => {
 
 const registerUser = async (formData) => {
 
-const fullname = formData.firstName + '' + formData.lastName; 
 
 if(formData.password !== formData.confirmPassword){
   alert("Password didn't match!");
@@ -14,42 +13,35 @@ const res = await fetch('http://127.0.0.1:8000/api/register', {
   headers: {
     'Content-Type': 'application/json',
   },
-  body: JSON.stringify({ name: fullname,
+  body: JSON.stringify({ firstName: formData.firstName,
+                         lastName: formData.lastName ,
+                         gender: formData.gender,
                          email: formData.email, 
                          password: formData.password,
                          role: localStorage.getItem('Role') }),
 });
 const data = await res.json();
 
-  if(data.message.name){
-    let name = JSON.stringify(data.message.name);
-    let convert = name.substring(2, name.length-2);
-
-    alert(convert);
-    return;
-  } else if(data.message.email){
-
-    let email = JSON.stringify(data.message.email);
-    let convert = email.substring(2, email.length-2);
-
-    alert(convert);
-    return;
-    
-  } else if(data.message.password){
-    let password = JSON.stringify(data.message.password);
-    let convert = password.substring(2, password.length-2);
-
-    alert(convert);
-    return;
-
-  } else {
-    let message = JSON.stringify(data.message);
-    let convert = message.substring(1, message.length-2);
-
-    alert(convert + '!');
-  }
-
+  if(!res.ok){
+      if(data.message.firstName){
+          const firstName = JSON.stringify(data.message.firstName);
+          const convert = firstName.substring(2, firstName.length-2);
+          alert(convert);
+          return;
+      }else if(data.message.lastName){
+         const lastName = JSON.stringify(data.message.lastName);
+         const convert = lastName.substring(2, lastName.length-2);
+         alert(convert);
+      } else if(data.message.gender){
+          const gender = JSON.stringify(data.message.gender);
+          const convert = gender.substring(2, gender.length-2);
+          alert(convert);
+          return;
+      } 
+    } else {
+      alert(data.message);
+    }
+  
 }
-
  return {registerUser}
 };

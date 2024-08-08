@@ -41,11 +41,34 @@ const Header = (props) => {
 
   
 
-  const handleLogout = (event) => {
+  const handleLogout = async (event) => {
     event.preventDefault(); 
+
+     const res = await fetch("http://127.0.0.1:8000/api/faculty/logout", {
+      method: 'GET', 
+        headers:{
+          'Accept': 'application/json',
+          'Authorization': `Bearer ${localStorage.getItem('token')}`
+        },
+    });
+
+    const data = await res.json();
+
+
+    if(!res.ok){
+      alert(data.message);
+      return;
+    } else {
+      alert(data.message);
+    }
+
+
     setTimeout(() => {
+
+      localStorage.removeItem('token');
       window.location.href = props.logoutPath;
       localStorage.removeItem("Role");
+
     }, 1000); 
   };
 
