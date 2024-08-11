@@ -99,7 +99,7 @@ const ManageReminders = () => {
     const day = date.getDate();
     const year = date.getFullYear();
 
-    return `${month} ${day}, ${year}`;
+    return `${year} ${month}, ${day}`;
   };
 
   return (

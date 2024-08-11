@@ -10,8 +10,16 @@ Route::post('login',[UserController::class ,'login']);
 Route::prefix('faculty/')->group(function(){
 
     Route::middleware('auth:sanctum')->group(function(){
-        Route::get('view',[UserController::class ,'view']);
         Route::get('logout',[UserController::class, 'logout']);
     });
 
+});
+
+
+Route::prefix('admin/')->group(function(){
+    Route::middleware('auth:sanctum')->group(function(){
+        Route::get('viewUser',[UserController::class, 'view']);
+        Route::put('createDetails/{id}',[UserController::class, 'createPersonalDetails']);
+        Route::delete('deleteAccount/{id}',[UserController::class, 'deleteAccount']);
+    });
 });

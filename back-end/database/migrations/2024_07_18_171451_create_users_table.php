@@ -20,6 +20,14 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->string('password');
             $table->string('role');
+
+            $table->string('civilStatus')->nullable();
+            $table->string('nationality')->nullable();
+            $table->string('religion')->nullable();
+            $table->string('dateofBirth')->nullable();
+            $table->string('placeofBirth')->nullable();
+            $table->string('residency')->nullable();
+
             $table->rememberToken(); 
             $table->timestamp('email_verified_at')->nullable();
             $table->timestamps();

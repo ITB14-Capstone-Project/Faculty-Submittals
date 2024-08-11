@@ -2,68 +2,22 @@ import React, { useState } from 'react';
 import UserManagementCSS from '../styles/UserManagement.module.css';
 import sampleImage from '../images/boy-sample-image.png';
 import { FaPlus } from 'react-icons/fa';
+import { useUserManagement } from '../hooks/useUserManagement'
 
 const UserManagement = () => {
-  const [userList, setUserList] = useState([
-    {
-      id: '2001',
-      image: sampleImage,
-      name: 'Kathleen Equial',
-      email: 'kathleen@example.com',
-      facultyNumber: '123123123',
-      sex: 'FEMALE',
-      civilStatus: 'SINGLE',
-      nationality: 'FILIPINO',
-      religion: 'ROMAN CATHOLIC',
-      dateOfBirth: 'March 5, 1990',
-      placeOfBirth: 'Manila, Philippines',
-      residency: 'Philippines'
-    },
-    {
-      id: '2002',
-      image: sampleImage,
-      name: 'Alastair Ferrer',
-      email: 'alastair@example.com',
-      facultyNumber: '123123124',
-      sex: 'MALE',
-      civilStatus: 'MARRIED',
-      nationality: 'FILIPINO',
-      religion: 'CHRISTIAN',
-      dateOfBirth: 'June 12, 1985',
-      placeOfBirth: 'Cebu, Philippines',
-      residency: 'Philippines'
-    },
-    {
-      id: '2003',
-      image: sampleImage,
-      name: 'Lander Pelagio',
-      email: 'lander@example.com',
-      facultyNumber: '123123125',
-      sex: 'MALE',
-      civilStatus: 'SINGLE',
-      nationality: 'FILIPINO',
-      religion: 'MUSLIM',
-      dateOfBirth: 'January 20, 1995',
-      placeOfBirth: 'Davao, Philippines',
-      residency: 'Philippines'
-    }
-  ]);
+
+    const { userList , setUserList, createDetails, deleteAccount} = useUserManagement();
+
 
   const [modalIsOpen, setModalIsOpen] = useState(false);
   const [userInfo, setUserInfo] = useState({
-    id: '',
-    image: sampleImage,
-    name: '',
-    email: '',
-    facultyNumber: '',
-    sex: '',
     civilStatus: '',
     nationality: '',
     religion: '',
-    dateOfBirth: '',
-    placeOfBirth: '',
+    dateofBirth: '',
+    placeofBirth: '',
     residency: ''
-  });
+});
   const [isEditMode, setIsEditMode] = useState(false);
   const [modalTitle, setModalTitle] = useState('Add New User');
 
@@ -78,31 +32,31 @@ const UserManagement = () => {
       const userToEdit = userList[userIndex];
       setUserInfo({
         id: userToEdit.id,
-        image: userToEdit.image,
-        name: userToEdit.name,
+        image: userToEdit.image || sampleImage,
+        firstName: userToEdit.firstName,
+        lastName: userToEdit.lastName,
         email: userToEdit.email,
-        facultyNumber: userToEdit.facultyNumber,
         sex: userToEdit.sex,
         civilStatus: userToEdit.civilStatus,
         nationality: userToEdit.nationality,
         religion: userToEdit.religion,
-        dateOfBirth: userToEdit.dateOfBirth,
-        placeOfBirth: userToEdit.placeOfBirth,
+        dateofBirth: userToEdit.dateOfBirth,
+        placeofBirth: userToEdit.placeOfBirth,
         residency: userToEdit.residency
       });
     } else {
       setUserInfo({
         id: '',
         image: sampleImage,
-        name: '',
+        firstName: '',
+        lastName: '',
         email: '',
-        facultyNumber: '',
         sex: '',
         civilStatus: '',
         nationality: '',
         religion: '',
-        dateOfBirth: '',
-        placeOfBirth: '',
+        dateofBirth: '',
+        placeofBirth: '',
         residency: ''
       });
     }
@@ -123,32 +77,64 @@ const UserManagement = () => {
 
   const handleUserInputChange = (event) => {
     const { name, value } = event.target;
-    setUserInfo({ ...userInfo, [name]: value });
-  };
 
-  const saveUser = () => {
-    if (isEditMode) {
-      const updatedUsers = [...userList];
-      const indexToUpdate = userList.findIndex(user => user.id === userInfo.id);
-      if (indexToUpdate >= 0) {
-        updatedUsers[indexToUpdate] = userInfo;
-        setUserList(updatedUsers);
-      }
+    if (name === 'dateOfBirth') {
+        const readableDate = formatDate(value);
+
+        setUserInfo(prevState => ({ 
+            ...prevState, 
+            [name]: value, 
+            readableDate: readableDate
+        }));
     } else {
-      const newUser = {
-        id: String(Date.now()),
-        image: sampleImage,
-        ...userInfo
-      };
-      setUserList([...userList, newUser]);
+        setUserInfo(prevState => ({ ...prevState, [name]: value }));
     }
-    closeModal();
-  };
+};
 
-  const deleteUser = (userId) => {
-    setUserList(userList.filter( user => user.id !== userId ));
-    closeModal();
-  };
+const formatDate = (dateString) => {
+    const date = new Date(dateString);
+    const months = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December',
+    ];
+
+    const month = months[date.getMonth()];
+    const day = date.getDate();
+    const year = date.getFullYear();
+
+    return `${year} ${month} ${day}`;
+};
+
+const saveUser = async () => {
+
+    if (!userInfo.id) {
+        alert('No user ID provided for updating');
+        return;
+    }
+
+    const result = await createDetails(userInfo, userInfo.id);
+
+
+    setUserList(prevState =>
+        prevState.map(user => (user.id === userInfo.id ? result : user))
+    );
+
+closeModal();
+};
+const deleteUser = async (userId) => {
+    try {
+        await deleteAccount(userId);
+
+        setUserList(prevUserList => prevUserList.filter(user => user.id !== userId));
+
+        closeModal();
+        
+    } catch (error) {
+        alert(error);
+
+    }
+};
+
 
   return (
     <div className={UserManagementCSS['User-Management']}>
@@ -190,116 +176,108 @@ const UserManagement = () => {
       </div>
 
       {modalIsOpen && (
-        <div id={UserManagementCSS["edit-user-modal"]} className={UserManagementCSS["modal"] || UserManagementCSS["show"]}>
-          <div id={UserManagementCSS["edit-user-modal-content"]} className={UserManagementCSS["modal-content"]}>
-            <h2>{modalTitle}</h2>
-            <form>
-              <label>
-                Name:
-                <input
-                  id={UserManagementCSS['input-userInfo']}
-                  type="text"
-                  name="name"
-                  value={userInfo.name}
-                  onChange={handleUserInputChange}
-                />
-              </label>
-              <label>
-                Email:
-                <input
-                  id={UserManagementCSS['input-email']}
-                  type="email"
-                  name="email"
-                  value={userInfo.email}
-                  onChange={handleUserInputChange}
-                />
-              </label>
-              <label>
-                Faculty Number:
-                <input
-                  id={UserManagementCSS['input-facultyNumber']}
-                  type="text"
-                  name="facultyNumber"
-                  value={userInfo.facultyNumber}
-                  onChange={handleUserInputChange}
-                />
-              </label>
-              <label>
-                Sex:
-                <input
-                  id={UserManagementCSS['input-sex']}
-                  type="text"
-                  name="sex"
-                  value={userInfo.sex}
-                  onChange={handleUserInputChange}
-                />
-              </label>
-              <label>
-                Civil Status:
-                <input
-                  id={UserManagementCSS['input-civilStatus']}
-                  type="text"
-                  name="civilStatus"
-                  value={userInfo.civilStatus}
-                  onChange={handleUserInputChange}
-                />
-              </label>
-              <label>
-                Nationality:
-                <input
-                  id={UserManagementCSS['input-nationality']}
-                  type="text"
-                  name="nationality"
-                  value={userInfo.nationality}
-                  onChange={handleUserInputChange}
-                />
-              </label>
-              <label>
-                Religion:
-                <input
-                  id={UserManagementCSS['input-religion']}
-                  type="text"
-                  name="religion"
-                  value={userInfo.religion}
-                  onChange={handleUserInputChange}
-                />
-              </label>
-              <label>
-                Date of Birth:
-                <input
-                  id={UserManagementCSS['input-dateOfBirth']}
-                  type="text"
-                  name="dateOfBirth"
-                  value={userInfo.dateOfBirth}
-                  onChange={handleUserInputChange}
-                />
-              </label>
-              <label>
-                Place of Birth:
-                <input
-                  id={UserManagementCSS['input-placeOfBirth']}
-                  type="text"
-                  name="placeOfBirth"
-                  value={userInfo.placeOfBirth}
-                  onChange={handleUserInputChange}
-                />
-              </label>
-              <label>
-                Residency:
-                <input
-                  id={UserManagementCSS['input-residency']}
-                  type="text"
-                  name="residency"
-                  value={userInfo.residency}
-                  onChange={handleUserInputChange}
-                />
-              </label>
-            </form>
-            <button id={UserManagementCSS["save-button"]} type="button" onClick={saveUser}>{isEditMode ? 'Save Changes' : 'Save'}</button>
-            <button id={UserManagementCSS["cancel-button"]} type="button" onClick={closeModal}>Cancel</button>
-          </div>
-        </div>
-      )}
+                <div id={UserManagementCSS["edit-user-modal"]} className={UserManagementCSS["modal"] || UserManagementCSS["show"]}>
+                    <div id={UserManagementCSS["edit-user-modal-content"]} className={UserManagementCSS["modal-content"]}>
+                        <h2>{modalTitle}</h2>
+                        <form>
+                            <label>
+                                FirstName:
+                                <input
+                                    id={UserManagementCSS['input-firstName']}
+                                    type="text"
+                                    name="firstName"
+                                    value={userInfo.firstName}                                
+                                    onChange={handleUserInputChange}
+                                />
+                            </label>
+
+                            <label>
+                                LastName:
+                                <input
+                                    id={UserManagementCSS['input-lastName']}
+                                    type="text"
+                                    name="lastName"
+                                    value={userInfo.lastName}
+                                    onChange={handleUserInputChange}
+                                />
+                            </label>
+                            <label>
+                                Email:
+                                <input
+                                    id={UserManagementCSS['input-email']}
+                                    type="email"
+                                    name="email"
+                                    value={userInfo.email}
+                                    onChange={handleUserInputChange}
+                                />
+                            </label>
+                                  
+                            <label>
+                                Civil Status:
+                                <input
+                                    id={UserManagementCSS['input-civilStatus']}
+                                    type="text"
+                                    name="civilStatus"
+                                    value={userInfo.civilStatus}
+                                    onChange={handleUserInputChange}
+                                />
+                            </label>
+                            <label>
+                                Nationality:
+                                <input
+                                    id={UserManagementCSS['input-nationality']}
+                                    type="text"
+                                    name="nationality"
+                                    value={userInfo.nationality}
+                                    onChange={handleUserInputChange}
+                                />
+                            </label>
+                            <label>
+                                Religion:
+                                <input
+                                    id={UserManagementCSS['input-religion']}
+                                    type="text"
+                                    name="religion"
+                                    value={userInfo.religion}
+                                    onChange={handleUserInputChange}
+                                />
+                            </label>
+                            <label>
+                                Date of Birth:
+                                <input
+                                    id={UserManagementCSS['input-dateOfBirth']}
+                                    type="date"
+                                    name="dateOfBirth"
+                                    value={userInfo.dateofBirth}
+                                    onChange={handleUserInputChange}
+                                />
+                            </label>
+                            <label>
+                                Place of Birth:
+                                <input
+                                    id={UserManagementCSS['input-placeOfBirth']}
+                                    type="text"
+                                    name="placeOfBirth"
+                                    value={userInfo.placeofBirth}
+                                    onChange={handleUserInputChange}
+                                />
+                            </label>
+                            <label>
+                                Residency:
+                                <input
+                                    id={UserManagementCSS['input-residency']}
+                                    type="text"
+                                    name="residency"
+                                    value={userInfo.residency}
+                                    onChange={handleUserInputChange}
+                                />
+                            </label>
+                        </form>
+                        <button id={UserManagementCSS["save-button"]} type="button" onClick={saveUser}>{isEditMode ? 'Save Changes' : 'Save'}</button>
+                        <button id={UserManagementCSS["cancel-button"]} type="button" onClick={closeModal}>Cancel</button>
+                    </div>
+                </div>
+            )}
 
 {viewModalOpen && (
 <div id={UserManagementCSS["viewManagement"]} className={UserManagementCSS["modal"] || UserManagementCSS["show"]}>
@@ -312,46 +290,44 @@ const UserManagement = () => {
       </button>
   
       {selectedUser && (
-        <>
-       
-          <h2 id={UserManagementCSS["detail-description"]}>User Details</h2>
-            <div id={UserManagementCSS["detail-item"]}>
-              <b>ID:</b> 
-              <label>{selectedUser.id}</label>
-            </div>
-            <div id={UserManagementCSS["detail-item"]}>
-              <b>Name:</b> {selectedUser.name}
-            </div>
-          <div id={UserManagementCSS["detail-item"]}>
-              <b>Email:</b> {selectedUser.email}
-            </div>
-            <div id={UserManagementCSS["detail-item"]}>
-              <b>Faculty Number:</b> {selectedUser.facultyNumber}
-            </div>
-            <div id={UserManagementCSS["detail-item"]}>
-              <b>Sex:</b> {selectedUser.sex}
-            </div>
-            <div id={UserManagementCSS["detail-item"]}>
-              <b>Civil Status:</b> {selectedUser.civilStatus}
-            </div>
-            <div id={UserManagementCSS["detail-item"]}>
-              <b>Nationality:</b> {selectedUser.nationality}
-            </div>
-            <div id={UserManagementCSS["detail-item"]}>
-              <b>Religion:</b> {selectedUser.religion}
-            </div>
-            <div id={UserManagementCSS["detail-item"]}>
-              <b>Date of Birth:</b> {selectedUser.dateOfBirth}
-            </div>
-            <div id={UserManagementCSS["detail-item"]}>
-              <b>Place of Birth:</b> {selectedUser.placeOfBirth}
-            </div>
-            <div id={UserManagementCSS["detail-item"]}>
-              <b>Residency:</b> {selectedUser.residency}
-            </div>
-         
-        </>
-      )}
+                            <>
+                                <h2 id={UserManagementCSS["detail-description"]}>User Details</h2>
+                                <div id={UserManagementCSS["detail-item"]}>
+                                    <b>ID:</b>
+                                    <label>{selectedUser.id}</label>
+                                </div>
+                                <div id={UserManagementCSS["detail-item"]}>
+                                    <b>FirstName:</b> {selectedUser.firstName === '' ? '--' : selectedUser.firstName}
+                                </div>
+                                <div id={UserManagementCSS["detail-item"]}>
+                                    <b>LastName:</b> {selectedUser.lastName === '' ? '--' :selectedUser.lastName }
+                                </div>
+                                <div id={UserManagementCSS["detail-item"]}>
+                                    <b>Email:</b> {selectedUser.email === '' ? '--' : selectedUser.email }
+                                </div>
+                                <div id={UserManagementCSS["detail-item"]}>
+                                    <b>Sex:</b> {selectedUser.sex === '' ? '--' : selectedUser.sex}
+                                </div>
+                                <div id={UserManagementCSS["detail-item"]}>
+                                    <b>Civil Status:</b> {selectedUser.civilStatus === '' ? '--' : selectedUser.civilStatus}
+                                </div>
+                                <div id={UserManagementCSS["detail-item"]}>
+                                    <b>Nationality:</b> {selectedUser.nationality === '' ? '--' : selectedUser.nationality}
+                                </div>
+                                <div id={UserManagementCSS["detail-item"]}>
+                                    <b>Religion:</b> {selectedUser.religion === '' ? '--' : selectedUser.religion}
+                                </div>
+                                <div id={UserManagementCSS["detail-item"]}>
+                                    <b>Date of Birth:</b> {selectedUser.dateOfBirth === '' ? '--' : selectedUser.dateOfBirth}
+                                </div>
+                                <div id={UserManagementCSS["detail-item"]}>
+                                    <b>Place of Birth:</b> {selectedUser.placeOfBirth === '' ? '--' : selectedUser.placeOfBirth}
+                                </div>
+                                <div id={UserManagementCSS["detail-item"]}>
+                                    <b>Residency:</b> {selectedUser.residency === '' ? '--' : selectedUser.residency}
+                                </div>
+                            </>
+                        )}
     </div>
   </div>
 )}

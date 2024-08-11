@@ -6,32 +6,15 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Carbon\Carbon;
 use App\Models\User;
 
-abstract class Controller {
-    
-}
-
-class UserController extends Controller
+class UserController 
 {
-    function view(Request $Request) {
+    function view() {
         try {
-            // $findRole = $request->input('role');
-            
-            // if($findRole){
-            //     $model = User::where('role', $request->input('role'));
-            // } else {
-            //     $default = 'faculty';
-            //     $model = User::where('role', $request->$default);
-            // }
-
-            // return response()->json(['status' => 200, 'data' => $model] , 200);
-
-            $findUser = Auth::user();
-
-            if($findUser->role === $request->input('Role')){
-                return response()->json(['status' => 200, 'data' => $findUser]);
-            }
+           $role = User::where('role' , 'faculty')->get();
+           return response()->json(['status' => 200 , 'data' => $role] , 200);
         }catch(\Throwable $th){
             return response()->json(['status' => 500, 'message' => $th->getMessage()]);
         }
@@ -47,8 +30,7 @@ class UserController extends Controller
                ['status' => 422 , 
                 'message' => $validator->messages()] , 422);
             }
-
-               $make = User::create([
+               $make = User::create([   
                 'firstName' => $request->input('firstName') ,
                 'lastName' => $request->input('lastName') ,
                 'gender' => $request->input('gender') ,
@@ -69,6 +51,60 @@ class UserController extends Controller
                 }
                
             }
+    function createPersonalDetails(Request $request, $id){
+        try{
+            $rules = [
+                'civilStatus' => 'required',
+                'nationality' => 'required' ,
+                'religion' => 'required' ,
+                'dateofBirth' => 'required|date_format:Y-m-d',
+                'placeofBirth' => 'required' ,
+                'residency' => 'required'
+            ];
+
+            $validator = Validator::make($request->all() , $rules);
+
+            if($validator->fails()){
+                return response()->json(['status' => 422 , 'message' => $validator->messages()] , 422 );
+            }
+
+            $dateofBirth = Carbon::createFromFormat('Y-m-d' , $request->dateofBirth)->format('Y-m-d');
+
+            $model = User::find($id);
+            $model->civilStatus = $request->input('civilStatus');
+            $model->nationality = $request->input('nationality');
+            $model->religion = $request->input('religion');
+            $model->dateofBirth = $dateofBirth;
+            $model->placeofBirth = $request->input('placeofBirth');
+            $model->residency = $request->input('residency');
+            $model->save();
+            
+        
+            return response()->json(['status' => 201, 'message' => 'Information created successfully! '] , 201);
+
+        }catch(\Throwable $th){
+            return response()->json(['status' => 500 , 'message' => $th->getMessage()] , 500);
+        }
+    }     
+    
+    function deleteAccount($id){
+        try{
+
+            $findModel = User::find($id);
+          
+            if($findModel){
+                $findModel->delete();
+                return response()->json(['status' => 200 , 'message' => 'successfully deleted!'] , 200);
+            } else {
+                return response()->json(['status' => 404 , 'message' => 'faculty not found!'] , 404);
+            }
+          
+
+        }catch(\Throwable $th){
+            return response()->json(['status' => 500 , 'message' => $th->getMessage()] , 500 );
+        }
+       
+    }
 
     function login(Request $request){
 
