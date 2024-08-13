@@ -8,7 +8,6 @@ const UserManagement = () => {
 
     const { userList , setUserList, updateDetails, createDetails, deleteAccount} = useUserManagement();
 
-
   const [modalIsOpen, setModalIsOpen] = useState(false);
   const [userInfo, setUserInfo] = useState({
             id: '',
@@ -88,30 +87,31 @@ const UserManagement = () => {
     const { name, value } = event.target;
 
     if (name === 'dateOfBirth') {
-        const [year, month, day] = value.split('-').map(Number);
-        setUserInfo(prevState => ({
-            ...prevState,
-            [name]: `${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`
+        const readableDate = formatDate(value);
+
+        setUserInfo(prevState => ({ 
+            ...prevState, 
+            [name]: value, 
+            dateofBirth: readableDate
         }));
-    } else {
+    }else{
         setUserInfo(prevState=>({ ...prevState, [name]: value }));
-       
     }
 };
 
-// const formatDate = (dateString) => {
-//     const date = new Date(dateString);
-//     const months = [
-//         'January', 'February', 'March', 'April', 'May', 'June',
-//         'July', 'August', 'September', 'October', 'November', 'December',
-//     ];
+const formatDate = (dateString) => {
+    const date = new Date(dateString);
+    const months = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December',
+    ];
 
-//     const month = months[date.getMonth()];
-//     const day = date.getDate();
-//     const year = date.getFullYear();
+    const month = months[date.getMonth()];
+    const day = date.getDate();
+    const year = date.getFullYear();
 
-//     return `${year} ${month} ${day}`;
-// };
+    return `${year} ${month} ${day}`;
+};
 
 const saveUser = async () => {
         const user = {
@@ -152,24 +152,17 @@ const saveUser = async () => {
                 return;
             }
         }
-    
         closeModal();  
     
 };
 
 
 const deleteUser = async (userId) => {
-    try {
         await deleteAccount(userId);
 
         setUserList(prevUserList => prevUserList.filter(user => user.id !== userId));
 
         closeModal();
-        
-    } catch (error) {
-        alert(error);
-
-    }
 };
 
 

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState , useEffect } from 'react';
 import sampleImage from '../images/boy-sample-image.png';
 
 export const useUserManagement = () => {
@@ -48,6 +48,7 @@ export const useUserManagement = () => {
             })));
       
     };
+
 
     const register = async (formdata) => {
          const res = await fetch('register',{
@@ -236,10 +237,9 @@ export const useUserManagement = () => {
                
             }      
     };
-
-    useEffect(() => {
+    useEffect(()=>{
         getFaculties();
-    }, []);
-
+    }, [userList]);
+ 
     return { userList, setUserList, createDetails, updateDetails, register, deleteAccount };
 };

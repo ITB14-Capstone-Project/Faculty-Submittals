@@ -115,7 +115,7 @@ class UserController
                 'firstName' => 'required',
                 'lastName' => 'required',
                 'gender' => 'required' ,
-                'email' => 'required|email',
+                'email' => 'required|email|',
                 'password' => 'required' ,
                 'role' =>  'required',
                 'civilStatus' => 'required',
