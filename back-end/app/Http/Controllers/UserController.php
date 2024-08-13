@@ -51,9 +51,73 @@ class UserController
                 }
                
             }
-    function createPersonalDetails(Request $request, $id){
+
+            function createPersonalDetails(Request $request){
+                try{
+                    $rules = [
+                        'firstName' => 'required',
+                        'lastName' => 'required',
+                        'gender' => 'required' ,
+                        'email' => 'required|email',
+                        'password' => 'required' ,
+                        'role' =>  'required',
+                        'civilStatus' => 'required',
+                        'nationality' => 'required' ,
+                        'religion' => 'required' ,
+                        'dateofBirth' => 'required|date_format:Y-m-d',
+                        'placeofBirth' => 'required' ,
+                        'residency' => 'required'
+                    ];
+        
+                    $validator = Validator::make($request->all() , $rules);
+        
+                    if($validator->fails()){
+                        return response()->json(['status' => 422 , 'message' => $validator->messages()] , 422 );
+                    }
+        
+                    $dateofBirth = Carbon::createFromFormat('Y-m-d' , $request->dateofBirth)->format('Y-m-d');
+                    
+            
+                    $user = User::where('email', $request->input('email'))->exists();
+
+                    if(!$user){
+                        $model = User::create([
+                            'firstName' => $request->input('firstName'),
+                            'lastName' =>  $request->input('lastName'),
+                            'gender' =>  $request->input('gender'),
+                            'email' => $request->input('email'),
+                            'password' => Hash::make($request->input('password')),
+                            'role' => $request->input('role'),
+                            
+                            'civilStatus' => $request->input('civilStatus'),
+                            'nationality' => $request->input('nationality'),
+                            'religion' => $request->input('religion'),
+                            'dateofBirth' => $dateofBirth,
+                            'placeofBirth' => $request->input('placeofBirth'),
+                            'residency' => $request->input('residency'), 
+                    ]); 
+                    } else {
+                        return response()->json(['status' => 400, 'message' => 'email exist!'] , 400);       
+                    }
+                    
+                   
+                
+                    return response()->json(['status' => 201, 'message' => 'Information created successfully! '] , 201);
+        
+                }catch(\Throwable $th){
+                    return response()->json(['status' => 500 , 'message' => $th->getMessage()] , 500);
+                }
+            }     
+
+    function updatePersonalDetails(Request $request, $id){
         try{
             $rules = [
+                'firstName' => 'required',
+                'lastName' => 'required',
+                'gender' => 'required' ,
+                'email' => 'required|email',
+                'password' => 'required' ,
+                'role' =>  'required',
                 'civilStatus' => 'required',
                 'nationality' => 'required' ,
                 'religion' => 'required' ,
@@ -70,16 +134,24 @@ class UserController
 
             $dateofBirth = Carbon::createFromFormat('Y-m-d' , $request->dateofBirth)->format('Y-m-d');
 
-            $model = User::find($id);
-            $model->civilStatus = $request->input('civilStatus');
-            $model->nationality = $request->input('nationality');
-            $model->religion = $request->input('religion');
-            $model->dateofBirth = $dateofBirth;
-            $model->placeofBirth = $request->input('placeofBirth');
-            $model->residency = $request->input('residency');
-            $model->save();
-            
-        
+          
+                $model = User::find($id);
+                $model->firstName = $request->input('firstName');
+                $model->lastName = $request->input('lastName');
+                $model->gender = $request->input('gender');
+                $model->email = $request->input('email');
+                $model->password = Hash::make($request->input('password'));
+                $model->role = $request->input('role');
+                
+                $model->civilStatus = $request->input('civilStatus');
+                $model->nationality = $request->input('nationality');
+                $model->religion = $request->input('religion');
+                $model->dateofBirth = $dateofBirth;
+                $model->placeofBirth = $request->input('placeofBirth');
+                $model->residency = $request->input('residency');
+                $model->save();
+           
+                  
             return response()->json(['status' => 201, 'message' => 'Information created successfully! '] , 201);
 
         }catch(\Throwable $th){
@@ -118,13 +190,11 @@ class UserController
                     'message' => $validator->messages()] , 422);
             }
 
-            $findEmail = User::where('email', $request->input('email'));
-
             $verifiedCredentials = Auth::attempt($request->only('email' , 'password'));
 
             $getRole = Auth::User();
 
-            if($verifiedCredentials &&  $findEmail && $getRole->role === $request->input('role')){
+            if($verifiedCredentials  && $getRole->role === $request->input('role')){
                 return response()->json(['status' => 200, 'message' => 'Successfully Logged In!', 'token' => $getRole->createToken('token')->plainTextToken], 200);
             } else {
                 return response()->json(['status' => 401, "message" => 'Unauthenticated!'], 401);

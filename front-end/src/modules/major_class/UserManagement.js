@@ -6,17 +6,24 @@ import { useUserManagement } from '../hooks/useUserManagement'
 
 const UserManagement = () => {
 
-    const { userList , setUserList, createDetails, deleteAccount} = useUserManagement();
+    const { userList , setUserList, updateDetails, createDetails, deleteAccount} = useUserManagement();
 
 
   const [modalIsOpen, setModalIsOpen] = useState(false);
   const [userInfo, setUserInfo] = useState({
-    civilStatus: '',
-    nationality: '',
-    religion: '',
-    dateofBirth: '',
-    placeofBirth: '',
-    residency: ''
+            id: '',
+            image: sampleImage, 
+            firstName: '',
+            lastName: '',
+            email: '',
+            sex: '',
+            role: '',
+            civilStatus: '',
+            nationality: '',
+            religion: '',
+            dateOfBirth: '',
+            placeOfBirth: '',
+            residency: '',
 });
   const [isEditMode, setIsEditMode] = useState(false);
   const [modalTitle, setModalTitle] = useState('Add New User');
@@ -37,11 +44,12 @@ const UserManagement = () => {
         lastName: userToEdit.lastName,
         email: userToEdit.email,
         sex: userToEdit.sex,
+        role: userToEdit.role,
         civilStatus: userToEdit.civilStatus,
         nationality: userToEdit.nationality,
         religion: userToEdit.religion,
-        dateofBirth: userToEdit.dateOfBirth,
-        placeofBirth: userToEdit.placeOfBirth,
+        dateOfBirth: userToEdit.dateofBirth,
+        placeOfBirth: userToEdit.placeofBirth,
         residency: userToEdit.residency
       });
     } else {
@@ -52,11 +60,12 @@ const UserManagement = () => {
         lastName: '',
         email: '',
         sex: '',
+        role: '',
         civilStatus: '',
         nationality: '',
         religion: '',
-        dateofBirth: '',
-        placeofBirth: '',
+        dateOfBirth: '',
+        placeOfBirth: '',
         residency: ''
       });
     }
@@ -79,48 +88,76 @@ const UserManagement = () => {
     const { name, value } = event.target;
 
     if (name === 'dateOfBirth') {
-        const readableDate = formatDate(value);
-
-        setUserInfo(prevState => ({ 
-            ...prevState, 
-            [name]: value, 
-            readableDate: readableDate
+        const [year, month, day] = value.split('-').map(Number);
+        setUserInfo(prevState => ({
+            ...prevState,
+            [name]: `${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`
         }));
     } else {
-        setUserInfo(prevState => ({ ...prevState, [name]: value }));
+        setUserInfo(prevState=>({ ...prevState, [name]: value }));
+       
     }
 };
 
-const formatDate = (dateString) => {
-    const date = new Date(dateString);
-    const months = [
-        'January', 'February', 'March', 'April', 'May', 'June',
-        'July', 'August', 'September', 'October', 'November', 'December',
-    ];
+// const formatDate = (dateString) => {
+//     const date = new Date(dateString);
+//     const months = [
+//         'January', 'February', 'March', 'April', 'May', 'June',
+//         'July', 'August', 'September', 'October', 'November', 'December',
+//     ];
 
-    const month = months[date.getMonth()];
-    const day = date.getDate();
-    const year = date.getFullYear();
+//     const month = months[date.getMonth()];
+//     const day = date.getDate();
+//     const year = date.getFullYear();
 
-    return `${year} ${month} ${day}`;
-};
+//     return `${year} ${month} ${day}`;
+// };
 
 const saveUser = async () => {
+        const user = {
+            firstName: userInfo.firstName,
+            lastName: userInfo.lastName,
+            email: userInfo.email,
+            gender: userInfo.sex,
+            password: userInfo.password,
+            role: userInfo.role,
+            civilStatus: userInfo.civilStatus,
+            nationality: userInfo.nationality,
+            religion: userInfo.religion,
+            dateofBirth: userInfo.dateOfBirth,
+            placeofBirth: userInfo.placeOfBirth,
+            residency: userInfo.residency
+        };
 
-    if (!userInfo.id) {
-        alert('No user ID provided for updating');
-        return;
-    }
+        let resultUser = null;
 
-    const result = await createDetails(userInfo, userInfo.id);
+        if (isEditMode) {
+            resultUser = await updateDetails(user, userInfo.id);
 
+            if (resultUser) {
+                setUserList(prevUserList =>
+                    prevUserList.map(user =>
+                        user && user.id === userInfo.id ? resultUser : user
+                    )
+                );
+            } else {
+                return;
+            }
+        } else {
+            resultUser = await createDetails(user);
 
-    setUserList(prevState =>
-        prevState.map(user => (user.id === userInfo.id ? result : user))
-    );
-
-closeModal();
+            if (resultUser) {
+                setUserList(prevUserList => [...prevUserList, resultUser]);
+            } else {
+                return;
+            }
+        }
+    
+        closeModal();  
+    
 };
+
+
 const deleteUser = async (userId) => {
     try {
         await deleteAccount(userId);
@@ -153,7 +190,8 @@ const deleteUser = async (userId) => {
           <thead>
             <tr>
               <th>ID</th>
-              <th>Name</th>
+              <th>First Name</th>
+              <th>Last Name</th>
               <th>Email</th>
               <th>Actions</th>
             </tr>
@@ -162,7 +200,8 @@ const deleteUser = async (userId) => {
             {userList.map((user, userIndex) => (
               <tr key={user.id}>
                 <td>{user.id}</td>
-                <td>{user.name}</td>
+                <td>{user.firstName}</td>
+                <td>{user.lastName}</td>
                 <td>{user.email}</td>
                 <td>
                  {localStorage.getItem('Role') !== 'secretary' && <button className={UserManagementCSS["edit-button"]} onClick={() => openModal(userIndex, 'edit')}>Edit</button>} 
@@ -201,6 +240,7 @@ const deleteUser = async (userId) => {
                                     onChange={handleUserInputChange}
                                 />
                             </label>
+
                             <label>
                                 Email:
                                 <input
@@ -212,6 +252,47 @@ const deleteUser = async (userId) => {
                                 />
                             </label>
                                   
+                            <label>
+                                Set New Password:
+                                <input
+                                    id={UserManagementCSS['input-password']}
+                                    type="password"
+                                    name="password"
+                                    onChange={handleUserInputChange}
+                                />
+                            </label>      
+                            <label>
+                                Gender:
+
+                                <select
+                                    id={UserManagementCSS['input-sex']}
+                                    name="sex"
+                                    value={userInfo.sex}
+                                    onChange={handleUserInputChange}
+                                >
+                                    <option value=''>Select a sex</option>
+                                    <option value='male'>male</option>
+                                    <option value='female'>female</option>
+                                </select>   
+                            </label>
+
+                             <label>
+                                Role:
+
+                                <select
+                                    id={UserManagementCSS['input-role']}
+                                    name="role"
+                                    value={userInfo.role}
+                                    onChange={handleUserInputChange}
+                                >
+                                    <option value=''>Select a sex</option>
+                                    <option value='faculty'>faculty</option>
+                                    <option value='departmentChair'>departmentChair</option>
+                                    <option value='dean'>dean</option>
+                                    <option value='secretary'>secretary</option>
+                                </select>   
+                            </label>
+
                             <label>
                                 Civil Status:
                                 <input
@@ -248,7 +329,7 @@ const deleteUser = async (userId) => {
                                     id={UserManagementCSS['input-dateOfBirth']}
                                     type="date"
                                     name="dateOfBirth"
-                                    value={userInfo.dateofBirth}
+                                    value={userInfo.dateOfBirth}
                                     onChange={handleUserInputChange}
                                 />
                             </label>
@@ -258,7 +339,7 @@ const deleteUser = async (userId) => {
                                     id={UserManagementCSS['input-placeOfBirth']}
                                     type="text"
                                     name="placeOfBirth"
-                                    value={userInfo.placeofBirth}
+                                    value={userInfo.placeOfBirth}
                                     onChange={handleUserInputChange}
                                 />
                             </label>

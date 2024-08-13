@@ -2,7 +2,23 @@ import { useState, useEffect } from 'react';
 import sampleImage from '../images/boy-sample-image.png';
 
 export const useUserManagement = () => {
-    const [userList, setUserList] = useState([]);
+    const [userList, setUserList] = useState([
+        {
+            id: '',
+            image: sampleImage, 
+            firstName: '',
+            lastName: '',
+            email: '',
+            sex: '',
+            role: '',
+            civilStatus: '',
+            nationality: '',
+            religion: '',
+            dateofBirth: '',
+            placeofBirth: '',
+            residency: '',
+        }
+    ]);
 
     const getFaculties = async () => {
             const res = await fetch('http://127.0.0.1:8000/api/admin/viewUser', {
@@ -22,6 +38,7 @@ export const useUserManagement = () => {
                 lastName: user.lastName,
                 email: user.email,
                 sex: user.gender,
+                role: user.role,
                 civilStatus: user.civilStatus,
                 nationality: user.nationality,
                 religion: user.religion,
@@ -32,8 +49,104 @@ export const useUserManagement = () => {
       
     };
 
-    const createDetails = async (facultyUpdate, id) => {
-            const res = await fetch(`http://127.0.0.1:8000/api/admin/createDetails/${id}`, {
+    const register = async (formdata) => {
+         const res = await fetch('register',{
+            method: 'POST' , 
+            headers:{
+                'Content-Type' : 'application/json',
+                'Authorization' : `Bearer ${localStorage.getItem('token')}`
+            },  
+            body: JSON.stringify({ 
+                firstName: formdata.firstName,
+                lastName: formdata.lastName ,
+                gender: formdata.gender,
+                email: formdata.email, 
+                password: formdata.password,
+                role: localStorage.getItem('Role') }),
+         });
+         const data = res.json();
+         if (!res.ok) {
+            const message = data.message;
+            alert(message);
+        } else if (data.message) {
+            alert(data.message);
+        }  
+    }
+     
+    const createDetails = async (facultyUpdate) => {
+        const res = await fetch(`http://127.0.0.1:8000/api/admin/createDetails`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${localStorage.getItem('token')}`,
+            },
+            body: JSON.stringify(facultyUpdate),
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+            if(data.message.firstName){
+                const firstName = JSON.stringify(data.message.firstName);
+                const convert = firstName.substring(2, firstName.length-2);
+                alert(convert);
+            } else if(data.message.lastName){
+                const lastName = JSON.stringify(data.message.lastName);
+                const convert = lastName.substring(2, lastName.length-2);
+                alert(convert);
+            }else if(data.message.gender){
+                const gender = JSON.stringify(data.message.gender);
+                const convert = gender.substring(2, gender.length-2);
+                alert(convert);
+            }else if(data.message.email){
+                const email = JSON.stringify(data.message.email);
+                const convert = email.substring(2, email.length-2);
+                alert(convert);
+            }else if(data.message.password){
+                const password = JSON.stringify(data.message.password);
+                const convert = password.substring(2, password.length-2);
+                alert(convert);
+            }else if(data.message.role){
+                const role = JSON.stringify(data.message.role);
+                const convert = role.substring(2, role.length-2);
+                alert(convert);
+            }else if(data.message.civilStatus){
+                const civilStatus = JSON.stringify(data.message.civilStatus);
+                const convert = civilStatus.substring(2, civilStatus.length-2);
+                alert(convert);
+            }else if(data.message.nationality){
+                const nationality = JSON.stringify(data.message.nationality);
+                const convert = nationality.substring(2, nationality.length-2);
+                alert(convert);
+            }else if(data.message.dateofBirth){
+                const dateofBirth = JSON.stringify(data.message.dateofBirth);
+                const convert = dateofBirth.substring(2, dateofBirth.length-2);
+                alert(convert);
+            }else if(data.message.placeofBirth){
+                const placeofBirth = JSON.stringify(data.message.placeofBirth);
+                const convert = placeofBirth.substring(2, placeofBirth.length-2);
+                alert(convert);
+            }else if(data.message.residency){
+                const residency = JSON.stringify(data.message.residency);
+                const convert = residency.substring(2, residency.length-2);
+                alert(convert);
+            }else if(data.message.email) {
+                alert(data.message);
+            } else {
+                alert(data.message);
+            }
+            
+        } else{
+            if(data.message){
+                alert(data.message);
+            }
+            
+        }  
+};
+
+
+    const updateDetails = async (facultyUpdate, id) => {
+            const res = await fetch(`http://127.0.0.1:8000/api/admin/updateDetails/${id}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
@@ -45,10 +158,59 @@ export const useUserManagement = () => {
             const data = await res.json();
 
             if (!res.ok) {
-                const message = data.message;
-                alert(message);
-            } else if (data.message) {
-                alert(data.message);
+                if(data.message.firstName){
+                    const firstName = JSON.stringify(data.message.firstName);
+                    const convert = firstName.substring(2, firstName.length-2);
+                    alert(convert);
+                } else if(data.message.lastName){
+                    const lastName = JSON.stringify(data.message.lastName);
+                    const convert = lastName.substring(2, lastName.length-2);
+                    alert(convert);
+                }else if(data.message.gender){
+                    const gender = JSON.stringify(data.message.gender);
+                    const convert = gender.substring(2, gender.length-2);
+                    alert(convert);
+                }else if(data.message.email){
+                    const email = JSON.stringify(data.message.email);
+                    const convert = email.substring(2, email.length-2);
+                    alert(convert);
+                }else if(data.message.password){
+                    const password = JSON.stringify(data.message.password);
+                    const convert = password.substring(2, password.length-2);
+                    alert(convert);
+                }else if(data.message.role){
+                    const role = JSON.stringify(data.message.role);
+                    const convert = role.substring(2, role.length-2);
+                    alert(convert);
+                }else if(data.message.civilStatus){
+                    const civilStatus = JSON.stringify(data.message.civilStatus);
+                    const convert = civilStatus.substring(2, civilStatus.length-2);
+                    alert(convert);
+                }else if(data.message.nationality){
+                    const nationality = JSON.stringify(data.message.nationality);
+                    const convert = nationality.substring(2, nationality.length-2);
+                    alert(convert);
+                }else if(data.message.dateofBirth){
+                    const dateofBirth = JSON.stringify(data.message.dateofBirth);
+                    const convert = dateofBirth.substring(2, dateofBirth.length-2);
+                    alert(convert);
+                }else if(data.message.placeofBirth){
+                    const placeofBirth = JSON.stringify(data.message.placeofBirth);
+                    const convert = placeofBirth.substring(2, placeofBirth.length-2);
+                    alert(convert);
+                }else if(data.message.residency){
+                    const residency = JSON.stringify(data.message.residency);
+                    const convert = residency.substring(2, residency.length-2);
+                    alert(convert);
+                }else {
+                    alert(data.message);
+                }
+                
+            } else{
+                if(data.message){
+                    alert(data.message);
+                }
+                
             }  
     };
 
@@ -79,5 +241,5 @@ export const useUserManagement = () => {
         getFaculties();
     }, []);
 
-    return { userList, setUserList, createDetails, deleteAccount };
+    return { userList, setUserList, createDetails, updateDetails, register, deleteAccount };
 };

@@ -19,7 +19,8 @@ Route::prefix('faculty/')->group(function(){
 Route::prefix('admin/')->group(function(){
     Route::middleware('auth:sanctum')->group(function(){
         Route::get('viewUser',[UserController::class, 'view']);
-        Route::put('createDetails/{id}',[UserController::class, 'createPersonalDetails']);
+        Route::post('createDetails',[UserController::class, 'createPersonalDetails']);
+        Route::put('updateDetails/{id}',[UserController::class, 'updatePersonalDetails']);
         Route::delete('deleteAccount/{id}',[UserController::class, 'deleteAccount']);
     });
 });

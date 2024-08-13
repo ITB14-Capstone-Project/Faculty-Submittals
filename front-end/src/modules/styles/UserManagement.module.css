@@ -94,8 +94,10 @@
 #input-firstName,
 #input-lastName,
 #input-email,
+#input-password,
 #input-facultyNumber, 
 #input-sex, 
+#input-role,
 #input-civilStatus,
 #input-nationality,
 #input-religion,
@@ -109,9 +111,11 @@
   font-size: 1rem; 
 }
 
+
 #input-firstName:hover,
 #input-lastName:hover,
 #input-email:hover,
+#input-password:hover,
 #input-facultyNumber:hover, 
 #input-sex:hover, 
 #input-civilStatus:hover,
@@ -168,7 +172,7 @@
 
 /* Modal styles */
 
-#edit-user-modal {
+#edit-user-modal{
   display: none;
   position: fixed;
   z-index: 1;
@@ -180,7 +184,7 @@
   background-color: rgba(0, 0, 0, 0.5);
 }
 
-#edit-user-modal-content {
+#edit-user-modal-content{
   align-items: center;
   background-color: #fff;
   margin: 5% auto;
@@ -191,7 +195,7 @@
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
 }
 
-#edit-user-modal-content form input {
+#edit-user-modal-content form input, select {
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -355,15 +359,7 @@
   }
 
   #User-table td {
-    word-break: break-word;
-  }
-
-  #User-table td:nth-child(4) {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1px;
-    max-width: 150px;
+    word-break: break-all;
   }
 
   .add-user-button, .edit-button, .delete-button, .view-button, #save-button, #cancel-button {
