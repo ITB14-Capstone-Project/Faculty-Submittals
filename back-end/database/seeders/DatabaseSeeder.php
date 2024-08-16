@@ -14,31 +14,30 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
 
-        // User::factory()->create([
-        //     'firstName' => 'departmentChair',
-        //     'lastName' => '',
-        //     'email' => 'departmentChair@gmail.com',
-        //     'password' => Hash::make('123123'),
-        //     'role' => 'departmentChair'
-        // ]);
+        User::factory()->create([
+            'firstName' => 'departmentChair',
+            'lastName' => '',
+            'email' => 'departmentChair@gmail.com',
+            'password' => Hash::make('123123'),
+            'role' => 'departmentChair'
+        ]);
 
-        // User::factory()->create([
-        //     'firstName' => 'dean',
-        //     'lastName' => '',
-        //     'email' => 'dean@gmail.com',
-        //     'password' => Hash::make('123123'),
-        //     'role' => 'dean'
-        // ]);
+        User::factory()->create([
+            'firstName' => 'dean',
+            'lastName' => '',
+            'email' => 'dean@gmail.com',
+            'password' => Hash::make('123123'),
+            'role' => 'dean'
+        ]);
 
-        // User::factory()->create([
-        //     'firstName' => 'secretary',
-        //     'lastName' => '',
-        //     'email' => 'secretary@gmail.com',
-        //     'password' => Hash::make('123123'),
-        //     'role' => 'secretary'
-        // ]);
+        User::factory()->create([
+            'firstName' => 'secretary',
+            'lastName' => '',
+            'email' => 'secretary@gmail.com',
+            'password' => Hash::make('123123'),
+            'role' => 'secretary'
+        ]);
 
         User::factory()->create([
             'firstName' => 'faculty',
