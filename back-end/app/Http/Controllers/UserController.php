@@ -11,9 +11,10 @@ use App\Models\User;
 
 class UserController 
 {
-    function view() {
+    function viewAll() {
         try {
            $role = User::where('role' , 'faculty')->get();
+           
            return response()->json(['status' => 200 , 'data' => $role] , 200);
         }catch(\Throwable $th){
             return response()->json(['status' => 500, 'message' => $th->getMessage()]);
@@ -50,6 +51,17 @@ class UserController
                         'message' => $th->getMessage()]);
                 }
                
+            }
+
+            function viewCurrentLoggedIn(){
+                try{
+                    $model = Auth::user();
+                    
+                    return response()->json(['status' => 200 , 'data' => $model] , 200);
+                    
+                }catch(\Throwable $th){
+                    return response()->json(['status' => 500 , 'message' => $th->getMessage() ] , 500);
+                }
             }
 
             function createPersonalDetails(Request $request){

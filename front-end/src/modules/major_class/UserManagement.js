@@ -114,7 +114,7 @@ const formatDate = (dateString) => {
 };
 
 const saveUser = async () => {
-        const user = {
+        const setUserInfo = {
             firstName: userInfo.firstName,
             lastName: userInfo.lastName,
             email: userInfo.email,
@@ -129,28 +129,18 @@ const saveUser = async () => {
             residency: userInfo.residency
         };
 
-        let resultUser = null;
-
         if (isEditMode) {
-            resultUser = await updateDetails(user, userInfo.id);
+           await updateDetails(setUserInfo, userInfo.id);
 
-            if (resultUser) {
                 setUserList(prevUserList =>
                     prevUserList.map(user =>
-                        user && user.id === userInfo.id ? resultUser : user
-                    )
-                );
-            } else {
-                return;
-            }
+                        user && user.id === userInfo.id ? setUserInfo : user
+                    ))       
         } else {
-            resultUser = await createDetails(user);
+          await createDetails(setUserInfo);
 
-            if (resultUser) {
-                setUserList(prevUserList => [...prevUserList, resultUser]);
-            } else {
-                return;
-            }
+                setUserList(prevUserList => [...prevUserList, setUserInfo]);
+
         }
         closeModal();  
     
@@ -198,7 +188,7 @@ const deleteUser = async (userId) => {
                 <td>{user.email}</td>
                 <td>
                  {localStorage.getItem('Role') !== 'secretary' && <button className={UserManagementCSS["edit-button"]} onClick={() => openModal(userIndex, 'edit')}>Edit</button>} 
-                 {localStorage.getItem('Role') !== 'secretary' && <button className={UserManagementCSS["delete-button"]} onClick={() => deleteUser(user.id)}>Delete</button>}
+                 {localStorage.getItem('Role') !== 'secretary' && <button className={UserManagementCSS["delete-button"]} onClick={() => deleteUser(userIndex)}>Delete</button>}
                   <button className={UserManagementCSS["view-button"]} onClick={() => openViewModal(user.id)}>View</button>
                 </td>
               </tr>

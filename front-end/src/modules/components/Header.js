@@ -6,9 +6,8 @@ import { MdLogout } from "react-icons/md";
 import HeaderCSS from '../styles/Header.module.css';
 import { Link } from 'react-router-dom';
 
+
 const Header = (props) => {
-
-
   const [isShow, setIsShow] = useState(false);
   const [isShowNotification, setIsShowNotification] = useState(false);
 
@@ -78,10 +77,10 @@ const Header = (props) => {
       <div className={HeaderCSS['header-left-container']}>
         <ul className={HeaderCSS['header-left-info']}>
           <li className={HeaderCSS['name']}>
-            <b>{props.currentUsername}</b>
+            {props.currentUsername ? (<b> {props.currentUsername} </b>): '-- --' }
           </li>
           <li className={HeaderCSS['userID']}>
-            <i>{props.userType}. 123456</i>
+            <i>{props.type === 'faculty' ? `Faculty No: ${props.userId || '--'}` : `Admin No:  ${props.userId || '--'}`}</i>
           </li>
           <li className={HeaderCSS['status']}>
             {props.type === 'faculty' ? 'faculty' : localStorage.getItem('Role')}

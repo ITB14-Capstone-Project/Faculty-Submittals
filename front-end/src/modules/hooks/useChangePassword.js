@@ -7,16 +7,15 @@ export const useChangePassword = () => {
     const [newPassword, setNewPassword] = useState('');
     const [typedNewPassword, setTypedNewPassword] = useState('');
 
-    const handleChangePassword = async () =>{
-        const initializedPassword = newPassword ? newPassword : '';
-        const res = await fetch(`http://127.0.0.1:8000/api/admin/changePassword/${id || 0}` , {
+    const handleChangePassword = async () =>{    
+        const res = await fetch(`http://127.0.0.1:8000/api/admin/changePassword/${id}` , {
             method: 'PUT', 
                 headers:{
                     'Content-Type' : 'application/json',
                     'Accept' : 'application/json',
                     'Authorization' : `Bearer ${localStorage.getItem('token')}`, 
                 },
-                body: JSON.stringify({ password: initializedPassword }),
+                body: JSON.stringify({ password: newPassword }),
         });         
 
         const data = await res.json();
@@ -28,6 +27,7 @@ export const useChangePassword = () => {
                 return;
             }  
         }
+
         if(res.status === 422){
             if(data.message){
                 const unprocessable = JSON.stringify(data.message);

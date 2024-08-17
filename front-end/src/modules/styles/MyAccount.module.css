@@ -74,23 +74,6 @@
   color: #555555;
 }
 
-.update-profile-button {
-  background: #ff7f50;
-  color: #ffffff;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 5px;
-  margin: 20px;
-  cursor: pointer;
-}
-
-.update-profile-button:hover {
-  transition: 0.3s ease;
-  background: #ff7f50;
-  transform: translateY(-5%);
-  box-shadow: 0 20px 40px 20px rgba(0, 0, 0, 0.1); 
-}
-
 @media (max-width: 600px) {
   .profile-card {
     width: 100%;

@@ -21,31 +21,34 @@ export const useUserManagement = () => {
     ]);
 
     const getFaculties = async () => {
-            const res = await fetch('http://127.0.0.1:8000/api/admin/viewUser', {
+            const res = await fetch('http://127.0.0.1:8000/api/admin/viewAllFaculties', {
                 method: 'GET',
                 headers: {
-                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
                     'Authorization': `Bearer ${localStorage.getItem('token')}`,
                 },
             });
       
             const { data } = await res.json(); 
     
-            setUserList(data.map(user => ({
-                id: user.id,
-                image: sampleImage, 
-                firstName: user.firstName,
-                lastName: user.lastName,
-                email: user.email,
-                sex: user.gender,
-                role: user.role,
-                civilStatus: user.civilStatus,
-                nationality: user.nationality,
-                religion: user.religion,
-                dateOfBirth: user.dateofBirth,
-                placeOfBirth: user.placeofBirth,
-                residency: user.residency,
-            })));
+            if(res.ok){
+                setUserList(data.map(user => ({
+                    id: user.id,
+                    image: sampleImage, 
+                    firstName: user.firstName,
+                    lastName: user.lastName,
+                    email: user.email,
+                    sex: user.gender,
+                    role: user.role,
+                    civilStatus: user.civilStatus,
+                    nationality: user.nationality,
+                    religion: user.religion,
+                    dateofBirth: user.dateofBirth,
+                    placeofBirth: user.placeofBirth,
+                    residency: user.residency,
+                })));
+            }
+            return;
       
     };
 
@@ -87,11 +90,14 @@ export const useUserManagement = () => {
         const data = await res.json();
 
         if (!res.ok) {
+            
             if(data.message.firstName){
                 const firstName = JSON.stringify(data.message.firstName);
                 const convert = firstName.substring(2, firstName.length-2);
                 alert(convert);
-            } else if(data.message.lastName){
+                return;
+            }
+             else if(data.message.lastName){
                 const lastName = JSON.stringify(data.message.lastName);
                 const convert = lastName.substring(2, lastName.length-2);
                 alert(convert);
@@ -137,7 +143,7 @@ export const useUserManagement = () => {
                 alert(data.message);
             }
             
-        } else{
+        } else {
             if(data.message){
                 alert(data.message);
             }
@@ -207,7 +213,7 @@ export const useUserManagement = () => {
                     alert(data.message);
                 }
                 
-            } else{
+            } else {
                 if(data.message){
                     alert(data.message);
                 }

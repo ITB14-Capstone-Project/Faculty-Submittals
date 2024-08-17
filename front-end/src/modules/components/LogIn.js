@@ -41,16 +41,18 @@ const LogIn = (props) => {
   const handleSubmit = async (event) => { 
       event.preventDefault();
       await login(username, password);
-  
+    
+     
   };
 
   useEffect(()=>{
+
     if(isAuthenticated){
-      window.location.href = props.path;
-     } else {
-      return;
-     }
-  },[isAuthenticated])
+        window.location.href = props.path;
+    }
+    return;
+
+  }, [isAuthenticated, props.path]);
 
 
   return (

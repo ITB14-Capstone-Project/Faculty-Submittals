@@ -4,9 +4,11 @@ import Header from '../components/Header'
 import MainContent from '../components/MainContent'
 import Footer from '../components/Footer'
 import SideBar from '../components/SideBar'
+import { useCurrentLoggedIn } from '../hooks/useCurrentLoggedIn'
 
 
 const Admin_UI = () => {
+  const { userProfile } = useCurrentLoggedIn();
 
   const sideBarOptions = {
     myDashboard: {
@@ -34,8 +36,8 @@ const Admin_UI = () => {
   return (
     <div className='App'>
       <Header 
-        currentUsername='Dr. Kathleen Equial'
-        userType='Admin No'
+        currentUsername={localStorage.getItem('Role') === 'dean' || 'departmentChair' || 'secretary' ? userProfile.currentUsername : ''}
+        userId= {localStorage.getItem('Role') === 'dean' || 'departmentChair' || 'secretary' ? userProfile.number : '' }
         type='admin'
         logoutPath='/admin/login/'
       />  

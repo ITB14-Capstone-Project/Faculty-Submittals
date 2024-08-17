@@ -16,13 +16,16 @@ Route::prefix('faculty/')->group(function(){
 
 });
 
-
 Route::prefix('admin/')->group(function(){
     Route::middleware('auth:sanctum')->group(function(){
-        Route::get('viewUser',[UserController::class, 'view']);
+        Route::get('viewAllFaculties',[UserController::class, 'viewAll']);
         Route::post('createDetails',[UserController::class, 'createPersonalDetails']);
         Route::put('updateDetails/{id}',[UserController::class, 'updatePersonalDetails']);
         Route::delete('deleteAccount/{id}',[UserController::class, 'deleteAccount']);
-        Route::put('changePassword/{id}' , [ChangePasswordController::class , 'changePassword']);
+        Route::put('changePassword/{id??}' , [ChangePasswordController::class , 'changePassword']);
     });
 }); 
+
+Route::middleware('auth:sanctum')->group(function(){
+    Route::get('viewCurrentLoggedIn',[UserController::class, 'viewCurrentLoggedIn']);
+});

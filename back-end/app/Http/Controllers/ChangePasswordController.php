@@ -9,17 +9,16 @@ use Illuminate\Support\Facades\Hash;
 
 class ChangePasswordController
 {
-    function changePassword(Request $request , $id){
+    function changePassword(Request $request , $id = 0){
         try{
-            
-            $validator = Validator::make($request->all() , [
+            $validator = Validator::make($request->all(), [
                   'password' => 'required|max:8'
             ]);
-    
+
             if($validator->fails()){
                 return response()->json(['status' => 422 , 'message' => $validator->messages()],422);
             }
-          
+
             $findModel = User::find($id);
             
             if($findModel){
