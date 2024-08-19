@@ -2,8 +2,8 @@ import { useState } from 'react'
 
 export const useChangePassword = () => {
 
-    const[ id, setId ] = useState('');
-
+    const [id, setId ] = useState('');
+    const [currentPassword, setCurrentPassword] = useState('');
     const [newPassword, setNewPassword] = useState('');
     const [typedNewPassword, setTypedNewPassword] = useState('');
 
@@ -15,12 +15,16 @@ export const useChangePassword = () => {
                     'Accept' : 'application/json',
                     'Authorization' : `Bearer ${localStorage.getItem('token')}`, 
                 },
-                body: JSON.stringify({ password: newPassword }),
+                body: JSON.stringify({ 
+                      currentPassword: currentPassword , 
+                      inputNewPassword: newPassword ,
+                      reTypeNewPassword: typedNewPassword ,
+                }),
         });         
 
         const data = await res.json();
 
-        
+             
         if(data.message === 'Unauthenticated.'){
             if(data.message){
                 alert(data.message);
@@ -28,24 +32,38 @@ export const useChangePassword = () => {
             }  
         }
 
-        if(res.status === 422){
-            if(data.message){
-                const unprocessable = JSON.stringify(data.message);
-                const convert = unprocessable.substring(14, unprocessable.length-3);
-                alert(convert);
-                return;
-            }     
-        } else if(res.status === 404){
+         switch(res.status){
+            case 404:
+                alert(data.message);
+                break;
+            case 422:
+                if(data.message.currentPassword){
+                    const currentPassword = JSON.stringify(data.message.currentPassword);
+                    alert(currentPassword.substring(2, currentPassword.length-2));
+                    break; 
+                } else if(data.message.inputNewPassword){
+                    const inputNewPassword = JSON.stringify(data.message.inputNewPassword);
+                    alert(inputNewPassword.substring(2, inputNewPassword.length-2));
+                    break;
+                } else if(data.message.reTypeNewPassword){
+                    const reTypeNewPassword = JSON.stringify(data.message.reTypeNewPassword);
+                    alert(reTypeNewPassword.substring(2, reTypeNewPassword.length-2));
+                    break;
+                }
 
+            case 400:
+                if(data.message){
+                    const incorrectCurrentPassword = JSON.stringify(data.message);
+                    alert(incorrectCurrentPassword.substring(1, incorrectCurrentPassword.length-1));
+                    break;
+                }
+
+            case 201:
                 alert(data.message);
-                return;
-        
-        } else if(res.status === 201) {
-            if(data.message){
-                alert(data.message);
-            }   
-        }  
+                break;
+           
+        }    
     }
 
-    return { handleChangePassword, setId, newPassword, setNewPassword, typedNewPassword, setTypedNewPassword }
+    return { handleChangePassword, setId, setCurrentPassword , setNewPassword, setTypedNewPassword }
 }

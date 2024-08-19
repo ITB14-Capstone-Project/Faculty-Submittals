@@ -15,14 +15,46 @@ export const useForgotPassword = () =>{
 
         const data = await res.json();
 
-      /*---subject to change pa
+      switch(res.status){
 
-      if(!res.ok){
-            const sampleMessage = JSON.stringify(data);
-            alert(sampleMessage);
-            return;
-      }
-    */
+        case 404: 
+
+            const notFound = JSON.stringify(data.message);
+            alert(notFound.substring(1, notFound.length-1));
+            break;
+
+        case 422:
+
+            if(data.message.currentPassword){
+                const currentPassword = JSON.stringify(data.message.currentPassword);
+                alert(currentPassword.substring(2, currentPassword.length-2));
+                return;
+            }
+            else if(data.message.inputNewPassword){
+                const inputNewPassword = JSON.stringify(data.message.inputNewPassword);
+                alert(inputNewPassword.substring(2, inputNewPassword.length-2));
+                return;
+            }
+            else if(data.message.reTypeNewPassword){
+                const reTypeNewPassword = JSON.stringify(data.message.reTypeNewPassword);
+                alert(reTypeNewPassword.substring(2, reTypeNewPassword.length-2));
+                return;
+            }
+            break;
+
+         case 400:
+            const invalidData = JSON.stringify(data.message);
+            alert(invalidData.substring(1, invalidData.length-1));
+            break;
+
+         default :
+            if(res.status === 200){
+                alert(data.message);
+                return;
+            }
+            break;   
+    }
+    
    
     }
     return{ handleForgotPassword }

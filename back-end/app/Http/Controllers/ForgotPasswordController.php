@@ -36,6 +36,9 @@ class ForgotPasswordController
             if(!Hash::check( $request->input('currentPassword') , $findId->password  )){
                 return response()->json(['status' => 400 , 'message' => 'incorrect current password!'] , 400);
             } else {
+                $findId->password = Hash::make($request->input('inputNewPassword'));
+                $findId->save();
+                
                 return response()->json(['status' => 200 , 'message' => 'successfully changed!'] , 200);
             }
 
