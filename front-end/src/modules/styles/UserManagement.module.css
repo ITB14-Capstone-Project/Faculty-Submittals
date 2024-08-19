@@ -80,7 +80,7 @@
 .view-button,
 #save-button,
 #cancel-button {
-  margin-right: 8px;
+  margin: 5px;
   cursor: pointer;
   border: none;
   border-radius: 1rem;
@@ -339,6 +339,12 @@
   }
 }
 
+@media (max-width: 50rem){
+  .edit-button , .delete-button, .view-button{
+    display: grid;
+    grid-template-columns: 50px;
+   }  
+}
 @media (max-width: 30rem) {
   .view-modal-content {
     top: 10px;
@@ -352,18 +358,25 @@
     width: 80px;
     height: 80px;
   }
-
+ 
+  #User-table td {
+    font-size: 1px;
+    max-width: 100px;
+  }
   #User-table th, #User-table td {
-    font-size: 0.8rem;
+    font-size: .5rem;
     padding: 6px;
   }
-
-  #User-table td {
-    word-break: break-all;
-  }
-
   .add-user-button, .edit-button, .delete-button, .view-button, #save-button, #cancel-button {
     font-size: 0.8rem;
     padding: 0.75rem;
   }
+
+  .edit-button , .delete-button, .view-button{
+    font-size: .3rem;
+   display: grid;
+   grid-template-columns: 30px;
+  }
+  
+
 }

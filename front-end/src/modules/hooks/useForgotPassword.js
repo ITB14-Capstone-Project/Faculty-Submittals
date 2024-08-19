@@ -48,11 +48,8 @@ export const useForgotPassword = () =>{
             break;
 
          default :
-            if(res.status === 200){
-                alert(data.message);
-                return;
-            }
-            break;   
+             return '';
+         
     }
     
    

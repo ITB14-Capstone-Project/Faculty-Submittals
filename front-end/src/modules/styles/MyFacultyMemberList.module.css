@@ -43,14 +43,6 @@
   border: 1px solid rgba(176, 119, 90, 0.4); 
 }
 
-@media (max-width: 768px) {
-  #MyFacultyMemberlist-table {
-    font-size: 14px; 
-  }
-}
-
-
-
 .approve-document, .request-resubmission, .reject-document {
     margin-right: 2rem;
     margin-top: 10px;
@@ -175,5 +167,21 @@
   
   .faculty-member-list-modal-content button:hover {
     background-color: #d32f2f;
+  }
+
+  @media (max-width: 30rem){
+    .approve-document , .request-resubmission {
+     
+      font-size: 13px;
+      padding: 6px;
+    }
+    .request-resubmission{
+      font-size: 12px;
+    }
+    
+    #MyFacultyMemberlist-table td {
+      max-width: 10rem; 
+    }
+
   }
   

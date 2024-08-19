@@ -182,10 +182,10 @@ const deleteUser = async (userId) => {
           <tbody>
             {userList.map((user, userIndex) => (
               <tr key={user.id}>
-                <td>{user.id}</td>
-                <td>{user.firstName}</td>
-                <td>{user.lastName}</td>
-                <td>{user.email}</td>
+                <td>{user.id || '--'}</td>
+                <td>{user.firstName || '--'}</td>
+                <td>{user.lastName || '--' }</td>
+                <td>{user.email || '--'}</td>
                 <td>
                  {localStorage.getItem('Role') !== 'secretary' && <button className={UserManagementCSS["edit-button"]} onClick={() => openModal(userIndex, 'edit')}>Edit</button>} 
                  {localStorage.getItem('Role') !== 'secretary' && <button className={UserManagementCSS["delete-button"]} onClick={() => deleteUser(userIndex)}>Delete</button>}
