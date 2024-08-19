@@ -8,7 +8,7 @@ export const useChangePassword = () => {
     const [typedNewPassword, setTypedNewPassword] = useState('');
 
     const handleChangePassword = async () =>{    
-        const res = await fetch(`http://127.0.0.1:8000/api/admin/changePassword/${id}` , {
+        const res = await fetch(`http://127.0.0.1:8000/api/changePassword/${id}` , {
             method: 'PUT', 
                 headers:{
                     'Content-Type' : 'application/json',

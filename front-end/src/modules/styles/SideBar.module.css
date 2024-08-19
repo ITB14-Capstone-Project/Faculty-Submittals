@@ -212,25 +212,5 @@ nav {
     }
 }
 
-@media screen and (max-width: 25rem){
-    .side-bar{
-        transform: translateX(-40%);
-    }
-    .icons{
-        margin-left: 15px;
-        width: 1rem;
-     }
-     header{
-        margin-left: -14rem;
-        white-space: nowrap;
-     }
-     main{      
-        margin-left: -13rem;
-    }
-    footer{
-        margin-left: -13rem;
-    }
-}
-
 
 

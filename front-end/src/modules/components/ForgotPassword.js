@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import ForgotPasswordCSS from '../styles/ForgotPassword.module.css';
+import { useForgotPassword } from '../hooks/useForgotPassword';
 
 const ForgotPassword = () => {
-  
+  const { handleForgotPassword } = useForgotPassword();
+
   const handleBack = () => {
 
     if(localStorage.getItem('Role') === 'faculty'){
@@ -11,36 +13,18 @@ const ForgotPassword = () => {
          window.location.href = 'admin/login';
     }
   }
-  const [finalPassword, setFinalPassword] = useState({
-    id: 1001,
-    username: 'anonymous',
-    password: '1231234',
-  });
+
 
   const [ID, setID] = useState('');
   const [currentPassword, setCurrentPassword] = useState('');
   const [typedPassword, setTypedPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
 
-  const forgotPassword = (event) => {
+  const forgotPassword = async (event) => {
     event.preventDefault();
-    
-    if (typedPassword !== newPassword) {
-      alert('Passwords do not match!');
-      return;
-    }
 
-    if (finalPassword.id.toString() !== ID) {
-      alert('ID not found!');
-      return;
-    }
-
-    setFinalPassword({
-      ...finalPassword,
-      password: typedPassword,
-    });
-
-    alert("Password successfully changed!");
+    await handleForgotPassword(
+       currentPassword, newPassword, typedPassword  , ID);
 
   };
 
@@ -68,12 +52,13 @@ const ForgotPassword = () => {
               <input
                 type='password'
                 value={newPassword}
-                placeholder='Input your New Password...'
+                placeholder='Re-type New Password...'
                 onChange={(event) => { setNewPassword(event.target.value) }}
               />
-
+              
               <input
                 type='password'
+                value={typedPassword}
                 placeholder='Re-type New Password...'
                 onChange={(event) => { setTypedPassword(event.target.value) }}
               />

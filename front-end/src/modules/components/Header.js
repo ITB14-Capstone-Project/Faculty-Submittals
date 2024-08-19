@@ -43,7 +43,7 @@ const Header = (props) => {
   const handleLogout = async (event) => {
     event.preventDefault(); 
 
-     const res = await fetch("http://127.0.0.1:8000/api/faculty/logout", {
+     const res = await fetch("http://127.0.0.1:8000/api/logout", {
       method: 'GET', 
         headers:{
           'Accept': 'application/json',
