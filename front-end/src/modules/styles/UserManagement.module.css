@@ -91,6 +91,8 @@
   font-weight: bold;
 }
 
+#input-image-text,
+#input-image,
 #input-firstName,
 #input-lastName,
 #input-email,
@@ -110,8 +112,11 @@
   border: 1px solid #ccc;
   font-size: 1rem; 
 }
-
-
+#input-image-text{
+padding: 10px;
+}
+#input-image-text:hover,
+#input-image:hover,
 #input-firstName:hover,
 #input-lastName:hover,
 #input-email:hover,
@@ -127,6 +132,29 @@
   transition: 0.3s ease;
   border-color: #f4793a;
   outline: none;
+}
+
+.delete-image-button{
+  position: absolute;
+  margin-top: 15px; 
+  margin-left: 10px;
+  display:flex;
+  align-items: center;
+  color: #f44336;
+  margin-right: 8px;
+  cursor: pointer;
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
+  text-transform: capitalize;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.delete-file-button:hover{
+  transition: .1s ease-in-out;
+  transform: scale(1.10)rotate(-20deg);
 }
 
 #save-button,
@@ -224,17 +252,23 @@
 
 #viewManagement {
   position: fixed;
-  top: 30px;
+  top: 10px;
   left: 0;
   width: 100vw;
   height: 100vh;
   background-color: rgba(0, 0, 0, 0.5);
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: center;  
 }
 
 .view-modal-content {
+  display:grid;
+  font-size: 30px;
+  grid-template-columns: repeat(2,1fr);
+  row-gap: 10px;
+  column-gap: 10px;
+  align-items: center;
   background-color: white;
   padding: 50px;
   height: 75%;
@@ -248,7 +282,6 @@
 
 .view-modal-content img {
   max-width: 100%;
-  height: auto;
   border-radius: 4px;
   margin-bottom: 10px;
 }
@@ -260,7 +293,7 @@
   background: none;
   border: none;
   cursor: pointer;
-  font-size: 20px;
+  font-size: 90px;
   color: #555;
 }
 
@@ -304,17 +337,21 @@
 }
 
 #image-avatar-container {
-  width: 120px; 
-  height: 120px;
-  margin: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 500px;
+  height: 490px;
+  margin: 30px ;
   overflow: hidden;
   border-radius: 50%; 
-
-  background-color: rgba(244, 121, 58, 0.7);
+  object-fit: contain;
+  border: 4px solid rgba(244, 121, 58, 0.7); 
 
 }
 
 /* Responsive Styles */
+
 @media (max-width: 60rem) {
   .view-modal-content {
     max-width: 80%;
@@ -358,25 +395,15 @@
     width: 80px;
     height: 80px;
   }
- 
-  #User-table td {
-    font-size: 1px;
-    max-width: 100px;
-  }
-  #User-table th, #User-table td {
-    font-size: .5rem;
-    padding: 6px;
-  }
+
   .add-user-button, .edit-button, .delete-button, .view-button, #save-button, #cancel-button {
     font-size: 0.8rem;
     padding: 0.75rem;
   }
 
   .edit-button , .delete-button, .view-button{
-    font-size: .3rem;
-   display: grid;
-   grid-template-columns: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto, 1fr);
   }
-  
 
 }

@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\Hash;
 use Carbon\Carbon;
 use App\Models\User;
 
+use Illuminate\Support\Facades\Storage;
+
 class UserController 
 {
     function viewAll() {
@@ -23,7 +25,14 @@ class UserController
 
     function register(Request $request) {
         try{
-            $rule = ['firstName' => 'required' , 'lastName' => 'required' , 'gender' => 'required',  'email' => 'required|email|unique:users', 'password' => 'required'];
+            $rule = [
+             'firstName' => 'required' ,
+             'lastName' => 'required' , 
+             'gender' => 'required',  
+             'email' => 'required|email|unique:users', 
+             'password' => 'required'
+            ];
+
             $validator = Validator::make($request->all(), $rule);
     
             if($validator->fails()){
@@ -67,6 +76,7 @@ class UserController
             function createPersonalDetails(Request $request){
                 try{
                     $rules = [
+                        'attachedImage' => 'required|mimes:jpg|max:2048',
                         'firstName' => 'required',
                         'lastName' => 'required',
                         'gender' => 'required' ,
@@ -92,8 +102,12 @@ class UserController
             
                     $user = User::where('email', $request->input('email'))->exists();
 
+                    $folder = $request->file('attachedImage')->getClientOriginalExtension() === 'jpg' ? 'userImages' : '';
+
+                    
                     if(!$user){
                         $model = User::create([
+                            'attachedImage' => $request->file('attachedImage')->store($folder,'public'),
                             'firstName' => $request->input('firstName'),
                             'lastName' =>  $request->input('lastName'),
                             'gender' =>  $request->input('gender'),
@@ -124,6 +138,7 @@ class UserController
     function updatePersonalDetails(Request $request, $id){
         try{
             $rules = [
+                'attachedImage' => 'required|mimes:jpg|max:2048',
                 'firstName' => 'required',
                 'lastName' => 'required',
                 'gender' => 'required' ,
@@ -146,8 +161,22 @@ class UserController
 
             $dateofBirth = Carbon::createFromFormat('Y-m-d' , $request->dateofBirth)->format('Y-m-d');
 
-          
+
                 $model = User::find($id);
+
+                if($request->hasFile('attachedFile')){
+
+                    if(Storage::disk('public')->exists($model->attachedImage)){
+                        Storage::disk('public')->delete($model->attachedImage);
+                        
+                    } else {
+                        return response()->json(['status' => 404 , 'image not found!'] ,404);
+                    }
+                }
+               
+                $folder = $request->file('attachedImage')->getClientOriginalExtension() === 'jpg' ? 'userImages' : '';
+                
+                $model->attachedImage = $requests->file('attachedImage')->store( $folder , 'public');
                 $model->firstName = $request->input('firstName');
                 $model->lastName = $request->input('lastName');
                 $model->gender = $request->input('gender');

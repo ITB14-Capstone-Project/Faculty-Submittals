@@ -1,11 +1,10 @@
 import { useState , useEffect } from 'react';
-import sampleImage from '../images/boy-sample-image.png';
 
 export const useUserManagement = () => {
     const [userList, setUserList] = useState([
         {
             id: '',
-            image: sampleImage, 
+            attachedImage: null, 
             firstName: '',
             lastName: '',
             email: '',
@@ -34,7 +33,7 @@ export const useUserManagement = () => {
             if(res.ok){
                 setUserList(data.map(user => ({
                     id: user.id,
-                    image: sampleImage, 
+                    attachedImage: user.attachedImage, 
                     firstName: user.firstName,
                     lastName: user.lastName,
                     email: user.email,
@@ -78,19 +77,31 @@ export const useUserManagement = () => {
     }
      
     const createDetails = async (facultyUpdate) => {
-        const res = await fetch(`http://127.0.0.1:8000/api/admin/createDetails`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${localStorage.getItem('token')}`,
-            },
-            body: JSON.stringify(facultyUpdate),
+
+        const formData = new FormData();
+        Object.keys(facultyUpdate).forEach(key => {
+            formData.append(key, facultyUpdate[key]);
         });
+
+            const res = await fetch('http://127.0.0.1:8000/api/admin/createDetails', {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json',
+                    'Authorization': `Bearer ${localStorage.getItem('token')}`,
+                },
+                body: formData,
+            });
 
         const data = await res.json();
 
         if (!res.ok) {
             
+            if(data.message.attachedImage){
+                const attachedImage = JSON.stringify(data.message.attachedImage);
+                const convert = attachedImage.substring(2, attachedImage.length-2);
+                alert(convert);
+                return;
+            }
             if(data.message.firstName){
                 const firstName = JSON.stringify(data.message.firstName);
                 const convert = firstName.substring(2, firstName.length-2);
@@ -101,124 +112,160 @@ export const useUserManagement = () => {
                 const lastName = JSON.stringify(data.message.lastName);
                 const convert = lastName.substring(2, lastName.length-2);
                 alert(convert);
+                return;
             }else if(data.message.gender){
                 const gender = JSON.stringify(data.message.gender);
                 const convert = gender.substring(2, gender.length-2);
                 alert(convert);
+                return;
             }else if(data.message.email){
                 const email = JSON.stringify(data.message.email);
                 const convert = email.substring(2, email.length-2);
                 alert(convert);
+                return;
             }else if(data.message.password){
                 const password = JSON.stringify(data.message.password);
                 const convert = password.substring(2, password.length-2);
                 alert(convert);
+                return;
             }else if(data.message.role){
                 const role = JSON.stringify(data.message.role);
                 const convert = role.substring(2, role.length-2);
                 alert(convert);
+                return;
             }else if(data.message.civilStatus){
                 const civilStatus = JSON.stringify(data.message.civilStatus);
                 const convert = civilStatus.substring(2, civilStatus.length-2);
                 alert(convert);
+                return;
             }else if(data.message.nationality){
                 const nationality = JSON.stringify(data.message.nationality);
                 const convert = nationality.substring(2, nationality.length-2);
                 alert(convert);
+                return;
             }else if(data.message.dateofBirth){
                 const dateofBirth = JSON.stringify(data.message.dateofBirth);
                 const convert = dateofBirth.substring(2, dateofBirth.length-2);
                 alert(convert);
+                return;
             }else if(data.message.placeofBirth){
                 const placeofBirth = JSON.stringify(data.message.placeofBirth);
                 const convert = placeofBirth.substring(2, placeofBirth.length-2);
                 alert(convert);
+                return;
             }else if(data.message.residency){
                 const residency = JSON.stringify(data.message.residency);
                 const convert = residency.substring(2, residency.length-2);
                 alert(convert);
+                return;
             }else if(data.message.email) {
                 alert(data.message);
-            } else {
-                alert(data.message);
-            }
+                return;
+            } 
             
         } else {
             if(data.message){
                 alert(data.message);
+              
             }
-            
         }  
 };
 
 
-    const updateDetails = async (facultyUpdate, id) => {
-            const res = await fetch(`http://127.0.0.1:8000/api/admin/updateDetails/${id}`, {
-                method: 'PUT',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${localStorage.getItem('token')}`,
-                },
-                body: JSON.stringify(facultyUpdate),
-            });
+const updateDetails = async (facultyUpdate, id) => {
+    const formData = new FormData();
+    Object.keys(facultyUpdate).forEach(key => {
+        formData.append(key, facultyUpdate[key]);
+    });
 
+    const res = await fetch(`http://127.0.0.1:8000/api/admin/updateDetails/${id}`, {
+        method: 'PUT',
+        headers: {
+            'Accept': 'application/json',
+            'Authorization': `Bearer ${localStorage.getItem('token')}`,
+        },
+        body: formData,
+    });
             const data = await res.json();
 
-            if (!res.ok) {
-                if(data.message.firstName){
-                    const firstName = JSON.stringify(data.message.firstName);
-                    const convert = firstName.substring(2, firstName.length-2);
-                    alert(convert);
-                } else if(data.message.lastName){
-                    const lastName = JSON.stringify(data.message.lastName);
-                    const convert = lastName.substring(2, lastName.length-2);
-                    alert(convert);
-                }else if(data.message.gender){
-                    const gender = JSON.stringify(data.message.gender);
-                    const convert = gender.substring(2, gender.length-2);
-                    alert(convert);
-                }else if(data.message.email){
-                    const email = JSON.stringify(data.message.email);
-                    const convert = email.substring(2, email.length-2);
-                    alert(convert);
-                }else if(data.message.password){
-                    const password = JSON.stringify(data.message.password);
-                    const convert = password.substring(2, password.length-2);
-                    alert(convert);
-                }else if(data.message.role){
-                    const role = JSON.stringify(data.message.role);
-                    const convert = role.substring(2, role.length-2);
-                    alert(convert);
-                }else if(data.message.civilStatus){
-                    const civilStatus = JSON.stringify(data.message.civilStatus);
-                    const convert = civilStatus.substring(2, civilStatus.length-2);
-                    alert(convert);
-                }else if(data.message.nationality){
-                    const nationality = JSON.stringify(data.message.nationality);
-                    const convert = nationality.substring(2, nationality.length-2);
-                    alert(convert);
-                }else if(data.message.dateofBirth){
-                    const dateofBirth = JSON.stringify(data.message.dateofBirth);
-                    const convert = dateofBirth.substring(2, dateofBirth.length-2);
-                    alert(convert);
-                }else if(data.message.placeofBirth){
-                    const placeofBirth = JSON.stringify(data.message.placeofBirth);
-                    const convert = placeofBirth.substring(2, placeofBirth.length-2);
-                    alert(convert);
-                }else if(data.message.residency){
-                    const residency = JSON.stringify(data.message.residency);
-                    const convert = residency.substring(2, residency.length-2);
-                    alert(convert);
-                }else {
-                    alert(data.message);
-                }
-                
-            } else {
+            if(res.ok){
+
                 if(data.message){
                     alert(data.message);
+                    return;
                 }
-                
-            }  
+            }
+                switch(res.status){
+                    case 422:
+                        if(data.message.attachedImage){
+                            const attachedImage = JSON.stringify(data.message.attachedImage);
+                            const convert = attachedImage.substring(2, attachedImage.length-2);
+                            alert(convert);
+                            return;
+                        } else if(data.message.firstName){
+                            const firstName = JSON.stringify(data.message.firstName);
+                            const convert = firstName.substring(2, firstName.length-2);
+                            alert(convert);
+                            return;
+                        } else if(data.message.lastName){
+                            const lastName = JSON.stringify(data.message.lastName);
+                            const convert = lastName.substring(2, lastName.length-2);
+                            alert(convert);
+                            return;
+                        }else if(data.message.gender){
+                            const gender = JSON.stringify(data.message.gender);
+                            const convert = gender.substring(2, gender.length-2);
+                            alert(convert);
+                            return;
+                        }else if(data.message.email){
+                            const email = JSON.stringify(data.message.email);
+                            const convert = email.substring(2, email.length-2);
+                            alert(convert);
+                            return;
+                        }else if(data.message.password){
+                            const password = JSON.stringify(data.message.password);
+                            const convert = password.substring(2, password.length-2);
+                            alert(convert);
+                            return;
+                        }else if(data.message.role){
+                            const role = JSON.stringify(data.message.role);
+                            const convert = role.substring(2, role.length-2);
+                            alert(convert);
+                            return;
+                        }else if(data.message.civilStatus){
+                            const civilStatus = JSON.stringify(data.message.civilStatus);
+                            const convert = civilStatus.substring(2, civilStatus.length-2);
+                            alert(convert);
+                            return;
+                        }else if(data.message.nationality){
+                            const nationality = JSON.stringify(data.message.nationality);
+                            const convert = nationality.substring(2, nationality.length-2);
+                            alert(convert);
+                            return;
+                        }else if(data.message.dateofBirth){
+                            const dateofBirth = JSON.stringify(data.message.dateofBirth);
+                            const convert = dateofBirth.substring(2, dateofBirth.length-2);
+                            alert(convert);
+                            return;
+                        }else if(data.message.placeofBirth){
+                            const placeofBirth = JSON.stringify(data.message.placeofBirth);
+                            const convert = placeofBirth.substring(2, placeofBirth.length-2);
+                            alert(convert);
+                            return;
+                        }else if(data.message.residency){
+                            const residency = JSON.stringify(data.message.residency);
+                            const convert = residency.substring(2, residency.length-2);
+                            alert(convert);
+                            return;
+                        }
+                        break;
+
+                        default: 
+
+                            return;
+                    }   
+
+       
     };
 
     const deleteAccount = async (id) => {

@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 export const useCurrentLoggedIn = () => {
     const [userProfile, setUserProfile] = useState([
         {
+            image: null,
             number: '',
             gender: '',
             currentUsername: '',
@@ -24,11 +25,12 @@ export const useCurrentLoggedIn = () => {
             }
         });
 
-        let { data } = await res.json();
+        let  {data}  = await res.json();
 
         if(res.ok){
             setUserProfile(
-                {
+                {   
+                    image: data.attachedImage,
                     number: data.id,
                     gender: data.gender,
                     currentUsername: data.firstName + ' ' + data.lastName,

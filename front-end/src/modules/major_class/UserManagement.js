@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import UserManagementCSS from '../styles/UserManagement.module.css';
-import sampleImage from '../images/boy-sample-image.png';
-import { FaPlus } from 'react-icons/fa';
+import { FaPlus, FaTrash } from 'react-icons/fa';
 import { useUserManagement } from '../hooks/useUserManagement'
 
 const UserManagement = () => {
@@ -11,7 +10,7 @@ const UserManagement = () => {
   const [modalIsOpen, setModalIsOpen] = useState(false);
   const [userInfo, setUserInfo] = useState({
             id: '',
-            image: sampleImage, 
+            attachedImage: null, 
             firstName: '',
             lastName: '',
             email: '',
@@ -38,7 +37,7 @@ const UserManagement = () => {
       const userToEdit = userList[userIndex];
       setUserInfo({
         id: userToEdit.id,
-        image: userToEdit.image || sampleImage,
+        attachedImage: userToEdit.attachedImage,
         firstName: userToEdit.firstName,
         lastName: userToEdit.lastName,
         email: userToEdit.email,
@@ -54,7 +53,7 @@ const UserManagement = () => {
     } else {
       setUserInfo({
         id: '',
-        image: sampleImage,
+        attachedImage: null,
         firstName: '',
         lastName: '',
         email: '',
@@ -83,68 +82,87 @@ const UserManagement = () => {
     setViewModalOpen(false); 
   };
 
+
   const handleUserInputChange = (event) => {
     const { name, value } = event.target;
 
-    if (name === 'dateOfBirth') {
-        const readableDate = formatDate(value);
-
-        setUserInfo(prevState => ({ 
-            ...prevState, 
-            [name]: value, 
-            dateofBirth: readableDate
-        }));
-    }else{
         setUserInfo(prevState=>({ ...prevState, [name]: value }));
-    }
+
 };
 
-const formatDate = (dateString) => {
-    const date = new Date(dateString);
-    const months = [
-        'January', 'February', 'March', 'April', 'May', 'June',
-        'July', 'August', 'September', 'October', 'November', 'December',
-    ];
 
-    const month = months[date.getMonth()];
-    const day = date.getDate();
-    const year = date.getFullYear();
+const handleFileInput = (event) => {
 
-    return `${year} ${month} ${day}`;
+    const file = event.target.files[0];
+
+    if(file){
+        setUserInfo(prevState=>({
+            ...prevState,
+            attachedImage: file,      
+        }));
+    }   
+   
 };
+
+const handleDeleteImage = (event) => {
+
+    const file = event.target.files;
+
+            if(!file){
+                setUserInfo(prevState=>({
+                    ...prevState,
+                    attachedImage: null
+                } ));  
+            } 
+          
+}
+
 
 const saveUser = async () => {
-        const setUserInfo = {
-            firstName: userInfo.firstName,
-            lastName: userInfo.lastName,
-            email: userInfo.email,
-            gender: userInfo.sex,
-            password: userInfo.password,
-            role: userInfo.role,
-            civilStatus: userInfo.civilStatus,
-            nationality: userInfo.nationality,
-            religion: userInfo.religion,
-            dateofBirth: userInfo.dateOfBirth,
-            placeofBirth: userInfo.placeOfBirth,
-            residency: userInfo.residency
-        };
+    const setUserInfo = {   
+        attachedImage: userInfo.attachedImage,
+        firstName: userInfo.firstName,
+        lastName: userInfo.lastName,
+        gender: userInfo.sex,
+        email: userInfo.email,
+        password: userInfo.password,
+        role: userInfo.role,
+        civilStatus: userInfo.civilStatus,
+        nationality: userInfo.nationality,
+        religion: userInfo.religion,
+        dateofBirth: userInfo.dateOfBirth,
+        placeofBirth: userInfo.placeOfBirth,
+        residency: userInfo.residency
+    };
+
+
+        let response = {};
 
         if (isEditMode) {
-           await updateDetails(setUserInfo, userInfo.id);
 
+
+            response = await updateDetails(setUserInfo, userInfo.id);
+
+            if (response) {
                 setUserList(prevUserList =>
                     prevUserList.map(user =>
                         user && user.id === userInfo.id ? setUserInfo : user
-                    ))       
+                    )
+                );
+            }
         } else {
-          await createDetails(setUserInfo);
 
+            response = await createDetails(setUserInfo);
+
+            if (response) {
+           
                 setUserList(prevUserList => [...prevUserList, setUserInfo]);
-
-        }
-        closeModal();  
-    
+            }
+        };
+        
+        
 };
+
 
 
 const deleteUser = async (userId) => {
@@ -181,14 +199,14 @@ const deleteUser = async (userId) => {
           </thead>
           <tbody>
             {userList.map((user, userIndex) => (
-              <tr key={user.id}>
+              <tr key={user.id}>   
                 <td>{user.id || '--'}</td>
                 <td>{user.firstName || '--'}</td>
                 <td>{user.lastName || '--' }</td>
                 <td>{user.email || '--'}</td>
                 <td>
                  {localStorage.getItem('Role') !== 'secretary' && <button className={UserManagementCSS["edit-button"]} onClick={() => openModal(userIndex, 'edit')}>Edit</button>} 
-                 {localStorage.getItem('Role') !== 'secretary' && <button className={UserManagementCSS["delete-button"]} onClick={() => deleteUser(userIndex)}>Delete</button>}
+                 {localStorage.getItem('Role') !== 'secretary' && <button className={UserManagementCSS["delete-button"]} onClick={() => deleteUser(user.id)}>Delete</button>}
                   <button className={UserManagementCSS["view-button"]} onClick={() => openViewModal(user.id)}>View</button>
                 </td>
               </tr>
@@ -197,11 +215,47 @@ const deleteUser = async (userId) => {
         </table>
       </div>
 
+
+
       {modalIsOpen && (
                 <div id={UserManagementCSS["edit-user-modal"]} className={UserManagementCSS["modal"] || UserManagementCSS["show"]}>
+
                     <div id={UserManagementCSS["edit-user-modal-content"]} className={UserManagementCSS["modal-content"]}>
                         <h2>{modalTitle}</h2>
+
                         <form>
+
+                            <label>
+                                Image:
+                            {userInfo.attachedImage === null ? (<>
+                                <input
+                                 id={UserManagementCSS['input-image']}
+                                 type="file"
+                                 value={userInfo.attachedImage}                            
+                                 onChange={handleFileInput}
+                               />
+                                                 
+                            </>) : (
+                                
+                                <>
+                                   <button type='button' className={UserManagementCSS['delete-image-button']} onClick={handleDeleteImage}>
+                                            <FaTrash/>
+                                    </button>
+
+                                    <input
+                                    id={UserManagementCSS['input-image-text']}
+                                    type="text" 
+                                    value={`\t${userInfo.attachedImage.name}`}
+                                    placeholder='No image attached'
+                                    disabled                        
+                                    />
+            
+                                </>)
+                                             
+                            }
+
+                            </label>
+
                             <label>
                                 FirstName:
                                 <input
@@ -343,55 +397,64 @@ const deleteUser = async (userId) => {
                 </div>
             )}
 
+
+
 {viewModalOpen && (
 <div id={UserManagementCSS["viewManagement"]} className={UserManagementCSS["modal"] || UserManagementCSS["show"]}>
+
     <div className={UserManagementCSS["view-modal-content"]}>
-    <div id={UserManagementCSS["image-avatar-container"]}>
-            <img src={selectedUser.image} alt="User"/>  
+
+    {selectedUser && (<>
+    
+    <div  id={UserManagementCSS["image-avatar-container"]}>
+          
+                <img 
+                        src={`http://127.0.0.1:8000/storage/${selectedUser.attachedImage}`}
+                        alt={selectedUser.attachedImage ? selectedUser.attachedImage : 'no image' } 
+                    />        
           </div>
+        
       <button className={UserManagementCSS["close-button"]} onClick={() => setViewModalOpen(false)}>
         &times;
       </button>
   
-      {selectedUser && (
-                            <>
+  
                                 <h2 id={UserManagementCSS["detail-description"]}>User Details</h2>
                                 <div id={UserManagementCSS["detail-item"]}>
                                     <b>ID:</b>
                                     <label>{selectedUser.id}</label>
                                 </div>
                                 <div id={UserManagementCSS["detail-item"]}>
-                                    <b>FirstName:</b> {selectedUser.firstName === '' ? '--' : selectedUser.firstName}
+                                    <b>FirstName:</b> {selectedUser.firstName || '--'}
                                 </div>
                                 <div id={UserManagementCSS["detail-item"]}>
-                                    <b>LastName:</b> {selectedUser.lastName === '' ? '--' :selectedUser.lastName }
+                                    <b>LastName:</b> {selectedUser.lastName || '--'}
                                 </div>
                                 <div id={UserManagementCSS["detail-item"]}>
-                                    <b>Email:</b> {selectedUser.email === '' ? '--' : selectedUser.email }
+                                    <b>Email:</b> {selectedUser.email || '--' }
                                 </div>
                                 <div id={UserManagementCSS["detail-item"]}>
-                                    <b>Sex:</b> {selectedUser.sex === '' ? '--' : selectedUser.sex}
+                                    <b>Sex:</b> {selectedUser.sex || '--' } 
                                 </div>
                                 <div id={UserManagementCSS["detail-item"]}>
-                                    <b>Civil Status:</b> {selectedUser.civilStatus === '' ? '--' : selectedUser.civilStatus}
+                                    <b>Civil Status:</b> {selectedUser.civilStatus || '--'}
                                 </div>
                                 <div id={UserManagementCSS["detail-item"]}>
-                                    <b>Nationality:</b> {selectedUser.nationality === '' ? '--' : selectedUser.nationality}
+                                    <b>Nationality:</b> {selectedUser.nationality || '--'}
                                 </div>
                                 <div id={UserManagementCSS["detail-item"]}>
-                                    <b>Religion:</b> {selectedUser.religion === '' ? '--' : selectedUser.religion}
+                                    <b>Religion:</b> {selectedUser.religion || '--'}
                                 </div>
                                 <div id={UserManagementCSS["detail-item"]}>
-                                    <b>Date of Birth:</b> {selectedUser.dateOfBirth === '' ? '--' : selectedUser.dateOfBirth}
+                                    <b>Date of Birth:</b> {selectedUser.dateOfBirth || '--'}
                                 </div>
                                 <div id={UserManagementCSS["detail-item"]}>
-                                    <b>Place of Birth:</b> {selectedUser.placeOfBirth === '' ? '--' : selectedUser.placeOfBirth}
+                                    <b>Place of Birth:</b> {selectedUser.placeOfBirth || '--'}
                                 </div>
                                 <div id={UserManagementCSS["detail-item"]}>
-                                    <b>Residency:</b> {selectedUser.residency === '' ? '--' : selectedUser.residency}
+                                    <b>Residency:</b> {selectedUser.residency || '--'}
                                 </div>
-                            </>
-                        )}
+                            </>)}
     </div>
   </div>
 )}
