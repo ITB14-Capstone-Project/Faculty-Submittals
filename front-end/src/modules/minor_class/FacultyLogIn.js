@@ -4,7 +4,7 @@ import LogIn from "../components/LogIn"
 const FacultyLogIn = () => {
   return (
           <LogIn 
-             userType='faculty'
+             userType='faculty member'
              path='/faculty/dashboard'
           />  
 

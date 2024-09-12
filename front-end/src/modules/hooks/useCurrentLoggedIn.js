@@ -25,7 +25,7 @@ export const useCurrentLoggedIn = () => {
             }
         });
 
-        let  {data}  = await res.json();
+        let  { data }  = await res.json();
 
         if(res.ok){
             setUserProfile(
@@ -49,7 +49,7 @@ export const useCurrentLoggedIn = () => {
 
     useEffect(() => {
         getUserProfile();
-    }, [userProfile]);
+    }, []);
 
     return { userProfile };
 };

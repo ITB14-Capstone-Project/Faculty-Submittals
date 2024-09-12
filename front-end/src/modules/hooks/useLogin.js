@@ -16,22 +16,42 @@ export const useLogin =  () => {
 
     const data = await res.json();
 
-   if(!res.ok){
-        if(data.message.email){
-           setError(data.message.email);
-            setIsAuthenticated(false);
-            return;
-        }else if(data.message){
-            setError(data.message);
-            setIsAuthenticated(false);
-            return;
-        }
+    switch(res.status){
+        case 200:
+            if(data.message){
+                setIsAuthenticated(true);
+                 localStorage.setItem('token' , data.token );
+            }
+                break;        
+        case 422:
+            if(data.message.email){
+                setError(data.message.email);
+                 setIsAuthenticated(false);
+                 return;
+             }else if(data.message){
+                 setError(data.message);
+                 setIsAuthenticated(false);
+                 return;
+             }
+        break;
 
-   } else {
-    
-    setIsAuthenticated(true);
-    localStorage.setItem('token' , data.token );
-   }
+        case 401:
+            if(data.message.email){
+                setError(data.message.email);
+                 setIsAuthenticated(false);
+                 return;
+             }else if(data.message){
+                 setError(data.message);
+                 setIsAuthenticated(false);
+                 return;
+             }
+         break;   
+         
+         default:
+            break;
+    }
+       
+
 
 
     }

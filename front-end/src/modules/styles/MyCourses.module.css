@@ -43,7 +43,8 @@
 
 .magnify-search{
   position:absolute;
-  margin-left:2px;
+  margin-top: 0px;
+  margin-left:3px;
 }
 
 .course-list-header {
@@ -151,7 +152,7 @@
 .mid-card input{
   flex:1;
   border: 1px solid rgb(244, 121, 58);
-  padding: .3rem;
+  padding: .3rem ;
   margin-right: .5rem;
   background-color: rgb(255, 255, 255);
 }
@@ -199,9 +200,11 @@
 .bottom-card {
   text-align: right;
 }
+.bottom-card h4
+{
+  text-transform: capitalize;
+}
 
 .bottom-card p {
   font-size: .7rem;
 }
-
-

@@ -15,22 +15,34 @@ const Admin_UI = () => {
       title: 'my dashboard',
       path: 'dashboard'
     },
+     manageTeachingLoad: {
+      title: 'manage teaching load',
+      path: 'manage-teaching-load'
+    },
+    manageAcademicYear: {
+      title: 'manage academic year',
+      path: 'manage-academic-year'
+    },
     myFacultyMembers: {
-      title: 'my faculty members',
-      path: 'my-faculty-members'
+      title: 'faculty members',
+      path: 'faculty-members'
     },
     userManagement: {
-      title: 'user management',
-      path: 'user-management'
+      title: 'manage users',
+      path: 'manage-users'
     },
     manageRepository: {
       title: 'manage repository',
       path: 'manage-repository'
     },
-    manageReminders: {
-      title: 'manage reminders',
-      path: 'manage-reminders'
-    }
+    managePrivileges: {
+      title: 'manage privileges',
+      path: 'manage-privileges'
+    },
+    // manageReminders: {
+    //   title: 'manage reminders',
+    //   path: 'manage-reminders'
+    // }
   }
 
   return (

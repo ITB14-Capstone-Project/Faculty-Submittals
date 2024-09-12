@@ -1,14 +1,11 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
 import FacultyMemberCSS from '../styles/MyFacultyMember.module.css'; 
 import { IoSearch } from 'react-icons/io5';
+import { useFacultyMember } from '../hooks/useFacultyMember';
 
 const MyFacultyMember = () => {
-  const listMember = [
-    { id: '2001', path: 'admin/faculty-member/2001', title: 'Kathleen Equial' },
-    { id: '2002', path: 'admin/faculty-member/2002', title: 'Alastair Ferrer' },
-    { id: '2003', path: 'admin/faculty-member/2003', title: 'Lander Pelagio' },
-  ];
+
+  const { listMember , handleViewDocument ,  } = useFacultyMember();
 
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -36,14 +33,14 @@ const MyFacultyMember = () => {
           </tr>
         </thead>
         <tbody>
-          {filteredMembers.map((member, index) => (
-            <tr key={index}>
-              <td>{member.id}</td>
+          {filteredMembers.map((member) => (
+            <tr>
+              <td>{member.facultyId}</td>
               <td>{member.title}</td>
               <td>
-                <Link to={`/${member.path}`}>
-                  <button id={FacultyMemberCSS['view-documets-button']}>view documents</button>
-                </Link>
+                  <button
+                  onClick={()=>{ handleViewDocument(member.facultyId)}} 
+                  id={FacultyMemberCSS['view-documets-button']}>view documents</button>
               </td>
             </tr>
           ))}

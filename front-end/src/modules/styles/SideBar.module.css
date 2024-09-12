@@ -91,6 +91,7 @@ nav {
 }
 
 .nav-item  {
+    cursor:pointer;
     display: flex;
     align-items: center;
     gap: 0.7rem;
@@ -105,17 +106,20 @@ nav {
 }
 
 .nav-item a {
+    font-size: 15.2px;
+    white-space: nowrap;
     text-transform: capitalize;
     text-decoration: none;
     color: rgb(108, 117, 125);
+    transition: .2s ease-in-out;
 }
 
-.has-sub::after {
+/* .has-sub::after {
     content: '>';
     margin-left: 0rem;
     line-height: 0.7rem;
     transition: transform 0.3s ease;
-}
+} */
 
 .open::after {
     transform: rotate(90deg);
@@ -125,7 +129,7 @@ nav {
     margin-bottom: 1rem;
 }
 
-.courses-sub-item {
+/* .courses-sub-item {
     display: flex;
     flex-direction: column;
     gap: .3rem;
@@ -143,18 +147,18 @@ nav {
 .courses-sub-item.show {
     padding: 0.7rem;
     transform: scaleY(1);
-}
+} */
 
 .additional-nav-item .nav-item {
     font-size: 15px;
 }
 
-.nav-item.selected ,
-.courses-sub-item .selected {
+.nav-item.selected 
+/* ,.courses-sub-item .selected  */
+{
+    padding:10px;
     color:rgba(244, 121, 58, 0.7);
     background-color: #e8e8e8;
-    white-space: nowrap;
-    font-size: 17px;
     transition: .2s ease-in-out;
 }
 
@@ -165,11 +169,11 @@ nav {
 .nav-item.selected span{
     color:rgba(244, 121, 58, 0.7);
     white-space: nowrap;
-    font-size: 17px;
+    font-size: 16px;
     transition: .2s ease-in-out;
 }
 
-@media (max-width: 60rem)
+@media (max-width: 70rem)
 {
     .side-bar{
         overflow-x: auto;
@@ -179,17 +183,17 @@ nav {
     .side-bar-header, .system-name, .semestral-info{
         display: none;
     }
-    .courses-sub-item a{
+    /* .courses-sub-item a{
         padding: 0;
         margin-left: -8px;
         font-size: 8px;
         white-space: nowrap;
     }
-    .courses-sub-item .selected {
+    .courses-sub-item .selected { 
         padding: 1px;
         width: 50px;
         font-size: 8px;
-    }
+    } */
     .nav-item{
         gap: 0;
     } 

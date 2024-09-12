@@ -15,7 +15,7 @@ class UserController
 {
     function viewAll() {
         try {
-           $role = User::where('role' , 'faculty')->get();
+           $role = User::where('role' , 'faculty member')->get();
            
            return response()->json(['status' => 200 , 'data' => $role] , 200);
         }catch(\Throwable $th){
@@ -76,7 +76,7 @@ class UserController
             function createPersonalDetails(Request $request){
                 try{
                     $rules = [
-                        'attachedImage' => 'required|mimes:jpg|max:2048',
+                        'attachedImage' => 'required|mimes:jpg,png,jfif|max:2048',
                         'firstName' => 'required',
                         'lastName' => 'required',
                         'gender' => 'required' ,
@@ -102,7 +102,7 @@ class UserController
             
                     $user = User::where('email', $request->input('email'))->exists();
 
-                    $folder = $request->file('attachedImage')->getClientOriginalExtension() === 'jpg' ? 'userImages' : '';
+                    $folder = $request->file('attachedImage')->getClientOriginalExtension() === 'jpg' || 'png' || 'jfif' ? 'userImages' : '';
 
                     
                     if(!$user){
@@ -138,7 +138,7 @@ class UserController
     function updatePersonalDetails(Request $request, $id){
         try{
             $rules = [
-                'attachedImage' => 'required|mimes:jpg|max:2048',
+                'attachedImage' => 'required|mimes:jpg,png,jfif|max:2048',
                 'firstName' => 'required',
                 'lastName' => 'required',
                 'gender' => 'required' ,
@@ -164,19 +164,37 @@ class UserController
 
                 $model = User::find($id);
 
-                if($request->hasFile('attachedFile')){
-
-                    if(Storage::disk('public')->exists($model->attachedImage)){
+                    if(Storage::disk('public')->exists($model->attachedImage) && $model->attachedImage !== null ){
+              
                         Storage::disk('public')->delete($model->attachedImage);
+
+                        $folder = $request->file('attachedImage')->getClientOriginalExtension() === 'jpg' || 'png' || 'jfif' ? 'userImages' : '';
                         
-                    } else {
-                        return response()->json(['status' => 404 , 'image not found!'] ,404);
-                    }
-                }
+                        $model->attachedImage = $request->file('attachedImage')->store( $folder , 'public');
+                        $model->firstName = $request->input('firstName');
+                        $model->lastName = $request->input('lastName');
+                        $model->gender = $request->input('gender');
+                        $model->email = $request->input('email');
+                        $model->password = Hash::make($request->input('password'));
+                        $model->role = $request->input('role');
+                        
+                        $model->civilStatus = $request->input('civilStatus');
+                        $model->nationality = $request->input('nationality');
+                        $model->religion = $request->input('religion');
+                        $model->dateofBirth = $dateofBirth;
+                        $model->placeofBirth = $request->input('placeofBirth');
+                        $model->residency = $request->input('residency');
+   
+                        $model->save();
+
+                        return response()->json(['status' => 200, 'message' => 'image updated successfully!'],200);
+            
+                    } 
                
-                $folder = $request->file('attachedImage')->getClientOriginalExtension() === 'jpg' ? 'userImages' : '';
-                
-                $model->attachedImage = $requests->file('attachedImage')->store( $folder , 'public');
+
+                $folder = $request->file('attachedImage')->getClientOriginalExtension() === 'jpg'||'png' || 'jfif' ? 'userImages' : '';
+
+                $model->attachedImage = $request->file('attachedImage')->store( $folder , 'public');
                 $model->firstName = $request->input('firstName');
                 $model->lastName = $request->input('lastName');
                 $model->gender = $request->input('gender');
@@ -193,7 +211,7 @@ class UserController
                 $model->save();
            
                   
-            return response()->json(['status' => 201, 'message' => 'Information created successfully! '] , 201);
+            return response()->json(['status' => 201, 'message' => 'updated successfully! '] , 201);
 
         }catch(\Throwable $th){
             return response()->json(['status' => 500 , 'message' => $th->getMessage()] , 500);

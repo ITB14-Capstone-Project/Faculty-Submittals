@@ -10,7 +10,7 @@ const LogIn = (props) => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [isAdmin, setIsAdminModal] = useState(false);
-
+  const [isLoading , setIsLoading] = useState(false);
 
     useEffect(()=>{
       if(props.userType === 'admin')
@@ -48,11 +48,15 @@ const LogIn = (props) => {
   useEffect(()=>{
 
     if(isAuthenticated){
+      
+      setIsLoading(true);
+      setTimeout(()=>{
         window.location.href = props.path;
+      }, 2000)
     }
     return;
 
-  }, [isAuthenticated, props.path]);
+  }, [isAuthenticated]);
 
 
   return (
@@ -69,9 +73,9 @@ const LogIn = (props) => {
             <div className={LoginCSS['modal-content']}>
               <h2>Select Admin Role</h2>
               <div className={LoginCSS['admin-role-cards']}>
-                {props.adminRole.map((value, index) => (
+                {props.adminRole.map((value) => (
                     <button onClick={()=>{chooseAdminRole(value.role)}}>
-                      <FaUserGraduate key={index}/>{value.role}
+                      <FaUserGraduate/>{value.role}
                     </button>
                 ))}
               </div>
@@ -99,7 +103,11 @@ const LogIn = (props) => {
             required
           />
 
-          <button type='submit'>Login</button>
+          <button type='submit'>
+            {isLoading ? 
+                  <div className={LoginCSS['spinner']}/> 
+              : 'Login'}            
+          </button>
         </form>
 
         <Link to='/forgot-password' className={LoginCSS['forgot-password-link']}>

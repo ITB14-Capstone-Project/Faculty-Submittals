@@ -6,12 +6,27 @@ const MyAccount = () => {
 
   const{ userProfile } = useCurrentLoggedIn();
 
+  const handleDateFormat = (date) => {
+
+    const getDate = new Date(date);
+
+    const months = ['January' , 'February' , 'March' , 'April' , 'May' , 'June' , 'July' , 'August' , 'September' , 'October' , 'November' , 'December'];
+
+    const Month = months[getDate.getMonth()];
+
+    const Day = getDate.getDate();
+
+    const Year = getDate.getFullYear();
+
+    return `${Month} ${Day} ${Year}`
+  }
+
   return (
 
     <div className={MyAccountCSS["profile-container"]}>
      <div className={MyAccountCSS["profile-card"]}>
         <div className={MyAccountCSS["profile-header"]}>
-          <img src={`http://127.0.0.1:8000/storage/${userProfile.image}`} alt="Profile" className={MyAccountCSS["profile-picture"]} />
+          <img src={userProfile.image && `http://127.0.0.1:8000/storage/${userProfile.image}` } alt='profile' className={MyAccountCSS["profile-picture"]} />
           <h2>{ userProfile.currentUsername   }</h2>
           <p className={MyAccountCSS["profile-role"]}>{localStorage.getItem('Role') === 'faculty' ? 'Faculty' : 'Admin'}</p>
         </div>
@@ -38,7 +53,7 @@ const MyAccount = () => {
           </div>
           <div className={MyAccountCSS["profile-row"]}>
             <span className={MyAccountCSS["profile-label"]}>Date of Birth:</span>
-            <span className={MyAccountCSS["profile-value"]}>{userProfile.dateofBirth || '--'}</span>
+            <span className={MyAccountCSS["profile-value"]}>{userProfile.dateofBirth ? handleDateFormat(userProfile.dateofBirth) :   '--'}</span>
           </div>
           <div className={MyAccountCSS["profile-row"]}>
             <span className={MyAccountCSS["profile-label"]}>Place of Birth:</span>

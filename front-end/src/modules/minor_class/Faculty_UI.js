@@ -4,16 +4,20 @@ import MainContent from '../components/MainContent'
 import Footer from '../components/Footer'
 import SideBar from '../components/SideBar'
 import { useCurrentLoggedIn } from '../hooks/useCurrentLoggedIn'
+import { useMyCourses } from '../hooks/useMyCourses'
 
 
 const Faculty_UI = () => {
   const { userProfile } = useCurrentLoggedIn();
-  
-  const listMember = [
-    {id: '1001', path: 'courses/ccs112', title: 'CCS112', description: 'Application Development and Emerging Technology'},
-    {id: '1002', path: 'courses/ccs113', title: 'CCS113', description: 'Information Assurance and Security'},
-    {id: '1003', path: 'courses/itew4', title: 'ITEW4', description: 'Responsive Web Design'},
-  ]
+  const { listMember } = useMyCourses();
+  // const listMember = [
+  //   {
+  //     id: documentList.map(docu=>docu.folderId), 
+  //     title: documentList.map(docu=>docu.courseCode), 
+  //     description: documentList.map(docu=>docu.courseDescription)
+
+  //   }
+  // ]
 
   const sideBarOptions = {
     myDashboard: 'my dashboard',
@@ -23,7 +27,7 @@ const Faculty_UI = () => {
   return (
     <div className='App'>
       <Header 
-        currentUsername = {localStorage.getItem('Role') === 'faculty' ? userProfile.currentUsername : ''}
+        currentUsername = {localStorage.getItem('Role') === 'faculty member' ? userProfile.currentUsername : ''}
         userId = {localStorage.getItem('Role') === 'dean' || 'departmentChair' || 'secretary' ? userProfile.number : '' }
         type='faculty'
         logoutPath='/faculty/login/'

@@ -15,7 +15,7 @@ return new class extends Migration
         
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('attachedImage')->nullable();
+            $table->string('attachedImage')->default('');
             $table->string('firstName');
             $table->string('lastName');
             $table->string('gender');
@@ -26,7 +26,7 @@ return new class extends Migration
             $table->string('civilStatus')->nullable();
             $table->string('nationality')->nullable();
             $table->string('religion')->nullable();
-            $table->string('dateofBirth')->nullable();
+            $table->date('dateofBirth')->nullable();
             $table->string('placeofBirth')->nullable();
             $table->string('residency')->nullable();
 

@@ -51,22 +51,30 @@ const Header = (props) => {
         },
     });
 
-    const data = await res.json();
+    const data  = await res.json();
 
 
     if(!res.ok){
-      alert(data.message);
+      if(data.message){
+        alert(data.message);
+      }
       return;
     } else {
-      alert(data.message);
+      if(data.message){
+        alert(data.message);
+      }
     }
 
 
     setTimeout(() => {
 
       localStorage.removeItem('token');
+      localStorage.removeItem('Role');
+      localStorage.removeItem('selectedFolder');
+      localStorage.removeItem('FacultyMemberList');
+      localStorage.removeItem('course');
       window.location.href = props.logoutPath;
-      localStorage.removeItem("Role");
+     
 
     }, 1000); 
   };
@@ -83,15 +91,13 @@ const Header = (props) => {
             <i>{props.type === 'faculty' ? `Faculty No: ${props.userId || '--'}` : `Admin No:  ${props.userId || '--'}`}</i>
           </li>
           <li className={HeaderCSS['status']}>
-            {props.type === 'faculty' ? 'faculty' : localStorage.getItem('Role')}
+            {localStorage.getItem('Role')}
           </li>
         </ul>
       </div>
-      <div className={localStorage.getItem('Role') === 'faculty' ? HeaderCSS['header-right-container'] : HeaderCSS['faculty-header-right-container']}>
+      <div className={localStorage.getItem('Role') === 'faculty member' ? HeaderCSS['header-right-container'] : HeaderCSS['faculty-header-right-container']}>
         <ul className={HeaderCSS['header-right-info']}>
-          {
-            props.type === 'faculty' && 
-         
+      
               <li className= {HeaderCSS['dropdown']} onClick={toggleNotification}>
               {
                 isShowNotification ?               
@@ -122,7 +128,7 @@ const Header = (props) => {
                 }
               </div>
             </li>
-          }
+          
          
             <li className={HeaderCSS['dropdown']} onClick={toggleDropDown}>
               <BsFilePerson style={{fontSize: '1.7rem'}} />

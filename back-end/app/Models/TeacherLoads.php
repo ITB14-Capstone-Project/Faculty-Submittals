@@ -6,19 +6,18 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\User;
 
-class MyCourse extends Model
+class TeacherLoads extends Model
 {
     use HasFactory;
 
     protected $fillable = [
-        'attachedFile',
-        'email',
-        'requiredFilename',
-        'postedDate',
-        'assignedBy',
-        'document',
-        'duedate',
-        'status'
+        'documentLoad',
+        'documentDescription',
+        'fileFormat',
+        'requiredFileName',
+        'dueDate',
+        'createdBy',
+
     ];
 
     

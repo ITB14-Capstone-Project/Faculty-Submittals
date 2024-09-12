@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import SideBarCSS from '../styles/SideBar.module.css';
 import DeptLogo from '../images/ccs-logo.png';
-import { FaChromecast, FaRegClipboard, FaRegFolderOpen, FaUserCog } from 'react-icons/fa';
+import { FaChromecast, FaRegFolderOpen, FaUserCog , FaChalkboardTeacher, FaCalendarAlt, FaKey } from 'react-icons/fa';
 import { FiLayout } from 'react-icons/fi';
 
 const SideBar = (props) => {
@@ -75,13 +75,15 @@ const SideBar = (props) => {
                                     }`}
                                     onClick={() => {
                                         handleClick();
-                                        handleNavItemClick({ title: props.sideBarOptions.myCourses });
+                                        handleNavItemClick({ title: props.sideBarOptions.myCourses, path: "/faculty/courses" });
                                     }}
                                 >
                                     <FaChromecast className ={SideBarCSS['icons']} />
-                                    <span><p className={SideBarCSS['hide']}>{props.sideBarOptions.myCourses}</p></span>
+                                    <Link to="/faculty/courses">
+                                        <span><p className={SideBarCSS['hide']}>{props.sideBarOptions.myCourses}</p></span>
+                                    </Link>
                                 </div>
-                        <div className={`${SideBarCSS['courses-sub-item']} ${rotated ? SideBarCSS['show'] : ''}`}>
+                        {/* <div className={`${SideBarCSS['courses-sub-item']} ${rotated ? SideBarCSS['show'] : ''}`}>
                             {props.listMember.map((member) => (
                                 <Link
                                     to={member.path}
@@ -92,7 +94,7 @@ const SideBar = (props) => {
                                     {`${member.id}: ${member.title}`}
                                 </Link>
                             ))}
-                        </div>
+                        </div> */}
                     </>
                 ) : (
                     <>
@@ -107,8 +109,32 @@ const SideBar = (props) => {
                                 <span><p className={SideBarCSS['hide']}>{props.sideBarOptions.myDashboard.title}</p></span>
                             </Link>
                         </div>
+
+                        <div
+                            className={`${SideBarCSS['nav-item']} ${
+                                selectedItem === props.sideBarOptions.manageAcademicYear.title ? SideBarCSS['selected'] : ''
+                            }`}
+                            onClick={() => handleNavItemClick(props.sideBarOptions.manageAcademicYear)}
+                        >
+                            <FaCalendarAlt  className ={SideBarCSS['icons']} />
+                            <Link to={props.sideBarOptions.manageAcademicYear.path}>
+                                <span><p className={SideBarCSS['hide']}>{props.sideBarOptions.manageAcademicYear.title}</p></span>
+                            </Link>
+                        </div>
+                        
+                        <div
+                                className={`${SideBarCSS['nav-item']} ${
+                                    selectedItem === props.sideBarOptions.manageTeachingLoad.title ? SideBarCSS['selected'] : ''
+                                }`}
+                                onClick={() => handleNavItemClick(props.sideBarOptions.manageTeachingLoad)}
+                            >
+                                <FaChalkboardTeacher  className ={SideBarCSS['icons']} />
+                                <Link to={props.sideBarOptions.manageTeachingLoad.path}>
+                                    <span> <p className={SideBarCSS['hide']}>{props.sideBarOptions.manageTeachingLoad.title}</p></span>
+                                </Link>
+                            </div>
+
                         <div className={SideBarCSS['additional-nav-item']}>
-                            {localStorage.getItem('Role') !== 'secretary' && (
                                 <div
                                     className={`${SideBarCSS['nav-item']} ${
                                         selectedItem === props.sideBarOptions.myFacultyMembers.title
@@ -122,7 +148,6 @@ const SideBar = (props) => {
                                         <span><p className={SideBarCSS['hide']}>{props.sideBarOptions.myFacultyMembers.title}</p></span>
                                     </Link>
                                 </div>
-                            )}
 
                             <div
                                 className={`${SideBarCSS['nav-item']} ${
@@ -149,7 +174,22 @@ const SideBar = (props) => {
                                     <span> <p className={SideBarCSS['hide']}>{props.sideBarOptions.manageRepository.title}</p></span>
                                 </Link>
                             </div>
-                            {localStorage.getItem('Role') !== 'secretary' && (
+
+                            <div
+                                className={`${SideBarCSS['nav-item']} ${
+                                    selectedItem === props.sideBarOptions.managePrivileges.title
+                                        ? SideBarCSS['selected']
+                                        : ''
+                                }`}
+                                onClick={() => handleNavItemClick(props.sideBarOptions.managePrivileges)}
+                            >
+                                <FaKey  className ={SideBarCSS['icons']} />
+                                <Link to={props.sideBarOptions.managePrivileges.path}>
+                                    <span> <p className={SideBarCSS['hide']}>{props.sideBarOptions.managePrivileges.title}</p></span>
+                                </Link>
+                            </div>
+
+                            {/* {localStorage.getItem('Role') !== 'secretary' && (
                                 <div
                                     className={`${SideBarCSS['nav-item']} ${
                                         selectedItem === props.sideBarOptions.manageReminders.title
@@ -163,7 +203,7 @@ const SideBar = (props) => {
                                         <span><p className={SideBarCSS['hide']}>{props.sideBarOptions.manageReminders.title}</p></span>
                                     </Link>
                                 </div>
-                            )}
+                            )} */}
 
                             {/* 
                                 <div className={`nav-item ${selectedItem === 'generate-report' ? 'selected' : ''}`} onClick={() => handleNavItemClick('generate-report')}>

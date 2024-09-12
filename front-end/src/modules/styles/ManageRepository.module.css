@@ -17,15 +17,15 @@
 .repository-container {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+
 }
 
 .manage-repository-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 1rem;    
-}
+        align-items: center;
+        margin-bottom: 1rem;    
+    }
 
 .filter-repository {
     display: flex;  
@@ -44,51 +44,14 @@
     outline: 1px solid rgb(244, 121, 58);
 }
 
-.add-repository-container button {
-    padding: .3rem 1rem;
-    border: none;
-    border-radius: .3rem;
-    color: rgb(255, 255, 255);
-    background-color: rgb(244, 121, 58);
-    cursor: pointer;
-}
-
-.add-repository-container button:hover {
-    background-color: rgb(168, 84, 42);
-}
-
 .repository-container .folder {
     border-radius: 1rem;
     padding: 1rem;
     box-shadow: 0 0 5px rgb(244, 121, 58);
     color: rgb(33, 33, 33);
+    margin-bottom: 1rem;
 }
 
-.repository-container .add-new-repo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.add-new-repo button {
-    border: none;
-    border-radius: 50%;
-    background-color: transparent;
-    padding: 1rem 2rem;
-}
-
-.add-new-repo button .add-icon {
-    font-size: 5rem;
-    color: rgba(108, 117, 125, 0.5);
-    transition: all ease .3s;
-    cursor: pointer;
-}
-
-
-.add-new-repo button .add-icon:hover {
-    color: rgb(244, 121, 58);
-    transform: scale(1.2);
-}
 
 .folder-header {
     display: flex;
@@ -105,14 +68,15 @@
     font-size: .7rem;
 }
 
+.folder-body p:nth-child(2){
+    text-transform: capitalize;
+}
+
 .folder-body span {
     color: rgb(244, 121, 58);
 }
 
 .folder-action {
-    display: flex;
-    justify-content: end;
-    gap: .7rem;
     margin-top: .5rem;
 }
 
@@ -127,30 +91,20 @@
     cursor: pointer;
 }
 
-.folder-action .view {
+.folder-action .view  {
     max-width: 100px;
     background-color: rgb(56, 182, 255);
     text-decoration: none;
     text-align: center;
 }
 
-.folder-action .view:hover{
-    background-color: rgb(38, 142, 202);
+.folder-action a{
+    display: flex;
+    justify-content: end;
 }
 
-.folder-action .update {
-    max-width: 100px;
-    background-color: rgb(123, 211, 85);
-}
-.folder-action .update:hover{
-    background-color: rgb(90, 155, 62);
-}
-.folder-action .delete {
-    max-width: 100px;
-    background-color: rgb(255, 87, 87);
-}
-.folder-action .delete:hover{
-    background-color: rgb(201, 69, 69);
+.folder-action .view:hover{
+    background-color: rgb(38, 142, 202);
 }
 
 
@@ -168,7 +122,8 @@
 
 .repository-modal {
     background-color: white;
-    width: 400px;
+    height: 50%;
+    width: 50%;
     padding: 2rem;
     border-radius: 8px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
@@ -206,6 +161,11 @@
     opacity: 0.8;
 }
 
+@media (max-width:300rem){
+    .repository-modal{
+        min-width:30%;
+    }
+}
 @media (max-width: 30rem){
     .repository-container h2 {
         word-break: break-word;
