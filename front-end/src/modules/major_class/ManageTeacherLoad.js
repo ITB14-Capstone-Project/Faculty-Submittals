@@ -39,7 +39,7 @@ const ManageTeacherLoad = () => {
          createdBy: localStorage.getItem('Role')
       }))
 
-  },[ localStorage.getItem('Role') ]);
+  },[ ]);
   
 
   const handleAddLoad = () => {

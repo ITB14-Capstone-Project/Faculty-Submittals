@@ -289,11 +289,11 @@
   row-gap: 10px;
   column-gap: 10px;
   align-items: center;
-  background-color: white;
+  background-color: rgba(255, 255, 255, 0.863);
   padding: 50px;
   height: 75%;
   width: 75%;
-  overflow: auto;
+  overflow-y:scroll;
   position: relative;
   top: 20px;
   left: 150px;
@@ -370,7 +370,6 @@
 
 }
 
-/* Responsive Styles */
 @media (max-width: 60rem) {
   .view-modal-content {
     max-width: 80%;

@@ -2,22 +2,9 @@ import { useState , useEffect } from 'react'
 
 export const useMyCourses = () =>{
     const [ isSuccess, setIsSuccess ] = useState(false);
-
-    const [ documentList , setDocumentList ] = useState([
-        {
-                folderId: '',
-                facultyId: '',
-                courseCode:'',
-                courseDescription:'',
-                requiredFileName:'',
-                document: null,
-                createdBy:'',
-                status:'',
-                dueDate:'',
-                postedDate:'',
-        }
-
-    ]);
+    const [ isUpdated, setIsUpdated ] = useState(false);
+    
+    const [ documentList , setDocumentList ] = useState([]);
 
     const [ listMember , setListMember ] = useState([
         {
@@ -42,6 +29,7 @@ export const useMyCourses = () =>{
     if(!resData.ok){
             if(facultySubmittals.message){
                 alert(facultySubmittals.message);
+                setIsSuccess(false);
             }
     }
 
@@ -69,6 +57,8 @@ export const useMyCourses = () =>{
         }
       )))
 
+      setIsSuccess(true);
+
     }
 
 
@@ -89,28 +79,55 @@ export const useMyCourses = () =>{
             body:form
         });
 
-        const message = await res.json();
+        const data = await res.json();
 
         if(!res.ok){
-          const failed = JSON.stringify(message);  
+          const failed = JSON.stringify(data.message);  
           alert(failed);
           setIsSuccess(false);
           
         } else {
-          const success = JSON.stringify(message);  
+          const success = JSON.stringify(data.message);  
           alert(success);
           setIsSuccess(true);
         } 
 
     }
 
+    const resubmitFacultyDocument = async (formData ) =>{
+      const form = new FormData();
+      Object.keys(formData).forEach((keys)=>{
+        form.append(keys , formData[keys]);
+      });
 
+      const res = await fetch(`http://127.0.0.1:8000/api/faculty/resubmitFacultyDocument`, {
+        method:'POST',
+          headers:{
+            'Accept' : 'application/json',
+            'Authorization': `Bearer ${localStorage.getItem('token')}`
+          },
+          body:form
+      });
 
-  
+      const data = await res.json();
+
+      if(!res.ok){
+        const failed = JSON.stringify(data.message);  
+        alert(failed);
+        setIsUpdated(false);
+        
+      } else {
+        const success = JSON.stringify(data.message);  
+        alert(success);
+        setIsUpdated(true);
+      } 
+
+    }
+
 
     useEffect(()=>{
         getSubmittals();
-    },[ isSuccess ])
+    },[])
 
-    return{ getSubmittals , documentList, setDocumentList, listMember, submitDocument, isSuccess }
+    return{ getSubmittals , documentList, setDocumentList, listMember, submitDocument, isSuccess , resubmitFacultyDocument ,  isUpdated  }
 }

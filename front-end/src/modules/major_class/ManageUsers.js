@@ -141,9 +141,6 @@ const saveUser = async () => {
         residency: userInfo.residency
     };
 
-
-    
-
         if (isEditMode) {
 
             await updateDetails(setUserInfo, userInfo.id);

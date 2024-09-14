@@ -33,10 +33,8 @@ class ManageTeacherLoadController
         $isExist = TeacherLoads::where('documentLoad' ,  $request->input('documentLoad'))->exists();
 
         if($isExist){
-
             return response()->json(['status' => 400 , 'message' => 'documentLoad exist already!' ] , 400);
         }
-        Storage::disk('public')->makeDirectory($request->input('documentLoad'));
 
         $formatDate = Carbon::createFromFormat('Y-m-d', $request->input('dueDate'))->format('Y-m-d');
 

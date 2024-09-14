@@ -7,6 +7,9 @@ import { useFacultyMemberList } from '../hooks/useFacultyMemberList';
 const MyFacultyMemberList = () => {
   const { documentList , setDocumentList , approveDocument , resubmitData,
           isApproved , isResubmit } = useFacultyMemberList();
+  
+  const [showFile , setShowFile] = useState(false);
+  const [imageToShow, setimageToShow ] = useState(null);
 
   const [showModal, setShowModal] = useState(false);
   const [comment, setComment] = useState('');
@@ -14,6 +17,14 @@ const MyFacultyMemberList = () => {
 
   const handleFilteredDocument = documentList.filter(value => value.facultyId === Number(localStorage.getItem('FacultMemberList')));
   
+  const handleImageShow = (imagePath) => {
+    setimageToShow(imagePath);
+    setShowFile(true);
+  }
+
+  const handleCloseImageShow = () => {
+    setShowFile(false);
+  }
   const handleOpenModal = (index) => {
     setSelectedIndex(index);
     setShowModal(true);
@@ -30,7 +41,7 @@ const MyFacultyMemberList = () => {
       if(isApproved){
         setDocumentList(
           documentList.map((docu) => 
-            docu.id === index ? { ...docu, remarks: 'Approved' }  : docu
+            docu.id === index ?? { ...docu, remarks: 'Approved' }
           )
         );
       }
@@ -52,7 +63,7 @@ const MyFacultyMemberList = () => {
       if(isResubmit){
         setDocumentList(
           documentList.map((docu) =>
-            docu.id === selectedIndex ? { ...docu, remarks: 'Resubmission' } : docu
+            docu.id === selectedIndex ?? { ...docu, remarks: 'Resubmission' } 
           )
         );
         setComment('');
@@ -84,7 +95,14 @@ const MyFacultyMemberList = () => {
                       <td>{document.id}</td>
                       <td>
                         <span className={document.file ? MyFacultyMemberListCSS['has-attach'] : MyFacultyMemberListCSS['no-attach']}>
-                          {document.file ? <a href={`/${document.file}.pdf`}>{document.file}</a> : <i>No Attach File</i>}
+                          {document.document 
+                          ? 
+                          <div 
+                           id={MyFacultyMemberListCSS['button-image']}
+                           onClick={()=>handleImageShow(document.document)}>
+                            View File
+                          </div> : <i>No Attach File</i>}
+
                         </span>
                       </td>
                       <td> <i>{document.remarks}</i> </td>
@@ -143,6 +161,20 @@ const MyFacultyMemberList = () => {
                 Resubmit
                 </button>
 
+              </div>
+            </div>
+          )}
+
+          {showFile && (
+            <div id={MyFacultyMemberListCSS['viewImage']}>
+              <div className={MyFacultyMemberListCSS['view-Image-modal-content']}>
+                 <span className={MyFacultyMemberListCSS["view-image-close"]} onClick={handleCloseImageShow}>&times;</span>
+                <iframe 
+                title='pdf-show'
+                className={MyFacultyMemberListCSS['pdf-show']} 
+                src={`http://127.0.0.1:8000/Storage/${imageToShow}`}
+                
+                />
               </div>
             </div>
           )}

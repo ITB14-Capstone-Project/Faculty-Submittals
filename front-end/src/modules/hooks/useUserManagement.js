@@ -84,8 +84,10 @@ export const useUserManagement = () => {
 
         const data = await res.json();
 
-        if (!res.ok) {
-            
+        switch(res.status){
+
+            case 422:
+
             if(data.message.attachedImage){
                 const attachedImage = JSON.stringify(data.message.attachedImage);
                 const convert = attachedImage.substring(2, attachedImage.length-2);
@@ -165,14 +167,32 @@ export const useUserManagement = () => {
                 setisCreateDetails(false);
                 return;
             } 
-            setisCreateDetails(false);
-            
-        } else {
-            if(data.message){
-                alert(data.message);
-                setisCreateDetails(true);
-            }
-        }  
+                break;
+
+            case 201:
+                if(data.message){
+                    alert(data.message);
+                    setisCreateDetails(true);
+                }
+                break;
+
+            case 400:
+                if(data.message){
+                    alert(data.message);
+                    setisCreateDetails(true);
+                }
+                break;
+
+            case 500:
+                if(data.message){
+                    alert(data.message);
+                    setisCreateDetails(true);
+                }
+                break;
+
+                default:
+                    break;
+        } 
 };
 
 
@@ -336,9 +356,9 @@ const updateDetails = async (facultyUpdate, id) => {
     };
     useEffect(()=>{
         getFaculties();
-    }, [  isRegistered, isCreateDetails , isDeleteDetails , isUpdateDetails ]);
+    }, [ isRegistered, isCreateDetails , isDeleteDetails , isUpdateDetails ]);
  
     return { userList, setUserList, createDetails, updateDetails, register, deleteAccount, 
-        isRegistered, isCreateDetails , isDeleteDetails , isUpdateDetails
+        
     };
 };

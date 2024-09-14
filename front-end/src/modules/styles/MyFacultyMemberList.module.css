@@ -170,9 +170,62 @@
     background-color: #d32f2f;
   }
 
+
+  
+#viewImage {
+  position: fixed;
+  top: 10px;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;  
+}
+
+.view-Image-modal-content {
+  display: flex;
+  justify-content: center;
+  font-size: 30px;
+  align-items: center;
+  background-color: rgba(248, 248, 248, 0.589);
+  padding: 28px 20px 0 0;
+  height: 75%;
+  width: 75%;
+  
+  position: relative;
+  top: 20px;
+  left: 150px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2); 
+}
+
+#button-image{
+  display: inline-block;
+  background-color: white;
+  color: #0000EE;
+}
+
+#button-image:hover{
+  cursor:pointer;
+  color: #4747e2;
+  text-decoration:underline;
+}
+.pdf-show{
+  height: 67vh; 
+  width:70vw; 
+}
+
+.view-image-close{
+  cursor:pointer;
+  position: absolute;
+  top: 0;
+  right: 10px;
+}
+
+
   @media (max-width: 30rem){
     .approve-document , .request-resubmission {
-
       font-size: 13px;
       padding: 6px;
     }
@@ -184,5 +237,30 @@
       max-width: 10rem; 
     }
 
+    .view-modal-content {
+      top: 10px;
+      left: 30px;
+      max-width: 90%;
+      transform: none;
+      transition: transform .3s ease-in-out;
+    }
+
+    .view-Image-modal-content{
+      top: 20px;
+      left: 30px;
+    }
+   
   }
+
+  @media (max-width: 70rem){
+    .view-modal-content{
+      display: grid;
+      grid-template-columns: 1fr ; 
+    }
+    .view-Image-modal-content{
+      top: 20px;
+      left: 30px;
+    } 
+   }
+
   

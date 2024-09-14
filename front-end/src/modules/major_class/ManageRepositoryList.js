@@ -8,8 +8,8 @@ const ManageRepositoryList = () => {
 
   const{ assignLoad } = useManageRepositorieList();
 
-  const filterFolder = assignLoad.filter( folder => folder.documentLoad.toLowerCase().trim()  
-  ===  localStorage.getItem('selectedFolder').toLowerCase().trim())
+  const filterFolder = assignLoad.filter( folder => folder.documentLoad  
+  ===  localStorage.getItem('selectedFolder'))
 
   const [searchContainer , setSearchContainer ] = useState('');
 

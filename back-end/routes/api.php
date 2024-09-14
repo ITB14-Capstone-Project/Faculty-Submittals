@@ -18,6 +18,7 @@ Route::prefix('faculty/')->group(function(){
 
     Route::middleware('auth:sanctum')->group(function(){
         Route::post('submitFacultyDocument', [FacultySubmittalsController::class , 'submitFacultyDocument']);
+        Route::post('resubmitFacultyDocument', [FacultySubmittalsController::class , 'resubmitFacultyDocument']);     
     });
 
 });

@@ -5,8 +5,8 @@
   import { useMyCourses } from '../hooks/useMyCourses';
 
   const CoursesList = () => {
-    const { documentList , setDocumentList , submitDocument , isSuccess } = useMyCourses();
-
+    const { documentList , getSubmittals, setDocumentList , submitDocument  , resubmitFacultyDocument , isSuccess, isUpdated } = useMyCourses();
+ 
     const FormatDate = (date) =>{
       const getDate = new Date(date);
       const formatDate = getDate.toDateString();
@@ -15,19 +15,21 @@
 
     const handleAttachFile = (event, index) => {
 
-      const newFile = event.target.files[0];
+      const file = event.target.files[0];
 
-      setDocumentList(
-            documentList.map((docu,idx)=>
+        setDocumentList(prevState=>{
+            const compiledDocument = prevState.map((docu, idx)=>(
               index === idx ?
               {
                 ...docu,
-                document: newFile,
+                document: file 
               }
               :
               docu
-            )
-      );
+            ))
+
+            return compiledDocument; 
+        })
 
     };
     
@@ -41,62 +43,65 @@
     
       if (dialog) {
         alert('Successfully removed!');
-        setDocumentList(
-          documentList.map((docu,i)=>(
-            i === index ?
-            { 
-              ...docu,
-              document: null
-            }
-            :
-            docu
-          ))
+        setDocumentList(prevState=>{
+            const compiledDocument = prevState.map((docu, idx)=>(
+              index === idx ?
+              {
+                ...docu,
+                document: null 
+              }
+              :
+              docu
+            ))
 
+            return compiledDocument; 
+          }
         )
       }
     };
   
-    const handleSubmitFile = async (event, index) => {
-      const file = event.target.files ? event.target.files[0] : '';
+    const handleSubmitFile = async (index) => {
       
-      const documentToBeSubmitted = documentList[index];
+       const documentsTobeSubmitted = documentList[index];
 
-      await submitDocument(
-      {
-        facultyId: documentToBeSubmitted.facultyId, 
-        documentLoad: documentToBeSubmitted.courseCode,
-        document: documentToBeSubmitted.document,
-        documentDescription: documentToBeSubmitted.courseDescription,
-        flag: 'New'
-      }  
-    )
-
-      if(isSuccess){
-        setDocumentList(documentList.map((docu, idx)=>
-          index === idx ?
+       await submitDocument(   
           {
-            ...docu,
-            folderId: docu.folderId,
-            facultyId: docu.facultyId,
-            courseCode: docu.courseCode,
-            courseDescription: docu.courseDescription,
-            requiredFileName:docu.requiredFileName,
-            document: file,
-            createdBy:docu.createdBy,
-            status:docu.status,
-            dueDate:docu.dueDate,
-            postedDate: docu.postedDate        
+            facultyId: documentsTobeSubmitted.facultyId,
+            documentLoad: documentsTobeSubmitted.courseCode,
+            document: documentsTobeSubmitted.document,
+            documentDescription: documentsTobeSubmitted.courseDescription,
+            flag: 'New' 
           }
-          :
-          docu
-        ))
-      }
-     
+        );
+
+        if(isSuccess){
+          getSubmittals();
+        }
+ 
     };
+
+    const handleResubmitFile = async (facultyId , index) => {
+
+      const documentsTobeReSubmitted = documentList[index];
+      await resubmitFacultyDocument(
+        {
+          facultyId: documentsTobeReSubmitted.facultyId,
+          documentLoad: documentsTobeReSubmitted.courseCode,
+          document: documentsTobeReSubmitted.document,
+          documentDescription: documentsTobeReSubmitted.courseDescription,
+          flag: 'Updated' 
+        } , facultyId
+      )
+
+      if(isUpdated){
+        getSubmittals();
+      }
+  
+    }
 
     const getStatusIcon = (status) => {
       switch (status) {
-        case 'submitted':
+        case 'submitted' :
           return <FaCheckCircle className={MyCoursesCSS['check']} />;
         case 'not yet submitted':
           return <FaExclamationCircle className={MyCoursesCSS['danger']} />;
@@ -137,18 +142,19 @@
                 </div>
               </div>
               
-              {document.status !== 'submitted' && (
+              {document.status !== 'submitted' ? (
                 <>
                   <div className={MyCoursesCSS['mid-card']}>
-                    <input
-                      value={`${ document.document !== null ? '\t' + document.document.name : document.document && 'Your File Will Appear here...'  }`}
-                      type='text'  
-                      placeholder='Your File file will appear here...'
-                      disabled
-                    />
+
+                      <input
+                        value={`${ document.document  ? '\t' + document.document.name  : document.document ||  'Your File file will appear here...'  }`}
+                        type='text'  
+                        disabled
+                      /> 
+
                     {document.document ? (
                       <>
-                        {document.status !== 'submitted' && (
+                        {document.status === 'Resubmission' || document.status === 'not yet submitted' ? (
                           <>
                             <button 
                               className={MyCoursesCSS['delete-file-button']}
@@ -156,14 +162,24 @@
                             >
                               <FaTrash style={{display: 'flex', alignItems: 'center'}} />
                             </button>
-                            <button 
-                              className={document.status === 'Resubmission' ? MyCoursesCSS['resubmit-file-button'] : MyCoursesCSS['submit-file-button']}
-                              onClick={(e) => handleSubmitFile(e, index)}
-                            >
-                              {document.status === 'Resubmission' ? 'Resubmit' : 'Submit'}
-                            </button>
+
+                            {document.status !== 'Resubmission' ?
+                                <button 
+                                className={MyCoursesCSS['submit-file-button']}
+                                onClick={() => handleSubmitFile(index)}
+                                >Submit
+                                </button>
+                                :
+                                  <button 
+                                  className={MyCoursesCSS['resubmit-file-button']} 
+                                  onClick={()=>handleResubmitFile(document.facultyId , index)}
+                                  >
+                                  Resubmission
+                                  </button>  
+                            }     
+                          
                           </>
-                        )}
+                        ) : ''}
                       </>
                     ) : (
                       <label className={MyCoursesCSS['mid-card-button']}>
@@ -176,7 +192,7 @@
                     )}
                   </div>
                 </>
-              )}
+              ):''}
                 
               <div className={MyCoursesCSS['bottom-card']}>
                 <h4><span>Assigned By:</span> {document.createdBy}</h4>

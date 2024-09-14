@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react'
 import { FaUserGraduate  } from 'react-icons/fa'
-import { Link } from 'react-router-dom'
+import { Link , useNavigate} from 'react-router-dom'
 import LoginCSS from '../styles/Login.module.css'
 import LogInImage from '../images/ccs-logo.png'
 import { useLogin } from '../hooks/useLogin'
 
 const LogIn = (props) => {
+  const navigate = useNavigate();
   const { login, isAuthenticated ,  error } = useLogin();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -18,7 +19,7 @@ const LogIn = (props) => {
           setIsAdminModal(true);
         }
         localStorage.setItem('Role', props.userType);
-    },[props.userType])
+    },[props.userType, props.path])
 
   
    
@@ -42,22 +43,15 @@ const LogIn = (props) => {
       event.preventDefault();
       await login(username, password);
     
-     
-  };
-
-  useEffect(()=>{
-
-    if(isAuthenticated){
+      if(isAuthenticated){
       
-      setIsLoading(true);
-      setTimeout(()=>{
-        window.location.href = props.path;
-      }, 2000)
-    }
-    return;
-
-  }, [isAuthenticated]);
-
+        setIsLoading(true);
+        setTimeout(()=>{
+          navigate(props.path);
+        }, 2000)
+      }
+  };
+  
 
   return (
     <div className={LoginCSS['login-page']}>

@@ -10,6 +10,7 @@ use Carbon\Carbon;
 use App\Models\User;
 
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\DB;
 
 class UserController 
 {
@@ -98,16 +99,23 @@ class UserController
                     }
         
                     $dateofBirth = Carbon::createFromFormat('Y-m-d' , $request->dateofBirth)->format('Y-m-d');
-                    
-            
-                    $user = User::where('email', $request->input('email'))->exists();
 
-                    $folder = $request->file('attachedImage')->getClientOriginalExtension() === 'jpg' || 'png' || 'jfif' ? 'userImages' : '';
+                    $userMax = User::select('id')->max('id')+1;
 
+                    $userData = User::select('id')->get();
                     
-                    if(!$user){
+                    
+                    if($userData){
+
+                        for($i = $userData; $i < $userData; $i++){
+                            Storage::disk('public')->createDirectory($userData[$i]);
+                        }
+                   
+
+                    $folder = $request->file('attachedImage')->getClientOriginalExtension() === 'img' || 'png' || 'jfif' ? 'Profile-display' : '' ;
+                    
                         $model = User::create([
-                            'attachedImage' => $request->file('attachedImage')->store($folder,'public'),
+                            'attachedImage' => $request->file('attachedImage')->store($userMax  .'/'. $folder , 'public'),
                             'firstName' => $request->input('firstName'),
                             'lastName' =>  $request->input('lastName'),
                             'gender' =>  $request->input('gender'),
@@ -122,13 +130,14 @@ class UserController
                             'placeofBirth' => $request->input('placeofBirth'),
                             'residency' => $request->input('residency'), 
                     ]); 
+                           
+                                    
                     } else {
+
                         return response()->json(['status' => 400, 'message' => 'email exist!'] , 400);       
                     }
-                    
-                   
-                
-                    return response()->json(['status' => 201, 'message' => 'Information created successfully! '] , 201);
+    
+                    return response()->json(['status' => 201, 'message' =>  'Successfully Created!'] , 201);
         
                 }catch(\Throwable $th){
                     return response()->json(['status' => 500 , 'message' => $th->getMessage()] , 500);
@@ -168,9 +177,9 @@ class UserController
               
                         Storage::disk('public')->delete($model->attachedImage);
 
-                        $folder = $request->file('attachedImage')->getClientOriginalExtension() === 'jpg' || 'png' || 'jfif' ? 'userImages' : '';
+                        $folder = $request->file('attachedImage')->getClientOriginalExtension() === 'jpg' || 'png' || 'jfif' ? 'Profile-display' : '';
                         
-                        $model->attachedImage = $request->file('attachedImage')->store( $folder , 'public');
+                        $model->attachedImage = $request->file('attachedImage')->store($id .'/'. $folder , 'public');
                         $model->firstName = $request->input('firstName');
                         $model->lastName = $request->input('lastName');
                         $model->gender = $request->input('gender');
@@ -222,9 +231,14 @@ class UserController
         try{
 
             $findModel = User::find($id);
-          
+            $getAuth = Auth::User();
+
             if($findModel){
+
+                $getAuth->tokens()->delete();
+                Storage::disk('public')->deleteDirectory($id);     
                 $findModel->delete();
+
                 return response()->json(['status' => 200 , 'message' => 'successfully deleted!'] , 200);
             } else {
                 return response()->json(['status' => 404 , 'message' => 'faculty not found!'] , 404);

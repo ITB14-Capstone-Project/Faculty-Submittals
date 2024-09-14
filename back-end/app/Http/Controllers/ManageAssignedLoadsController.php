@@ -47,7 +47,7 @@ class ManageAssignedLoadsController
             } else {
 
                 #create folder if not exist
-                Storage::disk('public')->makeDirectory($request->input('documentLoad'));
+                Storage::disk('public')->makeDirectory($user->id  .'/'. $request->input('documentLoad'));
 
                 AssignedLoads::create([
                     'facultyId' =>  $user->id,
