@@ -49,43 +49,41 @@ class DatabaseSeeder extends Seeder
         ]);
 
 
-            TeacherLoads::factory()->create([
-                'documentLoad' =>  'OBTLP',
-                'documentDescription' => 'Outcome Based Teaching Plan',
-                'fileFormat' => 'pdf',
-                'requiredFileName' => 'OBTLP-SURNAME-FIRSTNAME',
-                'dueDate' => '2024-09-10',
-                'createdBy' => 'dean',
-            ]);
+        TeacherLoads::factory()->create([
+            'documentLoad' =>  'OBTLP',
+            'documentDescription' => 'Outcome Based Teaching Plan',
+            'fileFormat' => 'pdf',
+            'requiredFileName' => 'OBTLP-SURNAME-FIRSTNAME',
+            'dueDate' => '2024-09-10',
+            'createdBy' => 'dean',
+        ]);
 
         TeacherLoads::factory()->create([
-            'documentLoad' =>  'Learning Materials'  ,
+            'documentLoad' =>  'Learning Materials',
             'documentDescription' => 'WEEK1-17-LEARNING-MATERIALS',
             'fileFormat' => 'pdf',
             'requiredFileName' => 'LEARNING-MAT-SURNAME-FIRSTNAME',
             'dueDate' => '2024-09-10',
             'createdBy' => 'dean',
         ]);
-    
+
         TeacherLoads::factory()->create([
-            'documentLoad' => 'Quizzes' ,
+            'documentLoad' => 'Quizzes',
             'documentDescription' => 'SEMESTRAL-QUIZZES',
             'fileFormat' => 'pdf',
             'requiredFileName' => 'QUIZZES-SURNAME-FIRSTNAME',
             'dueDate' => '2024-09-10',
-            'createdBy' => 'dean',   
+            'createdBy' => 'dean',
         ]);
 
         TeacherLoads::factory()->create([
-            'documentLoad' => 'Examination' ,
+            'documentLoad' => 'Examination',
             'documentDescription' => 'SCHOOL-YEAR-EXAMINATION',
             'fileFormat' => 'pdf',
             'requiredFileName' => 'EXAMINATION-SURNAME-FIRSTNAME',
             'dueDate' => '2024-09-10',
             'createdBy' => 'dean',
-          
+
         ]);
-    
-        
     }
 }

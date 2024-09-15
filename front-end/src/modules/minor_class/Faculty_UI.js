@@ -6,18 +6,9 @@ import SideBar from '../components/SideBar'
 import { useCurrentLoggedIn } from '../hooks/useCurrentLoggedIn'
 import { useMyCourses } from '../hooks/useMyCourses'
 
-
 const Faculty_UI = () => {
   const { userProfile } = useCurrentLoggedIn();
-  const { listMember } = useMyCourses();
-  // const listMember = [
-  //   {
-  //     id: documentList.map(docu=>docu.folderId), 
-  //     title: documentList.map(docu=>docu.courseCode), 
-  //     description: documentList.map(docu=>docu.courseDescription)
-
-  //   }
-  // ]
+  const { listMember, documentList } = useMyCourses();
 
   const sideBarOptions = {
     myDashboard: 'my dashboard',
@@ -31,6 +22,7 @@ const Faculty_UI = () => {
         userId = {localStorage.getItem('Role') === 'dean' || 'departmentChair' || 'secretary' ? userProfile.number : '' }
         type='faculty'
         logoutPath='/faculty/login/'
+        assignedLoadsInfo={documentList}
       />
       <MainContent />
       <Footer />

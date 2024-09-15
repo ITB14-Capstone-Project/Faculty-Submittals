@@ -1,28 +1,13 @@
 import React from 'react';
 import ViewReminderCSS from '../styles/ViewReminder.module.css';
+import { useMyCourses } from '../hooks/useMyCourses'
+import { useManageTeacherLoad } from '../hooks/useManageTeacherLoad';
 
 const ViewReminder = () => {
-  const reminders = [
-    { filename: 'OBTLP', dueDate: '2024-06-01' },
-    { filename: 'Exam', dueDate: '2024-06-02' },
-    { filename: 'Quizzes', dueDate: '2024-06-03' },
-    { filename: 'Learning Materials', dueDate: '2024-06-04' },
-    { filename: 'Portfolio', dueDate: '2024-06-05' }
-  ];
 
-  const formatDate = (dateString) => {
-    const date = new Date(dateString);
-    const months = [
-      "January", "February", "March", "April", "May", "June",
-      "July", "August", "September", "October", "November", "December"
-    ];
-    
-    const month = months[date.getMonth()];
-    const day = date.getDate();
-    const year = date.getFullYear();
-    
-    return `${month} ${day}, ${year}`;
-  };
+  const { documentList } = useMyCourses();
+
+  const { FormatDate } = useManageTeacherLoad();
 
   return (
     <div className={ViewReminderCSS['reminder-list']}>
@@ -31,17 +16,21 @@ const ViewReminder = () => {
         <thead>
           <tr>
             <th>Required Filename</th>
+            <th>Description</th>
             <th>Due Date</th>
           </tr>
         </thead>
         <tbody>
-          {reminders && reminders.map((reminder, index) => (
+          {documentList && documentList.map((reminder, index) => (
             <tr key={index}>
               <td>
-                <span>{reminder.filename}</span>
+                <span>{reminder.courseCode}</span>
               </td>
               <td>
-                <span>{formatDate(reminder.dueDate)}</span>
+                <span>{reminder.courseDescription}</span>
+              </td>
+              <td>
+                <span>{FormatDate(reminder.dueDate)}</span>
               </td>
             </tr>
           ))}

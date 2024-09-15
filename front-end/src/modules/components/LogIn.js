@@ -67,8 +67,8 @@ const LogIn = (props) => {
             <div className={LoginCSS['modal-content']}>
               <h2>Select Admin Role</h2>
               <div className={LoginCSS['admin-role-cards']}>
-                {props.adminRole.map((value) => (
-                    <button onClick={()=>{chooseAdminRole(value.role)}}>
+                {props.adminRole.map((value, index) => (
+                    <button key={index} onClick={()=>{chooseAdminRole(value.role)}}>
                       <FaUserGraduate/>{value.role}
                     </button>
                 ))}

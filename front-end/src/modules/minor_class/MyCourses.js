@@ -129,8 +129,8 @@
         </div>
 
         <div className={MyCoursesCSS['course-document-cards']}>
-          {filterDocument.map((document,index) => (
-            <div className={MyCoursesCSS['document-card']}>
+          {filterDocument.map((document, index) => (
+            <div key={index} className={MyCoursesCSS['document-card']}>
               <div className={MyCoursesCSS['top-card']}>
                 <div className={MyCoursesCSS['top-left-card']}>
                   <h1>{document.courseCode}</h1>
