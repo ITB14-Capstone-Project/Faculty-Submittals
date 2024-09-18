@@ -9,7 +9,6 @@ import { useMyCourses } from '../hooks/useMyCourses'
 const Faculty_UI = () => {
   const { userProfile } = useCurrentLoggedIn();
   const { listMember, documentList } = useMyCourses();
-
   const sideBarOptions = {
     myDashboard: 'my dashboard',
     myCourses: 'my courses'
@@ -18,9 +17,9 @@ const Faculty_UI = () => {
   return (
     <div className='App'>
       <Header 
-        currentUsername = {localStorage.getItem('Role') === 'faculty member' ? userProfile.currentUsername : ''}
-        userId = {localStorage.getItem('Role') === 'dean' || 'departmentChair' || 'secretary' ? userProfile.number : '' }
-        type='faculty'
+        currentUsername = {userProfile.currentUsername || '--'}
+        userId = {userProfile.number || '--'}
+        type='faculty'  
         logoutPath='/faculty/login/'
         assignedLoadsInfo={documentList}
       />

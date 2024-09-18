@@ -215,16 +215,18 @@ const deleteUser = async (userId) => {
           </thead>
       
           {searchedContainer.map((user, userIndex) => (
-            <tbody>   
-                <td>{user.id || '--'}</td>
-                <td>{user.firstName || '--'}</td>
-                <td>{user.lastName || '--' }</td>
-                <td>{user.email || '--'}</td>
-                <td>
-                 <button className={ManageUserCSS["edit-button"]} onClick={() => openModal(userIndex, 'edit')}>Edit</button>
-                 <button className={ManageUserCSS["delete-button"]} onClick={() => deleteUser(user.id)}>Delete</button>
-                  <button className={ManageUserCSS["view-button"]} onClick={() => openViewModal(user.id)}>View</button>
-                </td>
+            <tbody key={userIndex}>   
+                <tr>
+                    <td>{user.id || '--'}</td>
+                    <td>{user.firstName || '--'}</td>
+                    <td>{user.lastName || '--' }</td>
+                    <td>{user.email || '--'}</td>
+                    <td>
+                    <button className={ManageUserCSS["edit-button"]} onClick={() => openModal(userIndex, 'edit')}>Edit</button>
+                    <button className={ManageUserCSS["delete-button"]} onClick={() => deleteUser(user.id)}>Delete</button>
+                    <button className={ManageUserCSS["view-button"]} onClick={() => openViewModal(user.id)}>View</button>
+                    </td>
+                </tr>  
             </tbody>
             ))}
       

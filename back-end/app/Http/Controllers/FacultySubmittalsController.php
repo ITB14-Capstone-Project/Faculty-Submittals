@@ -12,7 +12,7 @@ use App\Models\AssignedLoads;
 class FacultySubmittalsController
 {
     function viewSubmittals(){
-        $model = DB::select("SELECT C.id , C.facultyId, A.firstName, A.lastName, C.documentLoad, D.document,B.documentDescription, B.requiredFileName, B.dueDate, B.createdBy, C.remarks, 
+        $model = DB::select("SELECT C.id , C.facultyId, A.firstName, A.lastName, C.documentLoad, D.document, D.original_file_name,B.documentDescription, B.requiredFileName, B.dueDate, B.createdBy, C.remarks, 
                              B.created_at 
                              from users as A
                              JOIN assigned_loads as C
@@ -25,6 +25,37 @@ class FacultySubmittalsController
         return response()->json(['status' => 200 , 'facultySubmittals' => $model] , 200);
     }
 
+
+    function countSubmittals($id) {
+        $facultyCount = DB::SELECT("
+        SELECT 
+            COALESCE((SELECT COUNT(*) FROM assigned_loads 
+                    WHERE remarks = 'not yet submitted' AND facultyId = ?), 0) AS not_yet_submitted,
+            COALESCE((SELECT COUNT(*) FROM assigned_loads 
+                    WHERE remarks = 'Resubmission' AND facultyId = ?), 0) AS Resubmission,
+            COALESCE((SELECT COUNT(*) FROM assigned_loads 
+                    WHERE remarks = 'submitted' AND facultyId = ?), 0) AS submitted,
+            COALESCE((SELECT COUNT(*) FROM assigned_loads 
+                    WHERE remarks = 'approved' AND facultyId = ?), 0) AS approved,
+            COALESCE((SELECT COUNT(*) FROM assigned_loads), 0) AS overall        
+         ", [$id,$id,$id,$id]);
+
+         $adminCount = DB::SELECT(" 
+         SELECT
+            COALESCE((SELECT COUNT(*) FROM assigned_loads 
+                    WHERE remarks = 'not yet submitted'), 0) AS not_yet_submitted,
+            COALESCE((SELECT COUNT(*) FROM assigned_loads 
+                    WHERE remarks = 'Resubmission'), 0) AS Resubmission,
+            COALESCE((SELECT COUNT(*) FROM assigned_loads 
+                    WHERE remarks = 'submitted'), 0) AS submitted,
+            COALESCE((SELECT COUNT(*) FROM assigned_loads 
+                    WHERE remarks = 'approved'), 0) AS approved,
+            COALESCE((SELECT COUNT(*) FROM assigned_loads), 0) AS overall                  
+                    ");
+
+
+        return response()->json(['facultyCount' => $facultyCount , 'adminCount' =>  $adminCount] , 200);
+    }
 
 
     function submitFacultyDocument(Request $request){
@@ -45,7 +76,6 @@ class FacultySubmittalsController
             $folder = $request->input('documentLoad');
 
             $findIdFaculty = AssignedLoads::where('documentLoad', $request->input('documentLoad'))->first();
-
             if($findIdFaculty){
 
                 $findIdFaculty->remarks = 'submitted';
@@ -55,6 +85,7 @@ class FacultySubmittalsController
                     'facultyId' => $request->input('facultyId'),
                     'documentLoad' => $request->input('documentLoad'),
                     'document' => $request->file('document')->store( $findIdFaculty->facultyId .'/'. $folder , 'public'),
+                    'original_file_name' =>  $request->file('document')->getClientOriginalName(),
                     'documentDescription' => $request->input('documentDescription'),
                     'flag' => 'New'
                 ]);

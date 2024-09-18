@@ -49,4 +49,7 @@ Route::middleware('auth:sanctum')->group(function(){
 
 
     Route::get('viewSubmittals', [FacultySubmittalsController::class , 'viewSubmittals']);
+    Route::post('countSubmittals/{id}', [FacultySubmittalsController::class,'countSubmittals']);
 });
+
+

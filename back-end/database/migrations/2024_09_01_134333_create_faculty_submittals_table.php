@@ -29,6 +29,7 @@ return new class extends Migration
                   ->onDelete('cascade');
 
            $table->string('document')->nullable();
+           $table->string('original_file_name');
            $table->string('documentDescription');
            $table->string('flag');
 

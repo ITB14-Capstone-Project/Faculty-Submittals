@@ -110,17 +110,20 @@ const ManageTeacherLoad = () => {
   </div>   
     
     <table id={ManageTeachingLoadCSS['tabular-design']}>
-          <thead>
-            <th>Id</th>
-            <th>Document Load</th>
-            <th>Document Description</th>
-            <th>File</th>
-            <th>Required File Name</th>
-            <th>Due Date</th>
-            <th>Actions</th>
+          <thead> 
+            <tr>
+              <th>Id</th>
+              <th>Document Load</th>
+              <th>Document Description</th>
+              <th>File</th>
+              <th>Required File Name</th>
+              <th>Due Date</th>
+              <th>Actions</th>
+            </tr>
           </thead>
-    {searchedTeacherLoad.map((teachingLoad)=>(
-      <tbody>
+    {searchedTeacherLoad.map((teachingLoad, index)=>(
+      <tbody key={index}>
+        <tr>
             <td>{teachingLoad.id}</td>
             <td>{teachingLoad.documentLoad}</td>
             <td>{teachingLoad.documentDescription}</td>
@@ -130,10 +133,9 @@ const ManageTeacherLoad = () => {
             <td>
               <button onClick={()=>handleAssignLoad(teachingLoad.documentLoad)} name='Assign'>Assign</button>
               <button onClick={()=>handleDeleteLoad(teachingLoad.id)} name='Delete'>Delete</button>
-              
             </td>
-
-          </tbody>
+        </tr>
+      </tbody>
     ))}
           
         </table>
@@ -194,6 +196,7 @@ const ManageTeacherLoad = () => {
     </div>   
      
   : 
+  
   isAssigned &&
     <div className={ManageTeachingLoadCSS['modal']}> 
         <div style={{height: '20rem'}} className={ManageTeachingLoadCSS['modal-content']}>

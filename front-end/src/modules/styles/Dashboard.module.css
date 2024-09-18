@@ -62,6 +62,10 @@
   margin-top: 10px;
 }
 
+.admin-summary > strong{
+  margin: 2px;
+}
+
 
 @media (max-width: 768px) {
   .dashboard {

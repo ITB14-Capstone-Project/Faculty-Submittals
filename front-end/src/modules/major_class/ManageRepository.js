@@ -29,8 +29,8 @@ const ManageRepository = () => {
       <div className={ManageRepositoryCSS['manage-repository-header']}>
         <div className={ManageRepositoryCSS['filter-repository']}>
 
-        <IoSearch style={{"position": "absolute",
-                          "margin-left": "10px"}}/>
+        <IoSearch style={{position: "absolute",
+                          marginLeft: "10px"}}/>
           <input 
             value={searchRepository}
             onChange={e => setSearchRepository(e.target.value)}
@@ -43,8 +43,8 @@ const ManageRepository = () => {
       </div>
       <div className={ManageRepositoryCSS['repository-container']}>
         {
-          filteredRepositories.map((item) => (
-            <div className={ManageRepositoryCSS['folder']} key={item.id}>
+          filteredRepositories.map((item, index) => (
+            <div className={ManageRepositoryCSS['folder']} key={index}>
               <div className={ManageRepositoryCSS['folder-header']}>
                 <FaFolder className={ManageRepositoryCSS['folder-icon']}/>
                 <h2>{item.folderName}</h2>

@@ -33,8 +33,8 @@ const MyFacultyMember = () => {
           </tr>
         </thead>
         <tbody>
-          {filteredMembers.map((member) => (
-            <tr>
+          {filteredMembers.map((member, index) => (
+            <tr key={index}>
               <td>{member.facultyId}</td>
               <td>{member.title}</td>
               <td>

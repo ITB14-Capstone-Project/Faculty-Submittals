@@ -13,6 +13,7 @@ class FacultySubmittals extends Model
         'facultyId',
         'documentLoad',
         'document',
+        'original_file_name',
         'documentDescription',
         'flag',
     ];
