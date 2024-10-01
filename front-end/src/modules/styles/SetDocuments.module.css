@@ -1,0 +1,321 @@
+.main-content::after {
+  content: "";
+  background: url("../images/pnc-image.jpg");
+  background-size: cover;
+  height: 100%;
+  width: 100%;
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.1;
+  z-index: -1;
+}
+
+.header {
+  text-transform: bold;
+  font-size: 2rem;
+}
+
+.sub-content {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.search-container, .search-label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.search-label {
+  height: 100%;
+  font-size: 2.5rem;
+  margin: 0;
+  color: rgb(244, 121, 58);
+}
+
+.search-bar {
+  padding: 0 1rem;
+  height: 100%;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 15px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  font-size: 1.3rem;
+  margin-left: .5rem;
+}
+
+.search-bar::placeholder {
+  font-size: 1.3rem;
+}
+
+.search-bar:focus {
+  border: 1px solid rgb(244, 121, 58);
+  outline: 1px solid rgb(244, 121, 58);
+}
+
+#plus-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 5px;
+}
+
+.sub-content button {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  border: none;
+  border-radius: 1rem;
+  padding: 1rem;
+  text-transform: capitalize;
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+  background-color: #1a41c3;
+}
+
+.sub-content button:hover {
+  background-color: #122e8b;
+}
+
+#tabular-design {
+  border-collapse: collapse;
+  background-color: white;
+  margin-top: 10px;
+  width: 100%;
+  height: 100%;
+  margin-bottom: 1rem;
+}
+
+#tabular-design th {
+  color: white;
+  background-color: rgba(244, 121, 58, 0.7);
+  text-transform: uppercase;
+  padding: 10px;
+  border-style: solid;
+  border-width: 1px;
+  border-color: rgba(130, 81, 57, 0.4);
+}
+
+#tabular-design td {
+  text-align: center;
+  color: black;
+  padding: 10px;
+  border-width: 1px;
+  border-style: solid;
+  border-color: rgba(130, 81, 57, 0.4);
+}
+
+#tabular-design [name="Assign"] {
+  margin: 5px;
+  cursor: pointer;
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  text-transform: capitalize;
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+  background-color: rgb(123, 211, 85);
+}
+
+#tabular-design [name="Delete"] {
+  margin: 5px;
+  cursor: pointer;
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  text-transform: capitalize;
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+  background-color: rgb(219, 23, 88);
+}
+
+#tabular-design [name="Delete"]:hover {
+  margin: 5px;
+  cursor: pointer;
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  text-transform: capitalize;
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+  background-color: rgb(173, 18, 70);
+}
+
+#tabular-design button:hover {
+  background-color: rgb(88, 153, 60);
+}
+
+#tabular-design input[type="checkbox"] {
+  transform: scale(1.5);
+  cursor: pointer;
+}
+
+.button {
+  padding: .5rem 1rem;
+  border: none;
+  border-radius: 1rem;
+  color: #fff;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-right: 1rem;
+}
+
+.assign-to-faculty {
+    background-color: #4caf50;
+}
+
+.no-selected {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.modal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 1000;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.modalContent {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 500px;
+  overflow-y: auto;
+  max-height: 90vh;
+}
+
+.modalClose {
+  cursor: pointer;
+  float: right;
+  font-size: 1.5rem;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.inputField {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-size: 1rem;
+}
+
+.checkboxGroup {
+  margin-bottom: 15px;
+  padding: 1rem;
+}
+
+.checkboxCategory {
+  margin-bottom: 15px;
+}
+
+.categoryHeader {
+  font-size: 1.2rem;
+  margin-bottom: 5px;
+  color: #444;
+}
+
+.label {
+  margin-top: 10px;
+  display: block;
+}
+
+.submitButton {
+  background-color: #4caf50;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 100%;
+  font-size: 1rem;
+}
+
+.submitButton:hover {
+  background-color: #45a049;
+}
+
+.multiSelect {
+  margin-bottom: 1rem;
+}
+
+.checkboxGroup input[type="checkbox"] {
+  transform: scale(1.5);
+  margin-right: 5px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.doneButton {
+  margin-top: 2rem;
+  background-color: #4caf50;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 100%;
+  font-size: 1rem;
+}
+
+.doneButton:hover {
+  background-color: #45a049;
+}
+
+@media (max-width: 400rem) {
+  /* .modal-content {
+        height: 30rem;
+    }
+    .modal-close{
+        margin: 0 40px;
+        font-size: 60px;
+    } */
+}
+
+@media (max-width: 30rem) {
+  /* .modal-content {
+        height: 350px;
+    }
+
+    .modal-content input {
+        height: 30px;
+    } */
+}

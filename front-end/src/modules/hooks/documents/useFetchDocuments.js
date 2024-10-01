@@ -1,0 +1,29 @@
+import { useState, useEffect } from "react";
+import axios from "axios";
+
+export const useFetchDocuments = () => {
+  const [documents, setDocuments] = useState([]);
+  const [fetchDocumentsLoading, setFetchDocumentsLoading] = useState(false);
+  const [fetchDocumentsError, setFetchDocumentsError] = useState(null);
+
+  const fetchDocuments = async () => {
+    setFetchDocumentsLoading(true);
+
+    try {
+      const response = await axios.get(
+        "http://127.0.0.1:8000/api/admin/documents"
+      );
+      setDocuments(response.data.data);
+    } catch (err) {
+      setFetchDocumentsError(err.message);
+    } finally {
+      setFetchDocumentsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchDocuments();
+  }, []);
+
+  return { documents, fetchDocumentsLoading, fetchDocumentsError, refetchDocuments: fetchDocuments };
+};

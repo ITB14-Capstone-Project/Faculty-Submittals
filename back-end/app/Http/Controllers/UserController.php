@@ -12,291 +12,279 @@ use App\Models\User;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\DB;
 
-class UserController 
+class UserController
 {
-    function viewAll() {
+    function viewAll()
+    {
         try {
-           $role = User::where('role' , 'faculty member')->get();
-           
-           return response()->json(['status' => 200 , 'data' => $role] , 200);
-        }catch(\Throwable $th){
+            $allUser = DB::select('SELECT * FROM faculty_submittals_monitoring_system_db.users;');
+            $role = User::where('role', 'faculty member')->get();
+
+            return response()->json(['status' => 200, 'data' => $allUser], 200);
+        } catch (\Throwable $th) {
             return response()->json(['status' => 500, 'message' => $th->getMessage()]);
         }
     }
 
-    function register(Request $request) {
-        try{
+    function register(Request $request)
+    {
+        try {
             $rule = [
-             'firstName' => 'required' ,
-             'lastName' => 'required' , 
-             'gender' => 'required',  
-             'email' => 'required|email|unique:users', 
-             'password' => 'required'
+                'firstName' => 'required',
+                'lastName' => 'required',
+                'gender' => 'required',
+                'email' => 'required|email|unique:users',
+                'password' => 'required'
             ];
 
             $validator = Validator::make($request->all(), $rule);
-    
-            if($validator->fails()){
-               return response()->json(
-               ['status' => 422 , 
-                'message' => $validator->messages()] , 422);
+
+            if ($validator->fails()) {
+                return response()->json(
+                    [
+                        'status' => 422,
+                        'message' => $validator->messages()
+                    ],
+                    422
+                );
             }
-               $make = User::create([   
-                'firstName' => $request->input('firstName') ,
-                'lastName' => $request->input('lastName') ,
-                'gender' => $request->input('gender') ,
-                'email' => $request->input('email') ,
-                'password' => Hash::make($request->input('password')) ,
+            $make = User::create([
+                'firstName' => $request->input('firstName'),
+                'lastName' => $request->input('lastName'),
+                'gender' => $request->input('gender'),
+                'email' => $request->input('email'),
+                'password' => Hash::make($request->input('password')),
                 'role' =>  $request->input('role'),
-                ]);
-            
-                    return response()->json(
-                        ['status' => 201 , 
-                        'message' => 'Successfully Registered!' , 
-                        ],201);
+            ]);
 
-                }catch(\Throwable $th){
-                    return response()->json(
-                        ['status' => 500 , 
-                        'message' => $th->getMessage()]);
-                }
-               
-            }
+            return response()->json(
+                [
+                    'status' => 201,
+                    'message' => 'Successfully Registered!',
+                ],
+                201
+            );
+        } catch (\Throwable $th) {
+            return response()->json(
+                [
+                    'status' => 500,
+                    'message' => $th->getMessage()
+                ]
+            );
+        }
+    }
 
-            function viewCurrentLoggedIn(){
-                try{
-                    $model = Auth::user();
-                    
-                    return response()->json(['status' => 200 , 'data' => $model] , 200);
-                    
-                }catch(\Throwable $th){
-                    return response()->json(['status' => 500 , 'message' => $th->getMessage() ] , 500);
-                }
-            }
+    function viewCurrentLoggedIn()
+    {
+        try {
+            $model = Auth::user();
 
-            function createPersonalDetails(Request $request){
-                try{
-                    $rules = [
-                        'attachedImage' => 'required|mimes:jpg,png,jfif|max:2048',
-                        'firstName' => 'required',
-                        'lastName' => 'required',
-                        'gender' => 'required' ,
-                        'email' => 'required|email',
-                        'password' => 'required' ,
-                        'role' =>  'required',
-                        'civilStatus' => 'required',
-                        'nationality' => 'required' ,
-                        'religion' => 'required' ,
-                        'dateofBirth' => 'required|date_format:Y-m-d',
-                        'placeofBirth' => 'required' ,
-                        'residency' => 'required'
-                    ];
-        
-                    $validator = Validator::make($request->all() , $rules);
-        
-                    if($validator->fails()){
-                        return response()->json(['status' => 422 , 'message' => $validator->messages()] , 422 );
-                    }
-        
-                    $dateofBirth = Carbon::createFromFormat('Y-m-d' , $request->dateofBirth)->format('Y-m-d');
+            return response()->json(['status' => 200, 'data' => $model], 200);
+        } catch (\Throwable $th) {
+            return response()->json(['status' => 500, 'message' => $th->getMessage()], 500);
+        }
+    }
 
-                    $userMax = User::select('id')->max('id')+1;
-
-                    $userData = User::select('id')->get();
-                    
-                    
-                    if($userData){
-
-                        for($i = $userData; $i < $userData; $i++){
-                            Storage::disk('public')->createDirectory($userData[$i]);
-                        }
-                   
-
-                    $folder = $request->file('attachedImage')->getClientOriginalExtension() === 'img' || 'png' || 'jfif' ? 'Profile-display' : '' ;
-                    
-                        $model = User::create([
-                            'attachedImage' => $request->file('attachedImage')->store($userMax  .'/'. $folder , 'public'),
-                            'firstName' => $request->input('firstName'),
-                            'lastName' =>  $request->input('lastName'),
-                            'gender' =>  $request->input('gender'),
-                            'email' => $request->input('email'),
-                            'password' => Hash::make($request->input('password')),
-                            'role' => $request->input('role'),
-                            
-                            'civilStatus' => $request->input('civilStatus'),
-                            'nationality' => $request->input('nationality'),
-                            'religion' => $request->input('religion'),
-                            'dateofBirth' => $dateofBirth,
-                            'placeofBirth' => $request->input('placeofBirth'),
-                            'residency' => $request->input('residency'), 
-                    ]); 
-                           
-                                    
-                    } else {
-
-                        return response()->json(['status' => 400, 'message' => 'email exist!'] , 400);       
-                    }
-    
-                    return response()->json(['status' => 201, 'message' =>  'Successfully Created!'] , 201);
-        
-                }catch(\Throwable $th){
-                    return response()->json(['status' => 500 , 'message' => $th->getMessage()] , 500);
-                }
-            }     
-
-    function updatePersonalDetails(Request $request, $id){
-        try{
+    function createPersonalDetails(Request $request)
+    {
+        try {
             $rules = [
                 'attachedImage' => 'required|mimes:jpg,png,jfif|max:2048',
                 'firstName' => 'required',
                 'lastName' => 'required',
-                'gender' => 'required' ,
-                'email' => 'required|email|exists:users',
-                'password' => 'required' ,
+                'gender' => 'required',
+                'email' => 'required|email',
+                'password' => 'required',
                 'role' =>  'required',
-                'civilStatus' => 'required',
-                'nationality' => 'required' ,
-                'religion' => 'required' ,
-                'dateofBirth' => 'required|date_format:Y-m-d',
-                'placeofBirth' => 'required' ,
-                'residency' => 'required'
             ];
 
-            $validator = Validator::make($request->all() , $rules);
+            $validator = Validator::make($request->all(), $rules);
 
-            if($validator->fails()){
-                return response()->json(['status' => 422 , 'message' => $validator->messages()] , 422 );
+            if ($validator->fails()) {
+                return response()->json(['status' => 422, 'message' => $validator->messages()], 422);
             }
 
-            $dateofBirth = Carbon::createFromFormat('Y-m-d' , $request->dateofBirth)->format('Y-m-d');
+            $userMax = User::select('id')->max('id') + 1;
+
+            $userData = User::select('id')->get();
 
 
-                $model = User::find($id);
+            if ($userData) {
 
-                    if(Storage::disk('public')->exists($model->attachedImage) && $model->attachedImage !== null ){
-              
-                        Storage::disk('public')->delete($model->attachedImage);
+                for ($i = $userData; $i < $userData; $i++) {
+                    Storage::disk('public')->createDirectory($userData[$i]);
+                }
 
-                        $folder = $request->file('attachedImage')->getClientOriginalExtension() === 'jpg' || 'png' || 'jfif' ? 'Profile-display' : '';
-                        
-                        $model->attachedImage = $request->file('attachedImage')->store($id .'/'. $folder , 'public');
-                        $model->firstName = $request->input('firstName');
-                        $model->lastName = $request->input('lastName');
-                        $model->gender = $request->input('gender');
-                        $model->email = $request->input('email');
-                        $model->password = Hash::make($request->input('password'));
-                        $model->role = $request->input('role');
-                        
-                        $model->civilStatus = $request->input('civilStatus');
-                        $model->nationality = $request->input('nationality');
-                        $model->religion = $request->input('religion');
-                        $model->dateofBirth = $dateofBirth;
-                        $model->placeofBirth = $request->input('placeofBirth');
-                        $model->residency = $request->input('residency');
-   
-                        $model->save();
 
-                        return response()->json(['status' => 200, 'message' => 'image updated successfully!'],200);
-            
-                    } 
-               
+                $folder = $request->file('attachedImage')->getClientOriginalExtension() === 'img' || 'png' || 'jfif' ? 'Profile-display' : '';
 
-                $folder = $request->file('attachedImage')->getClientOriginalExtension() === 'jpg'||'png' || 'jfif' ? 'userImages' : '';
+                $model = User::create([
+                    'attachedImage' => $request->file('attachedImage')->store($userMax  . '/' . $folder, 'public'),
+                    'firstName' => $request->input('firstName'),
+                    'lastName' =>  $request->input('lastName'),
+                    'gender' =>  $request->input('gender'),
+                    'email' => $request->input('email'),
+                    'password' => Hash::make($request->input('password')),
+                    'role' => $request->input('role'),
+                ]);
+            } else {
 
-                $model->attachedImage = $request->file('attachedImage')->store( $folder , 'public');
+                return response()->json(['status' => 400, 'message' => 'email exist!'], 400);
+            }
+
+            return response()->json(['status' => 201, 'message' =>  'Successfully Created!'], 201);
+        } catch (\Throwable $th) {
+            return response()->json(['status' => 500, 'message' => $th->getMessage()], 500);
+        }
+    }
+
+    function updatePersonalDetails(Request $request, $id)
+    {
+        try {
+            $rules = [
+                'attachedImage' => 'required|mimes:jpg,png,jfif|max:2048',
+                'firstName' => 'required',
+                'lastName' => 'required',
+                'gender' => 'required',
+                'email' => 'required|email|exists:users',
+                'password' => 'required',
+                'role' =>  'required',
+            ];
+
+            $validator = Validator::make($request->all(), $rules);
+
+            if ($validator->fails()) {
+                return response()->json(['status' => 422, 'message' => $validator->messages()], 422);
+            }
+
+            $model = User::find($id);
+
+            if (Storage::disk('public')->exists($model->attachedImage) && $model->attachedImage !== null) {
+
+                Storage::disk('public')->delete($model->attachedImage);
+
+                $folder = $request->file('attachedImage')->getClientOriginalExtension() === 'jpg' || 'png' || 'jfif' ? 'Profile-display' : '';
+
+                $model->attachedImage = $request->file('attachedImage')->store($id . '/' . $folder, 'public');
                 $model->firstName = $request->input('firstName');
                 $model->lastName = $request->input('lastName');
                 $model->gender = $request->input('gender');
                 $model->email = $request->input('email');
                 $model->password = Hash::make($request->input('password'));
                 $model->role = $request->input('role');
-                
-                $model->civilStatus = $request->input('civilStatus');
-                $model->nationality = $request->input('nationality');
-                $model->religion = $request->input('religion');
-                $model->dateofBirth = $dateofBirth;
-                $model->placeofBirth = $request->input('placeofBirth');
-                $model->residency = $request->input('residency');
-                $model->save();
-           
-                  
-            return response()->json(['status' => 201, 'message' => 'updated successfully! '] , 201);
 
-        }catch(\Throwable $th){
-            return response()->json(['status' => 500 , 'message' => $th->getMessage()] , 500);
+                $model->save();
+
+                return response()->json(['status' => 200, 'message' => 'image updated successfully!'], 200);
+            }
+
+
+            $folder = $request->file('attachedImage')->getClientOriginalExtension() === 'jpg' || 'png' || 'jfif' ? 'userImages' : '';
+
+            $model->attachedImage = $request->file('attachedImage')->store($folder, 'public');
+            $model->firstName = $request->input('firstName');
+            $model->lastName = $request->input('lastName');
+            $model->gender = $request->input('gender');
+            $model->email = $request->input('email');
+            $model->password = Hash::make($request->input('password'));
+            $model->role = $request->input('role');
+            $model->save();
+
+
+            return response()->json(['status' => 201, 'message' => 'updated successfully! '], 201);
+        } catch (\Throwable $th) {
+            return response()->json(['status' => 500, 'message' => $th->getMessage()], 500);
         }
-    }     
-    
-    function deleteAccount($id){
-        try{
+    }
+
+    function deleteAccount($id)
+    {
+        try {
 
             $findModel = User::find($id);
             $getAuth = Auth::User();
 
-            if($findModel){
+            if ($findModel) {
 
                 $getAuth->tokens()->delete();
-                Storage::disk('public')->deleteDirectory($id);     
+                Storage::disk('public')->deleteDirectory($id);
                 $findModel->delete();
 
-                return response()->json(['status' => 200 , 'message' => 'successfully deleted!'] , 200);
+                return response()->json(['status' => 200, 'message' => 'successfully deleted!'], 200);
             } else {
-                return response()->json(['status' => 404 , 'message' => 'faculty not found!'] , 404);
+                return response()->json(['status' => 404, 'message' => 'faculty not found!'], 404);
             }
-          
-
-        }catch(\Throwable $th){
-            return response()->json(['status' => 500 , 'message' => $th->getMessage()] , 500 );
+        } catch (\Throwable $th) {
+            return response()->json(['status' => 500, 'message' => $th->getMessage()], 500);
         }
-       
     }
 
-    function login(Request $request){
+    function login(Request $request)
+    {
 
-        try{
-            $rule = ['email' => 'required|email' , "password" => 'required'];
-            $validator = Validator::make($request->all(), $rule);
-            
-            if($validator->fails()){
-                return response()->json(
-                    ['status' => 422 , 
-                    'message' => $validator->messages()] , 422);
-            }
+        // try {
+        //     $rule = ['email' => 'required|email', "password" => 'required'];
+        //     $validator = Validator::make($request->all(), $rule);
 
-            $verifiedCredentials = Auth::attempt($request->only('email' , 'password'));
+        //     $currentUser = User::where('email', $request->email)->get();
 
-            $getRole = Auth::User();
+        //     if ($validator->fails()) {
+        //         return response()->json(
+        //             [
+        //                 'status' => 422,
+        //                 'message' => $validator->messages()
+        //             ],
+        //             422
+        //         );
+        //     }
 
-            if($verifiedCredentials  && $getRole->role === $request->input('role')){
-                return response()->json(['status' => 200, 'message' => 'Successfully Logged In!', 'token' => $getRole->createToken('token')->plainTextToken], 200);
-            } else {
-                return response()->json(['status' => 401, "message" => 'Unauthenticated!'], 401);
-            }
-      
+        //     $verifiedCredentials = Auth::attempt($request->only('email', 'password'));
 
-        }catch(\Throwable $th){
+        //     $getRole = Auth::User();
+
+        //     if ($verifiedCredentials  && $getRole->role === $request->input('role')) {
+        //         return response()->json(['status' => 200, 'message' => 'Successfully Logged In!', 'token' => $getRole->createToken('token')->plainTextToken, 'data' => $currentUser], 200);
+        //     } else {
+        //         return response()->json(['status' => 401, "message" => 'Unauthenticated!'], 401);
+        //     }
+        // } catch (\Throwable $th) {
+        //     return response()->json(
+        //         [
+        //             'status' => 500,
+        //             'message' => $th->getMessage()
+        //         ]
+        //     );
+        // }
+
+        $rule = ['email' => 'required|email', "password" => 'required'];
+        $validator = Validator::make($request->all(), $rule);
+
+        $currentUser = User::where('email', $request->email)->get();
+
+        if ($validator->fails()) {
             return response()->json(
-                ['status' => 500 , 
-                'message' => $th->getMessage()]);
+                [
+                    'status' => 422,
+                    'message' => $validator->messages()
+                ],
+                422
+            );
         }
-                              
+
+        return response()->json(['status' => 200, 'data' => $currentUser], 200);
     }
 
-        function logout(){
-            try {
-                                    
-                $user = Auth::user();
+    function logout()
+    {
+        try {
 
-                $user->tokens()->delete();
+            $user = Auth::user();
 
-                return response()->json(['status' => 200, 'message' => 'Logged out Successfully!'], 200);
-                                
-            }catch(\Throwable $th){
-                return response()->json(['status' => 500, 'message' => $th->getMessage()],500);
-            }
-                           
+            $user->tokens()->delete();
+
+            return response()->json(['status' => 200, 'message' => 'Logged out Successfully!'], 200);
+        } catch (\Throwable $th) {
+            return response()->json(['status' => 500, 'message' => $th->getMessage()], 500);
         }
+    }
 }
-
-
-

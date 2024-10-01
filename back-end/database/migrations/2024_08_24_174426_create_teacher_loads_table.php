@@ -13,16 +13,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('teacher_loads', function (Blueprint $table) {
-            $table->id();   
+            $table->id();
             $table->string('documentLoad')->unique();
             $table->string('documentDescription');
             $table->string('fileFormat');
             $table->string('requiredFileName');
-            $table->date('dueDate');    
+            $table->date('dueDate');
             $table->string('createdBy');
-                                 
             $table->timestamps();
-      
         });
 
         DB::statement('ALTER TABLE teacher_loads auto_increment = 2001');

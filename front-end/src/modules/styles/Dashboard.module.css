@@ -2,13 +2,14 @@
   padding: 20px;
   border-radius: 8px;
   box-shadow: 0 1px 30px 10px rgba(0, 0, 0, 0.1);
-  max-width: 50rem;  
-  margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .dashboard::after {
   content: "";
-  background-image: url('../images/pnc-image.jpg');
+  background-image: url("../images/pnc-image.jpg");
   background-size: cover;
   background-repeat: no-repeat;
   position: fixed;
@@ -22,62 +23,101 @@
   pointer-events: none;
 }
 
-.dashboard-header {
-  background-color: rgba(255, 213, 192, 0.8);
-  padding: 12px 20px; 
-  text-align: center;
-  text-transform: uppercase;
-  border-radius: 8px 8px 0 0;
-  letter-spacing: 0.1rem;
-  margin-bottom: 20px;
-}
-
-.dashboard-header h1 {
-  font-size: 24px;
-  color: #333;
-  margin: 0; 
-}
-
 .dashboard-card {
   padding: 20px;
   margin-bottom: 20px;
 }
 
 .pie-chart-container {
-  transition: .5s ease-in-out;
-  width: 100%; 
-  max-width: 600px; 
-  margin: auto; 
+  transition: 0.5s ease-in-out;
+  width: 100%;
+  max-width: 700px;
+  margin: auto;
   padding: 20px;
   border-radius: 8px;
   display: flex;
   justify-content: center;
 }
 
-
-.dashboard-note,
-.admin-summary {
-  font-size: 14px;
-  color: #666;
-  margin-top: 10px;
+.matrics-title {
+  text-align: center;
+  font-size: clamp(0.5rem, 2vw + 0.5rem, 3rem);
+  color: #333;
 }
 
-.admin-summary > strong{
-  margin: 2px;
+/* Table */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
 }
 
+.table th,
+.table td {
+  padding: 12px;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+.table th {
+  background-color: rgb(244, 121, 58);
+  color: white;
+}
+
+.table tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+.table tr:hover {
+  background-color: #ddd;
+}
+.button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 1rem;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.no-action-taken,
+.none {
+  color: rgb(168, 179, 189);
+}
+
+.remind-to-submit {
+  background-color: rgb(255, 214, 95);
+  color: #333;
+}
+
+.view-documents {
+  background-color: #1a41c3;
+}
+
+.back {
+  background-color: rgb(219, 23, 88);
+}
+
+.submit-now {
+  background-color: rgb(244, 121, 58);
+}
+
+.check-document {
+  background-color: rgb(0, 191, 99);
+}
+
+.searchInput {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 16px;
+}
 
 @media (max-width: 768px) {
   .dashboard {
     padding: 10px;
-  }
-
-  .dashboard-header {
-    padding: 8px 15px;
-  }
-
-  .dashboard-header h1 {
-    font-size: 20px;
   }
 
   .dashboard-card {
@@ -87,10 +127,5 @@
   .pie-chart-container {
     height: 250px;
     padding: 15px;
-  }
-
-  .dashboard-note,
-  .admin-summary {
-    font-size: 12px;
   }
 }

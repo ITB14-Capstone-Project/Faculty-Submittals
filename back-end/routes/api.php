@@ -9,47 +9,84 @@ use App\Http\Controllers\ManageTeacherLoadController;
 use App\Http\Controllers\ManageAssignedLoadsController;
 use App\Http\Controllers\FacultySubmittalsController;
 use App\Http\Controllers\FacultyMemberListController;
+use App\Http\Controllers\SystemDataController;
+use App\Http\Controllers\AdminController;
 
-Route::post('register',[UserController::class ,'register']);
-Route::post('login',[UserController::class ,'login']);
-Route::put('forgotPassword/{id??}', [ForgotPasswordController::class, 'forgotPassword']);
+// Route::post('register', [UserController::class, 'register']);
+// Route::post('login', [UserController::class, 'login']);
+// Route::put('forgotPassword/{id??}', [ForgotPasswordController::class, 'forgotPassword']);
+// Route::post('trylogin', [SystemDataController::class, 'trylogin']);
 
-Route::prefix('faculty/')->group(function(){
+Route::post('login', [AdminController::class, 'login']);
 
-    Route::middleware('auth:sanctum')->group(function(){
-        Route::post('submitFacultyDocument', [FacultySubmittalsController::class , 'submitFacultyDocument']);
-        Route::post('resubmitFacultyDocument', [FacultySubmittalsController::class , 'resubmitFacultyDocument']);     
-    });
+Route::get('faculty-members', [AdminController::class, 'fetchFacultyUsers']);
+Route::get('current-user/{id}', [AdminController::class, 'fetchCurrentUser']);
 
+Route::get('users', [AdminController::class, 'viewUsers']);
+Route::post('users', [AdminController::class, 'assignUsers']);
+Route::put('users/{id}', [AdminController::class, 'updateUsers']);
+Route::delete('users/{id}', [AdminController::class, 'deleteUsers']);
+
+Route::prefix('admin/')->group(function () {
+    Route::get('teaching-load', [AdminController::class, 'viewTeachingLoad']);
+    Route::post('teaching-load', [AdminController::class, 'assignTeachingLoad']);
+    Route::get('assigned-teaching-load', [AdminController::class, 'assignedTeachingLoad']);
+    Route::put('teaching-load/{id}', [AdminController::class, 'updateTeachingLoad']);
+    Route::delete('teaching-load/{id}', [AdminController::class, 'deleteTeachingLoad']);
+
+    Route::get('courses', [AdminController::class, 'viewCourses']);
+    Route::post('courses', [AdminController::class, 'assignCourses']);
+    Route::put('courses/{id}', [AdminController::class, 'updateCourses']);
+    Route::delete('courses/{id}', [AdminController::class, 'deleteCourses']);
+
+    Route::get('documents', [AdminController::class, 'viewDocuments']);
+    Route::post('documents', [AdminController::class, 'assignDocuments']);
+    Route::get('assigned-documents', [AdminController::class, 'assignedDocuments']);
+    Route::put('documents/{id}', [AdminController::class, 'updateDocuments']);
+    Route::delete('documents/{id}', [AdminController::class, 'deleteDocuments']);
+
+    Route::get('set-documents', [AdminController::class, 'viewSetDocuments']);
+    Route::post('set-documents', [AdminController::class, 'assignSetDocuments']);
+    Route::put('set-documents/{id}', [AdminController::class, 'updateSetDocuments']);
+    Route::delete('set-documents/{id}', [AdminController::class, 'deleteSetDocuments']);
+
+    Route::get('submittals', [AdminController::class, 'viewSubmittals']);
+    Route::post('submittals', [AdminController::class, 'assignSubmittals']);
+    Route::put('submittals/{id}', [AdminController::class, 'updateSubmittals']);
+    Route::delete('submittals/{id}', [AdminController::class, 'deleteSubmittals']);
+
+    Route::get('privileges', [AdminController::class, 'viewPrivileges']);
+    Route::post('privileges', [AdminController::class, 'assignPrivileges']);
+    Route::put('privileges/{id}', [AdminController::class, 'updatePrivileges']);
+    Route::delete('privileges/{id}', [AdminController::class, 'deletePrivileges']);
 });
 
-Route::prefix('admin/')->group(function(){
-    Route::middleware('auth:sanctum')->group(function(){
-        Route::get('viewAllFaculties',[UserController::class, 'viewAll']);
-        Route::post('createDetails',[UserController::class, 'createPersonalDetails']);
-        Route::post('updateDetails/{id}',[UserController::class, 'updatePersonalDetails']);
-        Route::delete('deleteAccount/{id}',[UserController::class, 'deleteAccount']);
+// Route::prefix('faculty/')->group(function () {
+//     Route::middleware('auth:sanctum')->group(function () {
+//         Route::post('submitFacultyDocument', [FacultySubmittalsController::class, 'submitFacultyDocument']);
+//         Route::post('resubmitFacultyDocument', [FacultySubmittalsController::class, 'resubmitFacultyDocument']);
+//     });
+// });
 
-        Route::get('viewTeacherLoad' , [ManageTeacherLoadController::class , 'viewTeacherLoad']);
-        Route::post('createTeacherLoad' , [ManageTeacherLoadController::class , 'createTeacherLoad']);
-        Route::delete('deleteTeacherLoad/{id?}' , [ManageTeacherLoadController::class , 'deleteTeacherLoad']);
+// Route::prefix('admin/')->group(function () {
+//     Route::middleware('auth:sanctum')->group(function () {
+//         Route::get('viewAllFaculties', [UserController::class, 'viewAll']);
+//         Route::post('createDetails', [UserController::class, 'createPersonalDetails']);
+//         Route::post('updateDetails/{id}', [UserController::class, 'updatePersonalDetails']);
+//         Route::delete('deleteAccount/{id}', [UserController::class, 'deleteAccount']);
+//         Route::get('viewTeacherLoad', [ManageTeacherLoadController::class, 'viewTeacherLoad']);
+//         Route::post('createTeacherLoad', [ManageTeacherLoadController::class, 'createTeacherLoad']);
+//         Route::delete('deleteTeacherLoad/{id?}', [ManageTeacherLoadController::class, 'deleteTeacherLoad']);
+//         Route::post('assignedLoad', [ManageAssignedLoadsController::class, 'assignedLoad']);
+//         Route::post('approveDocument/{id?}', [FacultyMemberListController::class, 'approveDocument']);
+//         Route::post('resubmissionDocument/{id?}', [FacultyMemberListController::class, 'resubmissionDocument']);
+//     });
+// });
 
-        Route::post('assignedLoad', [ManageAssignedLoadsController::class , 'assignedLoad']);
-
-
-        Route::post('approveDocument/{id?}', [FacultyMemberListController::class , 'approveDocument']);
-        Route::post('resubmissionDocument/{id?}', [FacultyMemberListController::class , 'resubmissionDocument']);
-    });
-}); 
-
-Route::middleware('auth:sanctum')->group(function(){
-    Route::get('viewCurrentLoggedIn',[UserController::class, 'viewCurrentLoggedIn']);
-    Route::put('changePassword/{id??}' , [ChangePasswordController::class , 'changePassword']);
-    Route::get('logout',[UserController::class, 'logout']);
-
-
-    Route::get('viewSubmittals', [FacultySubmittalsController::class , 'viewSubmittals']);
-    Route::post('countSubmittals/{id}', [FacultySubmittalsController::class,'countSubmittals']);
-});
-
-
+// Route::middleware('auth:sanctum')->group(function () {
+//     Route::get('viewCurrentLoggedIn', [UserController::class, 'viewCurrentLoggedIn']);
+//     Route::put('changePassword/{id??}', [ChangePasswordController::class, 'changePassword']);
+//     Route::get('logout', [UserController::class, 'logout']);
+//     Route::get('viewSubmittals', [FacultySubmittalsController::class, 'viewSubmittals']);
+//     Route::post('countSubmittals/{id}', [FacultySubmittalsController::class, 'countSubmittals']);
+// });

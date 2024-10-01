@@ -1,22 +1,9 @@
-import LogIn from "../components/LogIn"
+import LogIn from "../components/LogIn";
 
 const AdminLogIn = () => {
-  
-  let adminRole = [
-    {role: "departmentChair"},
-    {role: "dean"},
-    {role: "secretary"},
-  ];
-
   return (
-   
-        <LogIn 
-          userType='admin'
-          path='/admin/dashboard'
-          adminRole={adminRole}
-        />
-   
-  )        
-}
+    <LogIn userType="admin" path="/admin/dashboard" />
+  );
+};
 
-export default AdminLogIn
+export default AdminLogIn;

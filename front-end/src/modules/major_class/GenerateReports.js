@@ -1,14 +1,33 @@
-import React, { useState } from 'react';
-import '../styles/GenerateReports.css';
+import React, { useState } from "react";
+import "../styles/GenerateReports.css";
 
 const GenerateReports = () => {
   const [isGenerating, setIsGenerating] = useState(false);
-  const [selectedSemester, setSelectedSemester] = useState('');
-  const semesters = ["First Semester A.Y. 2023-2024", "Second Semester A.Y. 2023-2024"];
+  const [selectedSemester, setSelectedSemester] = useState("");
+  const semesters = [
+    "First Semester A.Y. 2023-2024",
+    "Second Semester A.Y. 2023-2024",
+  ];
 
   const fields = [
-    { Course: "CCS112", Filename: 'Learning Materials.pdf', description: 'Excepteur sint occaecat.', fileSize: 25, document: 'OBTLP', requiredFilename: 'Filename 1', dueDate: 'May 28, 2024' },
-    { Course: "CCS112", Filename: 'Exam.pdf', description: 'mollit anim id est laborum.', fileSize: 25, document: 'Exam', requiredFilename: 'Filename 2', dueDate: 'May 26, 2024' }, 
+    {
+      Course: "CCS112",
+      Filename: "Learning Materials.pdf",
+      description: "Excepteur sint occaecat.",
+      fileSize: 25,
+      document: "OBTLP",
+      requiredFilename: "Filename 1",
+      dueDate: "May 28, 2024",
+    },
+    {
+      Course: "CCS112",
+      Filename: "Exam.pdf",
+      description: "mollit anim id est laborum.",
+      fileSize: 25,
+      document: "Exam",
+      requiredFilename: "Filename 2",
+      dueDate: "May 26, 2024",
+    },
   ];
 
   const handleGenerateReport = () => {
@@ -16,15 +35,15 @@ const GenerateReports = () => {
 
     setTimeout(() => {
       setIsGenerating(false);
-      alert(`Portfolio Generated Successfully`); 
+      alert(`Portfolio Generated Successfully`);
     }, 2000);
   };
 
   return (
     <div className="generate-reports-container">
       <h1>Repository 1</h1>
-      <div className='course-list-controls'>
-        <div className='semester-select'>
+      <div className="course-list-controls">
+        <div className="semester-select">
           <label>Select a semester</label>
           <select
             id="semester-select"
@@ -76,8 +95,12 @@ const GenerateReports = () => {
           ))}
         </tbody>
       </table>
-      <button onClick={handleGenerateReport} disabled={isGenerating} className="generate-button">
-        {isGenerating ? 'Generating Report...' : 'Generate Report'}
+      <button
+        onClick={handleGenerateReport}
+        disabled={isGenerating}
+        className="generate-button"
+      >
+        {isGenerating ? "Generating Report..." : "Generate Report"}
       </button>
     </div>
   );

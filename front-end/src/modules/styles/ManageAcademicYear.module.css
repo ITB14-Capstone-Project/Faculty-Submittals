@@ -1,15 +1,160 @@
-.main-content::after{
-    background: url('../images/pnc-image.jpg');
-    background-size: cover;
-    height: 100%;
-    width: 100%;
-    content: '';
-    position: fixed;
-    top:0;
-    left:0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0.1;
-    z-index: -1;
+/* ManageAcademicYear.module.css */
+
+.container {
+  padding: 20px;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+  background-color: #fff;
+}
+
+.title {
+  text-align: center;
+  color: #333;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.dropdown {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  background-color: #f9f9f9;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 16px;
+}
+
+.recordList {
+  margin-top: 20px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  margin-bottom: 1rem;
+}
+
+.table th,
+.table td {
+  padding: 15px;
+  border: 1px solid #f0f0f0;
+  text-align: left;
+}
+
+.table th {
+  background-color: #f7f7f7;
+  color: #555;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.table tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+.table tr:hover {
+  background-color: #f2f2f2;
+}
+
+.newYearContainer {
+  display: flex;
+  margin-bottom: 20px;
+  gap: 10px;
+}
+
+.newYearInput {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 16px;
+  background-color: #f9f9f9;
+}
+
+.addButton {
+  padding: 12px 25px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.addButton:hover {
+  background-color: #0056b3;
+}
+
+.button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 1rem;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+label {
+  font-size: 16px;
+  color: #555;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.main-content::after {
+  background: url("../images/pnc-image.jpg");
+  background-size: cover;
+  height: 100%;
+  width: 100%;
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.1;
+  z-index: -1;
+}
+
+/* See More / See Less Button */
+.seeMoreButton {
+  background-color: #007bff;
+  transition: background-color 0.3s ease;
+}
+
+.seeMoreButton:hover {
+  background-color: #0056b3;
+}
+
+/* View Button */
+.view-documents {
+  background-color: #28a745;
+  transition: background-color 0.3s ease;
+}
+
+.view-documents:hover {
+  background-color: #218838;
+}
+
+.back {
+  background-color: rgb(219, 23, 88);
+  margin-right: 1rem;
+}
+
+.download {
+  background-color: rgb(244, 121, 58);
+  margin-left: 1rem;
 }

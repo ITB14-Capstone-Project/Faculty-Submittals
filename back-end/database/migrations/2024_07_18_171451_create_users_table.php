@@ -12,34 +12,27 @@ return new class extends Migration
      */
     public function up(): void
     {
-        
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('attachedImage')->default('');
-            $table->string('firstName');
-            $table->string('lastName');
-            $table->string('gender');
-            $table->string('email')->unique();
-            $table->string('password');
-            $table->string('role');
+            $table->string('attached_image')->nullable(); // Nullable instead of default empty string
+            $table->string('firstname', 100);  // Set max length for names
+            $table->string('lastname', 100);
+            $table->string('middlename', 100);
+            $table->enum('gender', ['male', 'female'])->nullable(); // Use enum for gender
+            $table->string('email')->unique();  // Ensure email is unique
+            $table->string('password', 255);  // Explicit password length
+            $table->enum('role', ['admin_dean', 'admin_department_chair', 'admin_secretary', 'faculty_member']); // Enum for roles
 
-            $table->string('civilStatus')->nullable();
-            $table->string('nationality')->nullable();
-            $table->string('religion')->nullable();
-            $table->date('dateofBirth')->nullable();
-            $table->string('placeofBirth')->nullable();
-            $table->string('residency')->nullable();
-
-            $table->rememberToken(); 
+            $table->timestamp('role_updated_at')->nullable(); // Track role updates
             $table->timestamp('email_verified_at')->nullable();
+            $table->rememberToken();
             $table->timestamps();
-        });
-        
-     DB::statement("ALTER TABLE users AUTO_INCREMENT = 1001");
 
+            $table->index('email'); // Index for email
+            $table->index('email_verified_at'); // Index for email verification status
+        });
     }
 
-    
     /**
      * Reverse the migrations.
      */
