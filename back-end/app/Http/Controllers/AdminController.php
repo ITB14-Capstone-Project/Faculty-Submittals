@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\DB;
 use App\Models\Courses;
 use App\Models\Documents;
 use App\Models\Privileges;
@@ -331,7 +332,17 @@ class AdminController
             'created_by',
             'created_date'
         )->get();
-        return response()->json(['status' => 200, 'data' => $documents]);
+
+
+        // $documents = DB::table('
+        // SELECT
+        //      a.id,a.document_name,a.document_description,a.file_format,a.due_date,b.status,a.created_by,a.created_date
+        // FROM Documents as a
+        // LEFT JOIN Submittals as b      
+        //      ON a.id
+        //      ')->get();
+
+        return response()->json(['status' => 200, 'data' => $documents ]);
     }
 
     function assignDocuments(Request $request)

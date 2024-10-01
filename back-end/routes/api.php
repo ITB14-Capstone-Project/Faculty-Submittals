@@ -12,6 +12,9 @@ use App\Http\Controllers\FacultyMemberListController;
 use App\Http\Controllers\SystemDataController;
 use App\Http\Controllers\AdminController;
 
+use App\Http\Controllers\SubmittalsController;  /*alas 10-1-2024*/
+
+
 // Route::post('register', [UserController::class, 'register']);
 // Route::post('login', [UserController::class, 'login']);
 // Route::put('forgotPassword/{id??}', [ForgotPasswordController::class, 'forgotPassword']);
@@ -28,6 +31,7 @@ Route::put('users/{id}', [AdminController::class, 'updateUsers']);
 Route::delete('users/{id}', [AdminController::class, 'deleteUsers']);
 
 Route::prefix('admin/')->group(function () {
+
     Route::get('teaching-load', [AdminController::class, 'viewTeachingLoad']);
     Route::post('teaching-load', [AdminController::class, 'assignTeachingLoad']);
     Route::get('assigned-teaching-load', [AdminController::class, 'assignedTeachingLoad']);
@@ -61,12 +65,10 @@ Route::prefix('admin/')->group(function () {
     Route::delete('privileges/{id}', [AdminController::class, 'deletePrivileges']);
 });
 
-// Route::prefix('faculty/')->group(function () {
-//     Route::middleware('auth:sanctum')->group(function () {
-//         Route::post('submitFacultyDocument', [FacultySubmittalsController::class, 'submitFacultyDocument']);
-//         Route::post('resubmitFacultyDocument', [FacultySubmittalsController::class, 'resubmitFacultyDocument']);
-//     });
-// });
+Route::prefix('/faculty/')->group(function () {
+        Route::post('submitFaculty', [SubmittalsController::class, 'submitFaculty']); /*alas 10-1-2024*/
+        Route::post('resubmitFaculty/{id?}', [SubmittalsController::class, 'resubmitFaculty']); /*alas 10-2-2024*/
+});
 
 // Route::prefix('admin/')->group(function () {
 //     Route::middleware('auth:sanctum')->group(function () {

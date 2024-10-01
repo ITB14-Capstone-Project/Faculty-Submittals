@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
@@ -14,7 +15,7 @@ return new class extends Migration
         Schema::create('documents', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('user_id');
-            $table->string('document_name');
+            $table->string('document_name')->unique();
             $table->text('document_description');
             $table->string('file_format');
             $table->date('due_date');
@@ -27,6 +28,9 @@ return new class extends Migration
                 ->on('users')
                 ->onDelete('cascade');  // Optionally, cascade deletes
         });
+
+        DB::statement('ALTER TABLE documents AUTO_INCREMENT = 3001');
+
     }
 
     /**

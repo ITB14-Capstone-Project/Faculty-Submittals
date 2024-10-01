@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::table('submittals', function (Blueprint $table) {
             $table->string('course_code')->after('submitted_by');
+
+            $table->foreign('course_code')
+                  ->references('document_name')
+                  ->on('documents')
+                  ->onDelete('cascade');   
         });
     }
 

@@ -28,6 +28,18 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('lander123'),
             'role' => 'admin_dean',
         ]);
+
+        User::factory()->create([
+            'id' => 2002,
+            'attached_image' => null,
+            'firstName' => 'alastair',
+            'lastName' => 'ferrer',
+            'middlename' => 'olivo',
+            'gender' => 'male',
+            'email' => 'ferreralastair@gmail.com',
+            'password' => Hash::make('123123'),
+            'role' => 'faculty_member',
+        ]);
         // Define an array of dummy user data
         // $users = [
         //     [

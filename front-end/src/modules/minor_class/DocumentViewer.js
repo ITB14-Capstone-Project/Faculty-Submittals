@@ -23,6 +23,19 @@ const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
     });
   };
 
+  const getStatusIcon = (status) => {
+    switch (status) {
+      case 'submitted' :
+        return <FaCheckCircle className={MyCoursesCSS['check']} />;
+      case 'not yet submitted':
+        return <FaExclamationCircle className={MyCoursesCSS['danger']} />;
+      case 'resubmission':
+        return <FaQuestionCircle className={MyCoursesCSS['resubmit']} />;
+      default:
+        return null;
+    }    
+  };
+
   const [file, setFile] = useState(null);
   const [status, setStatus] = useState("submitted"); // Set default status
   const [flag, setFlag] = useState("new"); // Set default flag
@@ -55,6 +68,8 @@ const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
         headers: {
           "Content-Type": "multipart/form-data",
         },
+        body:formData 
+        
       });
 
       console.log("File uploaded successfully", response.data);
@@ -64,7 +79,8 @@ const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
   };
 
   return (
-    <>
+  <> 
+
       <button onClick={onBack} className={`${mayCSS.button} ${mayCSS.back}`}>
         Back
       </button>
@@ -93,13 +109,17 @@ const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
                 {<FaExclamationCircle className={MyCoursesCSS["danger"]} />}
               </div>
             </div>
+          
+            <form className={MyCoursesCSS["mid-card"]} onSubmit={handleSubmit}>
+           
+                <input 
+                  className={MyCoursesCSS['course-document-cards']} 
+                  type="file" 
+                  onChange={handleFileChange} 
+                  required 
+                />
 
-            <form onSubmit={handleSubmit}>
-              <label>
-                File:
-                <input type="file" onChange={handleFileChange} required />
-              </label>
-              <button type="submit">Submit</button>
+              <button className = {MyCoursesCSS["submit-file-button"]}type="submit">Submit</button>
             </form>
 
             <div className={MyCoursesCSS["bottom-card"]}>
@@ -113,7 +133,7 @@ const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
           </div>
         ))}
       </div>
-    </>
+  </>  
   );
 };
 

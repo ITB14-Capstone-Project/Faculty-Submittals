@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('submittals', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('user_id');
-            $table->enum('submitted_by', ['faculty_member']);
+            $table->enum('submitted_by', ['faculty_member']);   
             $table->string('document_name');
             $table->text('document_path');
             $table->date('submitted_date');

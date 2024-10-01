@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Documents;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -12,14 +13,19 @@ class Submittals extends Model
     protected $fillable = [
         'user_id',
         'submitted_by',
+        'document_name',
+        'document_path',
+        'mime_type',
+        'submitted_date',
+        'size',
         'course_code',
         'status',
         'flag',
     ];
 
-    // Relationship with User (faculty member)
+    // Relationship with Documents 'user_id' (faculty member)
     public function user()
     {
-        return $this->belongsTo(User::class, 'user_id');
+        return $this->belongsTo(Documents::class, 'user_id');
     }
 }

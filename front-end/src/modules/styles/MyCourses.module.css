@@ -122,7 +122,6 @@
 }
 
 .delete-file-button{
-  /* position: absolute; */
   margin-top: 6px;
   margin-left: 10px;
   color: #f44336;
@@ -146,7 +145,7 @@
   transform: scale(1.10)rotate(-20deg);
 }
 
-.mid-card {
+.mid-card{
   display: flex; 
   flex-shrink: 0;
   justify-content: space-between; 
