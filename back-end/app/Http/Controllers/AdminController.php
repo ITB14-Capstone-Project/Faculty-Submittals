@@ -415,13 +415,13 @@ class AdminController
 
     function viewSetDocuments()
     {        // Fetch all documents with their teaching load and assigned user relationships
-        $documents = SetDocuments::with(['teachingLoad', 'assignedByUser'])->get();
+        $documents = SetDocuments::with(['teachingLoad','submittals'])->get();
         return response()->json(['status' => 200, 'data' => $documents]);
     }
 
     function assignedDocuments(Request $request)
     {
-        $data = SetDocuments::select('document_name', 'document_description', 'file_format', 'due_date', 'assigned_by', 'assigned_date')->where('course', $request->course)->get();
+        $data = SetDocuments::with(['teachingLoad','submittals'])->select('course', 'id','document_name', 'document_description', 'file_format', 'due_date', 'assigned_by', 'assigned_date')->where('course', $request->course)->get();
 
         return response()->json(['status' => 200, 'data' => $data]);
     }
@@ -509,6 +509,7 @@ class AdminController
         return response()->json(['status' => 200, 'data' => $submittals]);
     }
 
+ /*-- -- -- nasa (FacultyController) na ito, pero comment-out ko lang baka magamit mo pa erp
     function assignSubmittals(Request $request)
     { // Validate the incoming request data
         // $validator = Validator::make($request->all(), [
@@ -627,6 +628,35 @@ class AdminController
         return response()->json([
             'message' => 'Submittal deleted successfully'
         ], 200);
+    }
+    -- -- --*/
+    function approveSubmittals($id = 0){
+
+        $findId = Submittals::find($id);
+
+        if($findId){
+
+            $findId->status = 'approved' ;
+            $findId->save();
+
+            return response()->json(['message' => 'Successfully Approved!'] , 200);
+        } else {
+            return;
+        }
+    }
+
+    function resubmitSubmittals($id = 0){
+        $findId = Submittals::find($id);
+
+        if($findId){
+            
+            $findId->status = 'resubmission';
+            $findId->save();
+
+            return response()->json(['message' => 'Resubmitted Successfully!'] , 200);
+        } else {
+            return;
+        }
     }
 
     function viewPrivileges()

@@ -13,11 +13,14 @@ return new class extends Migration
     {
         Schema::table('submittals', function (Blueprint $table) {
             // Add new columns
-            $table->string('mime_type')->after('document_path');
-            $table->bigInteger('size')->after('mime_type');
+            $table->string('course_code')->after('submitted_by');
 
-            // Modify the 'document_path' column
-            $table->string('document_path')->change();
+            $table->unsignedBigInteger('document_id')->after('course_code');
+
+            $table->foreign('document_id')
+                  ->references('id')
+                  ->on('set_documents')
+                  ->onDelete('cascade');         
         });
     }
 
@@ -28,8 +31,7 @@ return new class extends Migration
     {
         Schema::table('submittals', function (Blueprint $table) {
             // Rollback changes
-            $table->dropColumn(['mime_type', 'size']);
-            $table->text('document_path')->change(); // Revert back to 'text'
+          
         });
     }
 };

@@ -129,10 +129,10 @@ const SetDocuments = () => {
       setMultipleCourses([]);
       setAssigned(false);
     } catch (error) {
-      console.error("Error creating teaching loads: ", error);
+      console.error("Error creating teaching loads: ", createSetDocumentError);
       alert("There was an error creating the teaching load.");
     }
-  };
+  };  
 
   const handleCheckboxChange = (e, id) => {
     const isChecked = e.target.checked;

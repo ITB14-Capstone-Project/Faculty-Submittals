@@ -1,5 +1,5 @@
 import React, { useState, useContext } from "react";
-import axios from 'axios';
+// import axios from 'axios';
 import styles from "../styles/SubmittedRequirements.module.css";
 import mayCSS from "../styles/ManageAcademicYear.module.css";
 import MyCoursesCSS from "../styles/MyCourses.module.css";
@@ -14,6 +14,7 @@ import { AuthContext } from "../minor_class/Faculty_UI";
 
 const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
   const { id, role } = useContext(AuthContext);
+
   const formatDate = (dateString) => {
     const date = new Date(dateString); // Convert string to Date object
     return date.toLocaleDateString("en-US", {
@@ -27,57 +28,134 @@ const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
     switch (status) {
       case 'submitted' :
         return <FaCheckCircle className={MyCoursesCSS['check']} />;
-      case 'not yet submitted':
-        return <FaExclamationCircle className={MyCoursesCSS['danger']} />;
+      case 'approved' :
+          return <FaCheckCircle className={MyCoursesCSS['check']} />;  
       case 'resubmission':
         return <FaQuestionCircle className={MyCoursesCSS['resubmit']} />;
       default:
-        return null;
+          return <FaExclamationCircle className={MyCoursesCSS['danger']} />;
     }    
   };
 
   const [file, setFile] = useState(null);
-  const [status, setStatus] = useState("submitted"); // Set default status
-  const [flag, setFlag] = useState("new"); // Set default flag
 
   const handleFileChange = (e) => {
     setFile(e.target.files[0]);
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async (idx) => {
 
     if (!file) {
       alert("Please select a file to upload");
       return;
     }
 
-    // Create form data
+    /* -- -- -- -- -- --
+      // Create form data
+        const formData = new FormData();
+        formData.append("user_id", id); // You should provide the user's ID
+        formData.append("submitted_by", role);
+        formData.append("course_code", selectedCourse);
+        formData.append("status", status); // Submission status
+        formData.append("flag", flag); // New or old
+
+        // Append the actual file
+        formData.append("file", file);
+    -- -- -- -- -- --*/
+    const dataToBePost = { 
+        id, 
+        course: selectedCourse,
+        document_id: idx,
+        file ,
+      }
+    
+      console.log(dataToBePost);
+      
     const formData = new FormData();
-    formData.append("user_id", id); // You should provide the user's ID
-    formData.append("submitted_by", role);
-    formData.append("course_code", selectedCourse);
-    formData.append("status", status); // Submission status
-    formData.append("flag", flag); // New or old
+    Object.entries(dataToBePost).forEach(([keys,values])=>{
+      formData.append(keys, values);
+    });
 
-    // Append the actual file
-    formData.append("file", file);
-
-    try {
-      const response = await axios.post("http://127.0.0.1:8000/api/admin/submittals", formData, {
+      /* -- -- -- -- -- --
+      const response = await axios.post("http://127.0.0.1:8000/api/faculty/documentViewer", formData, {
         headers: {
           "Content-Type": "multipart/form-data",
-        },
-        body:formData 
-        
+        }
+      });
+      -- -- -- -- -- --*/
+      
+      const response = await fetch('http://127.0.0.1:8000/api/faculty/documentViewer', {
+        method: 'POST',
+          body: formData
       });
 
-      console.log("File uploaded successfully", response.data);
+      const data = await response.json();
+
+      switch(response.status){
+        case 201:
+          const success = JSON.stringify(data.message)
+          alert( success.substring(1,success.length-1));
+          window.location.reload();
+          break;
+        case 422:
+          const unprocessed = JSON.stringify(data.message.user_id || data.message.document_name )
+         alert( unprocessed.substring(1,unprocessed.length-1));
+         break;
+        case 500:
+          const internal_error = JSON.stringify(data.error)
+         alert( internal_error.substring(1,internal_error.length-1));
+        default:
+          break;    
+      }
+
+      window.location.reload();
+  };
+
+  const handleResubmit = async (idx) =>{
+    try{
+      const dataToBePost = { 
+        id, 
+        course: selectedCourse,
+        document_id: idx,
+        file ,
+      }
+      // console.log(dataToBePost);
+      
+    const formData = new FormData();
+    Object.entries(dataToBePost).forEach(([keys,values])=>{
+      formData.append(keys, values);
+    });
+      const response = await fetch(`http://127.0.0.1:8000/api/faculty/documentViewer/${idx}`, {
+        method: 'POST',
+          body: formData
+      });
+
+      const data = await response.json();
+
+      switch(response.status){
+        case 200:
+          const success = JSON.stringify(data.message)
+          alert( success.substring(1,success.length-1));
+
+          break;
+        case 422:
+          const unprocessed = JSON.stringify(data.message.user_id || data.message.document_name )
+         alert( unprocessed.substring(1,unprocessed.length-1));
+         break;
+        case 500:
+          const internal_error = JSON.stringify(data.error )
+         alert( internal_error.substring(1,internal_error.length-1));
+        default:
+          break;    
+      }
+      window.location.reload();
+      
     } catch (error) {
       console.error("Error uploading file", error);
     }
-  };
-
+   
+   
+  }
   return (
   <> 
 
@@ -106,21 +184,58 @@ const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
                 </p>
               </div>
               <div className={MyCoursesCSS["top-right-card"]}>
-                {<FaExclamationCircle className={MyCoursesCSS["danger"]} />}
+                {document.submittals?.length > 0  ?  getStatusIcon(document.submittals?.map(val=>val.status).toString()) 
+                 :<FaExclamationCircle className={MyCoursesCSS['danger']} /> 
+                 }
               </div>
             </div>
           
-            <form className={MyCoursesCSS["mid-card"]} onSubmit={handleSubmit}>
-           
-                <input 
-                  className={MyCoursesCSS['course-document-cards']} 
-                  type="file" 
-                  onChange={handleFileChange} 
-                  required 
-                />
+            <div className={MyCoursesCSS["mid-card"]}>
 
-              <button className = {MyCoursesCSS["submit-file-button"]}type="submit">Submit</button>
-            </form>
+                <div className={MyCoursesCSS["mid-card-container"]}>
+
+                {document.submittals?.map(val=>val.status)[0] === 'submitted' && 'approved' ?
+                <>
+                   <a href={`http://127.0.0.1:8000/storage/${document.submittals?.map(path=>path.document_path)}`}>{document.submittals?.map(dName=>dName.document_name)}</a> 
+                </>
+                    :
+                        <input 
+                        type="file" 
+                        onChange={handleFileChange} 
+                        required 
+                      />
+                  }     
+                 
+                </div>
+       
+              {document.submittals?.some(dStatus => dStatus.status === 'resubmission') ? (
+
+                  !file ? (
+                    <button className={MyCoursesCSS["disabled"]} disabled>Resubmission</button>
+                  ) : (
+                    <button
+                      className={MyCoursesCSS["resubmit-file-button"]}
+                      onClick={() => handleResubmit(document.id)}
+                    >
+                      Resubmission
+                    </button>
+                  ) 
+              ) : (
+                document.submittals?.some(dStatus => dStatus.status !== 'submitted' || 'approved' ) ? ''
+                 : (  <>
+                  {!file ? (
+                    <button className={MyCoursesCSS["disabled"]} disabled>Submit</button>
+                  ) : (
+                    <button className={MyCoursesCSS["submit-file-button"]} onClick={() => handleSubmit(document.id)}>
+                      Submit
+                    </button>
+                  )}
+                </>)
+              )}
+
+
+             
+            </div>
 
             <div className={MyCoursesCSS["bottom-card"]}>
               <h4>

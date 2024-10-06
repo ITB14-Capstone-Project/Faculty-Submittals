@@ -15,7 +15,7 @@ return new class extends Migration
         Schema::create('documents', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('user_id');
-            $table->string('document_name')->unique();
+            $table->string('document_name');
             $table->text('document_description');
             $table->string('file_format');
             $table->date('due_date');
@@ -29,7 +29,6 @@ return new class extends Migration
                 ->onDelete('cascade');  // Optionally, cascade deletes
         });
 
-        DB::statement('ALTER TABLE documents AUTO_INCREMENT = 3001');
 
     }
 

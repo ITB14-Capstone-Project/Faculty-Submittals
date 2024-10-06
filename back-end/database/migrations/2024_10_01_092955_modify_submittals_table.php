@@ -12,12 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('submittals', function (Blueprint $table) {
-            $table->string('course_code')->after('submitted_by');
+           
+            $table->string('mime_type')->after('document_path');
+            $table->bigInteger('size')->after('mime_type');
 
-            $table->foreign('course_code')
-                  ->references('document_name')
-                  ->on('documents')
-                  ->onDelete('cascade');   
+            // Modify the 'document_path' column
+            $table->string('document_path')->change();
         });
     }
 
@@ -27,7 +27,9 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('submittals', function (Blueprint $table) {
-            //
+            //Rollback Changes
+            $table->dropColumn(['mime_type', 'size']);
+            $table->text('document_path')->change(); // Revert back to 'text'
         });
     }
 };

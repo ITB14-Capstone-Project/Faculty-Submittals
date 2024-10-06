@@ -1,156 +1,165 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { FaArrowLeft, FaCheckCircle } from "react-icons/fa";
 import MyFacultyMemberListCSS from "../styles/MyFacultyMemberList.module.css";
-import UseLoading from "../hooks/useLoading";
+import { useFetchSubmittals } from "../hooks/submittals/useFetchSubmittals";
+import { useApproveSubmittals } from "../hooks/submittals/useApproveSubmittals";
+import { useResubmitSubmittals } from "../hooks/submittals/useResubmitSubmittals";
 
 const MyFacultyMemberList = () => {
   const [showFile, setShowFile] = useState(false);
-  const [imageToShow, setimageToShow] = useState(null);
-
+  const [imageToShow, setImageToShow] = useState(null);
   const [showModal, setShowModal] = useState(false);
   const [comment, setComment] = useState("");
-  const [selectedIndex, setSelectedIndex] = useState(null);
+  const [selectedDocumentId, setSelectedDocumentId] = useState(null);
+  const [searchTerm, setSearchTerm] = useState("");
 
-  const handleFilteredDocument = [].filter(
-    (value) =>
-      value.facultyId === Number(localStorage.getItem("FacultMemberList"))
+  const location = useLocation();
+  const { course } = location.state || {};
+
+  const { submittals, submittalsLoading, submittalsError } = useFetchSubmittals();
+  const { approveSubmittals, approve_loading, approve_error } = useApproveSubmittals();
+  const { resubmitSubmittals, resubmit_loading, resubmit_error } = useResubmitSubmittals();
+
+  const handleFilteredDocument = submittals?.filter((document) =>
+    document.course_code?.includes(course?.course)
   );
 
+  const filteredDocuments = searchTerm
+    ? handleFilteredDocument.filter((document) =>
+        document.status.toUpperCase().includes(searchTerm.toUpperCase())
+      )
+    : handleFilteredDocument;
+
   const handleImageShow = (imagePath) => {
-    setimageToShow(imagePath);
+    setImageToShow(imagePath);
     setShowFile(true);
   };
 
-  const handleCloseImageShow = () => {
-    setShowFile(false);
-  };
-  const handleOpenModal = (index) => {
-    setSelectedIndex(index);
+  const handleCloseImageShow = () => setShowFile(false);
+
+  const handleOpenModal = (id) => {
+    setSelectedDocumentId(id);
     setShowModal(true);
   };
 
-  const handleCloseModal = () => {
-    setShowModal(false);
+  const handleCloseModal = () => setShowModal(false);
+
+  const handleApproved = (id) => {
+    approveSubmittals(id);
+    window.location.reload();
   };
 
-  const handleApproved = async (index) => {};
-
-  const handleSubmitComment = async () => {
+  const handleSubmitComment = () => {
     if (!comment) {
       alert("Please input a comment first!");
       return;
     }
 
-    const confirmMessage = window.confirm(
-      "Are you sure you want to request a resubmission?"
-    );
-
+    const confirmMessage = window.confirm("Are you sure you want to request a resubmission?");
     if (confirmMessage) {
-      if (true) {
-        setComment("");
-        handleCloseModal();
-      }
+      resubmitSubmittals(selectedDocumentId, comment);
+      setComment("");
+      handleCloseModal();
+      window.location.reload();
     }
   };
 
-  // if (loading) return <UseLoading />;
+  if (submittalsLoading || approve_loading || resubmit_loading)
+    return <p>Loading...</p>;
+
+  if (submittalsError || approve_error || resubmit_error)
+    return <p>Error loading documents</p>;
 
   return (
     <div className={MyFacultyMemberListCSS["faculty-member-list"]}>
-      <div className={MyFacultyMemberListCSS["faculty-member-list-header"]}>
-        <h1>{handleFilteredDocument.map((value) => value.facultyName)}</h1>
+      <div className={MyFacultyMemberListCSS["searchHeader"]}>
+        <h1>Faculty Submittals {<i>({course?.course})</i>}</h1>
+        <input
+          type="text"
+          placeholder="Search..."
+          onChange={(e) => setSearchTerm(e.target.value)}
+        />
       </div>
-      <div id={MyFacultyMemberListCSS["MyFacultyMemberlist-table-container"]}>
-        <div>
-          <table id={MyFacultyMemberListCSS["MyFacultyMemberlist-table"]}>
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>Document</th>
-                <th>Remarks</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              {handleFilteredDocument.map((document, index) => (
-                <tr key={index}>
-                  <td>{document.id}</td>
-                  <td>
-                    <span
-                      className={
-                        document.file
-                          ? MyFacultyMemberListCSS["has-attach"]
-                          : MyFacultyMemberListCSS["no-attach"]
-                      }
-                    >
-                      {document.document ? (
-                        <div
-                          id={MyFacultyMemberListCSS["button-image"]}
-                          onClick={() => handleImageShow(document.document)}
-                        >
-                          View File
-                        </div>
-                      ) : (
-                        <i>No Attach File</i>
-                      )}
-                    </span>
-                  </td>
-                  <td>
-                    {" "}
-                    <i>{document.remarks}</i>{" "}
-                  </td>
-                  <td>
-                    {document.remarks === "not yet submitted" ||
-                    document.remarks === "Resubmission" ||
-                    document.remarks === "submitted" ? (
-                      <>
-                        <button
-                          className={MyFacultyMemberListCSS["approve-document"]}
-                          onClick={() => {
-                            const confirmMessage = window.confirm(
-                              "Are you sure you want to approve the file?"
-                            );
-                            if (confirmMessage) {
-                              handleApproved(document.id);
-                            }
-                          }}
-                        >
-                          Approve Document
-                        </button>
 
-                        {document.remarks === "Resubmission" ? (
-                          ""
-                        ) : (
-                          <button
-                            className={
-                              MyFacultyMemberListCSS["request-resubmission"]
-                            }
-                            onClick={() => handleOpenModal(document.id)}
-                          >
-                            Request Resubmission
-                          </button>
-                        )}
-                      </>
+      <Link to="/admin/submitted-requirements" style={{ textDecoration: "none" }}>
+        <button id={MyFacultyMemberListCSS["MyFacultyMemberList-back-button"]}>
+          <FaArrowLeft /> Back
+        </button>
+      </Link>
+
+      <div id={MyFacultyMemberListCSS["MyFacultyMemberlist-table-container"]}>
+        <table id={MyFacultyMemberListCSS["MyFacultyMemberlist-table"]}>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Document</th>
+              <th>Remarks</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {filteredDocuments?.map((document, index) => (
+              <tr key={index}>
+                <td>{document.id}</td>
+                <td>
+                  <span
+                    className={
+                      document.document_name
+                        ? MyFacultyMemberListCSS["has-attach"]
+                        : MyFacultyMemberListCSS["no-attach"]
+                    }
+                  >
+                    {document.document_name ? (
+                      <div
+                        id={MyFacultyMemberListCSS["button-image"]}
+                        onClick={() => handleImageShow(document.document_path)}
+                      >
+                        View File
+                      </div>
                     ) : (
-                      <FaCheckCircle
-                        style={{ color: "rgb(0, 147, 64)", fontSize: "1.6rem" }}
-                      />
+                      <i>No Attached File</i>
                     )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+                  </span>
+                </td>
+                <td><i>{document.status}</i></td>
+                <td>
+                  {["submitted"].includes(document.status) ? (
+                    <>
+                      <button
+                        className={MyFacultyMemberListCSS["approve-document"]}
+                        onClick={() => {
+                          const confirmMessage = window.confirm(
+                            "Are you sure you want to approve the file?"
+                          );
+                          if (confirmMessage) {
+                            handleApproved(document.id);
+                          }
+                        }}
+                      >
+                        Approve Document
+                      </button>
+                      {document.status !== "resubmission" && (
+                        <button
+                          className={MyFacultyMemberListCSS["request-resubmission"]}
+                          onClick={() => handleOpenModal(document.id)}
+                        >
+                          Request Resubmission
+                        </button>
+                      )}
+                    </>
+                  ) : (
+                    <FaCheckCircle style={{ color: "rgb(0, 147, 64)", fontSize: "1.6rem" }} />
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
 
         {showModal && (
           <div className={MyFacultyMemberListCSS["faculty-member-list-modal"]}>
-            <div
-              className={
-                MyFacultyMemberListCSS["faculty-member-list-modal-content"]
-              }
-            >
+            <div className={MyFacultyMemberListCSS["faculty-member-list-modal-content"]}>
               <span
                 className={MyFacultyMemberListCSS["faculty-member-list-close"]}
                 onClick={handleCloseModal}
@@ -159,20 +168,13 @@ const MyFacultyMemberList = () => {
               </span>
               <h2>Reason for Resubmission</h2>
               <textarea
-                className={
-                  MyFacultyMemberListCSS["faculty-member-list-modal-text-area"]
-                }
+                className={MyFacultyMemberListCSS["faculty-member-list-modal-text-area"]}
                 placeholder="Add your reason here..."
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
               />
-
               <button
-                className={
-                  MyFacultyMemberListCSS[
-                    "faculty-member-list-reject-document-modal"
-                  ]
-                }
+                className={MyFacultyMemberListCSS["faculty-member-list-reject-document-modal"]}
                 onClick={handleSubmitComment}
               >
                 Resubmit
@@ -193,19 +195,11 @@ const MyFacultyMemberList = () => {
               <iframe
                 title="pdf-show"
                 className={MyFacultyMemberListCSS["pdf-show"]}
-                src={`http://127.0.0.1:8000/Storage/${imageToShow}`}
+                src={`http://127.0.0.1:8000/storage/${imageToShow}`}
               />
             </div>
           </div>
         )}
-
-        <Link to="/admin/submitted-requirements">
-          <button
-            id={MyFacultyMemberListCSS["MyFacultyMemberList-back-button"]}
-          >
-            <FaArrowLeft /> Back
-          </button>
-        </Link>
       </div>
     </div>
   );

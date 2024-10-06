@@ -12,25 +12,15 @@ use Illuminate\Support\Facades\Storage;
 use App\Models\Documents;
 use App\Models\Submittals;
 
-class SubmittalsController 
+class FacultyController 
 {  
     function submitFaculty(Request $request) {
         try{
 
-            $get_user_id = $request->input('user_id');
-            $get_course_code = $request->input('document_name');
+            $get_user_id = $request->input('id');
+            $get_document_id = $request->input('document_id');
+            $get_course_code = $request->input('course');
             $get_formatted_submitted_date = Carbon::Now();
-
-            /* che-check if may nag-exist sa Documents table and user_id at document_name */
-            $validator = Validator::make($request->all(),[
-                'user_id' => 'required|exists:Documents',
-                'document_name' => 'required|exists:Documents',
-            ]);
-
-            if($validator->fails()){
-                return response()->json(['message' => $validator->messages()], 422);
-            }
-            
 
             $file = $request->file('file');
             
@@ -38,6 +28,7 @@ class SubmittalsController
                 'user_id' =>  $get_user_id,
                 'submitted_by' => 'faculty_member',
                 'course_code' =>  $get_course_code,
+                'document_id' =>  $get_document_id,
                 'document_name' => $file->getClientOriginalName(),
                 'mime_type' => $file->getClientOriginalExtension(),
                 'size' => filesize($file) ,
@@ -48,7 +39,7 @@ class SubmittalsController
             ]);
             
         
-            return response()->json(['message' => 'Successfully Submitted!',   ], 200);
+            return response()->json(['message' => 'Successfully Submitted!' ], 201);
             
         }catch(\Throwable $th){
             return response()->json(['error' => $th->getMessage()], 500);
@@ -59,17 +50,16 @@ class SubmittalsController
     function resubmitFaculty(Request $request, $id = 0) {
         try{
            
-            $get_user_id = $request->input('user_id');
-
+            $get_user_id = $request->input('id');
+            $get_document_id = $request->input('document_id');
+            $get_course_code = $request->input('course');
             $get_existing_document_path = Submittals::find($id);
-
-            $get_course_code = $request->input('document_name');
             $get_formatted_submitted_date = Carbon::Now();
             
             /* che-check if may nag-exist sa Documents table and user_id at document_name */
             $validator = Validator::make($request->all(),[
-                'user_id' => 'required|exists:Documents',
-                'document_name' => 'required|exists:Documents',
+                'id' => 'required|exists:users',
+                'course' => 'required|exists:teaching_loads',
             ]);
 
             if($validator->fails()){
@@ -89,6 +79,7 @@ class SubmittalsController
                     'user_id' =>  $get_user_id,
                     'submitted_by' => 'faculty_member',
                     'course_code' =>  $get_course_code,
+                    'document_id' =>  $get_document_id,
                     'document_name' => $file->getClientOriginalName(),
                     'mime_type' => $file->getClientOriginalExtension(),
                     'size' => filesize($file) ,

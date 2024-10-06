@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Link } from 'react-router-dom'
 import styles from "../styles/SubmittedRequirements.module.css";
 import mayCSS from "../styles/ManageAcademicYear.module.css";
 import { useSearchBar } from "../hooks/useSearchBar";
@@ -7,6 +8,7 @@ import { useFetchSubmittals } from "../hooks/submittals/useFetchSubmittals";
 import { useFetchFacultyMembers } from "../hooks/users/useFetchFacultyMembers";
 import { useFetchTeachingLoads } from "../hooks/teaching-loads/useFetchTeachingLoads";
 import { useAssignedTeachingLoads } from "../hooks/teaching-loads/useAssignedTeachingLoads";
+import MyFacultyMemberList from "../major_class/MyFacultyMemberList";
 
 const SubmittedRequirements = () => {
   const [submittedEmail, setSubmittedEmail] = useState(null);
@@ -114,12 +116,12 @@ const SubmittedRequirements = () => {
                 filteredData.map((course, index) => (
                   <div key={index} className={styles.card}>
                     <h3 className={styles.name}>{`${course.course}`}</h3>
-                    <p className={styles.description}>
-                      {course.course_description}
-                    </p>
-                    <button className={styles.detailsButton}>
-                      View Documents
-                    </button>
+                    <p className={styles.description}>{course.course_description}</p>
+                    <Link to='/admin/faculty-member-list' state={{ course }}>
+                      <button className={styles.detailsButton}>
+                        View Documents
+                      </button>
+                    </Link>
                   </div>
                 ))
               ) : (

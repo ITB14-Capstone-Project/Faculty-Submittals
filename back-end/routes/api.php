@@ -10,9 +10,9 @@ use App\Http\Controllers\ManageAssignedLoadsController;
 use App\Http\Controllers\FacultySubmittalsController;
 use App\Http\Controllers\FacultyMemberListController;
 use App\Http\Controllers\SystemDataController;
-use App\Http\Controllers\AdminController;
 
-use App\Http\Controllers\SubmittalsController;  /*alas 10-1-2024*/
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\FacultyController;  /*alas 10-1-2024*/
 
 
 // Route::post('register', [UserController::class, 'register']);
@@ -55,6 +55,11 @@ Route::prefix('admin/')->group(function () {
     Route::delete('set-documents/{id}', [AdminController::class, 'deleteSetDocuments']);
 
     Route::get('submittals', [AdminController::class, 'viewSubmittals']);
+    Route::post('approve-submittals/{id?}', [AdminController::class , 'approveSubmittals']);
+    Route::post('resubmit-submittals/{id?}', [AdminController::class , 'resubmitSubmittals']);
+
+     /*
+    -- naka group sa prefix (faculty) ang crud --
     Route::post('submittals', [AdminController::class, 'assignSubmittals']);
     Route::put('submittals/{id}', [AdminController::class, 'updateSubmittals']);
     Route::delete('submittals/{id}', [AdminController::class, 'deleteSubmittals']);
@@ -63,11 +68,13 @@ Route::prefix('admin/')->group(function () {
     Route::post('privileges', [AdminController::class, 'assignPrivileges']);
     Route::put('privileges/{id}', [AdminController::class, 'updatePrivileges']);
     Route::delete('privileges/{id}', [AdminController::class, 'deletePrivileges']);
+    */
 });
 
+
 Route::prefix('/faculty/')->group(function () {
-        Route::post('submitFaculty', [SubmittalsController::class, 'submitFaculty']); /*alas 10-1-2024*/
-        Route::post('resubmitFaculty/{id?}', [SubmittalsController::class, 'resubmitFaculty']); /*alas 10-2-2024*/
+        Route::post('documentViewer', [FacultyController::class, 'submitFaculty']); /*alas 10-1-2024*/
+        Route::post('documentViewer/{id?}', [FacultyController::class, 'resubmitFaculty']); /*alas 10-2-2024*/
 });
 
 // Route::prefix('admin/')->group(function () {

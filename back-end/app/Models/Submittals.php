@@ -13,6 +13,7 @@ class Submittals extends Model
     protected $fillable = [
         'user_id',
         'submitted_by',
+        'document_id',
         'document_name',
         'document_path',
         'mime_type',

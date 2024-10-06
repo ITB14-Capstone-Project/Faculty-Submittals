@@ -105,21 +105,22 @@
   color: rgb(59, 130, 241);
   font-size: 2rem;
 }
-
-
-.mid-card-button {
+/* 
+.mid-card-input [type='file']{
+  display: none;
+}
+.mid-card-input  {
   display: flex;
   align-items: center;
   border: none;
-  padding: .3rem .6rem;
-  background-color: rgb(244, 121, 58), ;
-  color: rgb(255, 255, 255);
+  background-color: rgb(244, 121, 58) ;
+  color: rgb(0, 0, 0);
   cursor: pointer;
 }
 
-.mid-card-button{
+.mid-card-input{
   background-color: rgba(244, 121, 58, .9);
-}
+} */
 
 .delete-file-button{
   margin-top: 6px;
@@ -152,7 +153,10 @@
   margin: .3rem 0;
 }
 
-.mid-card input{
+.mid-card-container a{
+  font-size: .9rem
+}
+.mid-card-container{
   flex:1;
   border: 1px solid rgb(244, 121, 58);
   padding: .3rem ;
@@ -161,7 +165,7 @@
   background-color: rgb(255, 255, 255);
 }
 
-.mid-card input:hover {
+.mid-card-container:hover {
   cursor: not-allowed;
 }
 
@@ -178,6 +182,24 @@
   font-weight: bold;
 }
 
+.disabled{
+  color: white;
+  cursor: pointer;
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
+  padding: 1px 1rem; 
+  text-transform: capitalize;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  background-color: rgb(180, 175, 175);
+}
+
+.disabled:hover{
+  background-color: rgb(138, 136, 136);
+}
+
 .submit-file-button{
   background-color: #2fc22f;
 }
@@ -192,10 +214,6 @@
 
 .resubmit-file-button:hover{
   background-color: #167ca5;
-}
-
-.mid-card-button input[type="file"]{
-  display: none;
 }
 
 .mid-card-button:hover{

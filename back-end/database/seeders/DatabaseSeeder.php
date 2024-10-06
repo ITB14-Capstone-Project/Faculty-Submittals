@@ -18,7 +18,7 @@ class DatabaseSeeder extends Seeder
     {
 
         User::factory()->create([
-            'id' => 2001,
+            'id' => 1001,
             'attached_image' => null,
             'firstName' => 'lander',
             'lastName' => 'pelagio',
@@ -30,7 +30,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         User::factory()->create([
-            'id' => 2002,
+            'id' => 1002,
             'attached_image' => null,
             'firstName' => 'alastair',
             'lastName' => 'ferrer',
