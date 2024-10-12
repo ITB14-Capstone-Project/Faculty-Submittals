@@ -38,6 +38,22 @@
   padding: 20px;
 }
 
+.container::after{
+  content: "";
+  background-image: url('../images/pnc-image.jpg');
+  background-attachment: cover;
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.1; 
+  pointer-events: none; 
+}
+
 .card {
   background-color: #f9f9f9;
   border: 1px solid #e0e0e0;

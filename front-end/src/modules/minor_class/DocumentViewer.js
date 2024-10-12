@@ -38,9 +38,12 @@ const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
   };
 
   const [file, setFile] = useState(null);
+  let [ chooseFileId, setchooseFileId ] = useState();
+  
+  const handleFileChange = (e, idx) => {
+    setFile(e.target.files[0])
+    setchooseFileId(idx)
 
-  const handleFileChange = (e) => {
-    setFile(e.target.files[0]);
   };
 
   const handleSubmit = async (idx) => {
@@ -68,8 +71,6 @@ const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
         document_id: idx,
         file ,
       }
-    
-      console.log(dataToBePost);
       
     const formData = new FormData();
     Object.entries(dataToBePost).forEach(([keys,values])=>{
@@ -194,14 +195,14 @@ const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
 
                 <div className={MyCoursesCSS["mid-card-container"]}>
 
-                {document.submittals?.map(val=>val.status)[0] === 'submitted' && 'approved' ?
+                {document.submittals?.map(val=>val.status).toString() === 'submitted' && 'approved' ?
                 <>
                    <a href={`http://127.0.0.1:8000/storage/${document.submittals?.map(path=>path.document_path)}`}>{document.submittals?.map(dName=>dName.document_name)}</a> 
                 </>
                     :
                         <input 
                         type="file" 
-                        onChange={handleFileChange} 
+                        onChange={(e)=>handleFileChange(e,document.id)} 
                         required 
                       />
                   }     
@@ -223,12 +224,14 @@ const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
               ) : (
                 document.submittals?.some(dStatus => dStatus.status !== 'submitted' || 'approved' ) ? ''
                  : (  <>
-                  {!file ? (
+                  {!file ||  chooseFileId !== document.id ? (
                     <button className={MyCoursesCSS["disabled"]} disabled>Submit</button>
                   ) : (
-                    <button className={MyCoursesCSS["submit-file-button"]} onClick={() => handleSubmit(document.id)}>
+                    
+                    <button key={document.id} className={MyCoursesCSS["submit-file-button"]} onClick={() => handleSubmit(document.id)}>
                       Submit
-                    </button>
+                    </button>   
+                   
                   )}
                 </>)
               )}
