@@ -8,7 +8,7 @@ import { useFetchSubmittals } from "../hooks/submittals/useFetchSubmittals";
 import { useFetchFacultyMembers } from "../hooks/users/useFetchFacultyMembers";
 import { useFetchTeachingLoads } from "../hooks/teaching-loads/useFetchTeachingLoads";
 import { useAssignedTeachingLoads } from "../hooks/teaching-loads/useAssignedTeachingLoads";
-import MyFacultyMemberList from "../major_class/MyFacultyMemberList";
+import MyFacultyMemberList from "./MyFacultyMemberList";
 
 const SubmittedRequirements = () => {
   const [submittedEmail, setSubmittedEmail] = useState(null);

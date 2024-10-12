@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react' // -- DO NOT REMOVE --
 import ViewReminderCSS from "../styles/ViewReminder.module.css";
 
 const ViewReminder = () => {

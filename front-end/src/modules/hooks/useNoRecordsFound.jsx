@@ -1,3 +1,5 @@
+import React from 'react' //!! DO NOT REMOVE !!
+
 const useNoRecordsFound = () => {
   return (
     <div

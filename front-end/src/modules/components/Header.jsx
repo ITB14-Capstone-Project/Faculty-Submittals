@@ -74,7 +74,7 @@ const Header = (props) => {
                   </Link>
                 ))
               ) : (
-                <div>No New Notifications</div>
+                <div className={HeaderCSS['no-notification']}>No New Notifications</div>
               )}
               <Link to="view-reminder">See All New Reminders</Link>
             </div>

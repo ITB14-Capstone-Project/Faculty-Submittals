@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react' // -- DO NOT REMOVE --
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 
 import Faculty from "../minor_class/Faculty_UI";
@@ -91,6 +91,7 @@ const PageRouter = () => {
               path="manage-repository-list"
               element={<ManageRepositoryList />}
             />
+            <Route path="view-reminder" element={<ViewReminder />} />
 
             {/* <Route path='generate-report'    element={<GenerateReports/>}/> 
           --------------DRAFT MUNA--------------

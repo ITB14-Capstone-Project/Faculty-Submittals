@@ -10,7 +10,7 @@ import {
   FaQuestionCircle,
   FaTrash,
 } from "react-icons/fa";
-import { AuthContext } from "../minor_class/Faculty_UI";
+import { AuthContext } from "./Faculty_UI";
 
 const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
   const { id, role } = useContext(AuthContext);

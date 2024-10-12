@@ -1,5 +1,4 @@
 
-
 export const useSearchBar = () => {
   const getFilteredData = (input, data) => {
     // Filter the data based on the input

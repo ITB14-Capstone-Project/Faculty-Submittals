@@ -6,7 +6,7 @@ import { FaPlus } from "react-icons/fa";
 import MultiSelect from "multiselect-react-dropdown";
 import { useSearchBar } from "../hooks/useSearchBar";
 import { useCreateCourse } from "../hooks/courses/useCreateCourse";
-import { AuthContext } from "../major_class/Admin_UI";
+import { AuthContext } from "./Admin_UI";
 import { useFetchCourses } from "../hooks/courses/useFetchCourses";
 import UseLoading from "../hooks/useLoading";
 import useToggleRecords from "../hooks/useToggleRecords";

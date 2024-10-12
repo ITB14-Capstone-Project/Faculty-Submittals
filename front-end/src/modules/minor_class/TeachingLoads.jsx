@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react' // -- DO NOT REMOVE --
 import styles from "../styles/SubmittedRequirements.module.css";
 
 const TeachingLoads = ({ teachingLoads, onViewDocuments }) => {

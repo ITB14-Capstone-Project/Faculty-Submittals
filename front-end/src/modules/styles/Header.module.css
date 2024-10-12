@@ -92,6 +92,15 @@ header {
   display: none;
 }
 
+.no-notification{
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 10px;
+  color: rgb(134, 134, 134);
+  font-size: 12px;
+}
+
 .dropdown-menu {
   top: 45px;
   right: 7.2px;

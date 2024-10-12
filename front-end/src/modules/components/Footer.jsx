@@ -1,4 +1,4 @@
-import React from 'react'
+import React from 'react' // -- DO NOT REMOVE --
 import DeptLogo from '../images/ccs-logo.png'
 import UniLogo from '../images/pnc-logo.png'
 import FooterCSS from '../styles/Footer.module.css'

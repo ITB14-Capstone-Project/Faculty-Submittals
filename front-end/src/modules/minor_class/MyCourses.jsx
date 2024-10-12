@@ -197,7 +197,7 @@ import styles from "../styles/SubmittedRequirements.module.css";
 import { useSearchBar } from "../hooks/useSearchBar";
 import UseLoading from "../hooks/useLoading";
 import { useAssignedTeachingLoads } from "../hooks/teaching-loads/useAssignedTeachingLoads";
-import { AuthContext } from "../minor_class/Faculty_UI";
+import { AuthContext } from "./Faculty_UI";
 import { useAssignedDocuments } from "../hooks/set-documents/useAssignedDocuments";
 import TeachingLoads from "./TeachingLoads";
 import DocumentViewer from "./DocumentViewer";

@@ -1,3 +1,4 @@
+import React from 'react' //!! DO NOT REMOVE !!
 import ChangePasswordCSS from "../styles/ChangePassword.module.css";
 
 const ChangePassword = () => {

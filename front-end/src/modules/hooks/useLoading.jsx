@@ -1,3 +1,4 @@
+import React from 'react' //!! DO NOT REMOVE !!
 import { Oval } from "react-loader-spinner";
 
 const useLoading = () => {
