@@ -7,17 +7,38 @@ export const useCreatePrivilege = () => {
 
   const createPrivilege = async (privilegeData) => {
     setLoading(true);
-    try {
-      const response = await axios.post(
-        "http://127.0.0.1:8000/api/admin/privileges",
-        privilegeData
-      );
-      return response.data;
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
+
+  
+    const getValuePrivileges = privilegeData.getValuePrivileges;
+    let hasRole = false;
+
+    for (const key in getValuePrivileges) {
+      if (getValuePrivileges[key]) {
+        hasRole = true;
+        break; 
+      }
     }
+
+    const finalData = {
+      id: privilegeData.id,
+      privilege: hasRole ? getValuePrivileges : {}, 
+      role: hasRole === privilegeData.role ? getValuePrivileges : '',
+      assigned_by: privilegeData.role,
+    };
+
+    console.log(finalData);
+
+    // try {
+    //   const response = await axios.post(
+    //     "http://127.0.0.1:8000/api/admin/privileges",
+    //     privilegeData
+    //   );
+    //   return response.data;
+    // } catch (err) {
+    //   setError(err.message);
+    // } finally {
+    //   setLoading(false);
+    // }
   };
 
   return { createPrivilege, loading, error };

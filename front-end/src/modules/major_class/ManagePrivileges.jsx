@@ -1,7 +1,13 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import styles from "../styles/ManagePrivileges.module.css";
-
+import { useCreatePrivilege } from "../hooks/privileges/useCreatePrivilege";
+import { AuthContext } from  "../major_class/Admin_UI"
 const ManagePrivileges = () => {
+  
+  const { createPrivilege } = useCreatePrivilege();
+  
+  const { id , role } = useContext(AuthContext);
+
   const [privileges, setPrivileges] = useState({
     departmentChair: {
       viewDashboard: false,
@@ -71,26 +77,30 @@ const ManagePrivileges = () => {
     }));
   };
 
-  const getCheckedPrivileges = () => {
-    const checkedPrivileges = {};
 
-    Object.keys(privileges).forEach((role) => {
-      checkedPrivileges[role] = Object.keys(privileges[role]).filter(
-        (privilege) => privileges[role][privilege] === true
-      );
-    });
 
+  const handleCreatePrivilege = async () => {
+    
     if (!checkedCount) {
       alert('You have to select at least one (1) privilege.');
       return;
     }
 
-    // alert(`Checked privileges: ${JSON.stringify(checkedPrivileges)}`);
+    const getValuePrivileges = {}
+      Object.keys(privileges).forEach((role) => {
 
-    console.log(checkedPrivileges)
+        getValuePrivileges[role] = Object.keys(privileges[role]).filter(
+          (privilege) => privileges[role][privilege]  
+        );
+      });
 
-    return checkedPrivileges;
+      if(getValuePrivileges){
+        createPrivilege({ id , getValuePrivileges , role });
+      }
+   
   };
+
+
 
   const renderPrivilegesSection = (role, privilegesList) => {
     const isAllSelected = Object.values(privileges[role]).every(Boolean);
@@ -172,7 +182,7 @@ const ManagePrivileges = () => {
         ])}
       </div>
 
-      <button onClick={getCheckedPrivileges} className={styles.save}>
+      <button onClick={handleCreatePrivilege} className={styles.save}>
         Save
       </button>
     </div>

@@ -8,6 +8,7 @@ import {
   FaExclamationCircle,
   FaCheckCircle,
   FaQuestionCircle,
+  FaFileAlt,
   FaTrash,
 } from "react-icons/fa";
 import { AuthContext } from "./Faculty_UI";
@@ -193,26 +194,39 @@ const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
           
             <div className={MyCoursesCSS["mid-card"]}>
 
-                <div className={MyCoursesCSS["mid-card-container"]}>
+            {document.submittals?.map(val=>val.status).toString() === 'submitted' ? '' :
+                  <div className={MyCoursesCSS["mid-card-container"]}>
 
-                {document.submittals?.map(val=>val.status).toString() === 'submitted' && 'approved' ?
-                <>
-                   <a href={`http://127.0.0.1:8000/storage/${document.submittals?.map(path=>path.document_path)}`}>{document.submittals?.map(dName=>dName.document_name)}</a> 
-                </>
-                    :
+                  {document.submittals?.map(val=>val.status).toString() === 'approved' &&
+                    <a href={`http://127.0.0.1:8000/storage/${document.submittals?.map(path=>path.document_path)}`}>{document.submittals?.map(dName=>dName.document_name)}</a> 
+                  }  
+                  
+                
+                  {!document.submittals?.map(val=>val.status).toString() && 
                         <input 
                         type="file" 
                         onChange={(e)=>handleFileChange(e,document.id)} 
                         required 
                       />
-                  }     
-                 
-                </div>
-       
+                  }
+
+                  {document.submittals?.map(val=>val.status).toString() ==='resubmission' &&
+                          <input 
+                          type="file" 
+                          onChange={(e)=>handleFileChange(e,document.id)} 
+                          required 
+                        />
+                  }
+
+
+                  
+                  </div>
+              }
               {document.submittals?.some(dStatus => dStatus.status === 'resubmission') ? (
 
                   !file ? (
                     <button className={MyCoursesCSS["disabled"]} disabled>Resubmission</button>
+                    
                   ) : (
                     <button
                       className={MyCoursesCSS["resubmit-file-button"]}

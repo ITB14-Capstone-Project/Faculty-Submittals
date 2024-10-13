@@ -681,7 +681,13 @@ class AdminController
         }
 
         // Create a new privilege entry
-        $privilege = Privileges::create($validator->validated());
+        $privilege = Privileges::create([
+            'user_id' => $request->user_id,
+            'privilege' => $request->privilege,
+            'role' => $request->role,
+            'assigned_by' => $request->assigned_by,
+            'assigned_date' => Carbon::now(),
+        ]);
 
         return response()->json([
             'message' => 'Privilege created successfully',
