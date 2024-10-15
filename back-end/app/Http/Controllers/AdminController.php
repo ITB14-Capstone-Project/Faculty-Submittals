@@ -325,22 +325,14 @@ class AdminController
     {        // Retrieve all documents with their related user who created them
         $documents = Documents::select(
             'id',
+            'user_id',
             'document_name',
             'document_description',
             'file_format',
             'due_date',
             'created_by',
             'created_date'
-        )->get();
-
-
-        // $documents = DB::table('
-        // SELECT
-        //      a.id,a.document_name,a.document_description,a.file_format,a.due_date,b.status,a.created_by,a.created_date
-        // FROM Documents as a
-        // LEFT JOIN Submittals as b      
-        //      ON a.id
-        //      ')->get();
+        )->with(['user'])->get();
 
         return response()->json(['status' => 200, 'data' => $documents ]);
     }
@@ -416,7 +408,7 @@ class AdminController
     function viewSetDocuments()
     {        // Fetch all documents with their teaching load and assigned user relationships
         $documents = SetDocuments::with(['teachingLoad','submittals'])->get();
-        return response()->json(['status' => 200, 'data' => $documents]);
+        return response()->json(['data' => $documents]);
     }
 
     function assignedDocuments(Request $request)
@@ -505,7 +497,7 @@ class AdminController
 
     function viewSubmittals()
     { // Fetch all submittals along with the relationships
-        $submittals = Submittals::with(['user'])->get();  // Assuming a 'user' relationship exists
+        $submittals = Submittals::with(['user', 'setDocumentData'])->get();  // Assuming a 'user' relationship exists
         return response()->json(['status' => 200, 'data' => $submittals]);
     }
 
@@ -670,14 +662,13 @@ class AdminController
         $validator = Validator::make($request->all(), [
             'user_id' => 'required|exists:users,id',  // Optional update of user
             'privilege' => 'required|string|max:255',
-            'role' => 'required|in:admin_dean,admin_department_chair,admin_secretary,faculty_member',
+            'role' => 'required|in:admin_department_chair,admin_secretary,faculty_member',
             'assigned_by' => 'required|exists:users,role',
-            'assigned_date' => 'required|date',
         ]);
 
         // Handle validation errors
         if ($validator->fails()) {
-            return response()->json($validator->errors(), 422);
+            return response()->json(['message' => $validator->errors()], 422);
         }
 
         // Create a new privilege entry

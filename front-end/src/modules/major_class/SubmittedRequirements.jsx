@@ -9,6 +9,7 @@ import { useFetchFacultyMembers } from "../hooks/users/useFetchFacultyMembers";
 import { useFetchTeachingLoads } from "../hooks/teaching-loads/useFetchTeachingLoads";
 import { useAssignedTeachingLoads } from "../hooks/teaching-loads/useAssignedTeachingLoads";
 import MyFacultyMemberList from "./MyFacultyMemberList";
+import NoRecordsFound from "../hooks/useNoRecordsFound"
 
 const SubmittedRequirements = () => {
   const [submittedEmail, setSubmittedEmail] = useState(null);
@@ -112,7 +113,7 @@ const SubmittedRequirements = () => {
 
           {showCourses ? (
             <div className={styles.container}>
-              {filteredData.length > 0 ? (
+              {!Array.isArray(filteredData).length <= 0 ? <NoRecordsFound/> : 
                 filteredData.map((course, index) => (
                   <div key={index} className={styles.card}>
                     <h3 className={styles.name}>{`${course.course}`}</h3>
@@ -123,10 +124,7 @@ const SubmittedRequirements = () => {
                       </button>
                     </Link>
                   </div>
-                ))
-              ) : (
-                <>No Records Found.</>
-              )}
+                ))}
             </div>
           ) : (
             <div className={styles.container}>

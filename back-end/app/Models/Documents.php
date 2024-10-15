@@ -22,7 +22,7 @@ class Documents extends Model
     // Relationship with User (faculty member)
     public function user()
     {
-        return $this->belongsTo(User::class, 'user_id');
+        return $this->belongsTo(User::class, 'user_id', 'id');
     }
 
     // Optionally, relationship with the user who assigned the load

@@ -2,14 +2,20 @@ import React, { useState, useEffect, useContext } from "react";
 import styles from "../styles/ManagePrivileges.module.css";
 import { useCreatePrivilege } from "../hooks/privileges/useCreatePrivilege";
 import { AuthContext } from  "../major_class/Admin_UI"
+import UseLoading from "../hooks/useLoading"
+import { useDeletePrivilege } from "../hooks/privileges/useDeletePrivilege";
+import { useFetchPrivileges } from "../hooks/privileges/useFetchPrivileges";
+
 const ManagePrivileges = () => {
   
-  const { createPrivilege } = useCreatePrivilege();
-  
+  const { createPrivilege, create_privilege_loading } = useCreatePrivilege();
+  const { deletePrivilege, delete_privilege_loading} = useDeletePrivilege();
+  const { fetch_privileges , privilege_loading} = useFetchPrivileges();
+
   const { id , role } = useContext(AuthContext);
 
   const [privileges, setPrivileges] = useState({
-    departmentChair: {
+    admin_department_chair: {
       viewDashboard: false,
       manageAcademicYear: false,
       setDocuments: false,
@@ -19,14 +25,14 @@ const ManagePrivileges = () => {
       manageRepository: false,
       generateReports: false,
     },
-    secretary: {
+    admin_secretary: {
       viewDashboard: false,
       manageAcademicYear: false,
       manageSubmittedRequirements: false,
       manageUsers: false,
       manageRepository: false,
     },
-    facultyMember: {
+    faculty_member: {
       viewDashboard: false,
       submitDocuments: false,
       generateReports: false,
@@ -77,33 +83,46 @@ const ManagePrivileges = () => {
     }));
   };
 
-
-
   const handleCreatePrivilege = async () => {
-    
-    if (!checkedCount) {
-      alert('You have to select at least one (1) privilege.');
-      return;
-    }
+  if (!checkedCount) {
+    alert('You have to select at least one (1) privilege.');
+    return;
+  }
 
-    const getValuePrivileges = {}
-      Object.keys(privileges).forEach((role) => {
+  const createPrivilegeContainer = {};
+  const privilegesToDelete = []; 
 
-        getValuePrivileges[role] = Object.keys(privileges[role]).filter(
-          (privilege) => privileges[role][privilege]  
-        );
+  Object.keys(privileges).forEach((role) => {
+    createPrivilegeContainer[role] = Object.keys(privileges[role]).filter(
+      (privilege) => privileges[role][privilege]
+    );
+    if (fetch_privileges[role]) {
+      Object.keys(privileges[role]).forEach((privilege) => {
+        if (!privileges[role][privilege] && fetch_privileges[role].includes(privilege)) {
+          privilegesToDelete.push({ role, privilege });
+        }
       });
+    }
+  });
 
-      if(getValuePrivileges){
-        createPrivilege({ id , getValuePrivileges , role });
-      }
-   
-  };
+  const yesNoDialog = confirm('Save the Privilege?');
+  if (yesNoDialog) {
+    alert('Successfully Saved!');
 
+    // Call createPrivilege to save new privileges
+    await createPrivilege({ id, createPrivilegeContainer, role });
+
+   /* hindi pa nagana */
+    // for (const { role, privilege } of privilegesToDelete) {
+    //   await deletePrivilege({ id, role, privilege });
+    // }
+  }
+};
 
 
   const renderPrivilegesSection = (role, privilegesList) => {
     const isAllSelected = Object.values(privileges[role]).every(Boolean);
+
 
     return (
       <div className={styles.privilegesCard}>
@@ -146,11 +165,13 @@ const ManagePrivileges = () => {
     );
   };
 
+  if (create_privilege_loading || delete_privilege_loading) return <UseLoading />;
+  
   return (
     <div className={styles.managePrivileges}>
       <h2 className={styles.mainTitle}>Manage Privileges</h2>
       <div className={styles.rolesContainer}>
-        {renderPrivilegesSection("departmentChair", [
+        {renderPrivilegesSection("admin_department_chair", [
           { label: "Can view dashboard", key: "viewDashboard" },
           { label: "Can manage academic year", key: "manageAcademicYear" },
           { label: "Can set documents", key: "setDocuments" },
@@ -163,7 +184,7 @@ const ManagePrivileges = () => {
           { label: "Can manage repository", key: "manageRepository" },
           { label: "Can generate reports", key: "generateReports" },
         ])}
-        {renderPrivilegesSection("secretary", [
+        {renderPrivilegesSection("admin_secretary", [
           { label: "Can view dashboard", key: "viewDashboard" },
           { label: "Can manage academic year", key: "manageAcademicYear" },
           {
@@ -173,7 +194,7 @@ const ManagePrivileges = () => {
           { label: "Can manage users", key: "manageUsers" },
           { label: "Can manage repository", key: "manageRepository" },
         ])}
-        {renderPrivilegesSection("facultyMember", [
+        {renderPrivilegesSection("faculty_member", [
           { label: "Can view dashboard", key: "viewDashboard" },
           { label: "Can submit documents", key: "submitDocuments" },
           { label: "Can generate reports", key: "generateReports" },

@@ -12,8 +12,13 @@ import {
   FaTrash,
 } from "react-icons/fa";
 import { AuthContext } from "./Faculty_UI";
+import { useFetchSetDocuments } from "../hooks/set-documents/useFetchSetDocuments";
+import NoRecordsFound from '../hooks/useNoRecordsFound';
 
 const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
+
+  const { setDocuments, documentsLoading } = useFetchSetDocuments();
+
   const { id, role } = useContext(AuthContext);
 
   const formatDate = (dateString) => {
@@ -113,7 +118,7 @@ const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
       window.location.reload();
   };
 
-  const handleResubmit = async (idx) =>{
+  const handleResubmit = async (idx, submittalsIndex) =>{
     try{
       const dataToBePost = { 
         id, 
@@ -121,13 +126,12 @@ const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
         document_id: idx,
         file ,
       }
-      // console.log(dataToBePost);
       
     const formData = new FormData();
     Object.entries(dataToBePost).forEach(([keys,values])=>{
       formData.append(keys, values);
     });
-      const response = await fetch(`http://127.0.0.1:8000/api/faculty/documentViewer/${idx}`, {
+      const response = await fetch(`http://127.0.0.1:8000/api/faculty/documentViewer/${submittalsIndex}`, {
         method: 'POST',
           body: formData
       });
@@ -159,14 +163,14 @@ const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
    
   }
   return (
-  <> 
+  <div className={MyCoursesCSS["course-list"]}> 
 
       <button onClick={onBack} className={`${mayCSS.button} ${mayCSS.back}`}>
         Back
       </button>
 
       <div className={MyCoursesCSS["course-document-cards"]}>
-        {documents.map((document, index) => (
+        {documents.length <= 0 ? <NoRecordsFound/> : documents.map((document, index) => (
           <div key={index} className={MyCoursesCSS["document-card"]}>
             <div className={MyCoursesCSS["top-card"]}>
               <div className={MyCoursesCSS["top-left-card"]}>
@@ -230,7 +234,7 @@ const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
                   ) : (
                     <button
                       className={MyCoursesCSS["resubmit-file-button"]}
-                      onClick={() => handleResubmit(document.id)}
+                      onClick={() => handleResubmit(document.id , document.submittals?.map(val=>val.id))}
                     >
                       Resubmission
                     </button>
@@ -265,7 +269,7 @@ const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
           </div>
         ))}
       </div>
-  </>  
+  </div>  
   );
 };
 

@@ -1,45 +1,49 @@
 import { useState } from "react";
-import axios from "axios";
 
 export const useCreatePrivilege = () => {
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [create_privilege_loading, setLoading] = useState(false);
+  const [create_privilege_error, setError] = useState(null);
 
   const createPrivilege = async (privilegeData) => {
-    setLoading(true);
 
-  
-    const getValuePrivileges = privilegeData.getValuePrivileges;
-    let hasRole = false;
+    const { id, role: assignedBy, createPrivilegeContainer } = privilegeData;
+    const finalData = [];
 
-    for (const key in getValuePrivileges) {
-      if (getValuePrivileges[key]) {
-        hasRole = true;
-        break; 
-      }
+
+    Object.entries(createPrivilegeContainer).forEach(([role, privileges]) => {
+      privileges?.forEach(privilege => {
+          if (privilege) {
+              finalData.push({ user_id:id, assigned_by: assignedBy, role, privilege });
+            }
+        });
+  });
+
+    if (!finalData.length) {
+        finalData.push({ user_id:id, privilege: {}, assigned_by: assignedBy });
     }
 
-    const finalData = {
-      id: privilegeData.id,
-      privilege: hasRole ? getValuePrivileges : {}, 
-      role: hasRole === privilegeData.role ? getValuePrivileges : '',
-      assigned_by: privilegeData.role,
-    };
 
-    console.log(finalData);
-
-    // try {
-    //   const response = await axios.post(
-    //     "http://127.0.0.1:8000/api/admin/privileges",
-    //     privilegeData
-    //   );
-    //   return response.data;
-    // } catch (err) {
-    //   setError(err.message);
-    // } finally {
-    //   setLoading(false);
-    // }
-  };
-
-  return { createPrivilege, loading, error };
+    try {
+          for (const item of finalData) {
+            setLoading(true);
+             await fetch('http://127.0.0.1:8000/api/admin/privileges', {
+              method: 'POST',
+              headers: {
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify({
+                user_id: item.user_id,
+                assigned_by: item.assigned_by,
+                role: item.role,
+                privilege: item.privilege
+              })
+            });
+      }
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
 };
+return { createPrivilege, create_privilege_loading, create_privilege_error };
+}

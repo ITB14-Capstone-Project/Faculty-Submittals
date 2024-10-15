@@ -1,231 +1,80 @@
 import React, { useState, useEffect } from "react";
 import styles from "../styles/ManageAcademicYear.module.css";
+import styles_Submitted_Requirements from "../styles/SubmittedRequirements.module.css";
 import { useSearchBar } from "../hooks/useSearchBar";
+import UseLoading from "../hooks/useLoading";
 import useToggleRecords from "../hooks/useToggleRecords";
+import { useFetchSetDocuments } from "../hooks/set-documents/useFetchSetDocuments";
+import { useFormatDate } from '../hooks/useFormatDate';
 
 const ManageAcademicYear = () => {
+  const { setDocuments, documentsLoading } = useFetchSetDocuments();
+  const { formatDate } = useFormatDate();
+
   const [selectedYear, setSelectedYear] = useState("2022-2023");
-  const [newYear, setNewYear] = useState("");
-  const [years, setYears] = useState(["2022-2023", "2023-2024"]);
+  const years = ["2022-2023", "2023-2024"];
   const [searchTerm, setSearchTerm] = useState("");
-  const [firstTableDataAdmin, setFirstTableDataAdmin] = useState([
-    {
-      id: 1,
-      course: "English 1",
-      handledBy: "Lander Pelagio",
-      assignedBy: "Lander Pelagio",
-      completedOn: "2023-09-24",
-      term: "Prelim-1st Semester",
-    },
-    {
-      id: 2,
-      course: "English 2",
-      handledBy: "Lander Pelagio",
-      assignedBy: "Lander Pelagio",
-      completedOn: "2023-09-24",
-      term: "Midterm-1st Semester",
-    },
-    {
-      id: 3,
-      course: "English 3",
-      handledBy: "Lander Pelagio",
-      assignedBy: "Lander Pelagio",
-      completedOn: "2023-09-24",
-      term: "Prelim-1st Semester",
-    },
-    {
-      id: 4,
-      course: "English 1",
-      handledBy: "Lander Pelagio",
-      assignedBy: "Lander Pelagio",
-      completedOn: "2023-09-24",
-      term: "Prelim-1st Semester",
-    },
-    {
-      id: 5,
-      course: "English 1",
-      handledBy: "Lander Pelagio",
-      assignedBy: "Lander Pelagio",
-      completedOn: "2023-09-24",
-      term: "Prelim-1st Semester",
-    },
-    {
-      id: 6,
-      course: "English 1",
-      handledBy: "Lander Pelagio",
-      assignedBy: "Lander Pelagio",
-      completedOn: "2023-09-24",
-      term: "Prelim-1st Semester",
-    },
-    {
-      id: 7,
-      course: "English 1",
-      handledBy: "Lander Pelagio",
-      assignedBy: "Lander Pelagio",
-      completedOn: "2023-09-24",
-      term: "Finals-1st Semester",
-    },
-    {
-      id: 8,
-      course: "English 1",
-      handledBy: "Lander Pelagio",
-      assignedBy: "Lander Pelagio",
-      completedOn: "2023-09-24",
-      term: "Prelim-1st Semester",
-    },
-    {
-      id: 9,
-      course: "English 1",
-      handledBy: "Lander Pelagio",
-      assignedBy: "Lander Pelagio",
-      completedOn: "2023-09-24",
-      term: "Prelim-1st Semester",
-    },
-    {
-      id: 10,
-      course: "English 1",
-      handledBy: "Lander kineme",
-      assignedBy: "Lander Pelagio",
-      completedOn: "2023-09-24",
-      term: "Prelim-1st Semester",
-    },
-    {
-      id: 11,
-      course: "English 4",
-      handledBy: "Lander Pelagio",
-      assignedBy: "Lander Pelagio",
-      completedOn: "2023-09-24",
-      term: "Prelim-1st Semester",
-    },
-    {
-      id: 12,
-      course: "English 5",
-      handledBy: "Lander Pelagio",
-      assignedBy: "Lander Pelagio",
-      completedOn: "2023-09-24",
-      term: "Prelim-1st Semester",
-    },
-  ]);
-  const [secondTableDataAdmin, setSecondTableDataAdmin] = useState([
-    {
-      id: 1,
-      documentName: "English1",
-      submittedDate: "2023-09-24",
-      approvedDate: "2024-05-15",
-      approvedBy: "Dean",
-    },
-    {
-      id: 2,
-      documentName: "English1",
-      submittedDate: "2023-09-24",
-      approvedDate: "2024-05-15",
-      approvedBy: "Department Chair",
-    },
-    {
-      id: 3,
-      documentName: "English2",
-      submittedDate: "2023-09-24",
-      approvedDate: "2024-05-15",
-      approvedBy: "Dean",
-    },
-    {
-      id: 4,
-      documentName: "English1",
-      submittedDate: "2023-09-24",
-      approvedDate: "2024-05-15",
-      approvedBy: "Dean",
-    },
-    {
-      id: 5,
-      documentName: "English1",
-      submittedDate: "2023-09-24",
-      approvedDate: "2024-05-15",
-      approvedBy: "Dean",
-    },
-    {
-      id: 6,
-      documentName: "English3",
-      submittedDate: "2023-09-24",
-      approvedDate: "2024-05-15",
-      approvedBy: "Dean",
-    },
-    {
-      id: 7,
-      documentName: "English1",
-      submittedDate: "2023-09-24",
-      approvedDate: "2024-05-15",
-      approvedBy: "Dean",
-    },
-    {
-      id: 8,
-      documentName: "English1",
-      submittedDate: "2023-09-24",
-      approvedDate: "2024-05-15",
-      approvedBy: "Dean",
-    },
-    {
-      id: 9,
-      documentName: "English1",
-      submittedDate: "2023-09-24",
-      approvedDate: "2024-05-15",
-      approvedBy: "Dean",
-    },
-    {
-      id: 10,
-      documentName: "English1",
-      submittedDate: "2023-09-24",
-      approvedDate: "2024-05-15",
-      approvedBy: "Department Chair",
-    },
-    {
-      id: 11,
-      documentName: "English1",
-      submittedDate: "2023-09-24",
-      approvedDate: "2024-05-15",
-      approvedBy: "Department Chair",
-    },
-    {
-      id: 12,
-      documentName: "English1",
-      submittedDate: "2023-09-24",
-      approvedDate: "2024-05-15",
-      approvedBy: "Department Chair",
-    },
-    {
-      id: 13,
-      documentName: "English1",
-      submittedDate: "2023-09-24",
-      approvedDate: "2024-05-15",
-      approvedBy: "Department Chair",
-    },
-  ]);
-
+  const [firstTableDataAdmin, setFirstTableDataAdmin] = useState([]);
+  const [secondTableDataAdmin, setSecondTableDataAdmin] = useState([]);
   const { getFilteredData } = useSearchBar();
-  const { visibleRecords, handleToggleRecords, showAllRecords } =
-    useToggleRecords();
-
-  // State to track filtered records
-  const [filteredRecords, setFilteredRecords] = useState(firstTableDataAdmin);
-
+  const { visibleRecords, handleToggleRecords, showAllRecords } = useToggleRecords();
   const [showSecondTable, setShowSecondTable] = useState(false);
+  const [selectedDocumentId, setSelectedDocumentId] = useState(null);
 
-  // Use useEffect to trigger the search when the searchTerm changes
   useEffect(() => {
-    let activeData = showSecondTable
+    if (setDocuments?.data?.length > 0) {
+      const formattedDocuments = setDocuments.data.flatMap(item =>
+        item.submittals
+          .filter(submittal => submittal.status === "approved")
+          .map(submittal => ({
+            id: item.id,
+            handledBy: "wala muna",
+            course: item.course,
+            assignedBy: item.assigned_by,
+            completedOn: submittal.submitted_date,
+            term: "wala muna",
+            documentName: submittal.document_name,
+            submittedDate: submittal.submitted_date,
+            documentPath: submittal.document_path,
+            approvedDate: "wala muna",
+            approvedBy: "wala muna",
+          }))
+      );
+      setFirstTableDataAdmin(formattedDocuments);
+    }
+  }, [setDocuments]);
+
+  useEffect(() => {
+    if (showSecondTable && selectedDocumentId) {
+      const selectedDocument = firstTableDataAdmin.find(doc => doc.id === selectedDocumentId);
+      setSecondTableDataAdmin(selectedDocument ? [selectedDocument] : []);
+    } else {
+      setSecondTableDataAdmin([]);
+    }
+  }, [showSecondTable, selectedDocumentId, firstTableDataAdmin]);
+
+  const handleSearchAndFilter = () => {
+    const [startYear, endYear] = selectedYear.split("-").map(Number);
+    const activeData = showSecondTable 
       ? secondTableDataAdmin
-      : firstTableDataAdmin;
+      : firstTableDataAdmin.filter(record => {
+          const completedDate = new Date(record.completedOn);
+          return completedDate.getFullYear() >= startYear && completedDate.getFullYear() <= endYear;
+        });
 
-    // Apply the search term to the appropriate data
-    const filtered = getFilteredData(searchTerm, activeData);
-    setFilteredRecords(filtered);
-  }, [searchTerm, showSecondTable, firstTableDataAdmin, secondTableDataAdmin]);
+    return getFilteredData(searchTerm, activeData);
+  };
 
-  const handleViewDocuments = () => {
+  const filteredRecords = handleSearchAndFilter();
+
+  const handleViewDocuments = (id) => {
+    setSelectedDocumentId(id);
     setShowSecondTable(true);
   };
 
   const handleBack = () => {
     setShowSecondTable(false);
+    setSelectedDocumentId(null);
   };
 
   const handleYearChange = (event) => {
@@ -236,28 +85,14 @@ const ManageAcademicYear = () => {
     setSearchTerm(event.target.value);
   };
 
-  const handleNewYearChange = (event) => {
-    setNewYear(event.target.value);
-  };
-
-  const handleAddNewYear = () => {
-    if (newYear && !years.includes(newYear)) {
-      setYears([...years, newYear]);
-      setNewYear("");
-    }
-  };
+  if (documentsLoading) return <UseLoading />;
 
   return (
     <div className={styles["main-content"]}>
       <div className={styles.container}>
         <h1 className={styles.title}>Manage Academic Year</h1>
 
-        {/* Dropdown to select academic year */}
-        <select
-          value={selectedYear}
-          onChange={handleYearChange}
-          className={styles.dropdown}
-        >
+        <select value={selectedYear} onChange={handleYearChange} className={styles.dropdown}>
           {years.map((year, index) => (
             <option key={index} value={year}>
               {year}
@@ -265,21 +100,6 @@ const ManageAcademicYear = () => {
           ))}
         </select>
 
-        {/* Input to add a new academic year */}
-        <div className={styles.newYearContainer}>
-          <input
-            type="text"
-            placeholder="Add new academic year (e.g., 2024-2025)"
-            value={newYear}
-            onChange={handleNewYearChange}
-            className={styles.newYearInput}
-          />
-          <button onClick={handleAddNewYear} className={styles.addButton}>
-            Add Year
-          </button>
-        </div>
-
-        {/* Search input for filtering */}
         <label htmlFor="filterResult">
           Filter the result
           <input
@@ -292,10 +112,9 @@ const ManageAcademicYear = () => {
           />
         </label>
 
-        {/* Table displaying records */}
         <div className={styles.recordList}>
           <h2>Records for {selectedYear}</h2>
-          <table className={styles.table}>
+          <table className={styles_Submitted_Requirements.table}>
             <thead>
               <tr>
                 <th>#</th>
@@ -319,57 +138,52 @@ const ManageAcademicYear = () => {
               </tr>
             </thead>
             <tbody>
-              {!showSecondTable ? (
-                filteredRecords.length > 0 ? (
-                  filteredRecords.slice(0, visibleRecords).map((record) => (
-                    <tr key={record.id}>
-                      <td>{record.id}</td>
-                      <td>{record.course}</td>
-                      <td>{record.handledBy}</td>
-                      <td>{record.assignedBy}</td>
-                      <td>{record.completedOn}</td>
-                      <td>{record.term}</td>
-                      <td>
-                        <button
-                          className={`${styles["view-documents"]} ${styles.button}`}
-                          onClick={handleViewDocuments}
-                        >
-                          View Documents
-                        </button>
-                      </td>
-                    </tr>
-                  ))
-                ) : (
-                  <tr>
-                    <td colSpan="7" style={{ textAlign: "center" }}>
-                      No records found
-                    </td>
-                  </tr>
-                )
-              ) : filteredRecords.length > 0 ? (
+              {filteredRecords.length > 0 ? (
                 filteredRecords.slice(0, visibleRecords).map((record) => (
                   <tr key={record.id}>
                     <td>{record.id}</td>
-                    <td>{record.documentName}</td>
-                    <td>{record.submittedDate}</td>
-                    <td>{record.approvedDate}</td>
-                    <td>{record.approvedBy}</td>
+                    {!showSecondTable ? (
+                      <>
+                        <td>{record.course}</td>
+                        <td>{record.handledBy}</td>
+                        <td>{record.assignedBy}</td>
+                        <td>{formatDate(record.completedOn)}</td>
+                        <td>{record.term}</td>
+                      </>
+                    ) : (
+                      <>
+                        <td>{record.documentName}</td>
+                        <td>{formatDate(record.submittedDate)}</td>
+                        <td>{formatDate(record.approvedDate)}</td>
+                        <td>{record.approvedBy}</td>
+                      </>
+                    )}
                     <td>
-                      <button
-                        className={`${styles["view-documents"]} ${styles.button}`}
-                        onClick={handleViewDocuments}
-                      >
-                        Preview File
-                      </button>
-                      <button className={`${styles.button} ${styles.download}`}>
-                        Download
-                      </button>
+                      {!showSecondTable ? (
+                        <button
+                          className={`${styles["view-documents"]} ${styles.button}`}
+                          onClick={() => handleViewDocuments(record.id)}
+                        >
+                          View Details
+                        </button>
+                      ) : (
+                        <a
+                          style={{ textDecoration: 'none', color: 'white', 
+                                   fontSize: '13px', width:'100px', whiteSpace:'nowrap'}}
+                          className={`${styles["view-documents"]} ${styles.button}`}
+                          href={`http://127.0.0.1:8000/storage/${record.documentPath}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Preview File
+                        </a>
+                      )}
                     </td>
                   </tr>
                 ))
               ) : (
                 <tr>
-                  <td colSpan="6" style={{ textAlign: "center" }}>
+                  <td colSpan={showSecondTable ? 6 : 7} style={{ textAlign: "center" }}>
                     No records found
                   </td>
                 </tr>
@@ -378,10 +192,7 @@ const ManageAcademicYear = () => {
           </table>
 
           {showSecondTable && (
-            <button
-              onClick={handleBack}
-              className={`${styles.button} ${styles.back}`}
-            >
+            <button onClick={handleBack} className={`${styles.button} ${styles.back}`}>
               Back
             </button>
           )}
@@ -391,9 +202,7 @@ const ManageAcademicYear = () => {
               onClick={() => handleToggleRecords(filteredRecords.length)}
               className={`${styles.seeMoreButton} ${styles.button}`}
             >
-              {showAllRecords
-                ? "See Less"
-                : `See More (${filteredRecords.length - 10})`}
+              {showAllRecords ? "See Less" : `See More (${filteredRecords.length - 10})`}
             </button>
           )}
         </div>

@@ -115,6 +115,10 @@
   font-size: 16px;
 }
 
+.searchInput:focus{
+  outline: 2px solid rgb(240, 88, 13);
+} 
+
 @media (max-width: 768px) {
   .dashboard {
     padding: 10px;

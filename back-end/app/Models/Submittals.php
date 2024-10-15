@@ -27,6 +27,12 @@ class Submittals extends Model
     // Relationship with Documents 'user_id' (faculty member)
     public function user()
     {
-        return $this->belongsTo(Documents::class, 'user_id');
+        return $this->belongsTo(User::class, 'user_id', 'id');
     }
+
+    public function setDocumentData()
+    {
+        return $this->belongsTo(SetDocuments::class, 'document_id', 'id');
+    }
+    
 }

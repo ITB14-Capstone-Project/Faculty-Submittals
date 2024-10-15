@@ -5,6 +5,7 @@ import MyFacultyMemberListCSS from "../styles/MyFacultyMemberList.module.css";
 import { useFetchSubmittals } from "../hooks/submittals/useFetchSubmittals";
 import { useApproveSubmittals } from "../hooks/submittals/useApproveSubmittals";
 import { useResubmitSubmittals } from "../hooks/submittals/useResubmitSubmittals";
+import Loading from "../hooks/useLoading"
 
 const MyFacultyMemberList = () => {
   const [showFile, setShowFile] = useState(false);
@@ -46,7 +47,7 @@ const MyFacultyMemberList = () => {
   const handleCloseModal = () => setShowModal(false);
 
   const handleApproved = (id) => {
-    approveSubmittals(id);
+    approveSubmittals(id);  
     window.location.reload();
   };
 
@@ -66,7 +67,7 @@ const MyFacultyMemberList = () => {
   };
 
   if (submittalsLoading || approve_loading || resubmit_loading)
-    return <p>Loading...</p>;
+    return <Loading/>;
 
   if (submittalsError || approve_error || resubmit_error)
     return <p>Error loading documents</p>;

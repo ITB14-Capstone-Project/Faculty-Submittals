@@ -40,6 +40,9 @@
   width: 300px;
   transition: border-color 0.2s ease;
 }
+.searchHeader input:focus{
+  outline: 2px solid rgb(240, 88, 13);
+}
 
 #MyFacultyMemberlist-table-container {
   margin-top: 20px;

@@ -2,9 +2,9 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 
 export const useFetchPrivileges = () => {
-  const [privileges, setPrivileges] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [fetch_privileges, setPrivileges] = useState([]);
+  const [privilege_loading, setLoading] = useState(true);
+  const [privilege_error, setError] = useState(null);
 
   useEffect(() => {
     const fetchPrivileges = async () => {
@@ -23,5 +23,5 @@ export const useFetchPrivileges = () => {
     fetchPrivileges();
   }, []);
 
-  return { privileges, loading, error };
+  return { fetch_privileges, privilege_loading, privilege_error };
 };
