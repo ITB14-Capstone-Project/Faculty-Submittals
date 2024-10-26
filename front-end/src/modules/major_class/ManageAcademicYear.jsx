@@ -6,8 +6,10 @@ import UseLoading from "../hooks/useLoading";
 import useToggleRecords from "../hooks/useToggleRecords";
 import { useFetchSetDocuments } from "../hooks/set-documents/useFetchSetDocuments";
 import { useFormatDate } from '../hooks/useFormatDate';
+import { useFetchFacultyMembers } from "../hooks/users/useFetchFacultyMembers";
 
 const ManageAcademicYear = () => {
+  const { facultyMembers, fetchFacultyMembersLoading} = useFetchFacultyMembers();
   const { setDocuments, documentsLoading } = useFetchSetDocuments();
   const { formatDate } = useFormatDate();
 
@@ -22,22 +24,22 @@ const ManageAcademicYear = () => {
   const [selectedDocumentId, setSelectedDocumentId] = useState(null);
 
   useEffect(() => {
-    if (setDocuments?.data?.length > 0) {
-      const formattedDocuments = setDocuments.data.flatMap(item =>
+    if (setDocuments?.length > 0) {
+      const formattedDocuments = setDocuments.flatMap(item =>
         item.submittals
           .filter(submittal => submittal.status === "approved")
           .map(submittal => ({
             id: item.id,
-            handledBy: "wala muna",
+            handledBy: facultyMembers.filter( val=> item.submittals.some(submittalsId =>submittalsId.user_id === val.id )).map(data=>`${data.firstname}, ${data.lastname}`),
             course: item.course,
             assignedBy: item.assigned_by,
             completedOn: submittal.submitted_date,
-            term: "wala muna",
+            term: "--",
             documentName: submittal.document_name,
             submittedDate: submittal.submitted_date,
             documentPath: submittal.document_path,
-            approvedDate: "wala muna",
-            approvedBy: "wala muna",
+            approvedDate: submittal.updated_at,
+            approvedBy: '--',
           }))
       );
       setFirstTableDataAdmin(formattedDocuments);

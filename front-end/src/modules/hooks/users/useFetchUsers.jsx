@@ -9,7 +9,7 @@ export const useFetchUsers = () => {
   const fetchUsers = async () => {
     try {
       const response = await axios.get("http://127.0.0.1:8000/api/users");
-      setUsers(response.data);
+      setUsers(response.data.data);
     } catch (err) {
       setFetchUsersError(err.message);
     } finally {

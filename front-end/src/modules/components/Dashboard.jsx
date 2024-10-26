@@ -1,102 +1,270 @@
-import React, { useState, useEffect } from "react";
-import { Pie } from "react-chartjs-2";
+import React, { useState, useEffect, useContext } from "react";
+import { Bar } from "react-chartjs-2";
 import "chart.js/auto";
 import DashboardCSS from "../styles/Dashboard.module.css";
 import UseLoading from "../hooks/useLoading";
 import NoRecordsFound from "../hooks/useNoRecordsFound";
 import { useFetchSubmittals } from "../hooks/submittals/useFetchSubmittals";
+import { useFetchSetDocuments } from "../hooks/set-documents/useFetchSetDocuments";
 import { useFormatDate } from "../hooks/useFormatDate";
-import ProgressBar from '../hooks/ProgressBar'; 
+import ProgressBar from '../hooks/ProgressBar';
+import { useFetchUsers } from "../hooks/users/useFetchUsers";
+import { AuthContext } from '../minor_class/Faculty_UI';
 
 const Dashboard = ({ type }) => {
   const isAdmin = type === "admin";
   const { submittals, submittalsLoading } = useFetchSubmittals();
+  const { id } = useContext(AuthContext) || { id: null };
+  const { users } = useFetchUsers();
+  const { setDocuments, documentsLoading } = useFetchSetDocuments();
   const { formatDate } = useFormatDate();
 
-  const [showSecondTable, setShowSecondTable] = useState(false);
-  const [filteredRecords, setFilteredRecords] = useState([]);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [selectedDocumentId, setSelectedDocumentId] = useState(null);
-  const [originalRecords, setOriginalRecords] = useState([]); // New state for original records
-  const [filteredDocuments, setFilteredDocuments] = useState([]); // New state for filtered documents
+  const [selectedFaculty, setSelectedFaculty] = useState(null);
+  const [selectedCourse, setSelectedCourse] = useState(null);
+  const [listFacultyMembers, setListFacultyMembers] = useState([]);
+  const [filteredAdminRecords, setFilteredAdminRecords] = useState([]);
+  const [filteredFacultyRecords, setFilteredFacultyRecords] = useState([]);
+
+  useEffect(() => {
+    if (users) {
+      const usersData = users
+        .filter(({ role }) => role === 'faculty_member')
+        .map(({ id, firstname, lastname }) => ({
+          user_id: id,
+          fullname: `${firstname}, ${lastname}`
+        }));
+      setListFacultyMembers(usersData);
+    }
+  }, [users]);
+
+  useEffect(() => {
+    if (setDocuments) {
+      const documentsData = setDocuments.map(docs => ({
+        user_id: docs.submittals.map(uid => uid.user_id),
+        Course: docs.course,
+        AssignedDate: docs.assigned_date,
+        Status: docs.submittals.map(status => status.status),
+        DocumentName: docs.submittals.map(dName => dName.document_name),
+        UploadedDate: docs.submittals.map(sDate => sDate.submitted_date),
+        ApprovedDate: docs.submittals.map(uptAt => uptAt.created_at),
+      }));
+      setFilteredAdminRecords(documentsData);
+    }
+  }, [setDocuments]);
 
   useEffect(() => {
     if (submittals) {
-      const submittalsData = isAdmin 
-        ? submittals.map(val => ({
+      let submittalsData = [];
+
+      if (isAdmin) {
+        submittalsData = submittals.map(val => ({
+          id: val.id,
+          user_id: val.user.id,
+          document_name: val.document_name,
+          course: val.course_code,
+          detail: val.document_description,
+          status: val.status,
+          assignedDate: val.set_document_data?.assigned_date,
+          submittedDate: val.submitted_date,
+          document: val.document,
+        }));
+        setFilteredAdminRecords(submittalsData);
+      } else {
+        submittalsData = submittals
+          .filter(doc => doc.user.id === id)
+          .map(val => ({
             id: val.id,
-            facultyName: `${val.user.firstname} ${val.user.lastname}`,
+            user_id: val.user.id,
+            document_name: val.document_name,
             course: val.course_code,
             detail: val.document_description,
             status: val.status,
             assignedDate: val.set_document_data?.assigned_date,
             submittedDate: val.submitted_date,
             document: val.document,
-          }))
-        : submittals.filter(val => val.status === "approved").map(val => ({
-            id: val.id,
-            course: val.course_code,
-            status: val.status,
-            assignedDate: val.set_document_data?.assigned_date,
-            submittedDate: val.submitted_date,
-            document: val.document,
           }));
+      }
 
-      setOriginalRecords(submittalsData); // Set original records
-      setFilteredRecords(submittalsData); // Initialize filtered records
+      setFilteredFacultyRecords(submittalsData);
     }
-  }, [submittals, isAdmin]);
+  }, [submittals, id, isAdmin]);
 
-  useEffect(() => {
-    if (selectedDocumentId) {
-      const filtered = submittals.filter(doc => doc.id === selectedDocumentId);
-      setFilteredDocuments(filtered);
-    } else {
-      setFilteredDocuments([]); // Reset if no document is selected
-    }
-  }, [selectedDocumentId, submittals]);
-
-  const handleSearchChange = (event) => {
-    const value = event.target.value.toLowerCase();
-    setSearchTerm(value);
-    
-    const filtered = originalRecords.filter(record =>
-      record.course.toLowerCase().includes(value) ||
-      (isAdmin && record.detail?.toLowerCase().includes(value))
-    );
-    setFilteredRecords(filtered);
-
-    // Also filter the documents in the second table if a document is selected
-    if (selectedDocumentId) {
-      const filteredDoc = submittals.filter(doc => doc.id === selectedDocumentId);
-      const filteredSecondTable = filteredDoc.filter(doc =>
-        doc.document_name.toLowerCase().includes(value) || 
-        (isAdmin && (doc.submitted_date?.toLowerCase().includes(value) || doc.updated_at?.toLowerCase().includes(value)))
-      );
-      setFilteredDocuments(filteredSecondTable);
-    }
+  const handleViewDocuments = (faculty) => {
+    setSelectedFaculty(faculty);
+    setSelectedCourse(null);
   };
 
-  const handleViewDocuments = (documentId) => {
-    setSelectedDocumentId(documentId);
-    setShowSecondTable(true);
+  const handleSelectCourse = (course) => {
+    setSelectedCourse(course);
   };
 
   const handleBack = () => {
-    setShowSecondTable(false);
-    setSelectedDocumentId(null);
+    setSelectedFaculty(null);
+    setSelectedCourse(null);
   };
 
-  const completed = filteredRecords.filter(doc => doc.status === 'approved').length;
-  const notYetCompleted = filteredRecords.filter(doc => !doc.status || doc.status !== 'approved').length;
+  const renderTableHeader = () => {
+    if (isAdmin) {
+      if (selectedCourse) {
+        return (
+          <tr>
+            <th>Document Name</th>
+            <th>Uploaded Date</th>
+            <th>Approved Date</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        );
+      }
+
+      if (selectedFaculty) {
+        return (
+          <tr>
+            <th>#</th>
+            <th>Courses</th>
+            <th>Assigned Date</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        );
+      }
+
+      return (
+        <tr>
+          <th>Faculty Name</th>
+          <th>Action</th>
+        </tr>
+      );
+    } else {
+      if (selectedFaculty) {
+        return (
+          <tr>
+            <th>Course</th>
+            <th>Document Name</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        );
+      }
+      return (
+        <tr>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      );
+    }
+  };
+
+  const renderTableBody = () => {
+    if (isAdmin) {
+      if (selectedCourse) {
+        const documents = filteredAdminRecords.filter(record => record.Course === selectedCourse);
+        return documents.map((doc, index) => (
+          <tr key={index}>
+            <td>{doc.DocumentName.join(', ')}</td>
+            <td>{formatDate(doc.UploadedDate.join(', '))}</td>
+            <td>{doc.ApprovedDate.length > 0 ? formatDate(doc.ApprovedDate.join(', ')) : 'N/A'}</td>
+            <td>{doc.Status.join(', ')}</td>
+            <td>
+              <button className={`${DashboardCSS.button} ${DashboardCSS["check-document"]}`}>
+                Check Document
+              </button>
+            </td>
+          </tr>
+        ));
+      }
+
+      if (selectedFaculty) {
+        const courses = filteredAdminRecords.filter(record => record.user_id.includes(selectedFaculty));
+        return courses.map((course, index) => (
+          <tr key={index}>
+            <td>{index + 1}</td>
+            <td>{course.Course}</td>
+            <td>{formatDate(course.AssignedDate)}</td>
+            <td>{course.Status.join(', ')}</td>
+            <td>
+              <button 
+                onClick={() => handleSelectCourse(course.Course)}
+                className={`${DashboardCSS.button} ${DashboardCSS["view-documents"]}`}>
+                View Documents
+              </button>
+            </td>
+          </tr>
+        ));
+      }
+
+      return listFacultyMembers.map((faculty, index) => (
+        <tr key={index}>
+          <td>{faculty.fullname}</td>
+          <td>
+            <button onClick={() => handleViewDocuments(faculty.user_id)} className={`${DashboardCSS.button} ${DashboardCSS["view-documents"]}`}>
+              View Courses
+            </button>
+          </td>
+        </tr>
+      ));
+    } else {
+      if (selectedFaculty) {
+        const facultyDocuments = filteredFacultyRecords.filter(doc => doc.user_id === selectedFaculty);
+        if (facultyDocuments.length === 0) {
+          return (
+            <tr>
+              <td colSpan={4} style={{ textAlign: "center" }}>
+                No documents found for this faculty.
+              </td>
+            </tr>
+          );
+        }
+
+        return facultyDocuments.map((doc, index) => (
+          <tr key={index}>
+            <td>{doc.course}</td>
+            <td>{doc.document_name}</td>
+            <td>{doc.status}</td>
+            <td>
+              {doc.status === 'approved' ? (
+                <button className={`${DashboardCSS.button} ${DashboardCSS["view-documents"]}`}>
+                  Preview Document
+                </button>
+              ) : (
+                <button className={`${DashboardCSS.button} ${DashboardCSS["submit-now"]}`}>
+                  Submit Now
+                </button>
+              )}
+            </td>
+          </tr>
+        ));
+      }
+
+      return filteredFacultyRecords.map((record, index) => (
+        <tr key={index}>
+          <td>{record.status}</td>
+          <td>
+            <button onClick={() => handleViewDocuments(record.user_id)} className={`${DashboardCSS.button} ${DashboardCSS["view-documents"]}`}>
+              View Documents
+            </button>
+          </td>
+        </tr>
+      ));
+    }
+  };
+
+  const completed = filteredFacultyRecords.filter(doc => doc.status === 'approved').length;
+  const notYetCompleted = filteredFacultyRecords.filter(doc => !doc.status || doc.status !== 'approved').length;
   const totalCount = completed + notYetCompleted;
 
-  const pieData = {
-    labels: ["Completed", "Not Yet Completed"],
+  const barData = {
+    labels: ['Submittals'],
     datasets: [
       {
-        data: [completed, notYetCompleted],
-        backgroundColor: ["#4CAF50", "#f87f2e"],
+        label: 'Completed',
+        data: [completed],
+        backgroundColor: '#4CAF50',
+      },
+      {
+        label: 'Not Yet Completed',
+        data: [notYetCompleted],
+        backgroundColor: '#f87f2e',
       },
     ],
   };
@@ -110,29 +278,41 @@ const Dashboard = ({ type }) => {
       },
       tooltip: {
         callbacks: {
-          label: function (context) {
-            const label = context.label || "";
-            const value = context.raw || 0;
-            const percentage = totalCount ? ((value / totalCount) * 100).toFixed(2) + "%" : "0%";
-            return `${label}: ${value} (${percentage})`;
+          label: ({ label = "", raw = 0 }) => {
+            const percentage = totalCount ? ((raw / totalCount) * 100).toFixed(2) + "%" : "0%";
+            return `${label}: ${raw} (${percentage})`;
           },
+        },
+      },
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        title: {
+          display: true,
+          text: 'Number of Submittals',
+        },
+      },
+      x: {
+        title: {
+          display: true,
         },
       },
     },
   };
 
-  if (submittalsLoading) return <UseLoading />;
+  if (submittalsLoading || documentsLoading) return <UseLoading />;
   if (!submittals || submittals.length === 0) return <NoRecordsFound />;
 
-  const totalSubmittals = filteredRecords.length;
+  const totalSubmittals = filteredFacultyRecords.length;
   const progressPercentage = totalSubmittals > 0 ? (completed / totalSubmittals) * 100 : 0;
 
   return (
-    <div className={DashboardCSS["dashboard"]}>
+    <div className={DashboardCSS.dashboard}>
       {isAdmin && (
         <div className={DashboardCSS["dashboard-card"]}>
-          <div className={DashboardCSS["pie-chart-container"]}>
-            <Pie data={pieData} options={options} />
+          <div className={DashboardCSS["bar-chart-container"]}>
+            <Bar data={barData} options={options} />
           </div>
         </div>
       )}
@@ -147,125 +327,24 @@ const Dashboard = ({ type }) => {
         <p className={DashboardCSS["matrics-title"]}>
           {`Table Matrices for ${isAdmin ? "Faculty" : "Your"} Submittal Details`}
         </p>
-        <label htmlFor="filterResult">
-          Filter the result
-          <input
-            type="text"
-            placeholder="Search..."
-            value={searchTerm}
-            onChange={handleSearchChange}
-            className={DashboardCSS.searchInput}
-            id="filterResult"
-          />
-        </label>
         <table className={DashboardCSS.table}>
           <thead>
-            <tr>
-              <th>#</th>
-              {!showSecondTable ? (
-                isAdmin ? (
-                  <>
-                    <th>Faculty Name</th>
-                    <th>Course/s Handle</th>
-                    <th>Assigned Date</th>
-                    <th>Status</th>
-                  </>
-                ) : (
-                  <>
-                    <th>Course</th>
-                    <th>Status</th>
-                  </>
-                )
-              ) : (
-                <>
-                  <th>Document Name</th>
-                  <th>Uploaded Date</th>
-                  <th>Approved Date</th>
-                </>
-              )}
-              <th>Action</th>
-            </tr>
+            {renderTableHeader()}
           </thead>
           <tbody>
-            {!showSecondTable ? (
-              filteredRecords.length > 0 ? (
-                filteredRecords.map(row => (
-                  <tr key={row.id}>
-                    <td>{row.id}</td>
-                    {isAdmin ? (
-                      <>
-                        <td>{row.facultyName}</td>
-                        <td>{row.course}</td>
-                        <td>{formatDate(row.assignedDate)}</td>
-                        <td>{row.status}</td>
-                      </>
-                    ) : (
-                      <>
-                        <td>{row.course}</td>
-                        <td>{row.status}</td>
-                      </>
-                    )}
-                    <td>
-                      <button
-                        onClick={() => handleViewDocuments(row.id)}
-                        className={`${DashboardCSS.button} ${DashboardCSS["view-documents"]}`}
-                      >
-                        View Documents
-                      </button>
-                    </td>
-                  </tr>
-                ))
-              ) : (
-                <tr>
-                  <td colSpan={isAdmin ? 6 : 4} style={{ textAlign: "center" }}>
-                    No records found
-                  </td>
-                </tr>
-              )
-            ) : filteredDocuments.length > 0 ? (
-              filteredDocuments.map(row => (
-                <tr key={row.id}>
-                  <td>{row.id}</td>
-                  {isAdmin ? (
-                    <>
-                      <td>{row.document_name}</td>
-                      <td>{formatDate(row.submitted_date)}</td>
-                      <td>{row.status === 'approved' ? formatDate(row.updated_at) : 'Not yet approved'}</td>
-                    </>
-                  ) : (
-                    <>
-                      <td>{row.document_name}</td>
-                      <td>{formatDate(row.set_document_data?.assigned_date)}</td>
-                      <td>{formatDate(row.updated_at)}</td>
-                    </>
-                  )}
-                  <td>
-                    {!row.status ? (
-                      <button className={`${DashboardCSS.button} ${DashboardCSS["submit-now"]}`}>
-                        Remind to Submit
-                      </button>
-                    ) : (
-                      <button className={`${DashboardCSS.button} ${DashboardCSS["check-document"]}`}>
-                        Check Document
-                      </button>
-                    )}
-                  </td>
-                </tr>
-              ))
-            ) : (
+            {renderTableBody()}
+            {filteredAdminRecords.length === 0 && (
               <tr>
-                <td colSpan={isAdmin ? 6 : 4} style={{ textAlign: "center" }}>
+                <td colSpan={isAdmin ? 5 : 4} style={{ textAlign: "center" }}>
                   No records found
                 </td>
               </tr>
             )}
           </tbody>
         </table>
-        {showSecondTable && (
-          <button
-            onClick={handleBack}
-            className={`${DashboardCSS.button} ${DashboardCSS.back}`}
-          >
+
+        {selectedFaculty && (
+          <button onClick={handleBack} className={`${DashboardCSS.button} ${DashboardCSS.back}`}>
             Back
           </button>
         )}

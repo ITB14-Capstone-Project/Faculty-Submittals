@@ -406,16 +406,16 @@ class AdminController
     }
 
     function viewSetDocuments()
-    {        // Fetch all documents with their teaching load and assigned user relationships
+    {       
         $documents = SetDocuments::with(['teachingLoad','submittals'])->get();
-        return response()->json(['data' => $documents]);
+        return response()->json(['status' => 200 ,'data' => $documents],200);
     }
 
     function assignedDocuments(Request $request)
     {
-        $data = SetDocuments::with(['teachingLoad','submittals'])->select('course', 'id','document_name', 'document_description', 'file_format', 'due_date', 'assigned_by', 'assigned_date')->where('course', $request->course)->get();
+        $data = SetDocuments::with(['teachingLoad','submittals'])->select('teaching_loads_id','course', 'id','document_name', 'document_description', 'file_format', 'due_date', 'assigned_by', 'assigned_date')->where('course', $request->course)->get();
 
-        return response()->json(['status' => 200, 'data' => $data]);
+        return response()->json(['status' => 200, 'data' => $data],200);
     }
 
     function assignSetDocuments(Request $request)

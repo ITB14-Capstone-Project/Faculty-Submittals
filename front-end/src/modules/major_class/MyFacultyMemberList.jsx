@@ -1,13 +1,15 @@
 import React, { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FaArrowLeft, FaCheckCircle } from "react-icons/fa";
 import MyFacultyMemberListCSS from "../styles/MyFacultyMemberList.module.css";
 import { useFetchSubmittals } from "../hooks/submittals/useFetchSubmittals";
 import { useApproveSubmittals } from "../hooks/submittals/useApproveSubmittals";
 import { useResubmitSubmittals } from "../hooks/submittals/useResubmitSubmittals";
 import Loading from "../hooks/useLoading"
+import { useSearchBar } from "../hooks/useSearchBar";
 
 const MyFacultyMemberList = () => {
+  
   const [showFile, setShowFile] = useState(false);
   const [imageToShow, setImageToShow] = useState(null);
   const [showModal, setShowModal] = useState(false);
@@ -15,22 +17,21 @@ const MyFacultyMemberList = () => {
   const [selectedDocumentId, setSelectedDocumentId] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
 
+  const { getFilteredData } = useSearchBar();
+
+  const navigate = useNavigate();
   const location = useLocation();
-  const { course } = location.state || {};
+  const { course, id } = location.state || {};
 
   const { submittals, submittalsLoading, submittalsError } = useFetchSubmittals();
   const { approveSubmittals, approve_loading, approve_error } = useApproveSubmittals();
   const { resubmitSubmittals, resubmit_loading, resubmit_error } = useResubmitSubmittals();
 
   const handleFilteredDocument = submittals?.filter((document) =>
-    document.course_code?.includes(course?.course)
+    document.course_code?.includes(course?.course) && document.user_id === id
   );
 
-  const filteredDocuments = searchTerm
-    ? handleFilteredDocument.filter((document) =>
-        document.status.toUpperCase().includes(searchTerm.toUpperCase())
-      )
-    : handleFilteredDocument;
+  const filteredDocuments = getFilteredData(searchTerm, handleFilteredDocument)
 
   const handleImageShow = (imagePath) => {
     setImageToShow(imagePath);
@@ -48,7 +49,7 @@ const MyFacultyMemberList = () => {
 
   const handleApproved = (id) => {
     approveSubmittals(id);  
-    window.location.reload();
+    navigate(0)
   };
 
   const handleSubmitComment = () => {
@@ -62,7 +63,7 @@ const MyFacultyMemberList = () => {
       resubmitSubmittals(selectedDocumentId, comment);
       setComment("");
       handleCloseModal();
-      window.location.reload();
+      navigate(0)
     }
   };
 
@@ -94,7 +95,8 @@ const MyFacultyMemberList = () => {
           <thead>
             <tr>
               <th>ID</th>
-              <th>Document</th>
+              <th>File Name</th>
+              <th>Preview File</th>
               <th>Remarks</th>
               <th>Action</th>
             </tr>
@@ -103,6 +105,7 @@ const MyFacultyMemberList = () => {
             {filteredDocuments?.map((document, index) => (
               <tr key={index}>
                 <td>{document.id}</td>
+                <td>{document.document_name}</td>
                 <td>
                   <span
                     className={

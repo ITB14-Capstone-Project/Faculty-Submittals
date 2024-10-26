@@ -5,9 +5,11 @@ import { useSearchBar } from "../hooks/useSearchBar";
 import UseLoading from "../hooks/useLoading";
 import { useFetchSetDocuments } from '../hooks/set-documents/useFetchSetDocuments';
 import { useFormatDate } from '../hooks/useFormatDate';
+import { useFetchFacultyMembers } from "../hooks/users/useFetchFacultyMembers";
 
 const ManageRepository = () => {
   const { getFilteredData } = useSearchBar();
+  const { facultyMembers, fetchFacultyMembersLoading} = useFetchFacultyMembers();
   const { setDocuments, documentsLoading } = useFetchSetDocuments();
   const { formatDate } = useFormatDate();
 
@@ -20,19 +22,20 @@ const ManageRepository = () => {
   const [repoDocuments, setRepoDocuments] = useState([]);
 
   useEffect(() => {
-    if (setDocuments?.data && setDocuments.data.length > 0) {
-      const formattedDocuments = setDocuments.data.flatMap(item =>
+   
+    if (facultyMembers && setDocuments && setDocuments.length > 0) {
+      const formattedDocuments = setDocuments?.flatMap(item =>
         item.submittals
-          .filter(submittal => submittal.status === "approved")
+          .filter(submittal => submittal.status === "approved" )
           .map(submittal => ({
             id: item.id,
-            handledBy: "wala muna",
+            handledBy: facultyMembers.filter( val=> item.submittals.some(submittalsId =>submittalsId.user_id === val.id )).map(data=>`${data.firstname}, ${data.lastname}`) ,
             documentName: submittal.document_name.split('.').slice(0, -1).join('.'),
             assignedBy: item.assigned_by,
             submittedDate: submittal.submitted_date,
-            approvedDate: "0000-00-00",
-            term: "wala muna",
-            academicYear: "wala muna",
+            approvedDate: submittal.updated_at,
+            term: "--",
+            academicYear: "--",
             documentPath: submittal.document_path
           }))
       );
@@ -73,7 +76,7 @@ const ManageRepository = () => {
     setShowAllRecords(!showAllRecords);
   };
 
-  if (documentsLoading) {
+  if (documentsLoading || fetchFacultyMembersLoading) {
     return <UseLoading />;
   }
 

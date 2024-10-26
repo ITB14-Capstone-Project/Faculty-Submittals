@@ -52,10 +52,10 @@ const ManageUsers = () => {
 
   useEffect(() => {
     if (!fetchUsersLoading) {
-      const filtered = getFilteredData(newFaculty.searchTerm, users.data);
+      const filtered = getFilteredData(newFaculty.searchTerm, users);
       setFilteredRecords(filtered);
     }
-  }, [newFaculty.searchTerm, users.data]);
+  }, [newFaculty.searchTerm, users]);
 
   const handleAddNewFacultyMember = () => {
     setModalMode("add");
@@ -271,15 +271,18 @@ const ManageUsers = () => {
               </div>
               <div>
                 <label htmlFor="gender">Gender:</label>
-                <input
-                  type="text"
+                 <select  
                   className={styles.inputField}
                   id="gender"
                   name="gender"
                   value={newFaculty.gender}
                   onChange={handleInputChange}
                   required
-                />
+                  >
+                  <option value=''>Select Your Gender</option>
+                  <option value='male'>Male</option>
+                  <option value='female'>Female</option>
+                </select>
               </div>
               <div>
                 <label htmlFor="email">Email:</label>
@@ -295,15 +298,21 @@ const ManageUsers = () => {
               </div>
               <div>
                 <label htmlFor="role">Role:</label>
-                <input
-                  type="text"
+                <select  
                   className={styles.inputField}
                   id="role"
                   name="role"
                   value={newFaculty.role}
                   onChange={handleInputChange}
                   required
-                />
+                >
+                  <option value=''>Please Select Role</option>
+                  <option value='faculty_member'>Faculty Member</option>
+                  <option value='admin_dean'>Dean</option>
+                  <option value='admin_department_chair'>Department Chair</option>
+                  <option value='admin_secretary'>Secretary</option>
+
+                </select>
               </div>
               <button type="submit" className={styles.doneButton}>
                 {createUserLoading

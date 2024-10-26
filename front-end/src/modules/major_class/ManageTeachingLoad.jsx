@@ -12,8 +12,10 @@ import UseLoading from "../hooks/useLoading";
 import useToggleRecords from "../hooks/useToggleRecords";
 import { useCreateTeachingLoad } from "../hooks/teaching-loads/useCreateTeachingLoad";
 import { useFetchFacultyMembers } from "../hooks/users/useFetchFacultyMembers";
+import { useFormatDate } from "../hooks/useFormatDate";
 
 const Managecourse = () => {
+  const { formatDate } = useFormatDate();
   const [isAddLoad, setAddLoad] = useState(false);
   const [isAssigned, setAssigned] = useState(false);
   const [multipleFaculty, setMultipleFaculty] = useState([]);
@@ -24,27 +26,14 @@ const Managecourse = () => {
     course: "",
   });
 
-  const { visibleRecords, handleToggleRecords, showAllRecords } =
-    useToggleRecords();
-  const { createCourse, createCourseLoading, createCourseError } =
-    useCreateCourse();
-  const { courses, fetchCoursesLoading, fetchCoursesError, refetchCourses } =
-    useFetchCourses();
-  const {
-    createTeachingLoad,
-    createTeachingLoadLoading,
-    createTeachingLoadError,
-  } = useCreateTeachingLoad();
-  const {
-    facultyMembers,
-    fetchFacultyMembersLoading,
-    fetchFacultyMembersError,
-  } = useFetchFacultyMembers();
-
+  const { visibleRecords, handleToggleRecords, showAllRecords } = useToggleRecords();
+  const { createCourse, createCourseLoading, createCourseError } = useCreateCourse();
+  const { courses, fetchCoursesLoading, fetchCoursesError, refetchCourses } = useFetchCourses();
+  const { createTeachingLoad, createTeachingLoadLoading, createTeachingLoadError } = useCreateTeachingLoad();
+  const { facultyMembers, fetchFacultyMembersLoading, fetchFacultyMembersError } = useFetchFacultyMembers();
   const { role, id } = useContext(AuthContext);
   const [selectedIds, setSelectedIds] = useState([]);
   const [selectedCourses, setSelectedCourses] = useState([]);
-
   const { getFilteredData } = useSearchBar();
   const [filteredRecords, setFilteredRecords] = useState([]);
 
@@ -96,7 +85,6 @@ const Managecourse = () => {
     if (createdCourse) {
       alert("New course has been created successfully.");
       setAddLoad(false);
-
       await refetchCourses();
     }
 
@@ -108,14 +96,14 @@ const Managecourse = () => {
     });
   };
 
-  const handleCreateTeachingLoad = async () => {
+  const handleCreateTeachingLoad = async (facultyId) => {
     try {
       await Promise.all(
         selectedCourses.map(async (course) => {
           await Promise.all(
             multipleFaculty.map(async (faculty) => {
               const data = {
-                user_id: id,
+                user_id: Number(facultyId),
                 email: faculty.email,
                 course: course.course_code,
                 course_description: course.course_description,
@@ -129,10 +117,7 @@ const Managecourse = () => {
         })
       );
 
-      alert(
-        "Teaching loads for the selected courses have been created successfully."
-      );
-
+      alert("Teaching loads for the selected courses have been created successfully.");
       setSelectedCourses([]);
       setSelectedIds([]);
       setAssigned(false); // Close modal or reset the state after success
@@ -152,7 +137,7 @@ const Managecourse = () => {
             <IoSearch className={styles["search-icon"]} />
             <input
               type="text"
-              value={handleInputChange.searchTerm}
+              value={teachingLoad.searchTerm}
               className={styles["search-bar"]}
               id="search"
               name="searchTerm"
@@ -168,56 +153,61 @@ const Managecourse = () => {
         </button>
       </div>
 
-      {fetchCoursesLoading ? (
-        <UseLoading />
-      ) : (
-        <table id={styles["tabular-design"]}>
-          <thead>
-            <tr>
-              <th>{`Select ${
-                selectedIds.length === 0 ? "" : `(${selectedIds.length})`
-              }`}</th>
-              <th>Id</th>
-              <th>Course Code</th>
-              <th>Course Description</th>
-              <th>Created Date</th>
-              <th>Created By</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filteredRecords.length > 0 ? (
-              filteredRecords.slice(0, visibleRecords).map((course, index) => (
-                <tr key={index}>
-                  <td>
-                    <input
-                      type="checkbox"
-                      onChange={(e) => handleCheckboxChange(e, course.id)}
-                    />
-                  </td>
-                  <td>{course.id}</td>
-                  <td>{course.course_code}</td>
-                  <td>{course.course_description}</td>
-                  <td>{course.created_date}</td>
-                  <td>{course.created_by}</td>
-                </tr>
-              ))
-            ) : (
-              <tr>
-                <td colSpan="6" style={{ textAlign: "center" }}>
-                  No records found.
+      <table id={styles["tabular-design"]}>
+        <thead>
+          <tr>
+            <th>
+              <div style={{ display: 'flex', justifyContent: 'center' }}>
+                <span>{`Select ${selectedIds.length === 0 ? "" : `(${selectedIds.length})`}`}</span>
+                <input
+                  type="checkbox"
+                  checked={selectedIds.length === filteredRecords.length && filteredRecords.length > 0}
+                  onChange={(e) => {
+                    const isChecked = e.target.checked;
+                    const allIds = filteredRecords.map(course => course.id);
+                    setSelectedIds(isChecked ? allIds : []);
+                  }}
+                  style={{marginLeft: '10px' }} 
+                />
+              </div>
+            </th>
+            <th>Id</th>
+            <th>Course Code</th>
+            <th>Course Description</th>
+            <th>Created Date</th>
+            <th>Created By</th>
+          </tr>
+        </thead>
+        <tbody>
+          {filteredRecords.length > 0 ? (
+            filteredRecords.slice(0, visibleRecords).map((course, index) => (
+              <tr key={index}>
+                <td>
+                  <input
+                    type="checkbox"
+                    checked={selectedIds.includes(course.id)}
+                    onChange={(e) => handleCheckboxChange(e, course.id)}
+                  />
                 </td>
+                <td>{course.id}</td>
+                <td>{course.course_code}</td>
+                <td>{course.course_description}</td>
+                <td>{formatDate(course.created_date)}</td>
+                <td>{course.created_by}</td>
               </tr>
-            )}
-          </tbody>
-        </table>
-      )}
+            ))
+          ) : (
+            <tr>
+              <td colSpan="6" style={{ textAlign: "center" }}>
+                No records found.
+              </td>
+            </tr>
+          )}
+        </tbody>
+      </table>
 
       <button
-        className={`${styles.button} ${
-          selectedIds.length === 0
-            ? styles["no-selected"]
-            : styles["assign-to-faculty"]
-        }`}
+        className={`${styles.button} ${selectedIds.length === 0 ? styles["no-selected"] : styles["assign-to-faculty"]}`}
         onClick={handleAssignButtonClick}
         disabled={selectedIds.length === 0}
       >
@@ -229,9 +219,7 @@ const Managecourse = () => {
           onClick={() => handleToggleRecords(filteredRecords.length)}
           className={`${mayCSS.seeMoreButton} ${styles.button}`}
         >
-          {showAllRecords
-            ? "See Less"
-            : `See More (${filteredRecords.length - 10})`}
+          {showAllRecords ? "See Less" : `See More (${filteredRecords.length - 10})`}
         </button>
       )}
 
@@ -246,7 +234,7 @@ const Managecourse = () => {
             <input
               type="text"
               name="course_code"
-              value={handleInputChange.course_code}
+              value={teachingLoad.course_code}
               onChange={handleInputChange}
               placeholder="Enter the Course Code"
               className={styles.inputField}
@@ -255,7 +243,7 @@ const Managecourse = () => {
             <input
               type="text"
               name="course_description"
-              value={handleInputChange.course_description}
+              value={teachingLoad.course_description}
               onChange={handleInputChange}
               placeholder="Enter the Course Description"
               className={styles.inputField}
@@ -295,14 +283,25 @@ const Managecourse = () => {
             <MultiSelect
               options={!fetchFacultyMembersLoading && facultyMembers}
               selectedValues={multipleFaculty}
-              onSelect={setMultipleFaculty}
-              onRemove={setMultipleFaculty}
+              onSelect={(selectedList) => {
+                setMultipleFaculty(selectedList);
+              }}
+              onRemove={(selectedList) => {
+                setMultipleFaculty(selectedList);
+              }}
               displayValue="email"
               className={styles.multiSelect}
             />
             <button
               className={styles.submitButton}
-              onClick={handleCreateTeachingLoad}
+              onClick={() => {
+                const selectedIds = multipleFaculty.map(faculty => {
+                  const member = facultyMembers.find(member => member.email === faculty.email);
+                  return member ? member.id : null;
+                }).filter(id => id !== null);
+
+                handleCreateTeachingLoad(selectedIds);
+              }}
             >
               {createTeachingLoadLoading ? 'Loading...' : 'Assign'}
             </button>

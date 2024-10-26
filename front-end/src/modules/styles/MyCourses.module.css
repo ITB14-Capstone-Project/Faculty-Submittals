@@ -1,4 +1,4 @@
-.course-list:after{
+.course-list:after {
   content: "";
   background-image: url('../images/pnc-image.jpg');
   background-attachment: cover;
@@ -21,30 +21,30 @@
 .search-course-list {
   display: flex;
   align-items: center;
-  margin-bottom: .5rem;
-  gap: .2rem;
+  margin-bottom: 0.5rem;
+  gap: 0.2rem;
 }
 
 .search-course-list input {
   border: 1px solid #ccc;
-  border-radius: .2rem;
-  padding: .2rem 20px; 
+  border-radius: 0.2rem;
+  padding: 0.2rem 20px; 
   max-width: 190px;
 }
 
 .search-course-list input:focus {
   outline: 1px solid rgb(244, 121, 58);
-  border-radius: .2rem;
+  border-radius: 0.2rem;
 }
 
 .search-course-list input::placeholder {
-  font-size: .7rem;
+  font-size: 0.7rem;
 }
 
-.magnify-search{
-  position:absolute;
-  margin-top: 0px;
-  margin-left:3px;
+.magnify-search {
+  position: absolute;
+  margin-top: 0;
+  margin-left: 3px;
 }
 
 .course-list-header {
@@ -62,9 +62,9 @@
 }
 
 .document-card {
-  box-shadow: 0 0 10px rgba(108, 117, 125, .5);
-  padding: .7rem 1rem 1rem 1rem;
-  border-radius: .2rem;
+  box-shadow: 0 0 10px rgba(108, 117, 125, 0.5);
+  padding: 0.7rem 1rem 1rem 1rem;
+  border-radius: 0.2rem;
   color: rgb(33, 33, 33);
 }
 
@@ -83,7 +83,7 @@
 }
 
 .top-left-card p {
-  font-size: .8rem;
+  font-size: 0.8rem;
 }
 
 .top-right-card {
@@ -101,28 +101,33 @@
   color: rgb(0, 147, 64);
 }
 
+.approval-text {
+  font-weight: bold;
+  font-size: 0.9rem;
+  margin-right: 10px;
+  color: #4caf50;
+  display: flex;
+  align-items: center;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+  background-color: rgba(76, 175, 80, 0.15);
+  padding: 8px 15px;
+  border-radius: 8px;
+  border: 2px solid #4caf50;
+  transition: color 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+}
+
+.approval-text:hover {
+  color: #2b642d;
+  background-color: rgba(76, 175, 80, 0.25);
+  transform: scale(1.05);
+}
+
 .resubmit {
   color: rgb(59, 130, 241);
   font-size: 2rem;
 }
-/* 
-.mid-card-input [type='file']{
-  display: none;
-}
-.mid-card-input  {
-  display: flex;
-  align-items: center;
-  border: none;
-  background-color: rgb(244, 121, 58) ;
-  color: rgb(0, 0, 0);
-  cursor: pointer;
-}
 
-.mid-card-input{
-  background-color: rgba(244, 121, 58, .9);
-} */
-
-.delete-file-button{
+.delete-file-button {
   margin-top: 6px;
   margin-left: 10px;
   color: #f44336;
@@ -132,36 +137,35 @@
   border-radius: 1rem;
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
   text-transform: capitalize;
-  cursor: pointer;
   font-size: 1rem;
   font-weight: bold;
 }
 
-.none{
+.none {
   display: none;
 }
 
-.delete-file-button:hover{
-  transition: .1s ease-in-out;
-  transform: scale(1.10)rotate(-20deg);
+.delete-file-button:hover {
+  transition: 0.1s ease-in-out;
+  transform: scale(1.10) rotate(-20deg);
 }
 
-.mid-card{
+.mid-card {
   display: flex; 
   flex-shrink: 0;
   justify-content: space-between; 
-  margin: .3rem 0;
+  margin: 0.3rem 0;
 }
 
-.mid-card-container a{
-  font-size: .9rem
+.mid-card-container a {
+  font-size: 0.9rem;
 }
-.mid-card-container{
-  flex:1;
+
+.mid-card-container {
+  flex: 1;
   border: 1px solid rgb(244, 121, 58);
-  padding: .3rem ;
-  margin-right: .5rem;
-  margin-right: .5rem;
+  padding: 0.3rem;
+  margin-right: 0.5rem;
   background-color: rgb(255, 255, 255);
 }
 
@@ -169,7 +173,7 @@
   cursor: not-allowed;
 }
 
-.submit-file-button, .resubmit-file-button{
+.submit-file-button, .resubmit-file-button {
   color: white;
   cursor: pointer;
   border: none;
@@ -177,12 +181,11 @@
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
   padding: 1px 1rem; 
   text-transform: capitalize;
-  cursor: pointer;
   font-size: 1rem;
   font-weight: bold;
 }
 
-.disabled{
+.disabled {
   color: white;
   cursor: not-allowed;
   border: none;
@@ -195,37 +198,93 @@
   background-color: rgb(180, 175, 175);
 }
 
-.disabled:hover{
+.disabled:hover {
   background-color: rgb(138, 136, 136);
 }
 
-.submit-file-button{
+.submit-file-button {
   background-color: #2fc22f;
 }
 
-.resubmit-file-button{
+.resubmit-file-button {
   background-color: #1e9ed1;
 }
 
-.submit-file-button:hover{
+.submit-file-button:hover {
   background-color: #228f22;
 }
 
-.resubmit-file-button:hover{
+.resubmit-file-button:hover {
   background-color: #167ca5;
 }
 
-.mid-card-button:hover{
+.mid-card-button:hover {
   background-color: rgba(243, 82, 1, 0.9);
 }
+
 .bottom-card {
   text-align: right;
 }
-.bottom-card h4
-{
+
+.bottom-card h4 {
   text-transform: capitalize;
 }
 
 .bottom-card p {
-  font-size: .7rem;
+  font-size: 0.7rem;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .search-course-list {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .search-course-list input {
+    max-width: 100%;
+    margin-bottom: 0.5rem;
+  }
+
+  .document-card {
+    padding: 0.5rem;
+  }
+
+  .top-left-card p {
+    font-size: 0.7rem;
+  }
+
+  .approval-text {
+    font-size: 0.8rem;
+    padding: 5px 10px;
+  }
+
+  .delete-file-button,
+  .submit-file-button,
+  .resubmit-file-button {
+    font-size: 0.9rem;
+  }
+
+  .mid-card-container a {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .document-card {
+    padding: 0.3rem;
+  }
+
+  .approval-text {
+    font-size: 0.7rem;
+    padding: 4px 8px;
+  }
+
+  .search-course-list input {
+    padding: 0.1rem 10px;
+  }
+
+  .bottom-card p {
+    font-size: 0.6rem;
+  }
 }

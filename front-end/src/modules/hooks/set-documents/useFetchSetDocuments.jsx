@@ -12,7 +12,7 @@ export const useFetchSetDocuments = () => {
       const response = await axios.get(
         "http://127.0.0.1:8000/api/admin/set-documents"
       );
-      setSetDocuments(response.data);
+      setSetDocuments(response.data.data);
     } catch (err) {
       setDocumentsError(err.message);
     } finally {

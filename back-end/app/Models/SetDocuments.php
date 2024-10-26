@@ -26,10 +26,6 @@ class SetDocuments extends Model
         return $this->belongsTo(TeachingLoad::class, 'teaching_loads_id', 'id');
     }
 
-    // public function assignedByUser(){
-    //     return $this->belongsTo(User::class, 'user_id', 'id');
-    // }
-
     // Optionally, relationship with the submittal's id that are being submitted
     /* SetDocuments and Submittals full-duplex connection*/
     public function submittals(){

@@ -12,26 +12,16 @@ import { useFetchDocuments } from "../hooks/documents/useFetchDocuments";
 import useToggleRecords from "../hooks/useToggleRecords";
 import { useFetchTeachingLoads } from "../hooks/teaching-loads/useFetchTeachingLoads";
 import { useCreateSetDocument } from "../hooks/set-documents/useCreateSetDocument";
+import { useFormatDate } from "../hooks/useFormatDate";
 
 const SetDocuments = () => {
+  const { formatDate } = useFormatDate();
   const { role, id } = useContext(AuthContext);
-  const { createDocument, documentLoading, documentError } =
-    useCreateDocument();
-  const {
-    documents,
-    fetchDocumentsLoading,
-    fetchDocumentsError,
-    refetchDocuments,
-  } = useFetchDocuments();
-  const { visibleRecords, handleToggleRecords, showAllRecords } =
-    useToggleRecords();
-  const { teachingLoads, teachingLoadsLoading, teachingLoadsError } =
-    useFetchTeachingLoads();
-  const {
-    createSetDocument,
-    createSetDocumentLoading,
-    createSetDocumentError,
-  } = useCreateSetDocument();
+  const { createDocument, documentLoading, documentError } = useCreateDocument();
+  const { documents, fetchDocumentsLoading, fetchDocumentsError, refetchDocuments } = useFetchDocuments();
+  const { visibleRecords, handleToggleRecords, showAllRecords } = useToggleRecords();
+  const { teachingLoads, teachingLoadsLoading, teachingLoadsError } = useFetchTeachingLoads();
+  const { createSetDocument, createSetDocumentLoading, createSetDocumentError } = useCreateSetDocument();
 
   const [isAddLoad, setAddLoad] = useState(false);
   const [isAssigned, setAssigned] = useState(false);
@@ -55,7 +45,6 @@ const SetDocuments = () => {
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-
     setInputs((prevState) => ({ ...prevState, [name]: value }));
   };
 
@@ -88,7 +77,6 @@ const SetDocuments = () => {
     if (createdDocument) {
       alert("New document has been created successfully.");
       setAddLoad(false);
-
       await refetchDocuments();
     }
 
@@ -177,9 +165,19 @@ const SetDocuments = () => {
         <thead>
           <tr>
             <th>
-              {`Select ${
-                selectedIds.length === 0 ? "" : `(${selectedIds.length})`
-              }`}
+              <div style={{ display: 'flex', justifyContent: 'center' }}>
+                <span>{`Select ${selectedIds.length === 0 ? "" : `(${selectedIds.length})`}`}</span>
+                <input
+                  type="checkbox"
+                  checked={selectedIds.length === filteredRecords.length && filteredRecords.length > 0}
+                  onChange={(e) => {
+                    const isChecked = e.target.checked;
+                    const allIds = filteredRecords.map(doc => doc.id);
+                    setSelectedIds(isChecked ? allIds : []);
+                  }}
+                  style={{ marginLeft: '10px' }} 
+                />
+              </div>
             </th>
             <th>ID</th>
             <th>Document Name</th>
@@ -207,7 +205,7 @@ const SetDocuments = () => {
                   <td>{teachingLoad.document_name}</td>
                   <td>{teachingLoad.document_description}</td>
                   <td>{teachingLoad.file_format}</td>
-                  <td>{teachingLoad.due_date}</td>
+                  <td>{formatDate(teachingLoad.due_date)}</td>
                   <td>{teachingLoad.created_by}</td>
                   <td>{teachingLoad.created_date}</td>
                 </tr>

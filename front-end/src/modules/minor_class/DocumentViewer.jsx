@@ -1,5 +1,5 @@
 import React, { useState, useContext } from "react";
-// import axios from 'axios';
+import { useNavigate } from "react-router-dom";
 import styles from "../styles/SubmittedRequirements.module.css";
 import mayCSS from "../styles/ManageAcademicYear.module.css";
 import MyCoursesCSS from "../styles/MyCourses.module.css";
@@ -12,36 +12,40 @@ import {
   FaTrash,
 } from "react-icons/fa";
 import { AuthContext } from "./Faculty_UI";
-import { useFetchSetDocuments } from "../hooks/set-documents/useFetchSetDocuments";
 import NoRecordsFound from '../hooks/useNoRecordsFound';
 
 const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
+  const navigate = useNavigate();
+  const { id } = useContext(AuthContext);
 
-  const { setDocuments, documentsLoading } = useFetchSetDocuments();
-
-  const { id, role } = useContext(AuthContext);
+  const  filteredDocumentsData = documents.filter(val=>val.teaching_load.user_id === id);
 
   const formatDate = (dateString) => {
-    const date = new Date(dateString); // Convert string to Date object
+    const date = new Date(dateString); 
     return date.toLocaleDateString("en-US", {
       year: "numeric",
-      month: "long", // Full month name (e.g., "September")
-      day: "numeric", // Numeric day (e.g., "30")
+      month: "long",
+      day: "numeric",
     });
   };
-
   const getStatusIcon = (status) => {
     switch (status) {
-      case 'submitted' :
+      case 'submitted':
+        return (
+          <>
+            <p className={MyCoursesCSS["approval-text"]}>Subject for Approval</p> 
+            <FaCheckCircle className={MyCoursesCSS['check']} />
+          </>
+        );
+      case 'approved':
         return <FaCheckCircle className={MyCoursesCSS['check']} />;
-      case 'approved' :
-          return <FaCheckCircle className={MyCoursesCSS['check']} />;  
       case 'resubmission':
         return <FaQuestionCircle className={MyCoursesCSS['resubmit']} />;
       default:
-          return <FaExclamationCircle className={MyCoursesCSS['danger']} />;
-    }    
+        return <FaExclamationCircle className={MyCoursesCSS['danger']} />;
+    }
   };
+  
 
   const [file, setFile] = useState(null);
   let [ chooseFileId, setchooseFileId ] = useState();
@@ -58,19 +62,6 @@ const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
       alert("Please select a file to upload");
       return;
     }
-
-    /* -- -- -- -- -- --
-      // Create form data
-        const formData = new FormData();
-        formData.append("user_id", id); // You should provide the user's ID
-        formData.append("submitted_by", role);
-        formData.append("course_code", selectedCourse);
-        formData.append("status", status); // Submission status
-        formData.append("flag", flag); // New or old
-
-        // Append the actual file
-        formData.append("file", file);
-    -- -- -- -- -- --*/
     const dataToBePost = { 
         id, 
         course: selectedCourse,
@@ -82,14 +73,6 @@ const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
     Object.entries(dataToBePost).forEach(([keys,values])=>{
       formData.append(keys, values);
     });
-
-      /* -- -- -- -- -- --
-      const response = await axios.post("http://127.0.0.1:8000/api/faculty/documentViewer", formData, {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        }
-      });
-      -- -- -- -- -- --*/
       
       const response = await fetch('http://127.0.0.1:8000/api/faculty/documentViewer', {
         method: 'POST',
@@ -102,7 +85,7 @@ const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
         case 201:
           const success = JSON.stringify(data.message)
           alert( success.substring(1,success.length-1));
-          window.location.reload();
+          navigate(0)
           break;
         case 422:
           const unprocessed = JSON.stringify(data.message.user_id || data.message.document_name )
@@ -115,7 +98,7 @@ const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
           break;    
       }
 
-      window.location.reload();
+      navigate(0)
   };
 
   const handleResubmit = async (idx, submittalsIndex) =>{
@@ -154,7 +137,7 @@ const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
         default:
           break;    
       }
-      window.location.reload();
+      navigate(0)
       
     } catch (error) {
       console.error("Error uploading file", error);
@@ -170,7 +153,7 @@ const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
       </button>
 
       <div className={MyCoursesCSS["course-document-cards"]}>
-        {documents.length <= 0 ? <NoRecordsFound/> : documents.map((document, index) => (
+        {filteredDocumentsData.length <= 0 ? <NoRecordsFound/> : filteredDocumentsData.map((document, index) => (
           <div key={index} className={MyCoursesCSS["document-card"]}>
             <div className={MyCoursesCSS["top-card"]}>
               <div className={MyCoursesCSS["top-left-card"]}>

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link } from 'react-router-dom'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 import styles from "../styles/SubmittedRequirements.module.css";
 import mayCSS from "../styles/ManageAcademicYear.module.css";
 import { useSearchBar } from "../hooks/useSearchBar";
@@ -12,6 +12,8 @@ import MyFacultyMemberList from "./MyFacultyMemberList";
 import NoRecordsFound from "../hooks/useNoRecordsFound"
 
 const SubmittedRequirements = () => {
+  const [selectedId, setSelectedId ] = useState(null);
+
   const [submittedEmail, setSubmittedEmail] = useState(null);
   const [showCourses, setShowCourses] = useState(false);
   const [selectedFaculty, setSelectedFaculty] = useState("");
@@ -52,6 +54,7 @@ const SubmittedRequirements = () => {
   ]);
 
   const handleViewDocuments = (faculty) => {
+    setSelectedId(faculty.id);
     setSubmittedEmail(faculty.email);
     setShowCourses(true);
     setSelectedFaculty((` ( ${faculty.lastname}, ${faculty.firstname} )`).toUpperCase());
@@ -118,7 +121,7 @@ const SubmittedRequirements = () => {
                   <div key={index} className={styles.card}>
                     <h3 className={styles.name}>{`${course.course}`}</h3>
                     <p className={styles.description}>{course.course_description}</p>
-                    <Link to='/admin/faculty-member-list' state={{ course }}>
+                    <Link to='/admin/faculty-member-list' state={{ course, id:selectedId }}>
                       <button className={styles.detailsButton}>
                         View Documents
                       </button>
