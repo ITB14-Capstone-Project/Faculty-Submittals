@@ -165,9 +165,11 @@ class AdminController
 
     function viewTeachingLoad()
     {
-        // Retrieve the first id for each unique course
-        $teachingLoads = TeachingLoad::selectRaw('MIN(id) as id, course')
-            ->groupBy('course')
+        /* -- DRAFT -- */
+        //  ->selectRaw('MIN(id) as id , course')
+        //  ->groupBy('course')   
+        $teachingLoads = TeachingLoad::with("users")
+            ->select('id', 'user_id','course')
             ->get();
 
         return response()->json(['status' => 200, 'data' => $teachingLoads]);
@@ -192,9 +194,17 @@ class AdminController
 
         $validatedData = $validator->validated();
 
+        $boolCourseAndEmailExist = TeachingLoad::where('email', $request->email)
+                        ->where('course', $request->course)                    
+                        ->exists();
+
+        if($boolCourseAndEmailExist){
+            return response()->json(['message' =>'Teaching Load exist to faculty already!'],400);
+        }
+
         $teachingLoad = TeachingLoad::create($validatedData);
 
-        return response()->json(['status' => 201, 'message' => 'Teaching Load Created', 'data' => $teachingLoad]);
+        return response()->json(['status' => 201, 'message' => 'Teaching Load Created', 'data' => $teachingLoad],201);
     }
 
     function assignedTeachingLoad(Request $request)
@@ -436,6 +446,13 @@ class AdminController
             return response()->json($validator->errors(), 422);
         }
 
+        $boolDocumentsAndCourseExist = SetDocuments::where('teaching_loads_id', $request->teaching_loads_id)
+                        ->where('course', $request->course)                    
+                        ->exists();
+
+        if($boolDocumentsAndCourseExist){
+            return response()->json(['message' =>'Document Already Assigned to Faculty!'],400);
+        }
         // Create a new document entry
         $document = SetDocuments::create($validator->validated());
 

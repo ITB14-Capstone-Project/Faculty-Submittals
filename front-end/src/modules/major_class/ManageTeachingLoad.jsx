@@ -29,7 +29,7 @@ const Managecourse = () => {
   const { visibleRecords, handleToggleRecords, showAllRecords } = useToggleRecords();
   const { createCourse, createCourseLoading, createCourseError } = useCreateCourse();
   const { courses, fetchCoursesLoading, fetchCoursesError, refetchCourses } = useFetchCourses();
-  const { createTeachingLoad, createTeachingLoadLoading, createTeachingLoadError } = useCreateTeachingLoad();
+  const { createTeachingLoad, createTeachingLoadLoading, createTeachingLoadError , createTeachingLoadSuccess} = useCreateTeachingLoad();
   const { facultyMembers, fetchFacultyMembersLoading, fetchFacultyMembersError } = useFetchFacultyMembers();
   const { role, id } = useContext(AuthContext);
   const [selectedIds, setSelectedIds] = useState([]);
@@ -37,6 +37,8 @@ const Managecourse = () => {
   const { getFilteredData } = useSearchBar();
   const [filteredRecords, setFilteredRecords] = useState([]);
 
+
+  
   const currentDate = new Date();
   const formattedDate = currentDate.toISOString().split("T")[0];
 
@@ -98,26 +100,28 @@ const Managecourse = () => {
 
   const handleCreateTeachingLoad = async (facultyId) => {
     try {
-      await Promise.all(
-        selectedCourses.map(async (course) => {
-          await Promise.all(
-            multipleFaculty.map(async (faculty) => {
-              const data = {
-                user_id: Number(facultyId),
-                email: faculty.email,
-                course: course.course_code,
-                course_description: course.course_description,
-                assigned_by: course.created_by,
-                assigned_date: formattedDate,
-              };
-
-              await createTeachingLoad(data);
-            })
-          );
-        })
-      );
-
-      alert("Teaching loads for the selected courses have been created successfully.");
+      // Collect promises for all teaching loads creation
+      const promises = selectedCourses.map(async (course) => {
+        return Promise.all(
+          multipleFaculty.map(async (faculty) => {
+            const data = {
+              user_id: Number(facultyId),
+              email: faculty.email,
+              course: course.course_code,
+              course_description: course.course_description,
+              assigned_by: course.created_by,
+              assigned_date: formattedDate,
+            };
+  
+            // Call createTeachingLoad and return the result
+            return await createTeachingLoad(data);
+          })
+        );
+      });
+  
+      // Await all promises
+      await Promise.all(promises);
+  
       setSelectedCourses([]);
       setSelectedIds([]);
       setAssigned(false); // Close modal or reset the state after success
@@ -126,6 +130,13 @@ const Managecourse = () => {
       alert("There was an error creating the teaching load.");
     }
   };
+  
+  /* real-time api response, if failed or if success*/
+  useEffect(() => {
+    if (createTeachingLoadSuccess || createTeachingLoadError) {
+      alert(createTeachingLoadSuccess || createTeachingLoadError)
+    }
+  }, [createTeachingLoadSuccess, createTeachingLoadError]);
 
   if (fetchCoursesLoading) return <UseLoading />;
 

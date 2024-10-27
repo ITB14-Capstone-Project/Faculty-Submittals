@@ -90,7 +90,7 @@ const SetDocuments = () => {
 
   const handleAssignToFaculty = async () => {
     setIsClicked(true);
-    try {
+    
       await Promise.all(
         selectedDocs.map(async (doc) => {
           await Promise.all(
@@ -116,10 +116,7 @@ const SetDocuments = () => {
       setSelectedIds([]);
       setMultipleCourses([]);
       setAssigned(false);
-    } catch (error) {
-      console.error("Error creating teaching loads: ", createSetDocumentError);
-      alert("There was an error creating the teaching load.");
-    }
+
   };  
 
   const handleCheckboxChange = (e, id) => {
@@ -136,6 +133,12 @@ const SetDocuments = () => {
     setSelectedDocs(selected);
     setAssigned(true);
   };
+
+  useEffect(()=>{
+    if(createSetDocumentError){
+      alert(createSetDocumentError)
+    }
+  },[createSetDocumentError])
 
   if (fetchDocumentsLoading) return <UseLoading />;
 
@@ -351,16 +354,19 @@ const SetDocuments = () => {
               <input
                 id="selected-courses"
                 className={styles.inputField}
-                value={selectedDocs.map((doc) => doc.document_name).join(", ")} // Dynamically display selected course codes
+                value={selectedDocs.map((doc) => doc.document_name).join(", ")} 
                 readOnly
               />
             </label>
             <MultiSelect
-              options={!teachingLoadsLoading && teachingLoads}
+              options={!teachingLoadsLoading && teachingLoads.map(teachingLoad => ({
+                ...teachingLoad,
+                displayValue: `${teachingLoad.course} - ${teachingLoad.users.lastname.toUpperCase()}, ${teachingLoad.users.firstname.toUpperCase()}`
+              }))}
               selectedValues={multipleCourses}
               onSelect={setMultipleCourses}
               onRemove={setMultipleCourses}
-              displayValue="course"
+              displayValue='displayValue'
               className={styles.multiSelect}
             />
             <button

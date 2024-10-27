@@ -7,6 +7,8 @@ export const useCreateSetDocument = () => {
 
   const createSetDocument = async (setDocumentData) => {
     setCreateSetDocumentLoading(true);
+    setCreateSetDocumentError(null);
+    
     try {
       const response = await axios.post(
         "http://127.0.0.1:8000/api/admin/set-documents",
@@ -14,7 +16,21 @@ export const useCreateSetDocument = () => {
       );
       return response.data;
     } catch (err) {
-      setCreateSetDocumentError(err.message);
+      if (err.response) {
+        switch (err.response.status) {
+          case 400:
+          case 422:
+            setCreateSetDocumentError(err.response.data.message);
+            break;
+          case 500:
+            setCreateSetDocumentError('Internal Server Error. Please try again later. ' + err.response.data.message);
+            break;
+          default:
+            setCreateSetDocumentError('An unexpected error occurred.');
+        }
+      } else {
+        setCreateSetDocumentError('Network error. Please check your connection.');
+      }
     } finally {
       setCreateSetDocumentLoading(false);
     }
