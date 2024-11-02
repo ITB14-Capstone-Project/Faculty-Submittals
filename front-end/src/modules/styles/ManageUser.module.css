@@ -469,13 +469,20 @@
 }
 
 .add-new-faculty {
-  background-color: #007bff;
-  color: white;
-  border: none;
-  padding: 10px 15px;
-  border-radius: 4px;
+  display:flex;
+  align-items: center;
+  margin: 5px;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  border: none;
+  border-radius: 1rem;
+  background-color: #056edf;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
+  padding: 1rem;
+  text-transform: capitalize;
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+  transition: .2s ease 
 }
 
 .add-new-faculty:hover {
@@ -496,23 +503,53 @@
 }
 
 #tabular-design th {
-  background-color: rgb(244, 121, 58);
+  background-color: rgb(245, 146, 96);
   color: white;
 }
 
 .button {
-  background-color: #6c757d;
-  color: white;
-  padding: 5px 10px;
-  border: none;
-  border-radius: 4px;
+  margin: 5px;
   cursor: pointer;
-  margin-left: 5px;
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
+  padding: 1rem;
+  text-transform: capitalize;
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+}
+.button:nth-child(1){
+  background-color: #2555f3;
+}
+.button:nth-child(1):hover{
+  background-color: #18379c;
+}
+.button:nth-child(2){
+  background-color: rgb(102, 177, 70);
+}
+.button:nth-child(2):hover{
+  background-color: rgb(83, 146, 56);
+}
+.button:nth-child(3){
+  background-color: #f44336;;
+}
+.button:nth-child(3):hover{
+  background-color: #af3027;;
 }
 
-.button:hover {
-  background-color: #5a6268;
+.align {
+  margin: 5px;
+  cursor: pointer;
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
+  padding: 1rem;
+  text-transform: capitalize;
+  font-size: 1rem;
+  font-weight: bold;
 }
+
 
 .modal {
   position: fixed;
@@ -563,3 +600,5 @@
 .doneButton:hover {
   background-color: #218838;
 }
+
+

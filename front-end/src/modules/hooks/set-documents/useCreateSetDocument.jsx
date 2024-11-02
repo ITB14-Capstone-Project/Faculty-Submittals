@@ -20,7 +20,7 @@ export const useCreateSetDocument = () => {
         switch (err.response.status) {
           case 400:
           case 422:
-            setCreateSetDocumentError(err.response.data.message);
+            setCreateSetDocumentError(Object.values(err.response.data));
             break;
           case 500:
             setCreateSetDocumentError('Internal Server Error. Please try again later. ' + err.response.data.message);

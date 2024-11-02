@@ -7,7 +7,7 @@ export const useAssignedDocuments = (course) => {
     useState(false);
   const [assignedDocumentsError, setAssignedDocumentsError] = useState(null);
 
-  useEffect(() => {
+
     const fetchAssignedDocuments = async () => {
       setAssignedDocumentsLoading(true);
       try {
@@ -21,7 +21,7 @@ export const useAssignedDocuments = (course) => {
         setAssignedDocumentsLoading(false);
       }
     };
-
+useEffect(() => {
     if (course) {
       fetchAssignedDocuments(); // Only call API if course is provided
     }
@@ -31,5 +31,6 @@ export const useAssignedDocuments = (course) => {
     assignedDocuments,
     assignedDocumentsLoading,
     assignedDocumentsError,
+    refetchAssignedDocuments: fetchAssignedDocuments
   };
 };

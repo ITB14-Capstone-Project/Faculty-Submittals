@@ -6,34 +6,18 @@ import { useSearchBar } from "../hooks/useSearchBar";
 import { useFetchUsers } from "../hooks/users/useFetchUsers";
 import UseLoading from "../hooks/useLoading";
 import { useCreateUser } from "../hooks/users/useCreateUser";
+import { useUpdateUser } from "../hooks/users/useUpdateUser";
+import { useDeleteUser } from "../hooks/users/useDeleteUser";
 
 const ManageUsers = () => {
-  const [facultyInfo, setFacultyInfo] = useState([
-    { id: 1, facultyName: "Lander Pelagio", email: "lander@gmail.com" },
-    { id: 2, facultyName: "Aries Pelagio", email: "aries@gmail.com" },
-    { id: 3, facultyName: "Jhon Pelagio", email: "jhonn@gmail.com" },
-    { id: 4, facultyName: "Danice Pelagio", email: "danice@gmail.com" },
-    { id: 5, facultyName: "Daniela Pelagio", email: "daniela@gmail.com" },
-    {
-      id: 6,
-      facultyName: "Princess Leticia Pelagio",
-      email: "princessleticia@gmail.com",
-    },
-    { id: 7, facultyName: "Alfonso Pelagio", email: "alfonso@gmail.com" },
-    { id: 8, facultyName: "Angel Pelagio", email: "angel@gmail.com" },
-    { id: 9, facultyName: "Diana Pelagio", email: "diana@gmail.com" },
-    { id: 10, facultyName: "Xyrus Abucal", email: "xyrus@gmail.com" },
-    { id: 11, facultyName: "Angelyn Rodelas", email: "angelyn@gmail.com" },
-    { id: 12, facultyName: "Jan David Sioson", email: "jandavid@gmail.com" },
-  ]);
-
   const [showModal, setShowModal] = useState(false);
   const [modalMode, setModalMode] = useState("add");
   const [selectedFaculty, setSelectedFaculty] = useState(null);
 
-  const { users, fetchUsersLoading, fetchUsersError, refetchUsers } =
-    useFetchUsers();
-  const { createUser, createUserLoading, createUserError } = useCreateUser();
+  const { users, fetchUsersLoading, refetchUsers } = useFetchUsers();
+  const { createUser, createUserLoading } = useCreateUser();
+  const { updateUser, updateErrorMessage } = useUpdateUser();
+  const { deleteUser, deleteErrorMessage } = useDeleteUser();
 
   const { getFilteredData } = useSearchBar();
   const [filteredRecords, setFilteredRecords] = useState([]);
@@ -55,16 +39,35 @@ const ManageUsers = () => {
       const filtered = getFilteredData(newFaculty.searchTerm, users);
       setFilteredRecords(filtered);
     }
-  }, [newFaculty.searchTerm, users]);
+  }, [newFaculty.searchTerm, users, fetchUsersLoading]);
+
+  useEffect(() => {
+    updateErrorMessage && alert(updateErrorMessage);
+    deleteErrorMessage && alert(deleteErrorMessage);
+  }, [updateErrorMessage, deleteErrorMessage]);
 
   const handleAddNewFacultyMember = () => {
     setModalMode("add");
     setShowModal(true);
+    setNewFaculty({
+      attached_image: "",
+      firstname: "",
+      lastname: "",
+      middlename: "",
+      gender: "",
+      email: "",
+      password: "",
+      role: "",
+      searchTerm: "",
+    });
   };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setNewFaculty((prev) => ({ ...prev, [name]: value }));
+    setNewFaculty((prev) => ({
+      ...prev,
+      [name]: value || "", // Default to empty string if value is undefined
+    }));
   };
 
   const handleSubmit = async (e) => {
@@ -81,63 +84,74 @@ const ManageUsers = () => {
       role: newFaculty.role,
     };
 
-    const createdUser = await createUser(data);
+    try {
+      const createdUser = await createUser(data);
 
-    if (createdUser) {
-      alert("New faculty member has been created successfully.");
-      setShowModal(false);
-
-      await refetchUsers();
+      if (createdUser) {
+        alert("New faculty member has been created successfully.");
+        setShowModal(false);
+        await refetchUsers();
+      }
+    } catch {
+      alert("Failed to create faculty member. Please try again.");
     }
-
-    setNewFaculty({
-      attached_image: "",
-      firstname: "",
-      lastname: "",
-      middlename: "",
-      gender: "",
-      email: "",
-      password: "",
-      role: "",
-      searchTerm: "",
-    });
   };
 
   const handleEdit = (member) => {
     setModalMode("edit");
     setSelectedFaculty(member);
     setNewFaculty({
-      firstName: member.facultyName.split(" ")[0],
-      middleName: member.facultyName.split(" ")[1],
-      lastName: member.facultyName.split(" ")[2],
-      email: member.email,
+      attached_image: "",
+      firstname: member.firstname || "",
+      middlename: member.middlename || "",
+      lastname: member.lastname || "",
+      email: member.email || "",
+      gender: member.gender || "",
+      role: member.role || "",
+      searchTerm: "",
     });
     setShowModal(true);
   };
 
-  const handleUpdate = (e) => {
+  const handleUpdate = async (e) => {
     e.preventDefault();
     const updatedMember = {
-      ...selectedFaculty,
-      facultyName: `${newFaculty.firstName} ${newFaculty.middleName} ${newFaculty.lastName}`,
+      firstname: newFaculty.firstname,
+      middlename: newFaculty.middlename,
+      lastname: newFaculty.lastname,
       email: newFaculty.email,
+      gender: newFaculty.gender,
+      role: newFaculty.role,
     };
 
-    setFacultyInfo((prev) =>
-      prev.map((member) =>
-        member.id === updatedMember.id ? updatedMember : member
-      )
-    );
-    setFilteredRecords((prev) =>
-      prev.map((member) =>
-        member.id === updatedMember.id ? updatedMember : member
-      )
-    );
-    setShowModal(false);
+    try {
+      const updatedUser = await updateUser(selectedFaculty.id, updatedMember);
+
+      if (updatedUser) {
+        alert("Faculty member updated successfully.");
+        setShowModal(false);
+        await refetchUsers();
+      }
+    } catch {
+      alert("Failed to update faculty member. Please try again.");
+    }
   };
 
   const handleView = (member) => {
-    alert(`Faculty Name: ${member.facultyName}\nEmail: ${member.email}`);
+    alert(`Faculty Name: ${member.firstname}, ${member.lastname}\nEmail: ${member.email}`);
+  };
+
+  const handleDelete = async (member) => {
+    const confirmDelete = window.confirm(`Are you sure you want to delete ${member.firstname} ${member.lastname}?`);
+    if (confirmDelete) {
+      try {
+        await deleteUser(member.id);
+        alert("Faculty member deleted successfully.");
+        await refetchUsers();
+      } catch {
+        alert("Failed to delete faculty member. Please try again.");
+      }
+    }
   };
 
   if (fetchUsersLoading) return <UseLoading />;
@@ -184,8 +198,8 @@ const ManageUsers = () => {
         </thead>
         <tbody>
           {filteredRecords.length > 0 ? (
-            filteredRecords.map((member, index) => (
-              <tr key={index}>
+            filteredRecords.map((member) => (
+              <tr key={member.id}>
                 <td>{member.id}</td>
                 <td>{member.lastname.toUpperCase()}</td>
                 <td>{member.firstname.toUpperCase()}</td>
@@ -193,30 +207,25 @@ const ManageUsers = () => {
                 <td>{member.gender.toUpperCase()}</td>
                 <td>{member.email}</td>
                 <td>{member.role}</td>
-                <td>
-                  <button
-                    className={styles.button}
-                    onClick={() => handleView(member)}
-                  >
+                <td className={styles.align}>
+                  <button className={styles.button} onClick={() => handleView(member)}>
                     View
                   </button>
-                  <button
-                    className={styles.button}
-                    onClick={() => handleEdit(member)}
-                  >
+                  <button className={styles.button} onClick={() => handleEdit(member)}>
                     Edit
+                  </button>
+                  <button className={styles.button} onClick={() => handleDelete(member)}>
+                    Delete
                   </button>
                 </td>
               </tr>
             ))
           ) : (
-            <>
-              <tr>
-                <td colSpan={8} style={{ textAlign: "center" }}>
-                  No records found
-                </td>
-              </tr>
-            </>
+            <tr>
+              <td colSpan={8} style={{ textAlign: "center" }}>
+                No records found
+              </td>
+            </tr>
           )}
         </tbody>
       </table>
@@ -227,11 +236,7 @@ const ManageUsers = () => {
             <span className={styles.close} onClick={() => setShowModal(false)}>
               <IoClose />
             </span>
-            <h2>
-              {modalMode === "add"
-                ? "Add New Faculty Member"
-                : "Edit Faculty Member"}
-            </h2>
+            <h2>{modalMode === "add" ? "Add New Faculty Member" : "Edit Faculty Member"}</h2>
             <form onSubmit={modalMode === "add" ? handleSubmit : handleUpdate}>
               <div>
                 <label htmlFor="firstname">First Name:</label>
@@ -271,14 +276,14 @@ const ManageUsers = () => {
               </div>
               <div>
                 <label htmlFor="gender">Gender:</label>
-                 <select  
+                <select
                   className={styles.inputField}
                   id="gender"
                   name="gender"
-                  value={newFaculty.gender}
+                  value={newFaculty.gender || ""}
                   onChange={handleInputChange}
                   required
-                  >
+                >
                   <option value=''>Select Your Gender</option>
                   <option value='male'>Male</option>
                   <option value='female'>Female</option>
@@ -298,11 +303,11 @@ const ManageUsers = () => {
               </div>
               <div>
                 <label htmlFor="role">Role:</label>
-                <select  
+                <select
                   className={styles.inputField}
                   id="role"
                   name="role"
-                  value={newFaculty.role}
+                  value={newFaculty.role || ""}
                   onChange={handleInputChange}
                   required
                 >
@@ -311,7 +316,6 @@ const ManageUsers = () => {
                   <option value='admin_dean'>Dean</option>
                   <option value='admin_department_chair'>Department Chair</option>
                   <option value='admin_secretary'>Secretary</option>
-
                 </select>
               </div>
               <button type="submit" className={styles.doneButton}>

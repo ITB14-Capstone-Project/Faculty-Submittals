@@ -20,7 +20,7 @@ class FacultyController
             $get_user_id = $request->input('id');
             $get_document_id = $request->input('document_id');
             $get_course_code = $request->input('course');
-            $get_formatted_submitted_date = Carbon::Now();
+            $get_formatted_submitted_date = Carbon::now('Asia/Manila');
 
             $file = $request->file('file');
             
@@ -32,7 +32,7 @@ class FacultyController
                 'document_name' => $file->getClientOriginalName(),
                 'mime_type' => $file->getClientOriginalExtension(),
                 'size' => filesize($file) ,
-                'submitted_date' => $get_formatted_submitted_date->Format('Y-m-d'),
+                'submitted_date' => $get_formatted_submitted_date->Format('Y-m-d H:i:s'),
                 'document_path' => $request->file('file')->store( $get_user_id . '/' . $get_course_code , 'public' ) ,
                 'status' => 'submitted',
                 'flag' => 'new',
@@ -54,7 +54,7 @@ class FacultyController
             $get_document_id = $request->input('document_id');
             $get_course_code = $request->input('course');
             $get_existing_document_path = Submittals::find($id);
-            $get_formatted_submitted_date = Carbon::Now();
+            $get_formatted_submitted_date = Carbon::now('Asia/Manila');
             
             /* che-check if may nag-exist sa Documents table and user_id at document_name */
             $validator = Validator::make($request->all(),[
@@ -83,10 +83,9 @@ class FacultyController
                     'document_name' => $file->getClientOriginalName(),
                     'mime_type' => $file->getClientOriginalExtension(),
                     'size' => filesize($file) ,
-                    'submitted_date' => $get_formatted_submitted_date->Format('Y-m-d'),
+                    'submitted_date' => $get_formatted_submitted_date->Format('Y-m-d H:i:s'),
                     'document_path' => $request->file('file')->store( $get_user_id . '/' . $get_course_code , 'public' ) ,
                     'status' => 'submitted',
-                    'flag' => 'old',
                 ]);
 
                 return response()->json(['message' => 'Successfully Submitted!' ], 200);

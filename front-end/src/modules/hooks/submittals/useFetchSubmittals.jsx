@@ -6,7 +6,7 @@ export const useFetchSubmittals = () => {
   const [submittalsLoading, setSubmittalsLoading] = useState(true);
   const [submittalsError, setSubmittalsError] = useState(null);
 
-  useEffect(() => {
+
     const fetchSubmittals = async () => {
       setSubmittalsLoading(true);
       try {
@@ -21,8 +21,9 @@ export const useFetchSubmittals = () => {
       }
     };
 
+  useEffect(() => {
     fetchSubmittals();
   }, []);
 
-  return { submittals, submittalsLoading, submittalsError };
+  return { submittals, submittalsLoading, submittalsError, refetchSubmittals: fetchSubmittals};
 };

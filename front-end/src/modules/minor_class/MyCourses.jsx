@@ -12,7 +12,6 @@ const MyCourses = () => {
   const { email } = useContext(AuthContext);
   const [selectedCourse, setSelectedCourse] = useState("");
   const [showDocuments, setShowDocuments] = useState(false);
-
   const { getFilteredData } = useSearchBar();
   const [searchTerm, setSearchTerm] = useState("");
   const [filteredData, setFilteredData] = useState([]);
@@ -27,6 +26,7 @@ const MyCourses = () => {
     assignedDocuments,
     assignedDocumentsLoading,
     assignedDocumentsError,
+    refetchAssignedDocuments, 
   } = useAssignedDocuments(selectedCourse);
 
   useEffect(() => {
@@ -48,7 +48,6 @@ const MyCourses = () => {
     setSelectedCourse(course);
     setShowDocuments(true);
     setFilteredData(assignedDocuments);
-
   };
 
   const handleBack = () => {
@@ -63,9 +62,7 @@ const MyCourses = () => {
   if (assignedTeachingLoadLoading) return <UseLoading />;
 
   if (assignedTeachingLoadError)
-    return (
-      <p>Error fetching assigned teaching loads: {assignedTeachingLoadError}</p>
-    );
+    return <p>Error fetching assigned teaching loads: {assignedTeachingLoadError}</p>;
 
   if (showDocuments && assignedDocumentsError)
     return <p>Error fetching assigned documents: {assignedDocumentsError}</p>;
@@ -96,6 +93,7 @@ const MyCourses = () => {
               documents={filteredData}
               onBack={handleBack}
               selectedCourse={selectedCourse}
+              refetchAssignedDocuments={refetchAssignedDocuments}  
             />
           ) : (
             <TeachingLoads

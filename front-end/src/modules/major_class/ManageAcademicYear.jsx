@@ -38,8 +38,8 @@ const ManageAcademicYear = () => {
             documentName: submittal.document_name,
             submittedDate: submittal.submitted_date,
             documentPath: submittal.document_path,
-            approvedDate: submittal.updated_at,
-            approvedBy: '--',
+            approvedDate: submittal.approved_date,
+            approvedBy: submittal.approved_by,
           }))
       );
       setFirstTableDataAdmin(formattedDocuments);

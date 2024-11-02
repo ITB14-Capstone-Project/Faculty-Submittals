@@ -18,9 +18,9 @@ return new class extends Migration
             $table->string('document_name');
             $table->text('document_description');
             $table->string('file_format');
-            $table->date('due_date');
+            $table->datetime('due_date');
             $table->enum('assigned_by', ['admin_dean', 'admin_department_chair', 'admin_secretary']);
-            $table->date('assigned_date');
+            $table->datetime('assigned_date');
             $table->timestamps();
 
             $table->foreign('teaching_loads_id')

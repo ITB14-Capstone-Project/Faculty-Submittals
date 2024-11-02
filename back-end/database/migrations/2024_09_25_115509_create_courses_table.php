@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('course_code');
             $table->text('course_description');
             $table->enum('created_by', ['admin_dean', 'admin_department_chair', 'admin_secretary']);
-            $table->date('created_date');
+            $table->datetime('created_date');
             $table->timestamps();
 
             // Add a foreign key constraint to link to the users table

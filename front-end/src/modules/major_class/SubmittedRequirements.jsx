@@ -4,7 +4,6 @@ import styles from "../styles/SubmittedRequirements.module.css";
 import mayCSS from "../styles/ManageAcademicYear.module.css";
 import { useSearchBar } from "../hooks/useSearchBar";
 import UseLoading from "../hooks/useLoading";
-import { useFetchSubmittals } from "../hooks/submittals/useFetchSubmittals";
 import { useFetchFacultyMembers } from "../hooks/users/useFetchFacultyMembers";
 import { useFetchTeachingLoads } from "../hooks/teaching-loads/useFetchTeachingLoads";
 import { useAssignedTeachingLoads } from "../hooks/teaching-loads/useAssignedTeachingLoads";
@@ -17,8 +16,7 @@ const SubmittedRequirements = () => {
   const [submittedEmail, setSubmittedEmail] = useState(null);
   const [showCourses, setShowCourses] = useState(false);
   const [selectedFaculty, setSelectedFaculty] = useState("");
-  const { submittals, submittalsLoading, submittalsError } =
-    useFetchSubmittals();
+
   const {
     facultyMembers,
     fetchFacultyMembersLoading,
@@ -131,7 +129,7 @@ const SubmittedRequirements = () => {
             </div>
           ) : (
             <div className={styles.container}>
-              {filteredData.length > 0 ? (
+              {!Array.isArray(filteredData.length) > 0 ? (
                 filteredData.map((faculty, index) => (
                   <div key={index} className={styles.card}>
                     <h3

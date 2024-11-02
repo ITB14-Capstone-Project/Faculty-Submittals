@@ -29,6 +29,6 @@ class SetDocuments extends Model
     // Optionally, relationship with the submittal's id that are being submitted
     /* SetDocuments and Submittals full-duplex connection*/
     public function submittals(){
-        return $this->hasMany(Submittals::class, 'document_id');
+        return $this->hasMany(Submittals::class, 'document_id', 'id');
     }
 }

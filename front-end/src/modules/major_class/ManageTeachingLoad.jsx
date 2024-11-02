@@ -29,7 +29,7 @@ const Managecourse = () => {
   const { visibleRecords, handleToggleRecords, showAllRecords } = useToggleRecords();
   const { createCourse, createCourseLoading, createCourseError } = useCreateCourse();
   const { courses, fetchCoursesLoading, fetchCoursesError, refetchCourses } = useFetchCourses();
-  const { createTeachingLoad, createTeachingLoadLoading, createTeachingLoadError , createTeachingLoadSuccess} = useCreateTeachingLoad();
+  const { createTeachingLoad, createTeachingLoadLoading, createTeachingLoadError, createTeachingLoadSuccess } = useCreateTeachingLoad();
   const { facultyMembers, fetchFacultyMembersLoading, fetchFacultyMembersError } = useFetchFacultyMembers();
   const { role, id } = useContext(AuthContext);
   const [selectedIds, setSelectedIds] = useState([]);
@@ -37,8 +37,6 @@ const Managecourse = () => {
   const { getFilteredData } = useSearchBar();
   const [filteredRecords, setFilteredRecords] = useState([]);
 
-
-  
   const currentDate = new Date();
   const formattedDate = currentDate.toISOString().split("T")[0];
 
@@ -98,30 +96,28 @@ const Managecourse = () => {
     });
   };
 
-  const handleCreateTeachingLoad = async (facultyId) => {
+  const handleCreateTeachingLoad = async () => {
     try {
       // Collect promises for all teaching loads creation
-      const promises = selectedCourses.map(async (course) => {
-        return Promise.all(
-          multipleFaculty.map(async (faculty) => {
-            const data = {
-              user_id: Number(facultyId),
-              email: faculty.email,
-              course: course.course_code,
-              course_description: course.course_description,
-              assigned_by: course.created_by,
-              assigned_date: formattedDate,
-            };
-  
-            // Call createTeachingLoad and return the result
-            return await createTeachingLoad(data);
-          })
-        );
+      const promises = selectedCourses.flatMap(async (course) => {
+        return multipleFaculty.map(async (faculty) => {
+          const data = {
+            user_id: Number(faculty.id), // Use the faculty ID directly
+            email: faculty.email,
+            course: course.course_code,
+            course_description: course.course_description,
+            assigned_by: course.created_by,
+            assigned_date: formattedDate,
+          };
+
+          // Call createTeachingLoad and return the result
+          return await createTeachingLoad(data);
+        });
       });
-  
+
       // Await all promises
       await Promise.all(promises);
-  
+
       setSelectedCourses([]);
       setSelectedIds([]);
       setAssigned(false); // Close modal or reset the state after success
@@ -130,11 +126,11 @@ const Managecourse = () => {
       alert("There was an error creating the teaching load.");
     }
   };
-  
-  /* real-time api response, if failed or if success*/
+
+  /* real-time api response, if failed or if success */
   useEffect(() => {
     if (createTeachingLoadSuccess || createTeachingLoadError) {
-      alert(createTeachingLoadSuccess || createTeachingLoadError)
+      alert(createTeachingLoadSuccess || createTeachingLoadError);
     }
   }, [createTeachingLoadSuccess, createTeachingLoadError]);
 
@@ -178,7 +174,7 @@ const Managecourse = () => {
                     const allIds = filteredRecords.map(course => course.id);
                     setSelectedIds(isChecked ? allIds : []);
                   }}
-                  style={{marginLeft: '10px' }} 
+                  style={{ marginLeft: '10px' }}
                 />
               </div>
             </th>
@@ -305,14 +301,7 @@ const Managecourse = () => {
             />
             <button
               className={styles.submitButton}
-              onClick={() => {
-                const selectedIds = multipleFaculty.map(faculty => {
-                  const member = facultyMembers.find(member => member.email === faculty.email);
-                  return member ? member.id : null;
-                }).filter(id => id !== null);
-
-                handleCreateTeachingLoad(selectedIds);
-              }}
+              onClick={handleCreateTeachingLoad}
             >
               {createTeachingLoadLoading ? 'Loading...' : 'Assign'}
             </button>

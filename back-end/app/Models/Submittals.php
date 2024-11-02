@@ -16,6 +16,8 @@ class Submittals extends Model
         'document_id',
         'document_name',
         'document_path',
+        'approved_by',
+        'approved_date',
         'mime_type',
         'submitted_date',
         'size',

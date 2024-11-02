@@ -49,12 +49,13 @@ const Admin_UI = () => {
     >
       <div className="App">
         <Header
-          currentUsername={currentUser.data.role
-            .replace("admin_", "")
-            .replace(/_/g, " ")
-            .split(" ")
-            .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-            .join(" ")}
+          // currentUsername={currentUser.data.role
+          //   .replace("admin_", "")
+          //   .replace(/_/g, " ")
+          //   .split(" ")
+          //   .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+          //   .join(" ")}
+          currentUsername={`${currentUser.data.lastname}, ${currentUser.data.firstname}`.toUpperCase()}
           userId={currentUser.data.id}
           type="admin"
           logoutPath="/admin/login/"

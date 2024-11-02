@@ -1,15 +1,17 @@
-import React, { useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import React, { useContext, useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { FaArrowLeft, FaCheckCircle } from "react-icons/fa";
 import MyFacultyMemberListCSS from "../styles/MyFacultyMemberList.module.css";
 import { useFetchSubmittals } from "../hooks/submittals/useFetchSubmittals";
 import { useApproveSubmittals } from "../hooks/submittals/useApproveSubmittals";
 import { useResubmitSubmittals } from "../hooks/submittals/useResubmitSubmittals";
-import Loading from "../hooks/useLoading"
+import Loading from "../hooks/useLoading";
 import { useSearchBar } from "../hooks/useSearchBar";
+import { AuthContext } from "./Admin_UI";
 
 const MyFacultyMemberList = () => {
-  
+  const { role } = useContext(AuthContext);
+
   const [showFile, setShowFile] = useState(false);
   const [imageToShow, setImageToShow] = useState(null);
   const [showModal, setShowModal] = useState(false);
@@ -19,19 +21,18 @@ const MyFacultyMemberList = () => {
 
   const { getFilteredData } = useSearchBar();
 
-  const navigate = useNavigate();
   const location = useLocation();
   const { course, id } = location.state || {};
 
-  const { submittals, submittalsLoading, submittalsError } = useFetchSubmittals();
-  const { approveSubmittals, approve_loading, approve_error } = useApproveSubmittals();
-  const { resubmitSubmittals, resubmit_loading, resubmit_error } = useResubmitSubmittals();
+  const { submittals, submittalsLoading, submittalsError, refetchSubmittals } = useFetchSubmittals();
+  const { approveSubmittals, approve_error, approved_message } = useApproveSubmittals();
+  const { resubmitSubmittals, resubmit_error } = useResubmitSubmittals();
 
   const handleFilteredDocument = submittals?.filter((document) =>
     document.course_code?.includes(course?.course) && document.user_id === id
   );
 
-  const filteredDocuments = getFilteredData(searchTerm, handleFilteredDocument)
+  const filteredDocuments = getFilteredData(searchTerm, handleFilteredDocument);
 
   const handleImageShow = (imagePath) => {
     setImageToShow(imagePath);
@@ -47,12 +48,16 @@ const MyFacultyMemberList = () => {
 
   const handleCloseModal = () => setShowModal(false);
 
-  const handleApproved = (id) => {
-    approveSubmittals(id);  
-    navigate(0)
+  const handleApproved = async (id) => {
+    const approved_by = role;
+    const confirmMessage = window.confirm("Are you sure you want to approve the file?");
+    if (confirmMessage) {
+      await approveSubmittals(approved_by, id);
+      refetchSubmittals(); 
+    }
   };
 
-  const handleSubmitComment = () => {
+  const handleSubmitComment = async () => {
     if (!comment) {
       alert("Please input a comment first!");
       return;
@@ -60,18 +65,21 @@ const MyFacultyMemberList = () => {
 
     const confirmMessage = window.confirm("Are you sure you want to request a resubmission?");
     if (confirmMessage) {
-      resubmitSubmittals(selectedDocumentId, comment);
+      await resubmitSubmittals(selectedDocumentId, comment);
+      refetchSubmittals();
       setComment("");
       handleCloseModal();
-      navigate(0)
     }
   };
 
-  if (submittalsLoading || approve_loading || resubmit_loading)
-    return <Loading/>;
+  useEffect(() => {
+    if (approve_error) alert(approve_error);
+    if (approved_message) alert(approved_message);
+  }, [approve_error, approved_message]);
 
-  if (submittalsError || approve_error || resubmit_error)
-    return <p>Error loading documents</p>;
+  if (submittalsLoading) return <Loading />;
+
+  if (submittalsError || approve_error || resubmit_error) return <p>Error loading documents</p>;
 
   return (
     <div className={MyFacultyMemberListCSS["faculty-member-list"]}>
@@ -107,13 +115,7 @@ const MyFacultyMemberList = () => {
                 <td>{document.id}</td>
                 <td>{document.document_name}</td>
                 <td>
-                  <span
-                    className={
-                      document.document_name
-                        ? MyFacultyMemberListCSS["has-attach"]
-                        : MyFacultyMemberListCSS["no-attach"]
-                    }
-                  >
+                  <span className={document.document_name ? MyFacultyMemberListCSS["has-attach"] : MyFacultyMemberListCSS["no-attach"]}>
                     {document.document_name ? (
                       <div
                         id={MyFacultyMemberListCSS["button-image"]}
@@ -132,14 +134,7 @@ const MyFacultyMemberList = () => {
                     <>
                       <button
                         className={MyFacultyMemberListCSS["approve-document"]}
-                        onClick={() => {
-                          const confirmMessage = window.confirm(
-                            "Are you sure you want to approve the file?"
-                          );
-                          if (confirmMessage) {
-                            handleApproved(document.id);
-                          }
-                        }}
+                        onClick={() => handleApproved(document.id)}
                       >
                         Approve Document
                       </button>

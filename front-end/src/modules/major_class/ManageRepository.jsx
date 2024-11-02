@@ -33,7 +33,7 @@ const ManageRepository = () => {
             documentName: submittal.document_name.split('.').slice(0, -1).join('.'),
             assignedBy: item.assigned_by,
             submittedDate: submittal.submitted_date,
-            approvedDate: submittal.updated_at,
+            approvedDate: submittal.approved_date,
             term: "--",
             academicYear: "--",
             documentPath: submittal.document_path
@@ -167,7 +167,7 @@ const ManageRepository = () => {
                     <td>
                       <span className={styles.year}>{item.academicYear}</span>
                     </td>
-                    <td className={styles.actionTableData}>
+                    <td>
                       <button className={`${ManageAcademicYear["view-documents"]} ${ManageAcademicYear.button}`}>
                         <a
                           style={{ textDecoration: 'none', color: 'white' }}

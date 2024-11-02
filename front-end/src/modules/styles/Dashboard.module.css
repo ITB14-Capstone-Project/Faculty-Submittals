@@ -99,8 +99,8 @@
   background-color: rgb(219, 23, 88);
 }
 
-.submit-now {
-  background-color: rgb(244, 121, 58);
+.submit-now, .remind-to-submit {
+  background-color: rgb(233, 143, 98);;
 }
 
 .check-document {

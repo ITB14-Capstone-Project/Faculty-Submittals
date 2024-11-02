@@ -57,7 +57,9 @@ const SetDocuments = () => {
       const filtered = getFilteredData(searchTerm, documents);
       setFilteredRecords(filtered);
     }
-  }, [searchTerm, documents]);
+
+    documentError && alert(documentError)
+  }, [searchTerm, documents, documentError]);
 
   const handleSubmitTeacherLoad = async () => {
     const data = {
@@ -210,7 +212,7 @@ const SetDocuments = () => {
                   <td>{teachingLoad.file_format}</td>
                   <td>{formatDate(teachingLoad.due_date)}</td>
                   <td>{teachingLoad.created_by}</td>
-                  <td>{teachingLoad.created_date}</td>
+                  <td>{formatDate(teachingLoad.created_date)}</td>
                 </tr>
               ))
           ) : (

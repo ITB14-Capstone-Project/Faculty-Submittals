@@ -1,5 +1,4 @@
-import React, { useState, useContext } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useState, useContext, useEffect } from "react";
 import styles from "../styles/SubmittedRequirements.module.css";
 import mayCSS from "../styles/ManageAcademicYear.module.css";
 import MyCoursesCSS from "../styles/MyCourses.module.css";
@@ -13,21 +12,24 @@ import {
 } from "react-icons/fa";
 import { AuthContext } from "./Faculty_UI";
 import NoRecordsFound from '../hooks/useNoRecordsFound';
+import { useOpenDocument } from '../hooks/usePreviewDocument'
+import { useFormatDate } from '../hooks/useFormatDate'
 
-const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
-  const navigate = useNavigate();
+const DocumentViewer = ({ documents, onBack, selectedCourse, refetchAssignedDocuments  }) => {
+  const { setdocumentPath } = useOpenDocument()
   const { id } = useContext(AuthContext);
+  const { formatDate } = useFormatDate()
 
   const  filteredDocumentsData = documents.filter(val=>val.teaching_load.user_id === id);
 
-  const formatDate = (dateString) => {
-    const date = new Date(dateString); 
-    return date.toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    });
-  };
+  // const formatDate = (dateString) => {
+  //   const date = new Date(dateString); 
+  //   return date.toLocaleDateString("en-US", {
+  //     year: "numeric",
+  //     month: "long",
+  //     day: "numeric",
+  //   });
+  // };
   const getStatusIcon = (status) => {
     switch (status) {
       case 'submitted':
@@ -85,7 +87,7 @@ const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
         case 201:
           const success = JSON.stringify(data.message)
           alert( success.substring(1,success.length-1));
-          navigate(0)
+          await refetchAssignedDocuments();
           break;
         case 422:
           const unprocessed = JSON.stringify(data.message.user_id || data.message.document_name )
@@ -98,7 +100,6 @@ const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
           break;    
       }
 
-      navigate(0)
   };
 
   const handleResubmit = async (idx, submittalsIndex) =>{
@@ -125,7 +126,7 @@ const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
         case 200:
           const success = JSON.stringify(data.message)
           alert( success.substring(1,success.length-1));
-
+          await refetchAssignedDocuments();
           break;
         case 422:
           const unprocessed = JSON.stringify(data.message.user_id || data.message.document_name )
@@ -137,7 +138,6 @@ const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
         default:
           break;    
       }
-      navigate(0)
       
     } catch (error) {
       console.error("Error uploading file", error);
@@ -169,7 +169,7 @@ const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
                   <span>
                     <b>Due Date: </b>
                   </span>
-                  {document.due_date}
+                  {formatDate(document.due_date)}
                 </p>
               </div>
               <div className={MyCoursesCSS["top-right-card"]}>
@@ -184,10 +184,18 @@ const DocumentViewer = ({ documents, onBack, selectedCourse }) => {
             {document.submittals?.map(val=>val.status).toString() === 'submitted' ? '' :
                   <div className={MyCoursesCSS["mid-card-container"]}>
 
-                  {document.submittals?.map(val=>val.status).toString() === 'approved' &&
-                    <a href={`http://127.0.0.1:8000/storage/${document.submittals?.map(path=>path.document_path)}`}>{document.submittals?.map(dName=>dName.document_name)}</a> 
-                  }  
-                  
+                  {document.submittals?.some(val => val.status === 'approved' )   && (
+                    <a 
+                      href="" 
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setdocumentPath(document.submittals.map(path => path.document_path));
+                      }}
+                    >
+                     {document.submittals.map(path => path.document_name)}
+                    </a>
+                  )}
+
                 
                   {!document.submittals?.map(val=>val.status).toString() && 
                         <input 

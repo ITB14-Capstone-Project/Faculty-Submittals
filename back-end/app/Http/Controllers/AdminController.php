@@ -37,10 +37,12 @@ class AdminController
             );
         }
 
-        if ($currentUser && Hash::check($request->password, $currentUser->password)) {
-            return response()->json(['status' => 200, 'data' => $currentUser], 200);
+        if (!$currentUser) {
+            return response()->json(['status' => 401, 'message' => 'Wrong Email!'], 401);
+        } else if(!Hash::check($request->password, $currentUser->password)) {
+            return response()->json(['status' => 401, 'message' => 'Wrong Password!'], 401);
         } else {
-            return response()->json(['status' => 401, 'message' => 'Wrong Password or Email'], 401);
+            return response()->json(['status' => 200, 'data' => $currentUser], 200);
         }
     }
 
@@ -116,39 +118,51 @@ class AdminController
     }
 
 
-    function updateUsers(Request $request, $id)
+    public function updateUsers(Request $request, $id)
     {
-        $user = User::find($id);
-
-        if (!$user) {
-            return response()->json(['status' => 404, 'message' => 'User not found'], 404);
+        try {
+            $user = User::find($id);
+            
+            if (!$user) {
+                return response()->json(['status' => 404, 'message' => 'User not found'], 404);
+            }
+    
+            $validator = Validator::make($request->all(), [
+                'attached_image' => 'nullable|string',
+                'firstname' => 'required|string|max:255',
+                'lastname' => 'required|string|max:255',
+                'middlename' => 'nullable|string|max:255',
+                'gender' => 'required|in:male,female',
+                'email' => 'required|email|unique:users,email,' . $user->id,
+                'password' => 'nullable|string|min:8',
+                'role' => 'required|in:admin_dean,admin_department_chair,admin_secretary,faculty_member',
+            ]);
+    
+            if ($validator->fails()) {
+                return response()->json(['message' => $validator->errors()], 422);
+            }
+    
+            $validatedData = $validator->validated();
+    
+            if (isset($validatedData['password'])) {
+                $validatedData['password'] = Hash::make($validatedData['password']);
+            }
+    
+            $user->update($validatedData);
+            
+            TeachingLoad::where('user_id', $user->id)->update([
+                'email' => $validatedData['email'],
+            ]);
+    
+            return response()->json(['status' => 200, 'data' => $user]);
+    
+        } catch (\Throwable $th) {
+            return response()->json(['error' => 'An error occurred: ' . $th->getMessage()], 500);
         }
-
-        // Validate the incoming request data
-        $validator = Validator::make($request->all(), [
-            'attached_image' => 'nullable|string',
-            'firstname' => 'required|string|max:255',
-            'lastname' => 'required|string|max:255',
-            'middlename' => 'nullable|string|max:255',
-            'gender' => 'required|in:male,female',
-            'email' => 'required|email|unique:users,email,' . $id, // Ignore the current user's email
-            'password' => 'nullable|string|min:8',
-            'role' => 'required|in:admin_dean,admin_department_chair,admin_secretary,faculty_member',
-        ]);
-
-        // Handle validation errors
-        if ($validator->fails()) {
-            return response()->json($validator->errors(), 422);
-        }
-
-        if (isset($validator['password'])) {
-            $validator['password'] = Hash::make($validator['password']);
-        }
-
-        $user->update($validator->validated());
-
-        return response()->json(['status' => 200, 'data' => $user]);
     }
+    
+    
+    
 
     function deleteUsers($id)
     {
@@ -194,6 +208,8 @@ class AdminController
 
         $validatedData = $validator->validated();
 
+        $validatedData['assigned_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
+
         $boolCourseAndEmailExist = TeachingLoad::where('email', $request->email)
                         ->where('course', $request->course)                    
                         ->exists();
@@ -235,8 +251,11 @@ class AdminController
         if ($validator->fails()) {
             return response()->json($validator->errors(), 422);
         }
+        $validatedData = $validator->validated();
 
-        $teachingLoad->update($validator->validated());
+        $validatedData['assigned_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
+
+        $teachingLoad->update($validatedData);
 
         return response()->json(['status' => 200, 'message' => 'Teaching Load Updated', 'data' => $teachingLoad]);
     }
@@ -282,9 +301,12 @@ class AdminController
         if ($validator->fails()) {
             return response()->json($validator->errors(), 422);
         }
+        $validatedData = $validator->validated();
+
+        $validatedData['created_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
 
         // Create a new course
-        $course = Courses::create($validator->validated());
+        $course = Courses::create($validatedData);
 
         return response()->json(['status' => 201, 'message' => 'Course Created', 'data' => $course]);
     }
@@ -311,8 +333,12 @@ class AdminController
             return response()->json($validator->errors(), 422);
         }
 
+        $validatedData = $validator->validated();
+
+        $validatedData['created_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
+
         // Update the course
-        $course->update($validator->validated());
+        $course->update($validatedData);
 
         return response()->json(['status' => 200, 'message' => 'Course Updated', 'data' => $course]);
     }
@@ -359,17 +385,22 @@ class AdminController
             'created_by' => 'required|exists:users,role', // Ensure created_by user exists
             'created_date' => 'required|date',
         ]);
-
+    
         // Handle validation errors
         if ($validator->fails()) {
             return response()->json($validator->errors(), 422);
         }
+    
+        $validatedData = $validator->validated();
+    
+        $validatedData['created_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
+        $validatedData['due_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
 
-        // Create a new document
-        $document = Documents::create($validator->validated());
-
+        $document = Documents::create($validatedData);
+    
         return response()->json(['status' => 201, 'message' => 'Document Created', 'data' => $document]);
     }
+    
 
     function updateDocuments(Request $request, $id)
     {
@@ -394,9 +425,13 @@ class AdminController
         if ($validator->fails()) {
             return response()->json($validator->errors(), 422);
         }
+        $validatedData = $validator->validated();
+
+        $validatedData['created_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
+        $validatedData['due_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
 
         // Update the document
-        $document->update($validator->validated());
+        $document->update($validatedData);
 
         return response()->json(['status' => 200, 'message' => 'Document Updated', 'data' => $document]);
     }
@@ -429,39 +464,51 @@ class AdminController
     }
 
     function assignSetDocuments(Request $request)
-    { // Validate the incoming request data
+    { 
+        
+        // Validate the incoming request data
         $validator = Validator::make($request->all(), [
-            'teaching_loads_id' => 'required|exists:teaching_loads,id',
+            'teaching_loads_id' => 'required',
             'course' => 'required|string|max:255',
             'document_name' => 'required|string|max:255',
             'document_description' => 'nullable|string',
             'file_format' => 'required|string|max:50',
             'due_date' => 'required|date',
-            'assigned_by' => 'required|exists:users,role',
+            'assigned_by' => 'required|exists:users,role', // Ensure 'assigned_by' references the user's ID
             'assigned_date' => 'required|date',
         ]);
-
+        
+        $validatedData = $validator->validated();
+        
         // Handle validation errors
         if ($validator->fails()) {
             return response()->json($validator->errors(), 422);
         }
-
-        $boolDocumentsAndCourseExist = SetDocuments::where('teaching_loads_id', $request->teaching_loads_id)
-                        ->where('course', $request->course)                    
-                        ->exists();
-
-        if($boolDocumentsAndCourseExist){
-            return response()->json(['message' =>'Document Already Assigned to Faculty!'],400);
+        
+        // Check if the document already exists
+        $documentExists = SetDocuments::where('teaching_loads_id', $validatedData['teaching_loads_id'])
+            ->where('document_name', $validatedData['document_name'])
+            ->exists();
+        
+        if ($documentExists) {
+            return response()->json(['message' => 'Document Already Assigned to Faculty!'], 400);
         }
-        // Create a new document entry
-        $document = SetDocuments::create($validator->validated());
+        
 
+        $validatedData['due_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
+        $validatedData['assigned_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
+        
+        // Create the document
+        $document = SetDocuments::create($validatedData);
+        
         return response()->json([
             'message' => 'Document created successfully',
             'data' => $document
         ], 201);
+        
+       
     }
-
+    
     function updateSetDocuments(Request $request, $id)
     { // Validate the incoming request data
         $validator = Validator::make($request->all(), [
@@ -486,9 +533,13 @@ class AdminController
         if (!$document) {
             return response()->json(['message' => 'Document not found'], 404);
         }
+        $validatedData = $validator->validated();
+        
+        $validatedData['due_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
+        $validatedData['assigned_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
 
         // Update the document with the new data
-        $document->update($validator->validated());
+        $document->update($validatedData);
 
         return response()->json([
             'message' => 'Document updated successfully',
@@ -571,7 +622,7 @@ class AdminController
                     'document_path' => $filePath,
                     'mime_type' => $file->getMimeType(),
                     'size' => $file->getSize(),
-                    'submitted_date' => Carbon::now(),
+                    'submitted_date' => Carbon::now('Asia/Manila')->format('Y-m-d H:i:s'),
                     'status' => $request->status,
                     'flag' => $request->flag,
                 ]);
@@ -639,20 +690,28 @@ class AdminController
         ], 200);
     }
     -- -- --*/
-    function approveSubmittals($id = 0){
+    function approveSubmittals(Request $request, $id = 0)
+    {
+        try {
+            $findId = Submittals::find($id);
+            if ($findId) {
 
-        $findId = Submittals::find($id);
 
-        if($findId){
-
-            $findId->status = 'approved' ;
-            $findId->save();
-
-            return response()->json(['message' => 'Successfully Approved!'] , 200);
-        } else {
-            return;
+                $findId->update([
+                    'status' => 'approved',
+                    'approved_by' => $request->approved_by,
+                    'approved_date' => Carbon::now('Asia/Manila')->format('Y-m-d H:i:s'),
+                ]);
+    
+                return response()->json(['message' => 'Successfully Approved!'], 200);
+            } else {
+                return response()->json(['message' => 'Submittal not found.'], 404);
+            }
+        } catch (\Throwable $th) {
+            return response()->json(['message' => $th->getMessage()], 500);
         }
     }
+    
 
     function resubmitSubmittals($id = 0){
         $findId = Submittals::find($id);
@@ -694,7 +753,7 @@ class AdminController
             'privilege' => $request->privilege,
             'role' => $request->role,
             'assigned_by' => $request->assigned_by,
-            'assigned_date' => Carbon::now(),
+            'assigned_date' => Carbon::now('Asia/Manila')->format('Y-m-d H:i:s'),
         ]);
 
         return response()->json([
@@ -725,8 +784,12 @@ class AdminController
             return response()->json(['message' => 'Privilege not found'], 404);
         }
 
+        $validatedData = $validator->validated();
+
+        $validatedData['assigned_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
+
         // Update the privilege with new data
-        $privilege->update($validator->validated());
+        $privilege->update($validatedData);
 
         return response()->json([
             'message' => 'Privilege updated successfully',
