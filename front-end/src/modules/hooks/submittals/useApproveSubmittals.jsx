@@ -31,7 +31,7 @@ export const useApproveSubmittals = () => {
             setError(Object.values(err.response.data.message)); 
             break;
           case 500:
-            setError('Internal Server Error. Please try again later. ');
+            setError('Internal Server Error. Please try again later.');
             break;
           default:
             setError('An unexpected error occurred.');

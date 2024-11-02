@@ -11,9 +11,9 @@ export const useFormatDate = () => {
         const month = date.getMonth()
         const day = date.getDate()
 
-        const hours = date.getHours()
+        const hours = (date.getHours() % 12) || 12
         const minutes = date.getMinutes() <= 9 ?  `0${date.getMinutes()}` : date.getMinutes()
-        const AmOrPm = hours <= 12 ? 'AM': 'PM' 
+        const AmOrPm = date.getHours() <= 12 ? 'AM' : 'PM' 
 
         return `${months[month]} ${day}, ${year} @ ${hours}:${minutes} ${AmOrPm}`
     };

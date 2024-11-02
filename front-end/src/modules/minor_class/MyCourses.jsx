@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useContext } from "react";
+import { useLocation, useNavigate } from 'react-router-dom'; // Make sure to import this
 import styles from "../styles/SubmittedRequirements.module.css";
 import { useSearchBar } from "../hooks/useSearchBar";
 import UseLoading from "../hooks/useLoading";
@@ -9,7 +10,10 @@ import TeachingLoads from "./TeachingLoads";
 import DocumentViewer from "./DocumentViewer";
 
 const MyCourses = () => {
+  const navigate = useNavigate()
   const { email } = useContext(AuthContext);
+  const location = useLocation();
+  const { document , selectedCourses = [] } = location.state || {}; 
   const [selectedCourse, setSelectedCourse] = useState("");
   const [showDocuments, setShowDocuments] = useState(false);
   const { getFilteredData } = useSearchBar();
@@ -26,23 +30,16 @@ const MyCourses = () => {
     assignedDocuments,
     assignedDocumentsLoading,
     assignedDocumentsError,
-    refetchAssignedDocuments, 
+    refetchAssignedDocuments,
   } = useAssignedDocuments(selectedCourse);
 
   useEffect(() => {
     if (!assignedDocumentsLoading && !assignedTeachingLoadLoading) {
-      const activeData = showDocuments
-        ? assignedDocuments
-        : assignedTeachingLoad;
+      const activeData = showDocuments ? assignedDocuments : assignedTeachingLoad;
       const filtered = getFilteredData(searchTerm, activeData);
       setFilteredData(filtered);
     }
-  }, [
-    searchTerm,
-    assignedDocuments,
-    assignedTeachingLoad,
-    showDocuments,
-  ]);
+  }, [searchTerm, assignedDocuments, assignedTeachingLoad, showDocuments]);
 
   const handleViewDocuments = (course) => {
     setSelectedCourse(course);
@@ -53,6 +50,7 @@ const MyCourses = () => {
   const handleBack = () => {
     setShowDocuments(false);
     setSelectedCourse("");
+    navigate("/faculty/courses", { state:{ selectedCourses: []}})
   };
 
   const handleSearchChange = (e) => {
@@ -76,9 +74,7 @@ const MyCourses = () => {
           <div className={styles.searchHeader}>
             <h2>
               Faculty Submittals
-              <small>
-                {selectedCourse && ` ( ${selectedCourse.toUpperCase()} )`}
-              </small>
+              <small>{selectedCourse && ` ( ${selectedCourse.toUpperCase()} )`}</small>
             </h2>
             <input
               type="text"
@@ -93,12 +89,14 @@ const MyCourses = () => {
               documents={filteredData}
               onBack={handleBack}
               selectedCourse={selectedCourse}
-              refetchAssignedDocuments={refetchAssignedDocuments}  
+              selectedDocument={document}
+              refetchAssignedDocuments={refetchAssignedDocuments}
             />
           ) : (
             <TeachingLoads
               teachingLoads={filteredData}
               onViewDocuments={handleViewDocuments}
+              selectedCourses={selectedCourses} 
             />
           )}
         </>

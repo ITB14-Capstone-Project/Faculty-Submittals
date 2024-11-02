@@ -15,7 +15,7 @@ import NoRecordsFound from '../hooks/useNoRecordsFound';
 import { useOpenDocument } from '../hooks/usePreviewDocument'
 import { useFormatDate } from '../hooks/useFormatDate'
 
-const DocumentViewer = ({ documents, onBack, selectedCourse, refetchAssignedDocuments  }) => {
+const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, refetchAssignedDocuments  }) => {
   const { setdocumentPath } = useOpenDocument()
   const { id } = useContext(AuthContext);
   const { formatDate } = useFormatDate()
@@ -153,7 +153,11 @@ const DocumentViewer = ({ documents, onBack, selectedCourse, refetchAssignedDocu
       </button>
 
       <div className={MyCoursesCSS["course-document-cards"]}>
-        {filteredDocumentsData.length <= 0 ? <NoRecordsFound/> : filteredDocumentsData.map((document, index) => (
+        {filteredDocumentsData.length <= 0 ? <NoRecordsFound/> : 
+          (selectedDocument ? 
+            filteredDocumentsData.filter(val => val.document_name === selectedDocument) : 
+            filteredDocumentsData
+          ).map((document, index) => (
           <div key={index} className={MyCoursesCSS["document-card"]}>
             <div className={MyCoursesCSS["top-card"]}>
               <div className={MyCoursesCSS["top-left-card"]}>

@@ -39,7 +39,7 @@ const Dashboard = ({ type }) => {
       setListFacultyMembers(usersData);
     }
   }, [users]);
-console.log(filteredAdminRecords)
+
   useEffect(() => {
     if (isAdmin) {
       if (setDocuments) {
@@ -48,7 +48,7 @@ console.log(filteredAdminRecords)
           user_id: docs.submittals.map(userId => userId.user_id) ?? '--',
           Course: docs.course,
           AssignedDate: docs.assigned_date,
-          Status: docs.submittals.length > 0 ? docs.submittals.map(status => status.status) : '--' ,
+          Status: docs.submittals.length > 0 ? docs.submittals.map(status => status.status) : 'not yet submitted' ,
           DocumentName: docs.submittals.map(dName => dName.document_name) ?? '--',
           DocumentPath: docs.submittals.map(dName => dName.document_path) ?? '--',
           UploadedDate: docs.submittals.length > 0 ? docs.submittals.map(sDate => sDate.submitted_date) : '',
@@ -176,7 +176,7 @@ console.log(filteredAdminRecords)
             <td>{formatDate(doc.UploadedDate.join(', '))}</td>
             <td>{doc.ApprovedDate.toString() ? formatDate(doc.ApprovedDate) : '--'}</td>
             <td>{doc.ApprovedBy.toString() ? doc.ApprovedBy : '--'}</td>
-            <td>{doc.Status}</td>
+            <td>{doc.status}</td>
             <td>
               {doc.Status.toString() === 'approved' || 'submitted'? 
                 <button className={`${DashboardCSS.button} ${DashboardCSS["check-document"]}`}
@@ -200,7 +200,7 @@ console.log(filteredAdminRecords)
             <td>{course.submittals_id > 0 ? course.submittals_id  : "--"}</td>
             <td>{course.Course}</td>
             <td>{formatDate(course.AssignedDate)}</td>
-            <td>{course.Status ? course.Status : "--" }</td>
+            <td>{course.Status}</td>
             <td>
               { course.submittals_id > 0 ?
                 <button 

@@ -33,7 +33,7 @@ const ManageRepository = () => {
             documentName: submittal.document_name.split('.').slice(0, -1).join('.'),
             assignedBy: item.assigned_by,
             submittedDate: submittal.submitted_date,
-            approvedDate: submittal.approved_date,
+            approvedDate: submittal.approved_date ,
             term: "--",
             academicYear: "--",
             documentPath: submittal.document_path
@@ -160,7 +160,7 @@ const ManageRepository = () => {
                     <td>{item.documentName}</td>
                     <td>{item.assignedBy}</td>
                     <td>{formatDate(item.submittedDate)}</td>
-                    <td>{formatDate(item.approvedDate)}</td>
+                    <td>{ item.approvedDate ? formatDate(item.approvedDate) : '--'}</td>
                     <td>
                       <span className={styles.term}>{item.term}</span>
                     </td>
