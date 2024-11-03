@@ -75,6 +75,9 @@ Route::prefix('admin/')->group(function () {
 Route::prefix('/faculty/')->group(function () {
         Route::post('documentViewer', [FacultyController::class, 'submitFaculty']); /*alas 10-1-2024*/
         Route::post('documentViewer/{id?}', [FacultyController::class, 'resubmitFaculty']); /*alas 10-2-2024*/
+        
+        Route::post('notified/{id?}', [FacultyController::class, 'notified']);
+        
 });
 
 // Route::prefix('admin/')->group(function () {

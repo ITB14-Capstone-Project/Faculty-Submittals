@@ -5,12 +5,14 @@ import Footer from "../components/Footer";
 import SideBar from "../components/SideBar";
 import { useCurrentUser } from "../hooks/users/useCurrentUser";
 import UseLoading from "../hooks/useLoading";
+import { useFetchSetDocuments } from "../hooks/set-documents/useFetchSetDocuments";
 
 // Create a context
 export const AuthContext = createContext();
 
 const Admin_UI = () => {
   const { currentUser, loading, fetchCurrentUser, error } = useCurrentUser();
+  const { setDocuments } = useFetchSetDocuments()
 
   const sideBarOptions = {
     myDashboard: { title: "my dashboard", path: "dashboard" },
@@ -59,7 +61,8 @@ const Admin_UI = () => {
           userId={currentUser.data.id}
           type="admin"
           logoutPath="/admin/login/"
-          assignedLoadsInfo={[]}
+          myAccount={[]}
+          setDocumentsInfo={setDocuments ? setDocuments : []}
         />
         <MainContent />
         <Footer />

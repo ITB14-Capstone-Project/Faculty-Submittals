@@ -97,4 +97,17 @@ class FacultyController
         }
     
     }
+
+    public function notified($id = 0) {
+        try{
+            $model = Submittals::find($id);
+            // $model->flag = 'old';
+            // $model->save();
+
+            return response()->json([ 'data' => $model ],200);
+
+        }catch(\Throwable $th){
+            return response()->json([ 'error' => $th->getMessage() ],500);
+        }
+    }
 }

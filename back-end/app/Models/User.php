@@ -22,4 +22,7 @@ class User extends Authenticatable
         'role',
     ];
 
+    public function user_credentials(){
+        return $this->hasOne(UserCredentials::class,'user_id', 'id');
+    }
 }

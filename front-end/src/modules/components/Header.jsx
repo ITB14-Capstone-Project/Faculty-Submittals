@@ -1,27 +1,49 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import { FaRegBell, FaBell } from "react-icons/fa";
 import { BsFilePerson } from "react-icons/bs";
 import { FiUser, FiUnlock } from "react-icons/fi";
 import { MdLogout } from "react-icons/md";
 import HeaderCSS from '../styles/Header.module.css';
 import { Link } from 'react-router-dom';
+import { AuthContext } from '../minor_class/Faculty_UI';
+import { useFormatDate } from '../hooks/useFormatDate';
 
 const Header = (props) => {
+  const { formatDate } = useFormatDate()
   const [isShow, setIsShow] = useState(false);
   const [isShowNotification, setIsShowNotification] = useState(false);
-  
   const [notifications, setNotifications] = useState([]);
+  
+  const contextValue = useContext(AuthContext);
+  const id = props.type === 'admin' ? null : contextValue.id; 
 
   useEffect(() => {
-    const allNotifications = Object.values(props.assignedLoadsInfo || {});
+    const allNotifications = Object.values(props.setDocumentsInfo || {});
     
-    const filteredNotifications = props.type === 'admin' ? allNotifications : allNotifications.filter(notif => notif.facultyId === 0);
-    
-    setNotifications(filteredNotifications);
-  }, [props.assignedLoadsInfo, props.type]);
+    const formattedNotifications = allNotifications.map(notif => {
+      const isUserNotification = props.type !== 'admin' && notif.teaching_load.user_id === id;
+      return props.type === 'admin' || isUserNotification
+        ? {
+            id: notif.id,
+            courseCode: notif.course,
+            documentName: notif.document_name,
+            dueDate: notif.due_date, 
+            link: `/admin/view-reminder`, 
+          }
+        :  {
+          id: notif.id,
+          courseCode: notif.course,
+          documentName: notif.document_name,
+          dueDate: notif.due_date, 
+          link: `/faculty/view-reminder`, 
+        };
+    }).filter(Boolean); 
 
-  const handleClickedNotification = (folderId) => {
-    setNotifications(prevNotifications => prevNotifications.filter(notification => notification.folderId !== folderId));
+    setNotifications(formattedNotifications);
+  }, [props.setDocumentsInfo, props.type, id]);
+
+  const handleClickedNotification = (id) => {
+    setNotifications(prevNotifications => prevNotifications.filter(notification => notification.id !== id));
   };
 
   const toggleDropDown = () => {
@@ -31,20 +53,16 @@ const Header = (props) => {
     }
   };
 
+
   const toggleNotification = () => {
     setIsShowNotification(prev => !prev);
-    if (isShow) {
-      setIsShow(false);
-    }
   };
 
   return (
     <header className={HeaderCSS['header']}>
       <div className={HeaderCSS['header-left-container']}>
         <ul className={HeaderCSS['header-left-info']}>
-          <li className={HeaderCSS['name']}>
-            <b>{props.currentUsername || '-- --'}</b>
-          </li>
+          <li className={HeaderCSS['name']}><b>{props.currentUsername || '-- --'}</b></li>
           <li className={HeaderCSS['userID']}>
             <i>{props.type === 'faculty' ? `Faculty No: ${props.userId || '--'}` : `Admin No: ${props.userId || '--'}`}</i>
           </li>
@@ -65,11 +83,10 @@ const Header = (props) => {
             <div className={`${HeaderCSS['dropdown-notification']} ${isShowNotification ? HeaderCSS['show-notification'] : ''}`}>
               <h4>Reminders</h4>
               {notifications.length > 0 ? (
-                notifications.map((reminder, index) => (
-                  <Link key={index} to={reminder.link}>
-                    <div onClick={() => handleClickedNotification(reminder.folderId)}>
-                      <b>{reminder.courseCode}</b>
-                      {` is due on ${'update mo to'}`}
+                notifications.map(notification => (
+                  <Link key={notification.id} to={notification.link} onClick={() => handleClickedNotification(notification.id)}>
+                    <div>
+                      <b>{notification.courseCode}</b> - {notification.documentName} is due on {notification.dueDate}
                     </div>
                   </Link>
                 ))

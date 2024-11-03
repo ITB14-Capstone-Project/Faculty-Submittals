@@ -14,6 +14,7 @@ use App\Models\SetDocuments;
 use App\Models\Submittals;
 use App\Models\TeachingLoad;
 use App\Models\User;
+use App\Models\UserCredentials;
 use Illuminate\Support\Facades\Storage;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
@@ -75,7 +76,8 @@ class AdminController
 
     function viewUsers()
     {
-        $data = User::select(
+        $data = User::with('user_credentials')->select(
+            // 'attached_image',
             'id',
             'firstname',
             'lastname',
@@ -126,7 +128,7 @@ class AdminController
             if (!$user) {
                 return response()->json(['status' => 404, 'message' => 'User not found'], 404);
             }
-    
+
             $validator = Validator::make($request->all(), [
                 'attached_image' => 'nullable|string',
                 'firstname' => 'required|string|max:255',
@@ -136,29 +138,61 @@ class AdminController
                 'email' => 'required|email|unique:users,email,' . $user->id,
                 'password' => 'nullable|string|min:8',
                 'role' => 'required|in:admin_dean,admin_department_chair,admin_secretary,faculty_member',
+                
+                'civil_status' => 'nullable|string',
+                'nationality' => 'nullable|string',
+                'religion' => 'nullable|string',
+                'date_of_birth' => 'nullable|date',
+                'place_of_birth' => 'nullable|string',
+                'residency' => 'nullable|string'
             ]);
-    
+        
             if ($validator->fails()) {
                 return response()->json(['message' => $validator->errors()], 422);
             }
-    
+        
             $validatedData = $validator->validated();
-    
+        
             if (isset($validatedData['password'])) {
                 $validatedData['password'] = Hash::make($validatedData['password']);
             }
-    
+        
             $user->update($validatedData);
             
             TeachingLoad::where('user_id', $user->id)->update([
                 'email' => $validatedData['email'],
             ]);
     
+            $UserCredentialModel = UserCredentials::where('user_id', $id)->first();
+            
+            $credentialsData = [
+                'civil_status' => $validatedData['civil_status'] ?? null,
+                'nationality' => $validatedData['nationality'] ?? null,
+                'religion' => $validatedData['religion'] ?? null,
+                'date_of_birth' => $validatedData['date_of_birth'] ?? null,
+                'place_of_birth' => $validatedData['place_of_birth'] ?? null,
+                'residency' => $validatedData['residency'] ?? null,
+            ];
+
+            $credentialsData = array_filter($credentialsData);
+        
+            if ($UserCredentialModel) {
+                if (!empty($credentialsData)) {
+                    $UserCredentialModel->update($credentialsData);
+                }
+            } else {
+                if (!empty($credentialsData)) {
+                    UserCredentials::create(array_merge(['user_id' => $id], $credentialsData));
+                }
+            }
+        
             return response()->json(['status' => 200, 'data' => $user]);
-    
+        
         } catch (\Throwable $th) {
-            return response()->json(['error' => 'An error occurred: ' . $th->getMessage()], 500);
+
+            return response()->json(['error' => $th->getMessage()], 500);
         }
+        
     }
     
     

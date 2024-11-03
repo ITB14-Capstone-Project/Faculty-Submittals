@@ -32,6 +32,13 @@ const ManageUsers = () => {
     password: "",
     role: "",
     searchTerm: "",
+
+    civil_status:"",
+    nationality:"",
+    religion:"",
+    date_of_birth:"",
+    place_of_birth:"",
+    residency:""
   });
 
   useEffect(() => {
@@ -59,6 +66,13 @@ const ManageUsers = () => {
       password: "",
       role: "",
       searchTerm: "",
+
+      civil_status:"",
+      nationality:"",
+      religion:"",
+      date_of_birth:"",
+      place_of_birth:"",
+      residency:""
     });
   };
 
@@ -66,7 +80,7 @@ const ManageUsers = () => {
     const { name, value } = e.target;
     setNewFaculty((prev) => ({
       ...prev,
-      [name]: value || "", // Default to empty string if value is undefined
+      [name]: value || "", 
     }));
   };
 
@@ -82,6 +96,13 @@ const ManageUsers = () => {
       email: newFaculty.email,
       password: `${newFaculty.firstname}123`,
       role: newFaculty.role,
+
+      civil_status: newFaculty.civil_status,
+      nationality: newFaculty.nationality,
+      religion: newFaculty.religion,
+      date_of_birth: newFaculty.date_of_birth,
+      place_of_birth: newFaculty.place_of_birth,
+      residency: newFaculty.residency
     };
 
     try {
@@ -109,6 +130,13 @@ const ManageUsers = () => {
       gender: member.gender || "",
       role: member.role || "",
       searchTerm: "",
+
+      civil_status: member.user_credentials?.civil_status || "",
+      nationality: member.user_credentials?.nationality || "",
+      religion: member.user_credentials?.religion || "",
+      date_of_birth: member.user_credentials?.date_of_birth || "",
+      place_of_birth: member.user_credentials?.place_of_birth || "",
+      residency: member.user_credentials?.residency || "",
     });
     setShowModal(true);
   };
@@ -122,6 +150,13 @@ const ManageUsers = () => {
       email: newFaculty.email,
       gender: newFaculty.gender,
       role: newFaculty.role,
+
+      civil_status: newFaculty.civil_status,
+      nationality: newFaculty.nationality,
+      religion: newFaculty.religion,
+      date_of_birth: newFaculty.date_of_birth,
+      place_of_birth: newFaculty.place_of_birth,
+      residency: newFaculty.residency   
     };
 
     try {
@@ -194,6 +229,7 @@ const ManageUsers = () => {
             <th>Email</th>
             <th>Role</th>
             <th>Action</th>
+
           </tr>
         </thead>
         <tbody>
@@ -318,6 +354,80 @@ const ManageUsers = () => {
                   <option value='admin_secretary'>Secretary</option>
                 </select>
               </div>
+
+              <div>
+                <label htmlFor="civil_status">Civil Status:</label>
+                <input
+                  type="text"
+                  className={styles.inputField}
+                  id="civil_status"
+                  name="civil_status"
+                  value={newFaculty.civil_status}
+                  onChange={handleInputChange}
+                />
+              </div>
+
+              <div>
+                <label htmlFor="nationality">Nationality:</label>
+                <input
+                  type="text"
+                  className={styles.inputField}
+                  id="nationality"
+                  name="nationality"
+                  value={newFaculty.nationality}
+                  onChange={handleInputChange}
+                />
+              </div>
+
+              <div>
+                <label htmlFor="religion">Religion:</label>
+                <input
+                  type="text"
+                  className={styles.inputField}
+                  id="religion"
+                  name="religion"
+                  value={newFaculty.religion}
+                  onChange={handleInputChange}
+                />
+              </div>
+
+              <div>
+                <label htmlFor="date_of_birth">Date of Birth:</label>
+                <input
+                  type="date"
+                  className={styles.inputField}
+                  id="date_of_birth"
+                  name="date_of_birth"
+                  value={newFaculty.date_of_birth}
+                  onChange={handleInputChange}
+                />
+              </div>
+
+              <div>
+                <label htmlFor="place_of_birth">Place of Birth:</label>
+                <input
+                  type="text"
+                  className={styles.inputField}
+                  id="place_of_birth"
+                  name="place_of_birth"
+                  value={newFaculty.place_of_birth}
+                  onChange={handleInputChange}
+                />
+              </div>
+
+              <div>
+                <label htmlFor="residency">Residency:</label>
+                <input
+                  type="text"
+                  className={styles.inputField}
+                  id="residency"
+                  name="residency"
+                  value={newFaculty.residency}
+                  onChange={handleInputChange}
+                />
+              </div>
+
+
               <button type="submit" className={styles.doneButton}>
                 {createUserLoading
                   ? "Loading..."

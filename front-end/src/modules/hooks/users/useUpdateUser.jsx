@@ -18,7 +18,7 @@ export const useUpdateUser = () => {
             setError(Object.values(err.response.data.message));
             break;
           case 500:
-            setError('Internal Server Error. Please try again later.' + err.response.data.error);
+            setError('Internal Server Error. Please try again later.');
             break;
           default:
             setError('An unexpected error occurred.');
