@@ -761,6 +761,35 @@ class AdminController
         }
     }
 
+    public function adminNotified($id = 0) {
+        try{
+            $model = Submittals::find($id);
+            // $model->flag = 'old';
+            // $model->save();
+
+            return response()->json([ 'data' => $model ],200);
+
+        }catch(\Throwable $th){
+            return response()->json([ 'error' => $th->getMessage() ],500);
+        }
+    }
+
+    public function reminderAssignedTeachingLoad(){
+        
+    }
+
+    public function reminderAssignedDocuments(){
+        
+    }
+
+    public function reminderSubmittalsApproved(){
+        
+    }
+    
+    public function reminderResubmissionDocument(){
+        
+    }    
+
     function viewPrivileges()
     { // Fetch all privileges with optional user relationship
         $privileges = Privileges::with(['user'])->get();  // Assuming a 'user' relationship exists

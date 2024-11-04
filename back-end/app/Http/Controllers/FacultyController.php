@@ -98,7 +98,7 @@ class FacultyController
     
     }
 
-    public function notified($id = 0) {
+    public function facultyNotified($id = 0) {
         try{
             $model = Submittals::find($id);
             // $model->flag = 'old';
