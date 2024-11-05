@@ -726,7 +726,7 @@ class AdminController
     -- -- --*/
     function approveSubmittals(Request $request, $id = 0)
     {
-        try {
+            try {
             $findId = Submittals::find($id);
             if ($findId) {
 
@@ -747,18 +747,25 @@ class AdminController
     }
     
 
-    function resubmitSubmittals($id = 0){
+    function resubmitSubmittals(Request $request, $id = 0){
+        try{
+
         $findId = Submittals::find($id);
 
-        if($findId){
-            
-            $findId->status = 'resubmission';
-            $findId->save();
+            if($findId){
+                $findId->resubmission_message = $request->resubmission_message;
+                $findId->resubmission_date = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
+                $findId->status = 'resubmission';
+                $findId->save();
 
-            return response()->json(['message' => 'Resubmitted Successfully!'] , 200);
-        } else {
-            return;
-        }
+                return response()->json(['message' => 'Resubmitted Successfully!', 'data' =>$findId] , 200);
+            } else {
+                return;
+            }
+
+        }catch(\Throwable $th){
+            return response()->json(['error' => $th->getMessage()], 500);
+        }    
     }
 
     public function adminNotified($id = 0) {
@@ -774,21 +781,54 @@ class AdminController
         }
     }
 
-    public function reminderAssignedTeachingLoad(){
+   public function Notifications($id = 0)
+{
+    if ($id) {
+        $TeachingLoadNotification = TeachingLoad::select('user_id', 'assigned_by', 'course_description', 'assigned_date')
+            ->where('user_id', $id)
+            ->get();
+
+        $DocumentsNotification = SetDocuments::with('teachingLoad')
+            ->select('teaching_loads_id', 'assigned_by', 'document_description', 'assigned_date')
+            ->whereHas('teachingLoad', function($query) use ($id) {
+                $query->where('user_id', $id);
+            })
+            ->distinct()
+            ->get();
         
+        $RemindToSubmitNotification = null;
+
+    } else {
+        $TeachingLoadNotification = TeachingLoad::select('user_id', 'assigned_by', 'course_description', 'assigned_date')
+            ->get();
+
+        $DocumentsNotification = SetDocuments::with('teachingLoad')
+            ->select('teaching_loads_id', 'assigned_by', 'document_description', 'assigned_date')
+            ->distinct()
+            ->get();
+
+        $RemindToSubmitNotification = Submittals::with('user')
+            ->select('user_id', 'status', 'submitted_date', 'document_name', 'document_path')
+            ->where('flag', 'new')
+            ->get();
     }
 
-    public function reminderAssignedDocuments(){
-        
+    $notifications = [
+        'notifications' => [
+            'teaching_load' => $TeachingLoadNotification,
+            'set_documents' => $DocumentsNotification
+        ]
+    ];
+
+    if (!$id) {
+        $notifications['notifications']['remind_to_submit'] = $RemindToSubmitNotification;
     }
 
-    public function reminderSubmittalsApproved(){
-        
-    }
+    return response()->json($notifications, 200);
+}
+
     
-    public function reminderResubmissionDocument(){
-        
-    }    
+    
 
     function viewPrivileges()
     { // Fetch all privileges with optional user relationship

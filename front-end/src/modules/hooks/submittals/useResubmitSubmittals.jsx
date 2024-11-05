@@ -1,23 +1,50 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import axios from "axios";
 
 export const useResubmitSubmittals = () => {
   const [resubmit_loading, setLoading] = useState(false);
   const [resubmit_error, setError] = useState(null);
+  const [resubmit_success, setSuccess] = useState(null);
 
-  const resubmitSubmittals = async (id) => {
-    setLoading(true);
+  const resubmitSubmittals = async (id, comment) => {
+    setLoading(true)
+    setError(null)
+    setSuccess(null)
+
     try {
       const response = await axios.post(
-        `http://127.0.0.1:8000/api/admin/resubmit-submittals/${id}`
+        `http://127.0.0.1:8000/api/admin/resubmit-submittals/${id}`, 
+        { resubmission_message:comment }
       );
+      if(response.status === 200){
+        setSuccess(response.data.message)
+      }
       return response.message;
     } catch (err) {
-      setError(err.message);
+      if (err.response) {
+        switch (err.response.status) {
+          case 400:
+          case 422:
+            setError(err.response.data.message); 
+            break;
+          case 500:
+            setError('Internal Server Error. Please try again later.');
+            break;
+          default:
+            setError('An unexpected error occurred.');
+        }
+      } else {
+        setError('Network error. Please check your connection.');
+      }
     } finally {
       setLoading(false);
     }
   };
 
-  return { resubmitSubmittals, resubmit_loading, resubmit_error };
+  useEffect(()=>{
+      resubmit_error && alert(resubmit_error)
+      resubmit_success && alert(resubmit_success)
+  },[ resubmit_error , resubmit_success ])
+
+  return { resubmitSubmittals };
 };

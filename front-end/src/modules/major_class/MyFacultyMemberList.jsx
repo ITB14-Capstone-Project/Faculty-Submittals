@@ -2,6 +2,7 @@ import React, { useContext, useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { FaArrowLeft, FaCheckCircle } from "react-icons/fa";
 import MyFacultyMemberListCSS from "../styles/MyFacultyMemberList.module.css";
+import HeaderCSS from "../styles/Header.module.css";
 import { useFetchSubmittals } from "../hooks/submittals/useFetchSubmittals";
 import { useApproveSubmittals } from "../hooks/submittals/useApproveSubmittals";
 import { useResubmitSubmittals } from "../hooks/submittals/useResubmitSubmittals";
@@ -84,7 +85,13 @@ const MyFacultyMemberList = () => {
   return (
     <div className={MyFacultyMemberListCSS["faculty-member-list"]}>
       <div className={MyFacultyMemberListCSS["searchHeader"]}>
-        <h1>Faculty Submittals {<i>({course?.course})</i>}</h1>
+      <h1>Faculty Submitted 
+        {handleFilteredDocument.some(val => val.user_id === id) 
+          ? <i className={HeaderCSS['text-capitalize']}> ({`${handleFilteredDocument.find(val => val.user_id === id)?.user.lastname }, ${handleFilteredDocument.find(val => val.user_id === id)?.user.firstname} - ${handleFilteredDocument.find(val => val.user_id === id)?.course_code}`})</i>
+          : <i> ( Emtpy - {course?.course || 'Unknown Course'})</i>}
+      </h1>
+
+
         <input
           type="text"
           placeholder="Search..."
@@ -105,7 +112,7 @@ const MyFacultyMemberList = () => {
               <th>ID</th>
               <th>File Name</th>
               <th>Preview File</th>
-              <th>Remarks</th>
+              <th>Status</th>
               <th>Action</th>
             </tr>
           </thead>

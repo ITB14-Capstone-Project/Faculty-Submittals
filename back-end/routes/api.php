@@ -62,6 +62,8 @@ Route::prefix('admin/')->group(function () {
     Route::post('privileges', [AdminController::class, 'assignPrivileges']);
     Route::put('privileges/{id}', [AdminController::class, 'updatePrivileges']);
     Route::delete('privileges/{id}', [AdminController::class, 'deletePrivileges']);
+
+    Route::post('notifications/{id?}', [AdminController::class, 'Notifications']);
      /*
     -- naka group sa prefix (faculty) ang crud --
     Route::post('submittals', [AdminController::class, 'assignSubmittals']);

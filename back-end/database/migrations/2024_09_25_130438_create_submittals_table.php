@@ -17,9 +17,14 @@ return new class extends Migration
             $table->enum('submitted_by', ['faculty_member']);   
             $table->string('document_name');
             $table->text('document_path');
+
             $table->enum('approved_by' , ['admin_dean', 'admin_department_chair', 'admin_secretary'])->nullable();
             $table->datetime('approved_date')->nullable();
-            $table->datetime('submitted_date');
+            
+            $table->text('resubmission_message')->nullable();
+            $table->datetime('resubmission_date')->nullable();
+
+            $table->datetime('submitted_date')->nullable();
             $table->enum('status', ['submitted', 'resubmission', 'approved']);
             $table->enum('flag', ['new', 'old']);
             $table->timestamps();

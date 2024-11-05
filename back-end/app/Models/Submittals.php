@@ -18,6 +18,8 @@ class Submittals extends Model
         'document_path',
         'approved_by',
         'approved_date',
+        'resubmission_message',
+        'resubmission_date', 
         'mime_type',
         'submitted_date',
         'size',

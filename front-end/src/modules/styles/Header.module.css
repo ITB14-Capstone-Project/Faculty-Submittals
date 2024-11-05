@@ -35,6 +35,10 @@ header {
   float: right;
 }
 
+.text-capitalize{
+  text-transform: capitalize;
+}
+
 .dropdown-notification-count{
   position: absolute;
   top: 10px;

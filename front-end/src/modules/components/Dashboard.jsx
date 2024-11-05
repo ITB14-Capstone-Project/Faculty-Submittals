@@ -11,6 +11,7 @@ import { useFetchUsers } from "../hooks/users/useFetchUsers";
 import { AuthContext } from '../minor_class/Faculty_UI';
 import { useOpenDocument } from '../hooks/usePreviewDocument';
 import { useNavigate } from "react-router-dom";
+import { useFetchSubmittals } from "../hooks/submittals/useFetchSubmittals";
 
 const Dashboard = ({ type }) => {
   const isAdmin = type === "admin";
@@ -19,6 +20,8 @@ const Dashboard = ({ type }) => {
   const { id } = useContext(AuthContext) || { id: null };
   const { users } = useFetchUsers();
   const { setDocuments, documentsLoading } = useFetchSetDocuments();
+  const  { submittals } = useFetchSubmittals()
+
   const { formatDate } = useFormatDate();
   const { setdocumentPath } = useOpenDocument();
 
@@ -34,11 +37,16 @@ const Dashboard = ({ type }) => {
         .filter(({ role }) => role === 'faculty_member')
         .map(({ id, firstname, lastname }) => ({
           user_id: id,
+          // Check if any of the statuses are 'approved' for this user
+          Status: submittals.some(sub => sub.user_id === id && sub.status.includes('approved')) 
+            ? 'completed' 
+            : 'not yet completed',
           fullname: `${firstname}, ${lastname}`
         }));
       setListFacultyMembers(usersData);
     }
-  }, [users]);
+    
+  }, [users, submittals]);
 
   useEffect(() => {
     if (isAdmin) {
@@ -49,6 +57,11 @@ const Dashboard = ({ type }) => {
           Course: docs.course,
           AssignedDate: docs.assigned_date,
           Status: docs.submittals.length > 0 ? docs.submittals.map(status => status.status) : 'not yet submitted' ,
+          Remarks: docs.submittals.length > 0
+          ? docs.submittals.some(sub => sub.status.includes('approved')) 
+            ? 'completed' 
+            : 'not yet completed'
+          : 'not yet completed',
           DocumentName: docs.submittals.map(dName => dName.document_name) ?? '--',
           DocumentPath: docs.submittals.map(dName => dName.document_path) ?? '--',
           UploadedDate: docs.submittals.length > 0 ? docs.submittals.map(sDate => sDate.submitted_date) : '',
@@ -70,6 +83,11 @@ const Dashboard = ({ type }) => {
           course: val.course,
           detail: val.document_description,
           status: val.submittals.length > 0 ? val.submittals.map(submittals => submittals.status) : 'not yet submitted',
+          remarks: val.submittals.length > 0
+          ? val.submittals.some(submittal => submittal.status.includes('approved'))
+            ? 'completed'
+            : 'not yet completed'
+          : 'not yet submitted',
           assignedDate: val.assigned_date,
           submittedDate: val.submittals.length > 0 ? val.submittals.map(submittals => submittals.submitted_date) : '--',
         }));
@@ -139,6 +157,7 @@ const Dashboard = ({ type }) => {
       return (
         <tr>
           <th>Faculty Name</th>
+          <th>Status</th>
           <th>Action</th>
         </tr>
       );
@@ -147,7 +166,6 @@ const Dashboard = ({ type }) => {
         return (
           <tr>
             <th>#</th>
-            <th>Course</th>
             <th>Document Name</th>
             <th>Status</th>
             <th>Action</th>
@@ -156,6 +174,7 @@ const Dashboard = ({ type }) => {
       }
       return (
         <tr>
+          <th>Course</th>
           <th>Status</th>
           <th>Action</th>
         </tr>
@@ -176,7 +195,7 @@ const Dashboard = ({ type }) => {
             <td>{formatDate(doc.UploadedDate.join(', '))}</td>
             <td>{doc.ApprovedDate.toString() ? formatDate(doc.ApprovedDate) : '--'}</td>
             <td>{doc.ApprovedBy.toString() ? doc.ApprovedBy : '--'}</td>
-            <td>{doc.status}</td>
+            <td>{doc.Status}</td>
             <td>
               {doc.Status.toString() === 'approved' || 'submitted'? 
                 <button className={`${DashboardCSS.button} ${DashboardCSS["check-document"]}`}
@@ -200,7 +219,7 @@ const Dashboard = ({ type }) => {
             <td>{course.submittals_id > 0 ? course.submittals_id  : "--"}</td>
             <td>{course.Course}</td>
             <td>{formatDate(course.AssignedDate)}</td>
-            <td>{course.Status}</td>
+            <td>{course.Remarks}</td>
             <td>
               { course.submittals_id > 0 ?
                 <button 
@@ -221,6 +240,7 @@ const Dashboard = ({ type }) => {
       return listFacultyMembers.map((faculty, index) => (
         <tr key={index}>
           <td>{faculty.fullname}</td>
+          <td>{faculty.Status}</td>
           <td>
             <button onClick={() => handleViewDocuments(faculty)} className={`${DashboardCSS.button} ${DashboardCSS["view-documents"]}`}>
               View Courses
@@ -244,7 +264,6 @@ const Dashboard = ({ type }) => {
         return facultyDocuments.map((doc, index) => (
           <tr key={index}>
             <td>{doc.set_document_id}</td>
-            <td>{doc.course}</td>
             <td>{doc.document_name}</td>
             <td>{doc.status}</td>
             <td>
@@ -270,7 +289,8 @@ const Dashboard = ({ type }) => {
 
       return filteredFacultyRecords.map((record, index) => (
         <tr key={index}>
-          <td>{record.status}</td>
+          <td>{record.course}</td>
+          <td>{record.remarks}</td>
           <td>
             <button 
               onClick={() => handleFacultyViewDocuments(record.set_document_id)} 
