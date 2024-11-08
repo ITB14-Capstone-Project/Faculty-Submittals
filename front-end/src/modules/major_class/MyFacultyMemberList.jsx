@@ -12,7 +12,6 @@ import { AuthContext } from "./Admin_UI";
 
 const MyFacultyMemberList = () => {
   const { role } = useContext(AuthContext);
-
   const [showFile, setShowFile] = useState(false);
   const [imageToShow, setImageToShow] = useState(null);
   const [showModal, setShowModal] = useState(false);
@@ -23,7 +22,7 @@ const MyFacultyMemberList = () => {
   const { getFilteredData } = useSearchBar();
 
   const location = useLocation();
-  const { course, id } = location.state || {};
+  const { course, id, document = [] } = location.state || {};
 
   const { submittals, submittalsLoading, submittalsError, refetchSubmittals } = useFetchSubmittals();
   const { approveSubmittals, approve_error, approved_message } = useApproveSubmittals();
@@ -117,7 +116,9 @@ const MyFacultyMemberList = () => {
             </tr>
           </thead>
           <tbody>
-            {filteredDocuments?.map((document, index) => (
+            {( document.length > 0 ? 
+              filteredDocuments.filter(val => val.document_name === document) : 
+              filteredDocuments).map((document, index) => (
               <tr key={index}>
                 <td>{document.id}</td>
                 <td>{document.document_name}</td>

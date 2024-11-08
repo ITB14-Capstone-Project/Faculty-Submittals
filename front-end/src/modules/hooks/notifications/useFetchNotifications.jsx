@@ -3,28 +3,29 @@ import axios from 'axios';
 
 export const useFetchNotifications = (type, id) => {
   const [notifications, setNotifications] = useState({});
+  const [loading, setLoading] = useState(false); 
   const [error, setError] = useState(null);
 
-  const fetchNotifications = async (id) => {
-    setError(null);
+  const fetchNotifications = async () => {
+    setLoading(true);  
+    setError(null);   
 
-    let url = `http://127.0.0.1:8000/api/admin/notifications`; // Default API URL
-
-    if (type === 'faculty' && id) {
-      url = `http://127.0.0.1:8000/api/admin/notifications`; // You can adjust the URL or use the same one for both cases
+    let url = 'http://127.0.0.1:8000/api/admin/notifications';
+    if (type === 'faculty' || type === 'faculty_member' && id) {
+      url = `http://127.0.0.1:8000/api/faculty/notifications?user_id=${id}`;
     }
 
     try {
-      // POST request with the ID as the request body
-      const response = await axios.post(url, { id }); // Send `id` in the body of the request
+      const response = await axios.get(url);
+      setLoading(false); 
 
       if (response.status === 200) {
-        setNotifications(response.data.notifications || {});
+        setNotifications(response.data.notifications || []);
       } else {
         setError('Failed to fetch notifications.');
       }
     } catch (err) {
-      // Handle different error types based on response status
+      setLoading(false); 
       if (err.response) {
         switch (err.response.status) {
           case 400:
@@ -44,12 +45,8 @@ export const useFetchNotifications = (type, id) => {
   };
 
   useEffect(() => {
-    if (id) {
-      fetchNotifications(id);  // Fetch notifications when ID is provided
-    } else {
-      fetchNotifications();  // Fetch global notifications for other types
-    }
-  }, [id, type]);
+    fetchNotifications();
+  }, [type, id]);
 
-  return { notifications, error };
+  return { notifications, loading, error };
 };

@@ -21,6 +21,7 @@ return new class extends Migration
             $table->datetime('due_date');
             $table->enum('assigned_by', ['admin_dean', 'admin_department_chair', 'admin_secretary']);
             $table->datetime('assigned_date');
+            $table->enum('flag',['new', 'old'])->default('new')->nullable();
             $table->timestamps();
 
             $table->foreign('teaching_loads_id')

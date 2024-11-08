@@ -781,51 +781,43 @@ class AdminController
         }
     }
 
-   public function Notifications($id = 0)
-{
-    if ($id) {
-        $TeachingLoadNotification = TeachingLoad::select('user_id', 'assigned_by', 'course_description', 'assigned_date')
-            ->where('user_id', $id)
-            ->get();
-
-        $DocumentsNotification = SetDocuments::with('teachingLoad')
-            ->select('teaching_loads_id', 'assigned_by', 'document_description', 'assigned_date')
-            ->whereHas('teachingLoad', function($query) use ($id) {
-                $query->where('user_id', $id);
-            })
-            ->distinct()
-            ->get();
-        
-        $RemindToSubmitNotification = null;
-
-    } else {
-        $TeachingLoadNotification = TeachingLoad::select('user_id', 'assigned_by', 'course_description', 'assigned_date')
-            ->get();
-
-        $DocumentsNotification = SetDocuments::with('teachingLoad')
-            ->select('teaching_loads_id', 'assigned_by', 'document_description', 'assigned_date')
-            ->distinct()
-            ->get();
-
-        $RemindToSubmitNotification = Submittals::with('user')
-            ->select('user_id', 'status', 'submitted_date', 'document_name', 'document_path')
+   public function Notifications()
+    {
+        $SubmittedNotification = Submittals::with('user','setDocumentData')
+            ->select('document_id','user_id', 'status', 'submitted_date', 'document_name', 'document_path')
             ->where('flag', 'new')
             ->get();
+        
+        $notifications = [
+            'notifications' => [
+                'submitted' =>  $SubmittedNotification 
+            ]
+        ];
+
+        return response()->json($notifications, 200);
     }
 
-    $notifications = [
-        'notifications' => [
-            'teaching_load' => $TeachingLoadNotification,
-            'set_documents' => $DocumentsNotification
-        ]
-    ];
+    public function Reminder()
+    {
+        try{
 
-    if (!$id) {
-        $notifications['notifications']['remind_to_submit'] = $RemindToSubmitNotification;
+            $SubmittedReminder = Submittals::with('user')
+                ->select('user_id', 'status', 'submitted_date', 'document_name', 'document_path')
+                ->where('flag', 'new')
+                ->get();
+            
+            $reminder = [
+                'reminder' => [
+                    'submitted' =>  $SubmittedReminder 
+                ]
+            ];
+
+            return response()->json($reminder, 200);
+        
+        }catch(\Throwable $th){
+            return response()->json(['errors' => $th->getMessage()],500);
+        }
     }
-
-    return response()->json($notifications, 200);
-}
 
     
     

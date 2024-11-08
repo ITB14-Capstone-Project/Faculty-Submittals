@@ -8,7 +8,7 @@ const TeachingLoads = ({ teachingLoads, onViewDocuments , selectedCourses}) => {
     <div className={styles.container}>
       {teachingLoads.length <= 0 ? <NoRecordsFound /> : (
         teachingLoads.map((course, index) => {
-          const isSelected = selectedCourses.length <= 0  ? '' : selectedCourses; 
+          const isSelected =  selectedCourses.length <= 0 || selectedCourses === course.course ? '' : selectedCourses; 
           return (
             <div
               key={index}

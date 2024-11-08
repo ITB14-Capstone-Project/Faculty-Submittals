@@ -63,7 +63,8 @@ Route::prefix('admin/')->group(function () {
     Route::put('privileges/{id}', [AdminController::class, 'updatePrivileges']);
     Route::delete('privileges/{id}', [AdminController::class, 'deletePrivileges']);
 
-    Route::post('notifications/{id?}', [AdminController::class, 'Notifications']);
+    Route::get('notifications', [AdminController::class, 'Notifications']);
+    Route::get('reminder', [AdminController::class, 'Reminder']);
      /*
     -- naka group sa prefix (faculty) ang crud --
     Route::post('submittals', [AdminController::class, 'assignSubmittals']);
@@ -79,6 +80,8 @@ Route::prefix('/faculty/')->group(function () {
         Route::post('documentViewer/{id?}', [FacultyController::class, 'resubmitFaculty']); /*alas 10-2-2024*/
         
         Route::post('notified/{id?}', [FacultyController::class, 'notified']);
+        Route::get('notifications', [FacultyController::class, 'Notifications']);
+        Route::get('reminder', [FacultyController::class, 'Reminder']);
         
 });
 

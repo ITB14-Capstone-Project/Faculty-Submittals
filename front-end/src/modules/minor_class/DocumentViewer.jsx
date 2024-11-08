@@ -2,6 +2,7 @@ import React, { useState, useContext, useEffect } from "react";
 import styles from "../styles/SubmittedRequirements.module.css";
 import mayCSS from "../styles/ManageAcademicYear.module.css";
 import MyCoursesCSS from "../styles/MyCourses.module.css";
+import LoginCSS from '../styles/Login.module.css';
 import { IoSearch } from "react-icons/io5";
 import {
   FaExclamationCircle,
@@ -17,6 +18,7 @@ import { useFormatDate } from '../hooks/useFormatDate'
 
 const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, refetchAssignedDocuments  }) => {
   const { setdocumentPath } = useOpenDocument()
+  const [ loading, setLoading ] = useState(false);
   const { id } = useContext(AuthContext);
   const { formatDate } = useFormatDate()
 
@@ -76,34 +78,43 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
       formData.append(keys, values);
     });
       
-      const response = await fetch('http://127.0.0.1:8000/api/faculty/documentViewer', {
-        method: 'POST',
-          body: formData
-      });
+    try{
+       setLoading(true)
+          const response = await fetch('http://127.0.0.1:8000/api/faculty/documentViewer', {
+            method: 'POST',
+              body: formData
+          });
 
-      const data = await response.json();
+          const data = await response.json();
 
-      switch(response.status){
-        case 201:
-          const success = JSON.stringify(data.message)
-          alert( success.substring(1,success.length-1));
-          await refetchAssignedDocuments();
-          break;
-        case 422:
-          const unprocessed = JSON.stringify(data.message.user_id || data.message.document_name )
-         alert( unprocessed.substring(1,unprocessed.length-1));
-         break;
-        case 500:
-          const internal_error = JSON.stringify(data.error)
-         alert( internal_error.substring(1,internal_error.length-1));
-        default:
-          break;    
+          switch(response.status){
+            case 201:
+              const success = JSON.stringify(data.message)
+              alert( success.substring(1,success.length-1));
+              await refetchAssignedDocuments();
+              break;
+            case 422:
+              const unprocessed = JSON.stringify(data.message.user_id || data.message.document_name )
+            alert( unprocessed.substring(1,unprocessed.length-1));
+            break;
+            case 500:
+              const internal_error = JSON.stringify(data.error)
+            alert( internal_error.substring(1,internal_error.length-1));
+            default:
+              break;    
+          }
+
+      }catch(err){
+        console.error("Error uploading file", err);
+      }finally{
+        setLoading(false)
       }
-
   };
 
   const handleResubmit = async (idx, submittalsIndex) =>{
     try{
+      setLoading(true)
+
       const dataToBePost = { 
         id, 
         course: selectedCourse,
@@ -141,10 +152,11 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
       
     } catch (error) {
       console.error("Error uploading file", error);
+    }finally{
+      setLoading(false)
     }
-   
-   
   }
+
   return (
   <div className={MyCoursesCSS["course-list"]}> 
 
@@ -224,25 +236,29 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
               {document.submittals?.some(dStatus => dStatus.status === 'resubmission') ? (
 
                   !file ? (
-                    <button className={MyCoursesCSS["disabled"]} disabled>Resubmission</button>
+                    <button className={MyCoursesCSS["disabled"]} disabled>
+                       {loading ? <div className={LoginCSS["spinner"]} /> : "Resubmit"}
+                    </button>
                     
                   ) : (
                     <button
                       className={MyCoursesCSS["resubmit-file-button"]}
                       onClick={() => handleResubmit(document.id , document.submittals?.map(val=>val.id))}
                     >
-                      Resubmission
+                        {loading ? <div className={LoginCSS["spinner"]} /> : "Resubmit"}
                     </button>
                   ) 
               ) : (
                 document.submittals?.some(dStatus => dStatus.status !== 'submitted' || 'approved' ) ? ''
                  : (  <>
                   {!file ||  chooseFileId !== document.id ? (
-                    <button className={MyCoursesCSS["disabled"]} disabled>Submit</button>
+                    <button className={MyCoursesCSS["disabled"]} disabled>
+                       {loading ? <div className={LoginCSS["spinner"]} /> : "Submit"}
+                    </button>
                   ) : (
                     
                     <button key={document.id} className={MyCoursesCSS["submit-file-button"]} onClick={() => handleSubmit(document.id)}>
-                      Submit
+                          {loading ? <div className={LoginCSS["spinner"]} /> : "Submit"}
                     </button>   
                    
                   )}

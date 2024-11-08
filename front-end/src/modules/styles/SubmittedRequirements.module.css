@@ -186,10 +186,10 @@
 
 
 .selectedCard {
-  transition: background-color 0.3s ease;
   border-radius: 8px; 
-  animation: bounce 0.6s infinite; 
+  animation: bounce 3s infinite; 
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
 }
 
 @keyframes bounce {
@@ -197,18 +197,13 @@
     transform: scale(1);
   }
   40% {
-    transform: scale(1.1); 
+    transform: scale(1); 
   }
-  60% {
+  50% {
     transform: scale(1.05); 
+    outline: 3px solid rgb(241, 87, 10);
   }
 }
-
-
-
-
-
-
 
 @media screen and (max-width: 768px) {
   .tableContainer {

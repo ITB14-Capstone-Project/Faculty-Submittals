@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import styles from "../styles/SubmittedRequirements.module.css";
 import mayCSS from "../styles/ManageAcademicYear.module.css";
 import { useSearchBar } from "../hooks/useSearchBar";
@@ -12,7 +12,8 @@ import NoRecordsFound from "../hooks/useNoRecordsFound"
 
 const SubmittedRequirements = () => {
   const [selectedId, setSelectedId ] = useState(null);
-
+  const location = useLocation();
+  const { email = [], document = [], selectedCourses = [] } = location.state || {}; 
   const [submittedEmail, setSubmittedEmail] = useState(null);
   const [showCourses, setShowCourses] = useState(false);
   const [selectedFaculty, setSelectedFaculty] = useState("");
@@ -31,6 +32,8 @@ const SubmittedRequirements = () => {
   const { getFilteredData } = useSearchBar();
   const [searchTerm, setSearchTerm] = useState("");
   const [filteredData, setFilteredData] = useState([]);
+
+  const navigate = useNavigate();  
 
   const handleSearchChange = (e) => {
     setSearchTerm(e.target.value);
@@ -62,6 +65,7 @@ const SubmittedRequirements = () => {
     setShowCourses(false);
     setFilteredData(facultyMembers);
     setSelectedFaculty("");
+    navigate('/admin/submitted-requirements', { state:{ email:[], document:[], selectedCourses:[]} })
   };
 
   const getButtonLabel = (faculty) => {
@@ -114,29 +118,42 @@ const SubmittedRequirements = () => {
 
           {showCourses ? (
             <div className={styles.container}>
-              {!Array.isArray(filteredData).length <= 0 ? <NoRecordsFound/> : 
-                filteredData.map((course, index) => (
-                  <div key={index} className={styles.card}>
-                    <h3 className={styles.name}>{`${course.course}`}</h3>
-                    <p className={styles.description}>{course.course_description}</p>
-                    <Link to='/admin/faculty-member-list' state={{ course, id:selectedId }}>
-                      <button className={styles.detailsButton}>
-                        View Documents
-                      </button>
-                    </Link>
-                  </div>
-                ))}
+              {filteredData.length <= 0 ? <NoRecordsFound/> : 
+                filteredData?.map((course, index) => {
+                  const isSelected = selectedCourses.length <= 0 || selectedCourses !== course?.course ? '' : selectedCourses; 
+                  return(
+                      <div 
+                      key={index}
+                      className={`${styles.card} ${isSelected ? styles.selectedCard : ''}`}
+                      >
+                        <h3 className={styles.name}>{`${course?.course}`}</h3>
+                        <p className={styles.description}>{course?.course_description}</p>
+                        <Link to='/admin/faculty-member-list' state={{ course, id:selectedId, document }}>
+                          <button className={styles.detailsButton}>
+                            View Documents
+                          </button>
+                        </Link>
+                      </div>
+                  )
+                })
+              }
             </div>
           ) : (
+            
             <div className={styles.container}>
-              {!Array.isArray(filteredData.length) > 0 ? (
-                filteredData.map((faculty, index) => (
-                  <div key={index} className={styles.card}>
+              {filteredData.length > 0 ? (
+                filteredData?.map((faculty, index) => {
+                  const isSelected = email.length <= 0 || faculty.email !== email  ? '' : email; 
+                  return(
+                    <div 
+                    key={index} 
+                    className={`${styles.card} ${isSelected ? styles.selectedCard : ''}`}
+                    >
                     <h3
-                      className={styles.name}
-                    >{`${faculty.lastname.toUpperCase()}, ${faculty.firstname.toUpperCase()}`}</h3>
+                      className={styles?.name}
+                    >{`${faculty.lastname?.toUpperCase()}, ${faculty.firstname.toUpperCase()}`}</h3>
                     <p className={styles.description}>
-                      <b>Email:</b> {faculty.email}
+                      <b>Email:</b> {faculty?.email}
                     </p>
                     <p className={styles.description}>
                       <b>Position:</b> Faculty Member
@@ -148,7 +165,9 @@ const SubmittedRequirements = () => {
                       {getButtonLabel(faculty)}
                     </button>
                   </div>
-                ))
+                  )
+                }
+              )
               ) : (
                 <>No Records Found.</>
               )}

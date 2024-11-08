@@ -19,6 +19,7 @@ return new class extends Migration
             $table->text('course_description');
             $table->enum('assigned_by', ['admin_dean', 'admin_department_chair', 'admin_secretary']);
             $table->datetime('assigned_date');
+            $table->enum('flag',['new', 'old'])->default('new')->nullable();
             $table->timestamps();
 
             // Add a foreign key constraint to link to the users table

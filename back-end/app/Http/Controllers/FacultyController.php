@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Storage;
 
+use App\Models\SetDocuments;
+use App\Models\TeachingLoad;
 use App\Models\Documents;
 use App\Models\Submittals;
 
@@ -35,7 +37,6 @@ class FacultyController
                 'submitted_date' => $get_formatted_submitted_date->Format('Y-m-d H:i:s'),
                 'document_path' => $request->file('file')->store( $get_user_id . '/' . $get_course_code , 'public' ) ,
                 'status' => 'submitted',
-                'flag' => 'new',
             ]);
             
         
@@ -108,6 +109,117 @@ class FacultyController
 
         }catch(\Throwable $th){
             return response()->json([ 'error' => $th->getMessage() ],500);
+        }
+    }
+
+    public function Notifications(Request $request){
+
+        $IfUserExists = TeachingLoad::selectRaw('user_id')
+                                    ->where('user_id', $request->user_id)->first();
+
+        if ($IfUserExists) {
+            $TeachingLoadNotification = TeachingLoad::select('user_id', 'course', 'assigned_by', 'course_description', 'assigned_date')
+                ->where('user_id',  $IfUserExists->user_id)
+                ->get();
+    
+            $DocumentsNotification = SetDocuments::with('teachingLoad')
+                ->select('teaching_loads_id', 'assigned_by', 'document_name', 'document_description', 'assigned_date')
+                ->whereHas('teachingLoad', function($query) use ( $IfUserExists) {
+                    $query->where('user_id',  $IfUserExists->user_id);
+                })
+                ->distinct()
+                ->get();
+
+            $resubmissionNotification = Submittals::select('resubmission_message', 'resubmission_date')
+                                    ->where('user_id', $IfUserExists->user_id) 
+                                    ->get();   
+            
+            $notifications = [
+                'user_id' => $IfUserExists->user_id,
+                'notifications' => [
+                    'teaching_load' => $TeachingLoadNotification,
+                    'set_documents' => $DocumentsNotification,
+                    'remind_to_submit' => [],
+                    'submittals_resubmission' => $resubmissionNotification
+                ]
+            ];     
+
+           
+            return response()->json($notifications, 200);
+        } else {
+            
+            $notifications = [
+                'user_id' => [],
+                'notifications' => 
+                [
+                    'teaching_load' => [],
+                    'set_documents' => [],
+                    'remind_to_submit' => [],
+                    'document_comment' => []
+                ]
+            ];  
+
+            return response()->json($notifications, 200);
+        }
+
+    }
+
+
+
+    public function Reminder(Request $request){
+
+        try{
+
+            $IfUserExists = TeachingLoad::selectRaw('user_id')
+                                        ->where('user_id', $request->user_id)->first();
+
+            if ($IfUserExists) {
+                $TeachingLoadReminder = TeachingLoad::select('user_id', 'assigned_by', 'course_description', 'assigned_date')
+                    ->where('user_id',  $IfUserExists->user_id)
+                    ->get();
+        
+                $DocumentsReminder = SetDocuments::with('teachingLoad')
+                    ->select('teaching_loads_id', 'assigned_by', 'document_description', 'assigned_date')
+                    ->whereHas('teachingLoad', function($query) use ( $IfUserExists ) {
+                        $query->where('user_id',  $IfUserExists->user_id);
+                    })
+                    ->distinct()
+                    ->get();
+
+                $resubmissionReminder = Submittals::select('resubmission_message', 'resubmission_date')
+                                        ->where('user_id', $IfUserExists->user_id) 
+                                        ->get();   
+                
+                $reminder = [
+                    'user_id' => $IfUserExists->user_id,
+                    'reminder' => [
+                        'teaching_load' => $TeachingLoadReminder,
+                        'set_documents' => $DocumentsReminder,
+                        'remind_to_submit' => [],
+                        'submittals_resubmission' => $resubmissionReminder
+                    ]
+                ];     
+
+            
+                return response()->json($reminder, 200);
+            } else {
+                
+                $reminder = [
+                    'user_id' => [],
+                    'reminder' => 
+                    [
+                        'teaching_load' => [],
+                        'set_documents' => [],
+                        'remind_to_submit' => [],
+                        'document_comment' => []
+                    ]
+                ];  
+
+                return response()->json($reminder, 200);
+            }
+
+        }catch(\Throwable $th){
+            return response()->json(['errors' => $th->getMessage()],500);
         }
     }
 }

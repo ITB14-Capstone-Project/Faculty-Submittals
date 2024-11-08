@@ -26,7 +26,7 @@ return new class extends Migration
 
             $table->datetime('submitted_date')->nullable();
             $table->enum('status', ['submitted', 'resubmission', 'approved']);
-            $table->enum('flag', ['new', 'old']);
+            $table->enum('flag',['new', 'old'])->default('new')->nullable();
             $table->timestamps();
 
             $table->foreign('user_id')

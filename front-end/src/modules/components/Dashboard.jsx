@@ -37,7 +37,6 @@ const Dashboard = ({ type }) => {
         .filter(({ role }) => role === 'faculty_member')
         .map(({ id, firstname, lastname }) => ({
           user_id: id,
-          // Check if any of the statuses are 'approved' for this user
           Status: submittals.some(sub => sub.user_id === id && sub.status.includes('approved')) 
             ? 'completed' 
             : 'not yet completed',
@@ -62,6 +61,7 @@ const Dashboard = ({ type }) => {
             ? 'completed' 
             : 'not yet completed'
           : 'not yet completed',
+          Document: docs.document_name ?? '--',
           DocumentName: docs.submittals.map(dName => dName.document_name) ?? '--',
           DocumentPath: docs.submittals.map(dName => dName.document_path) ?? '--',
           UploadedDate: docs.submittals.length > 0 ? docs.submittals.map(sDate => sDate.submitted_date) : '',
@@ -148,6 +148,7 @@ const Dashboard = ({ type }) => {
           <tr>
             <th>#</th>
             <th>Courses</th>
+            <th>Document</th>
             <th>Assigned Date</th>
             <th>Status</th>
             <th>Action</th>
@@ -175,6 +176,7 @@ const Dashboard = ({ type }) => {
       return (
         <tr>
           <th>Course</th>
+          <th>Document</th>
           <th>Status</th>
           <th>Action</th>
         </tr>
@@ -218,6 +220,7 @@ const Dashboard = ({ type }) => {
           <tr key={index}>
             <td>{course.submittals_id > 0 ? course.submittals_id  : "--"}</td>
             <td>{course.Course}</td>
+            <td>{course.Document}</td>
             <td>{formatDate(course.AssignedDate)}</td>
             <td>{course.Remarks}</td>
             <td>
@@ -290,6 +293,7 @@ const Dashboard = ({ type }) => {
       return filteredFacultyRecords.map((record, index) => (
         <tr key={index}>
           <td>{record.course}</td>
+          <td>{record.document}</td>
           <td>{record.remarks}</td>
           <td>
             <button 
