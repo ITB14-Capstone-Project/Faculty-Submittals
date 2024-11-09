@@ -17,6 +17,9 @@ use App\Models\Submittals;
 class FacultyController 
 {  
     function submitFaculty(Request $request) {
+
+        DB::beginTransaction();
+
         try{
 
             $get_user_id = $request->input('id');
@@ -38,17 +41,20 @@ class FacultyController
                 'document_path' => $request->file('file')->store( $get_user_id . '/' . $get_course_code , 'public' ) ,
                 'status' => 'submitted',
             ]);
-            
+            DB::commit();
         
             return response()->json(['message' => 'Successfully Submitted!' ], 201);
             
         }catch(\Throwable $th){
+            DB::rollback();
             return response()->json(['error' => $th->getMessage()], 500);
         }
     
     }
 
     function resubmitFaculty(Request $request, $id = 0) {
+        DB::beginTransaction();
+
         try{
            
             $get_user_id = $request->input('id');
@@ -91,9 +97,11 @@ class FacultyController
 
                 return response()->json(['message' => 'Successfully Submitted!' ], 200);
             } 
+            DB::commit();
 
             
         }catch(\Throwable $th){
+            DB::rollback();
             return response()->json(['error' => $th->getMessage()], 500);
         }
     

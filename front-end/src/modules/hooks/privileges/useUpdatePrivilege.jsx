@@ -2,23 +2,51 @@ import { useState } from "react";
 import axios from "axios";
 
 export const useUpdatePrivilege = () => {
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [create_privilege_loading, setCreateLoading] = useState(false);
+  const [create_privilege_error, setCreateError] = useState(null);
+  const [create_privilege_success, setCreateSuccess] = useState(null);
 
-  const updatePrivilege = async (id, updatedData) => {
-    setLoading(true);
+  const createPrivilege = async (privilegesToUpdate) => {
     try {
+      setCreateLoading(true);
+      setCreateError(null);
+      setCreateSuccess(null);
+
       const response = await axios.put(
-        `http://127.0.0.1:8000/api/admin/privileges/${id}`,
-        updatedData
+        "http://127.0.0.1:8000/api/admin/privileges/batch-update",
+        privilegesToUpdate
       );
+
+      if (response.status === 200) {
+        setCreateSuccess(response.data.message);
+      }
+
       return response.data;
     } catch (err) {
-      setError(err.message);
+      if (err.response) {
+        switch (err.response.status) {
+          case 400:
+          case 422:
+            setCreateError(Object.values(err.response.data.errors).join(", "));
+            break;
+          case 500:
+            setCreateError("Internal Server Error. Please try again later.");
+            break;
+          default:
+            setCreateError("An unexpected error occurred.");
+        }
+      } else {
+        setCreateError("Network error. Please check your connection.");
+      }
     } finally {
-      setLoading(false);
+      setCreateLoading(false);
     }
   };
 
-  return { updatePrivilege, loading, error };
+  return {
+    createPrivilege,
+    create_privilege_loading,
+    create_privilege_error,
+    create_privilege_success,
+  };
 };

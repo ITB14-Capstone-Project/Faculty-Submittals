@@ -60,7 +60,7 @@ Route::prefix('admin/')->group(function () {
 
     Route::get('privileges', [AdminController::class, 'viewPrivileges']);
     Route::post('privileges', [AdminController::class, 'assignPrivileges']);
-    Route::put('privileges/{id}', [AdminController::class, 'updatePrivileges']);
+    Route::put('privileges/batch-update', [AdminController::class, 'updatePrivilegesBatch']);
     Route::delete('privileges/{id}', [AdminController::class, 'deletePrivileges']);
 
     Route::get('notifications', [AdminController::class, 'Notifications']);

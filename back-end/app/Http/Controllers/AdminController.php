@@ -485,9 +485,21 @@ class AdminController
     }
 
     function viewSetDocuments()
-    {       
-        $documents = SetDocuments::with(['teachingLoad','submittals'])->get();
-        return response()->json(['status' => 200 ,'data' => $documents],200);
+    {   
+        DB::beginTransaction();
+        try{
+            $documents = SetDocuments::with(['teachingLoad','submittals'])->get();
+            DB::commit();
+            
+            return response()->json(['status' => 200 ,'data' => $documents],200);
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return response()->json([
+                'message' => 'Internal Server Error',
+                'error' => $th->getMessage()
+            ], 500);
+        }
+       
     }
 
     function assignedDocuments(Request $request)
@@ -823,88 +835,100 @@ class AdminController
     
 
     function viewPrivileges()
-    { // Fetch all privileges with optional user relationship
-        $privileges = Privileges::with(['user'])->get();  // Assuming a 'user' relationship exists
-        return response()->json(['status' => 200, 'data' => $privileges]);
+    { 
+        $privileges = Privileges::with(['user'])->get();  
+        return response()->json(['data' => $privileges], 200);
     }
 
-    function assignPrivileges(Request $request)
-    { // Validate the incoming request data
-        $validator = Validator::make($request->all(), [
-            'user_id' => 'required|exists:users,id',  // Optional update of user
-            'privilege' => 'required|string|max:255',
-            'role' => 'required|in:admin_department_chair,admin_secretary,faculty_member',
-            'assigned_by' => 'required|exists:users,role',
-        ]);
 
-        // Handle validation errors
-        if ($validator->fails()) {
-            return response()->json(['message' => $validator->errors()], 422);
+    public function updatePrivilegesBatch(Request $request)
+    {
+        DB::beginTransaction();
+    
+        try {
+            $validator = Validator::make($request->all(), [
+                '*.user_id' => 'nullable|exists:users,id',  
+                '*.role' => 'required|in:admin_dean,admin_department_chair,admin_secretary,faculty_member', 
+                '*.privilege' => 'required|string',
+                '*.privilege_status' => 'required|in:false,true', 
+                '*.id' => 'required|exists:privileges,id'   
+            ]);
+    
+            if ($validator->fails()) {
+                return response()->json([
+                    'message' => 'Validation Error',
+                    'errors' => $validator->errors()
+                ], 422);
+            }
+    
+            foreach ($request->all() as $privilegeData) {
+                $privilege = Privileges::find($privilegeData['id']);
+                
+                $privilege->update([
+                    'privilege_status' => $privilegeData['privilege_status'], 
+                ]);
+            }
+    
+            DB::commit(); 
+    
+            return response()->json([
+                'data' => $privilege,
+            ], 200);
+    
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return response()->json([
+                'message' => 'Internal Server Error',
+                'error' => $th->getMessage()
+            ], 500);
         }
-
-        // Create a new privilege entry
-        $privilege = Privileges::create([
-            'user_id' => $request->user_id,
-            'privilege' => $request->privilege,
-            'role' => $request->role,
-            'assigned_by' => $request->assigned_by,
-            'assigned_date' => Carbon::now('Asia/Manila')->format('Y-m-d H:i:s'),
-        ]);
-
-        return response()->json([
-            'message' => 'Privilege created successfully',
-            'data' => $privilege
-        ], 201);
     }
+    
 
-    function updatePrivileges(Request $request, $id)
-    { // Validate the incoming request data
-        $validator = Validator::make($request->all(), [
-            'user_id' => 'required|exists:users,id',  // Optional update of user
-            'privilege' => 'required|string|max:255',
-            'role' => 'required|in:admin_dean,admin_department_chair,admin_secretary,faculty_member',
-            'assigned_by' => 'required|exists:users,role',
-            'assigned_date' => 'required|date',
-        ]);
+    // function assignPrivileges(Request $request)
+    // { // Validate the incoming request data
+    //     $validator = Validator::make($request->all(), [
+    //         'user_id' => 'required|exists:users,id',  // Optional update of user
+    //         'privilege' => 'required|string|max:255',
+    //         'role' => 'required|in:admin_department_chair,admin_secretary,faculty_member',
+    //         'assigned_by' => 'required|exists:users,role',
+    //     ]);
 
-        // Handle validation errors
-        if ($validator->fails()) {
-            return response()->json($validator->errors(), 422);
-        }
+    //     // Handle validation errors
+    //     if ($validator->fails()) {
+    //         return response()->json(['message' => $validator->errors()], 422);
+    //     }
 
-        // Find the privilege to update
-        $privilege = Privileges::find($id);
+    //     // Create a new privilege entry
+    //     $privilege = Privileges::create([
+    //         'user_id' => $request->user_id,
+    //         'privilege' => $request->privilege,
+    //         'role' => $request->role,
+    //         'assigned_by' => $request->assigned_by,
+    //         'assigned_date' => Carbon::now('Asia/Manila')->format('Y-m-d H:i:s'),
+    //     ]);
 
-        if (!$privilege) {
-            return response()->json(['message' => 'Privilege not found'], 404);
-        }
+    //     return response()->json([
+    //         'message' => 'Privilege created successfully',
+    //         'data' => $privilege
+    //     ], 201);
+    // }
 
-        $validatedData = $validator->validated();
+    // function deletePrivileges(Request $request)
+    // { // Find the privilege by its ID
+    //     $privilege = Privileges::where('privilege', $request->privilege)
+    //                             ->where('role', $request->role)
+    //                             ->first();
 
-        $validatedData['assigned_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
+    //     if (!$privilege) {
+    //         return response()->json(['message' => 'Privilege not found'], 404);
+    //     }
 
-        // Update the privilege with new data
-        $privilege->update($validatedData);
+    //     // Delete the privilege
+    //     $privilege->delete();
 
-        return response()->json([
-            'message' => 'Privilege updated successfully',
-            'data' => $privilege
-        ], 200);
-    }
-
-    function deletePrivileges($id)
-    { // Find the privilege by its ID
-        $privilege = Privileges::find($id);
-
-        if (!$privilege) {
-            return response()->json(['message' => 'Privilege not found'], 404);
-        }
-
-        // Delete the privilege
-        $privilege->delete();
-
-        return response()->json([
-            'message' => 'Privilege deleted successfully'
-        ], 200);
-    }
+    //     return response()->json([
+    //         'message' => 'Privilege deleted successfully'
+    //     ], 200);
+    // }
 }

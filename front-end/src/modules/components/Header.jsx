@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import { FaRegBell, FaBell } from 'react-icons/fa';
 import { BsFilePerson } from 'react-icons/bs';
 import { FiUser, FiUnlock } from 'react-icons/fi';
@@ -7,6 +7,8 @@ import HeaderCSS from '../styles/Header.module.css';
 import { Link, useNavigate } from 'react-router-dom';
 import { useFormatDate } from '../hooks/useFormatDate';
 import { useFetchNotifications } from '../hooks/notifications/useFetchNotifications';
+import { AuthContext as FacultyContext } from '../minor_class/Faculty_UI';
+import { AuthContext as AdminContext } from '../major_class/Admin_UI';
 
 const Header = (props) => {
   const { formatDate } = useFormatDate();
@@ -14,6 +16,12 @@ const Header = (props) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const [formattedNotifications, setFormattedNotifications] = useState([]);
+
+  const facultyContext = useContext(FacultyContext);
+  const adminContext = useContext(AdminContext);
+
+  const context = adminContext || facultyContext;
+  const { privilegesFaculty, role } = context || {};
 
   useEffect(() => {
     const allNotifications = [];
@@ -29,7 +37,7 @@ const Header = (props) => {
             course_description: notif.course_description,
             assigned_date: notif.assigned_date,
             link: '/faculty/courses',
-            state: { course_code: notif.course } // Pass the course_code in the state
+            state: { course_code: notif.course } 
           }));
         allNotifications.push(...facultyNotifications);
       }
@@ -128,6 +136,7 @@ const Header = (props) => {
                         <>
                           <b className={HeaderCSS['text-capitalize']}>{notification.username}</b>
                           <span> submitted </span>
+                          <b>{notification.course_code}</b> <span> - </span>
                           <b>{notification.document_name}</b>
                           {notification.submitted_date && <span> at {formatDate(notification.submitted_date)}</span>}
                           <span>.</span>
@@ -164,9 +173,14 @@ const Header = (props) => {
           <li className={HeaderCSS['dropdown']} onClick={toggleDropdown}>
             <BsFilePerson style={{ fontSize: '1.7rem' }} />
             <div className={`${HeaderCSS['dropdown-menu']} ${isDropdownOpen ? HeaderCSS['show'] : ''}`}>
-              <Link to="my-account">
-                <FiUser className={HeaderCSS['dropdown-menu-icon']} /> My Account
-              </Link>
+              {(privilegesFaculty?.some(
+                 (val) => val.privilege === "viewProfile" && val.privilege_status === "true"
+              ) || role === 'admin_dean' || role === 'admin_department_chair' || role === 'admin_secretary') && (
+                
+                <Link to="my-account">
+                  <FiUser className={HeaderCSS['dropdown-menu-icon']} /> My Account
+               </Link>
+              )}
               <Link to="change-password">
                 <FiUnlock className={HeaderCSS['dropdown-menu-icon']} /> Change Password
               </Link>

@@ -11,7 +11,7 @@ import DocumentViewer from "./DocumentViewer";
 
 const MyCourses = () => {
   const navigate = useNavigate()
-  const { email } = useContext(AuthContext);
+  const { email } = useContext(AuthContext) || {};
   const location = useLocation();
   const { document , selectedCourses = [] } = location.state || {}; 
   const [selectedCourse, setSelectedCourse] = useState("");

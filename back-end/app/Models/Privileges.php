@@ -13,6 +13,7 @@ class Privileges extends Model
         'user_id',
         'privilege',
         'role',
+        'privilege_status',
         'assigned_by',
         'assigned_date',
     ];

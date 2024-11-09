@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import "../styles/GenerateReports.css";
+import GenerateReportsCSS from "../styles/GenerateReports.module.css";
+import ManageAcademicYearCSS from "../styles/ManageAcademicYear.module.css";
 
 const GenerateReports = () => {
   const [isGenerating, setIsGenerating] = useState(false);
@@ -40,9 +41,9 @@ const GenerateReports = () => {
   };
 
   return (
-    <div className="generate-reports-container">
+    <div className={`${GenerateReportsCSS["generate-reports-container"]} ${ManageAcademicYearCSS['container']}`}>
       <h1>Repository 1</h1>
-      <div className="course-list-controls">
+      <div className={GenerateReportsCSS["course-list-controls"]}>
         <div className="semester-select">
           <label>Select a semester</label>
           <select
@@ -84,7 +85,7 @@ const GenerateReports = () => {
                     id={`fileSize_${index}`}
                     value={`${field.fileSize} MB`}
                     readOnly
-                    className="file-size-display"
+                    className={GenerateReportsCSS["file-size-display"]}
                   />
                 </div>
               </td>
@@ -98,7 +99,7 @@ const GenerateReports = () => {
       <button
         onClick={handleGenerateReport}
         disabled={isGenerating}
-        className="generate-button"
+        className={GenerateReportsCSS["generate-button"]}
       >
         {isGenerating ? "Generating Report..." : "Generate Report"}
       </button>

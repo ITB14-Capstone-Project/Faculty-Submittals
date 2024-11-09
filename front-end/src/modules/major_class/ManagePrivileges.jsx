@@ -1,128 +1,151 @@
 import React, { useState, useEffect, useContext } from "react";
 import styles from "../styles/ManagePrivileges.module.css";
-import { useCreatePrivilege } from "../hooks/privileges/useCreatePrivilege";
-import { AuthContext } from  "../major_class/Admin_UI"
-import UseLoading from "../hooks/useLoading"
-import { useDeletePrivilege } from "../hooks/privileges/useDeletePrivilege";
+import { AuthContext } from "../major_class/Admin_UI";
+import UseLoading from "../hooks/useLoading";
 import { useFetchPrivileges } from "../hooks/privileges/useFetchPrivileges";
+import { useUpdatePrivilege } from "../hooks/privileges/useUpdatePrivilege";
 
 const ManagePrivileges = () => {
-  
-  const { createPrivilege, create_privilege_loading } = useCreatePrivilege();
-  const { deletePrivilege, delete_privilege_loading} = useDeletePrivilege();
-  const { fetch_privileges , privilege_loading} = useFetchPrivileges();
-
-  const { id , role } = useContext(AuthContext);
+  const { createPrivilege, create_privilege_loading, create_privilege_error, create_privilege_success } = useUpdatePrivilege();
+  const { fetch_privileges, privilege_loading } = useFetchPrivileges();
+  const { id } = useContext(AuthContext) || {};
+  const userId = id;
 
   const [privileges, setPrivileges] = useState({
-    admin_department_chair: {
-      viewDashboard: false,
-      manageAcademicYear: false,
-      setDocuments: false,
-      manageTeachingLoad: false,
-      manageSubmittedRequirements: false,
-      manageUsers: false,
-      manageRepository: false,
-      generateReports: false,
-    },
-    admin_secretary: {
-      viewDashboard: false,
-      manageAcademicYear: false,
-      manageSubmittedRequirements: false,
-      manageUsers: false,
-      manageRepository: false,
-    },
-    faculty_member: {
-      viewDashboard: false,
-      submitDocuments: false,
-      generateReports: false,
-      viewProfile: false,
-      changeCredentials: false,
-    },
+    admin_department_chair: {},
+    admin_secretary: {},
+    faculty_member: {},
   });
 
   const [checkedCount, setCheckedCount] = useState(0);
 
-  // Function to calculate total checked checkboxes
   const calculateCheckedCount = () => {
     let count = 0;
     Object.keys(privileges).forEach((role) => {
       Object.keys(privileges[role]).forEach((privilege) => {
         if (privileges[role][privilege]) {
-          count += 1;
+          count += Object.values(privileges[role][privilege]).filter(Boolean).length;
         }
       });
     });
-    setCheckedCount(count); // Update the count in state
+    setCheckedCount(count);
   };
 
-  // Call this function whenever privileges state changes
   useEffect(() => {
     calculateCheckedCount();
-  }, [privileges]);
+    create_privilege_error && alert(create_privilege_error);
+    create_privilege_success && alert(create_privilege_success);
+  }, [privileges, create_privilege_error, create_privilege_success]);
 
-  // Function to handle "Select All" functionality
+  useEffect(() => {
+    if (fetch_privileges && Array.isArray(fetch_privileges)) {
+      const updatedPrivileges = {
+        admin_department_chair: {},
+        admin_secretary: {},
+        faculty_member: {},
+      };
+
+      fetch_privileges.forEach(({ id, role, privilege, privilege_status }) => {
+        if (!updatedPrivileges[role]) {
+          updatedPrivileges[role] = {};
+        }
+
+        if (!updatedPrivileges[role][privilege]) {
+          updatedPrivileges[role][privilege] = {};
+        }
+
+        updatedPrivileges[role][privilege][id] = privilege_status === "true";
+      });
+      setPrivileges(updatedPrivileges);
+    }
+  }, [fetch_privileges]);
+
   const handleSelectAll = (role, isChecked) => {
     setPrivileges((prevPrivileges) => ({
       ...prevPrivileges,
       [role]: Object.keys(prevPrivileges[role]).reduce((acc, privilege) => {
-        acc[privilege] = isChecked; // Set all privileges to true or false
+        acc[privilege] = Object.keys(prevPrivileges[role][privilege]).reduce((acc2, id) => {
+          acc2[id] = isChecked;
+          return acc2;
+        }, {});
         return acc;
       }, {}),
     }));
   };
 
-  // Function to handle individual privilege checkbox changes
-  const handlePrivilegeChange = (role, privilege) => {
+  const handlePrivilegeChange = (role, privilege, id) => {
     setPrivileges((prevPrivileges) => ({
       ...prevPrivileges,
       [role]: {
         ...prevPrivileges[role],
-        [privilege]: !prevPrivileges[role][privilege],
+        [privilege]: {
+          ...prevPrivileges[role][privilege],
+          [id]: !prevPrivileges[role][privilege][id], 
+        },
       },
     }));
   };
 
   const handleCreatePrivilege = async () => {
-  if (!checkedCount) {
-    alert('You have to select at least one (1) privilege.');
-    return;
-  }
-
-  const createPrivilegeContainer = {};
-  const privilegesToDelete = []; 
-
-  Object.keys(privileges).forEach((role) => {
-    createPrivilegeContainer[role] = Object.keys(privileges[role]).filter(
-      (privilege) => privileges[role][privilege]
-    );
-    if (fetch_privileges[role]) {
-      Object.keys(privileges[role]).forEach((privilege) => {
-        if (!privileges[role][privilege] && fetch_privileges[role].includes(privilege)) {
-          privilegesToDelete.push({ role, privilege });
-        }
-      });
+    if (!checkedCount) {
+      alert("You have to select at least one (1) privilege.");
+      return;
     }
-  });
+  
+    const privilegesToUpdate = [];
+  
+    Object.keys(privileges).forEach((role) => {
+      Object.keys(privileges[role]).forEach((privilege) => {
+        Object.keys(privileges[role][privilege]).forEach((id) => {
+          const status = privileges[role][privilege][id] ? "true" : "false"; 
+          privilegesToUpdate.push({
+            user_id: userId,  
+            role: role,      
+            privilege: privilege,
+            privilege_status: status, 
+            id: id, 
+          });
+        });
+      });
+    });
 
-  const yesNoDialog = confirm('Save the Privilege?');
-  if (yesNoDialog) {
-    alert('Successfully Saved!');
+  
+    const yesNoDialog = confirm("Save the Privileges?");
+    if (yesNoDialog) {
+      try {
+        alert("Privileges successfully updated!");
+        await createPrivilege(privilegesToUpdate);
 
-    // Call createPrivilege to save new privileges
-    await createPrivilege({ id, createPrivilegeContainer, role });
+      } catch (error) {
+        console.error("Error updating privileges", error);
+        alert("There was an error updating the privileges. Please try again.");
+      }
+    }
+  };
+  
+  
 
-   /* hindi pa nagana */
-    // for (const { role, privilege } of privilegesToDelete) {
-    //   await deletePrivilege({ id, role, privilege });
-    // }
-  }
-};
-
+  const renderPrivilegeItem = (role, key, label, id) => {
+    return (
+      <div key={id} className={styles.privilegeItem}>
+        <label className={styles.privilegeLabel} htmlFor={`${role}_${key}_${id}`}>
+          <input
+            type="checkbox"
+            className={styles.checkbox}
+            id={`${role}_${key}_${id}`} 
+            checked={privileges[role]?.[key]?.[id] || false}  
+            onChange={() => handlePrivilegeChange(role, key, id)}
+          />
+          {label}
+        </label>
+      </div>
+    );
+  };
 
   const renderPrivilegesSection = (role, privilegesList) => {
-    const isAllSelected = Object.values(privileges[role]).every(Boolean);
-
+    const isAllSelected = Object.values(privileges[role]).every((priv) =>
+      Object.values(priv).every((status) => status)
+    );
 
     return (
       <div className={styles.privilegesCard}>
@@ -143,30 +166,18 @@ const ManagePrivileges = () => {
           </label>
         </div>
         <div className={styles.privilegeItems}>
-          {privilegesList.map(({ label, key }) => (
-            <div key={key} className={styles.privilegeItem}>
-              <label
-                className={styles.privilegeLabel}
-                htmlFor={`${role}_${key}`}
-              >
-                <input
-                  type="checkbox"
-                  className={styles.checkbox}
-                  id={`${role}_${key}`}
-                  checked={privileges[role][key]}
-                  onChange={() => handlePrivilegeChange(role, key)}
-                />
-                {label}
-              </label>
-            </div>
-          ))}
+          {privilegesList.map(({ label, key }) =>
+            Object.keys(privileges[role][key] || {}).map((id) =>
+              renderPrivilegeItem(role, key, label, id)
+            )
+          )}
         </div>
       </div>
     );
   };
 
-  if (create_privilege_loading || delete_privilege_loading) return <UseLoading />;
-  
+  if (create_privilege_loading || privilege_loading) return <UseLoading />;
+
   return (
     <div className={styles.managePrivileges}>
       <h2 className={styles.mainTitle}>Manage Privileges</h2>
@@ -176,10 +187,7 @@ const ManagePrivileges = () => {
           { label: "Can manage academic year", key: "manageAcademicYear" },
           { label: "Can set documents", key: "setDocuments" },
           { label: "Can manage teaching load", key: "manageTeachingLoad" },
-          {
-            label: "Can manage submitted requirements",
-            key: "manageSubmittedRequirements",
-          },
+          { label: "Can manage submitted requirements", key: "manageSubmittedRequirements" },
           { label: "Can manage users", key: "manageUsers" },
           { label: "Can manage repository", key: "manageRepository" },
           { label: "Can generate reports", key: "generateReports" },
@@ -187,10 +195,7 @@ const ManagePrivileges = () => {
         {renderPrivilegesSection("admin_secretary", [
           { label: "Can view dashboard", key: "viewDashboard" },
           { label: "Can manage academic year", key: "manageAcademicYear" },
-          {
-            label: "Can manage submitted requirements",
-            key: "manageSubmittedRequirements",
-          },
+          { label: "Can manage submitted requirements", key: "manageSubmittedRequirements" },
           { label: "Can manage users", key: "manageUsers" },
           { label: "Can manage repository", key: "manageRepository" },
         ])}

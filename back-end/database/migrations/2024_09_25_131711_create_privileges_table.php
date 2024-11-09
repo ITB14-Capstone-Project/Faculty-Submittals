@@ -13,11 +13,10 @@ return new class extends Migration
     {
         Schema::create('privileges', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('user_id');
+            $table->unsignedBigInteger('user_id')->nullable();
             $table->text('privilege');
-            $table->enum('role', ['admin_department_chair', 'admin_secretary', 'faculty_member']);
-            $table->enum('assigned_by', ['admin_dean', 'admin_department_chair', 'admin_secretary']);
-            $table->date('assigned_date');
+            $table->enum('privilege_status',['false','true'])->default('true');
+            $table->enum('role', ['admin_department_chair', 'admin_secretary', 'faculty_member'])->nullable();
             $table->timestamps();
 
             $table->foreign('user_id')

@@ -6,22 +6,23 @@ export const useFetchPrivileges = () => {
   const [privilege_loading, setLoading] = useState(true);
   const [privilege_error, setError] = useState(null);
 
-  useEffect(() => {
     const fetchPrivileges = async () => {
       try {
         const response = await axios.get(
           "http://127.0.0.1:8000/api/admin/privileges"
         );
-        setPrivileges(response.data);
+        if(response.status === 200){
+          setPrivileges(response.data.data);  // Store the fetched privileges
+        }
       } catch (err) {
         setError(err.message);
       } finally {
         setLoading(false);
       }
     };
-
+  useEffect(() => {
     fetchPrivileges();
-  }, []);
+  }, []);  // Only fetch on initial mount
 
   return { fetch_privileges, privilege_loading, privilege_error };
 };

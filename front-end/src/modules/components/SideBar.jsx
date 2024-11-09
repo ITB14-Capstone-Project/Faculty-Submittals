@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import SideBarCSS from "../styles/SideBar.module.css";
 import DeptLogo from "../images/ccs-logo.png";
@@ -9,12 +9,21 @@ import {
   FaChalkboardTeacher,
   FaCalendarAlt,
   FaKey,
+  FaRegFileAlt
 } from "react-icons/fa";
 import { FaFileCirclePlus } from "react-icons/fa6";
 import { FiLayout } from "react-icons/fi";
 import { AiOutlineFileDone } from "react-icons/ai";
+import { AuthContext as AdminContext } from "../major_class/Admin_UI";
+import { AuthContext as FacultyContext } from "../minor_class/Faculty_UI";
 
 const SideBar = (props) => {
+  const facultyContext = useContext(FacultyContext);
+  const adminContext = useContext(AdminContext);
+
+  const context = adminContext || facultyContext;
+  const { privilegesFaculty, privilegeDeptChair, privilegeSecretary, role } = context || {};
+
   const semesters = [
     { sem: "First Semester", schoolYear: " A.Y. 2023-2024" },
     { sem: "Second Semester", schoolYear: "A.Y. 2024-2025" },
@@ -64,263 +73,272 @@ const SideBar = (props) => {
       <nav>
         {props.type === "faculty" ? (
           <>
-            <div
-              className={`${SideBarCSS["nav-item"]} ${
-                selectedItem === props.sideBarOptions.myDashboard
-                  ? SideBarCSS["selected"]
-                  : ""
-              }`}
-              onClick={() =>
-                handleNavItemClick({
-                  title: props.sideBarOptions.myDashboard,
-                  path: "dashboard",
-                })
-              }
-            >
-              <FiLayout className={SideBarCSS["icons"]} />
-              <Link to="dashboard">
-                <span>
-                  <p className={SideBarCSS["hide"]}>
-                    {props.sideBarOptions.myDashboard}
-                  </p>
-                </span>
-              </Link>
-            </div>
-            <div
-              className={`${SideBarCSS["nav-item"]} ${SideBarCSS["has-sub"]} 
-                                                ${
-                                                  rotated
-                                                    ? SideBarCSS["open"]
-                                                    : ""
-                                                } 
-                                                ${
-                                                  selectedItem ===
-                                                  props.sideBarOptions.myCourses
-                                                    ? SideBarCSS["selected"]
-                                                    : ""
-                                                }`}
-              onClick={() => {
-                handleClick();
-                handleNavItemClick({
-                  title: props.sideBarOptions.myCourses,
-                  path: "/faculty/courses",
-                });
-              }}
-            >
-              <FaChromecast className={SideBarCSS["icons"]} />
-              <Link to="/faculty/courses">
-                <span>
-                  <p className={SideBarCSS["hide"]}>
-                    {props.sideBarOptions.myCourses}
-                  </p>
-                </span>
-              </Link>
-            </div>
-            {/* <div className={`${SideBarCSS['courses-sub-item']} ${rotated ? SideBarCSS['show'] : ''}`}>
-                            {props.listMember.map((member) => (
-                                <Link
-                                    to={member.path}
-                                    key={member.id}
-                                    className={selectedItem === member.id ? SideBarCSS['selected'] : ''}
-                                    onClick={() => handleNavItemClick({ title: member.id, path: member.path, courseCode: member.title, description: member.description  })}
-                                >
-                                    {`${member.id}: ${member.title}`}
-                                </Link>
-                            ))}
-                        </div> */}
+            {/* Faculty dashboard access */}
+            { privilegesFaculty.some(
+              (val) => val.privilege === "viewDashboard" && val.privilege_status === "true"
+            ) && (
+              <div
+                className={`${SideBarCSS["nav-item"]} ${
+                  selectedItem === props.sideBarOptions.myDashboard
+                    ? SideBarCSS["selected"]
+                    : ""
+                }`}
+                onClick={() =>
+                  handleNavItemClick({
+                    title: props.sideBarOptions.myDashboard,
+                    path: "dashboard",
+                  })
+                }
+              >
+                <FiLayout className={SideBarCSS["icons"]} />
+                <Link to="dashboard">
+                  <span>
+                    <p className={SideBarCSS["hide"]}>{props.sideBarOptions.myDashboard}</p>
+                  </span>
+                </Link>
+              </div>
+            )}
+
+            {/* Faculty submit documents access */}
+            { privilegesFaculty.some(
+              (val) => val.privilege === "submitDocuments" && val.privilege_status === "true"
+            ) && (
+              <div
+                className={`${SideBarCSS["nav-item"]} ${SideBarCSS["has-sub"]} ${
+                  rotated ? SideBarCSS["open"] : ""
+                } ${selectedItem === props.sideBarOptions.myCourses ? SideBarCSS["selected"] : ""}`}
+                onClick={() => {
+                  handleClick();
+                  handleNavItemClick({
+                    title: props.sideBarOptions.myCourses,
+                    path: "/faculty/courses",
+                  });
+                }}
+              >
+                <FaChromecast className={SideBarCSS["icons"]} />
+                <Link to="/faculty/courses">
+                  <span>
+                    <p className={SideBarCSS["hide"]}>{props.sideBarOptions.myCourses}</p>
+                  </span>
+                </Link>
+              </div>
+            )}
           </>
         ) : (
           <>
-            <div
-              className={`${SideBarCSS["nav-item"]} ${
-                selectedItem === props.sideBarOptions.myDashboard.title
-                  ? SideBarCSS["selected"]
-                  : ""
-              }`}
-              onClick={() =>
-                handleNavItemClick(props.sideBarOptions.myDashboard)
-              }
-            >
-              <FiLayout className={SideBarCSS["icons"]} />
-              <Link to={props.sideBarOptions.myDashboard.path}>
-                <span>
-                  <p className={SideBarCSS["hide"]}>
-                    {props.sideBarOptions.myDashboard.title}
-                  </p>
-                </span>
-              </Link>
-            </div>
+            {/* Admin Secretary/Dept Chair dashboard access */}
+            {( privilegeSecretary.some(
+                (val) => val.privilege === "viewDashboard" && val.privilege_status === "true") &&
+              privilegeDeptChair.some(
+                (val) => val.privilege === "viewDashboard" && val.privilege_status === "true"
+              ) || role === 'admin_dean' ) && (
 
-            <div
-              className={`${SideBarCSS["nav-item"]} ${
-                selectedItem === props.sideBarOptions.manageAcademicYear.title
-                  ? SideBarCSS["selected"]
-                  : ""
-              }`}
-              onClick={() =>
-                handleNavItemClick(props.sideBarOptions.manageAcademicYear)
-              }
-            >
-              <FaCalendarAlt className={SideBarCSS["icons"]} />
-              <Link to={props.sideBarOptions.manageAcademicYear.path}>
-                <span>
-                  <p className={SideBarCSS["hide"]}>
-                    {props.sideBarOptions.manageAcademicYear.title}
-                  </p>
-                </span>
-              </Link>
-            </div>
+              <div
+                className={`${SideBarCSS["nav-item"]} ${
+                  selectedItem === props.sideBarOptions.myDashboard.title
+                    ? SideBarCSS["selected"]
+                    : ""
+                }`}
+                onClick={() => handleNavItemClick(props.sideBarOptions.myDashboard)}
+              >
+                <FiLayout className={SideBarCSS["icons"]} />
+                <Link to={props.sideBarOptions.myDashboard.path}>
+                  <span>
+                    <p className={SideBarCSS["hide"]}>{props.sideBarOptions.myDashboard.title}</p>
+                  </span>
+                </Link>
+              </div>
+            )}
 
-            <div
-              className={`${SideBarCSS["nav-item"]} ${
-                selectedItem === props.sideBarOptions.setDocuments.title
-                  ? SideBarCSS["selected"]
-                  : ""
-              }`}
-              onClick={() =>
-                handleNavItemClick(props.sideBarOptions.setDocuments)
-              }
-            >
-              <FaFileCirclePlus className={SideBarCSS["icons"]} />
-              <Link to={props.sideBarOptions.setDocuments.path}>
-                <span>
-                  {" "}
-                  <p className={SideBarCSS["hide"]}>
-                    {props.sideBarOptions.setDocuments.title}
-                  </p>
-                </span>
-              </Link>
-            </div>
+            {/* Admin Secretary/Dept Chair manage academic year access */}
+            {( privilegeSecretary.some(
+                (val) => val.privilege === "manageAcademicYear" && val.privilege_status === "true") &&
+              privilegeDeptChair.some(
+                (val) => val.privilege === "manageAcademicYear" && val.privilege_status === "true"
+              ) || role === 'admin_dean' ) && (
+              <div
+                className={`${SideBarCSS["nav-item"]} ${
+                  selectedItem === props.sideBarOptions.manageAcademicYear.title
+                    ? SideBarCSS["selected"]
+                    : ""
+                }`}
+                onClick={() =>
+                  handleNavItemClick(props.sideBarOptions.manageAcademicYear)
+                }
+              >
+                <FaCalendarAlt className={SideBarCSS["icons"]} />
+                <Link to={props.sideBarOptions.manageAcademicYear.path}>
+                  <span>
+                    <p className={SideBarCSS["hide"]}>
+                      {props.sideBarOptions.manageAcademicYear.title}
+                    </p>
+                  </span>
+                </Link>
+              </div>
+            )}
 
-            <div
-              className={`${SideBarCSS["nav-item"]} ${
-                selectedItem === props.sideBarOptions.manageTeachingLoad.title
-                  ? SideBarCSS["selected"]
-                  : ""
-              }`}
-              onClick={() =>
-                handleNavItemClick(props.sideBarOptions.manageTeachingLoad)
-              }
-            >
-              <FaChalkboardTeacher className={SideBarCSS["icons"]} />
-              <Link to={props.sideBarOptions.manageTeachingLoad.path}>
-                <span>
-                  {" "}
-                  <p className={SideBarCSS["hide"]}>
-                    {props.sideBarOptions.manageTeachingLoad.title}
-                  </p>
-                </span>
-              </Link>
-            </div>
+            {/* Admin/Dept Chair set documents access */}
+            {(privilegeDeptChair.some(
+              (val) => val.privilege === "setDocuments" && val.privilege_status === "true"
+             ) || role === 'admin_dean' ) && (
 
+              <div
+                className={`${SideBarCSS["nav-item"]} ${
+                  selectedItem === props.sideBarOptions.setDocuments.title
+                    ? SideBarCSS["selected"]
+                    : ""
+                }`}
+                onClick={() => handleNavItemClick(props.sideBarOptions.setDocuments)}
+              >
+                <FaFileCirclePlus className={SideBarCSS["icons"]} />
+                <Link to={props.sideBarOptions.setDocuments.path}>
+                  <span>
+                    <p className={SideBarCSS["hide"]}>
+                      {props.sideBarOptions.setDocuments.title}
+                    </p>
+                  </span>
+                </Link>
+              </div>
+            )}
+
+            {/* Admin/Dept Chair manage teaching load access */}
+            {( privilegeDeptChair.some(
+              (val) => val.privilege === "manageTeachingLoad" && val.privilege_status === "true"
+            ) || role === 'admin_dean' ) && (
+              <div
+                className={`${SideBarCSS["nav-item"]} ${
+                  selectedItem === props.sideBarOptions.manageTeachingLoad.title
+                    ? SideBarCSS["selected"]
+                    : ""
+                }`}
+                onClick={() =>
+                  handleNavItemClick(props.sideBarOptions.manageTeachingLoad)
+                }
+              >
+                <FaChalkboardTeacher className={SideBarCSS["icons"]} />
+                <Link to={props.sideBarOptions.manageTeachingLoad.path}>
+                  <span>
+                    <p className={SideBarCSS["hide"]}>
+                      {props.sideBarOptions.manageTeachingLoad.title}
+                    </p>
+                  </span>
+                </Link>
+              </div>
+            )}
+
+            {/* Additional admin/Dept Chair options */}
             <div className={SideBarCSS["additional-nav-item"]}>
-              <div
-                className={`${SideBarCSS["nav-item"]} ${
-                  selectedItem === props.sideBarOptions.submittedRequirements.title
-                    ? SideBarCSS["selected"]
-                    : ""
-                }`}
-                onClick={() =>
-                  handleNavItemClick(props.sideBarOptions.submittedRequirements)
-                }
-              >
-                <AiOutlineFileDone className={SideBarCSS["icons"]} />
-                <Link to={props.sideBarOptions.submittedRequirements.path}>
-                  <span>
-                    <p className={SideBarCSS["hide"]}>
-                      {props.sideBarOptions.submittedRequirements.title}
-                    </p>
-                  </span>
-                </Link>
-              </div>
+              {/* Manage submitted requirements */}
+              {( privilegeDeptChair.some(
+                (val) => val.privilege === "manageSubmittedRequirements" && val.privilege_status === "true"
+              ) || role === 'admin_dean' ) && (
+                <div
+                  className={`${SideBarCSS["nav-item"]} ${
+                    selectedItem === props.sideBarOptions.submittedRequirements.title
+                      ? SideBarCSS["selected"]
+                      : ""
+                  }`}
+                  onClick={() =>
+                    handleNavItemClick(props.sideBarOptions.submittedRequirements)
+                  }
+                >
+                  <AiOutlineFileDone className={SideBarCSS["icons"]} />
+                  <Link to={props.sideBarOptions.submittedRequirements.path}>
+                    <span>
+                      <p className={SideBarCSS["hide"]}>
+                        {props.sideBarOptions.submittedRequirements.title}
+                      </p>
+                    </span>
+                  </Link>
+                </div>
+              )}
 
-              <div
-                className={`${SideBarCSS["nav-item"]} ${
-                  selectedItem === props.sideBarOptions.userManagement.title
-                    ? SideBarCSS["selected"]
-                    : ""
-                }`}
-                onClick={() =>
-                  handleNavItemClick(props.sideBarOptions.userManagement)
-                }
-              >
-                <FaUserCog className={SideBarCSS["icons"]} />
-                <Link to={props.sideBarOptions.userManagement.path}>
-                  <span>
-                    {" "}
-                    <p className={SideBarCSS["hide"]}>
-                      {props.sideBarOptions.userManagement.title}
-                    </p>
-                  </span>
-                </Link>
-              </div>
+              {/* Manage users */}
+              {( privilegeDeptChair.some(
+                (val) => val.privilege === "manageUsers" && val.privilege_status === "true"
+              ) || role === 'admin_dean' ) && (
+                <div
+                  className={`${SideBarCSS["nav-item"]} ${
+                    selectedItem === props.sideBarOptions.userManagement.title
+                      ? SideBarCSS["selected"]
+                      : ""
+                  }`}
+                  onClick={() => handleNavItemClick(props.sideBarOptions.userManagement)}
+                >
+                  <FaUserCog className={SideBarCSS["icons"]} />
+                  <Link to={props.sideBarOptions.userManagement.path}>
+                    <span>
+                      <p className={SideBarCSS["hide"]}>
+                        {props.sideBarOptions.userManagement.title}
+                      </p>
+                    </span>
+                  </Link>
+                </div>
+              )}
 
-              <div
-                className={`${SideBarCSS["nav-item"]} ${
-                  selectedItem === props.sideBarOptions.manageRepository.title
-                    ? SideBarCSS["selected"]
-                    : ""
-                }`}
-                onClick={() =>
-                  handleNavItemClick(props.sideBarOptions.manageRepository)
-                }
-              >
-                <FaRegFolderOpen className={SideBarCSS["icons"]} />
-                <Link to={props.sideBarOptions.manageRepository.path}>
-                  <span>
-                    {" "}
-                    <p className={SideBarCSS["hide"]}>
-                      {props.sideBarOptions.manageRepository.title}
-                    </p>
-                  </span>
-                </Link>
-              </div>
+              {/* Manage repository */}
+              {( privilegeDeptChair.some(
+                (val) => val.privilege === "manageRepository" && val.privilege_status === "true"
+              ) || role === 'admin_dean' ) && (
+                <div
+                  className={`${SideBarCSS["nav-item"]} ${
+                    selectedItem === props.sideBarOptions.manageRepository.title
+                      ? SideBarCSS["selected"]
+                      : ""
+                  }`}
+                  onClick={() =>
+                    handleNavItemClick(props.sideBarOptions.manageRepository)
+                  }
+                >
+                  <FaRegFolderOpen className={SideBarCSS["icons"]} />
+                  <Link to={props.sideBarOptions.manageRepository.path}>
+                    <span>
+                      <p className={SideBarCSS["hide"]}>
+                        {props.sideBarOptions.manageRepository.title}
+                      </p>
+                    </span>
+                  </Link>
+                </div>
+              )}
 
-              <div
-                className={`${SideBarCSS["nav-item"]} ${
-                  selectedItem === props.sideBarOptions.managePrivileges.title
-                    ? SideBarCSS["selected"]
-                    : ""
-                }`}
-                onClick={() =>
-                  handleNavItemClick(props.sideBarOptions.managePrivileges)
-                }
-              >
-                <FaKey className={SideBarCSS["icons"]} />
-                <Link to={props.sideBarOptions.managePrivileges.path}>
-                  <span>
-                    {" "}
-                    <p className={SideBarCSS["hide"]}>
-                      {props.sideBarOptions.managePrivileges.title}
-                    </p>
-                  </span>
-                </Link>
-              </div>
-
-              {/* {localStorage.getItem('Role') !== 'secretary' && (
-                                <div
-                                    className={`${SideBarCSS['nav-item']} ${
-                                        selectedItem === props.sideBarOptions.manageReminders.title
-                                            ? SideBarCSS['selected']
-                                            : ''
-                                    }`}
-                                    onClick={() => handleNavItemClick(props.sideBarOptions.manageReminders)}
-                                >
-                                    <FaRegClipboard className ={SideBarCSS['icons']} />
-                                    <Link to={props.sideBarOptions.manageReminders.path}>
-                                        <span><p className={SideBarCSS['hide']}>{props.sideBarOptions.manageReminders.title}</p></span>
-                                    </Link>
-                                </div>
-                            )} */}
-
-              {/* 
-                                <div className={`nav-item ${selectedItem === 'generate-report' ? 'selected' : ''}`} onClick={() => handleNavItemClick('generate-report')}>
-                                    <FaRegFileAlt/> 
-                                    <Link to='generate-report'>
-                                        <span>Generate Report</span>
-                                    </Link>
-                                </div> 
-                            */}
+              {/* Manage privileges */}
+              {( role === 'admin_dean' ) && (
+                <div
+                  className={`${SideBarCSS["nav-item"]} ${
+                    selectedItem === props.sideBarOptions.managePrivileges.title
+                      ? SideBarCSS["selected"]
+                      : ""
+                  }`}
+                  onClick={() => handleNavItemClick(props.sideBarOptions.managePrivileges)}
+                >
+                  <FaKey className={SideBarCSS["icons"]} />
+                  <Link to={props.sideBarOptions.managePrivileges.path}>
+                    <span>
+                      <p className={SideBarCSS["hide"]}>
+                        {props.sideBarOptions.managePrivileges.title}
+                      </p>
+                    </span>
+                  </Link>
+                </div>
+              )}
+            {/* -- -- -- (up-next)-- -- -- --
+                  { privilegeDeptChair.some(
+                       val=>val.privilege === 'generateReports' &&
+                        val.privilege_status === 'true') || role === 'admin_dean' ) && 
+                          <div  className={`${SideBarCSS["nav-item"]} ${
+                             selectedItem === props.sideBarOptions.generateReport.title
+                              ? SideBarCSS["selected"]
+                              : ""
+                            }`} 
+                            onClick={() => handleNavItemClick(props.sideBarOptions.generateReport)}>
+                            <FaRegFileAlt className={SideBarCSS["icons"]}/> 
+                            <Link to={props.sideBarOptions.generateReport.path}>
+                              <span>Generate Report</span>
+                                 </Link>
+                              </div> 
+                    }
+            -- -- -- (up-next)-- -- -- --*/}
+            
             </div>
           </>
         )}

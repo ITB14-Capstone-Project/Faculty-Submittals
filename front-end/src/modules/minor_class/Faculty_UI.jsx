@@ -5,14 +5,14 @@ import Footer from "../components/Footer";
 import SideBar from "../components/SideBar";
 import { useCurrentUser } from "../hooks/users/useCurrentUser";
 import UseLoading from "../hooks/useLoading";
-import { useFetchSetDocuments } from "../hooks/set-documents/useFetchSetDocuments";
+import { useFetchPrivileges } from "../hooks/privileges/useFetchPrivileges";
 
 // Create a context
 export const AuthContext = createContext();
 
 const Faculty_UI = () => {
   const { currentUser, loading, fetchCurrentUser, error } = useCurrentUser();
-  const { setDocuments } = useFetchSetDocuments()
+  const { fetch_privileges } = useFetchPrivileges()
   
   const sideBarOptions = {
     myDashboard: "my dashboard",
@@ -30,9 +30,17 @@ const Faculty_UI = () => {
 
   if (error) return <div>Error: {error}</div>;
 
+  const privilegesFaculty = fetch_privileges
+  .filter(val => val.role === 'faculty_member')
+  .map(val => ({
+    privilege: val.privilege,
+    privilege_status: val.privilege_status
+  }));
+
   return (
     <AuthContext.Provider
-      value={{ role: currentUser.data.role, id: currentUser.data.id, email: currentUser.data.email }}
+      value={{ role: currentUser.data.role, id: currentUser.data.id, email: currentUser.data.email,
+               privilegesFaculty: privilegesFaculty}}
     >
       <div className="App">
         <Header
@@ -40,12 +48,13 @@ const Faculty_UI = () => {
           userId={currentUser.data.id}
           type="faculty"
           logoutPath="/faculty/login/"
-          myAccount={[]}
-          setDocumentsInfo={setDocuments ? setDocuments : []}
         />
         <MainContent />
         <Footer />
-        <SideBar sideBarOptions={sideBarOptions} type="faculty" />
+        <SideBar 
+          sideBarOptions={sideBarOptions} 
+          type="faculty"
+        />
       </div>
     </AuthContext.Provider>
   );

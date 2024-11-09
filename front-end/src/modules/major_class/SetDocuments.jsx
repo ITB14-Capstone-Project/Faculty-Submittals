@@ -16,7 +16,7 @@ import { useFormatDate } from "../hooks/useFormatDate";
 
 const SetDocuments = () => {
   const { formatDate } = useFormatDate();
-  const { role, id } = useContext(AuthContext);
+  const { role, id } = useContext(AuthContext) || {};
   const { createDocument, documentLoading, documentError } = useCreateDocument();
   const { documents, fetchDocumentsLoading, fetchDocumentsError, refetchDocuments } = useFetchDocuments();
   const { visibleRecords, handleToggleRecords, showAllRecords } = useToggleRecords();

@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use App\Models\TeacherLoads;
+use App\Models\Privileges;
 use App\Models\SystemData;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -16,42 +16,96 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        /* - - - - - -(user)- - - - - - */
 
-        User::factory()->create([
-            'id' => 1001,
-            'attached_image' => null,
-            'firstName' => 'lander',
-            'lastName' => 'pelagio',
-            'middlename' => 'bueno',
-            'gender' => 'male',
-            'email' => 'lander@gmail.com',
-            'password' => Hash::make('lander123'),
-            'role' => 'admin_dean',
-        ]);
+        // User::factory()->create([
+        //     'id' => 1001,
+        //     'attached_image' => null,
+        //     'firstName' => 'lander',
+        //     'lastName' => 'pelagio',
+        //     'middlename' => 'bueno',
+        //     'gender' => 'male',
+        //     'email' => 'lander@gmail.com',
+        //     'password' => Hash::make('lander123'),
+        //     'role' => 'admin_dean',
+        // ]);
 
-        User::factory()->create([
-            'id' => 1002,
-            'attached_image' => null,
-            'firstName' => 'alastair',
-            'lastName' => 'ferrer',
-            'middlename' => 'olivo',
-            'gender' => 'male',
-            'email' => 'ferreralastair@gmail.com',
-            'password' => Hash::make('123123'),
-            'role' => 'faculty_member',
-        ]);
+        // User::factory()->create([
+        //     'id' => 1002,
+        //     'attached_image' => null,
+        //     'firstName' => 'alastair',
+        //     'lastName' => 'ferrer',
+        //     'middlename' => 'olivo',
+        //     'gender' => 'male',
+        //     'email' => 'ferreralastair@gmail.com',
+        //     'password' => Hash::make('123123'),
+        //     'role' => 'faculty_member',
+        // ]);
 
-        User::factory()->create([
-            'id' => 1003,
-            'attached_image' => null,
-            'firstName' => 'kathleen',
-            'lastName' => 'equial',
-            'middlename' => '',
-            'gender' => 'female',
-            'email' => 'equialkathleen@gmail.com',
-            'password' => Hash::make('123123'),
-            'role' => 'admin_department_chair',
-        ]);
+        // User::factory()->create([
+        //     'id' => 1003,
+        //     'attached_image' => null,
+        //     'firstName' => 'kathleen',
+        //     'lastName' => 'equial',
+        //     'middlename' => '',
+        //     'gender' => 'female',
+        //     'email' => 'equialkathleen@gmail.com',
+        //     'password' => Hash::make('123123'),
+        //     'role' => 'admin_department_chair',
+        // ]);
+
+        /* - - - - - -(privileges)- - - - - - */
+
+            $adminDepartmentChairPrivileges = [
+                'viewDashboard',
+                'manageAcademicYear',
+                'setDocuments',
+                'manageTeachingLoad',
+                'manageSubmittedRequirements',
+                'manageUsers',
+                'manageRepository',
+                'generateReports',
+            ];
+
+            $adminSecretaryPrivileges = [
+                'viewDashboard',
+                'manageAcademicYear',
+                'manageSubmittedRequirements',
+                'manageUsers',
+                'manageRepository',
+            ];
+
+            $facultyMemberPrivileges = [
+                'viewDashboard',
+                'submitDocuments',
+                'generateReports',
+                'viewProfile',
+                'changeCredentials',
+            ];
+
+            foreach ($adminDepartmentChairPrivileges as $privilege) {
+                Privileges::create([
+                    'role' => 'admin_department_chair',
+                    'privilege' => $privilege,
+                ]);
+            }
+
+            foreach ($adminSecretaryPrivileges as $privilege) {
+                Privileges::create([
+                    'role' => 'admin_secretary',
+                    'privilege' => $privilege,
+                ]);
+            }
+
+            foreach ($facultyMemberPrivileges as $privilege) {
+                Privileges::create([
+                    'role'  => 'faculty_member',
+                    'privilege' => $privilege,
+                ]); 
+            }
+
+
+
         // Define an array of dummy user data
         // $users = [
         //     [

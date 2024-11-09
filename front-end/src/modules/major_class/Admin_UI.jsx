@@ -5,14 +5,14 @@ import Footer from "../components/Footer";
 import SideBar from "../components/SideBar";
 import { useCurrentUser } from "../hooks/users/useCurrentUser";
 import UseLoading from "../hooks/useLoading";
-import { useFetchSetDocuments } from "../hooks/set-documents/useFetchSetDocuments";
+import { useFetchPrivileges } from "../hooks/privileges/useFetchPrivileges";
 
 // Create a context
 export const AuthContext = createContext();
 
 const Admin_UI = () => {
   const { currentUser, loading, fetchCurrentUser, error } = useCurrentUser();
-  const { setDocuments } = useFetchSetDocuments()
+  const { fetch_privileges } = useFetchPrivileges()
 
   const sideBarOptions = {
     myDashboard: { title: "my dashboard", path: "dashboard" },
@@ -32,6 +32,7 @@ const Admin_UI = () => {
     userManagement: { title: "manage users", path: "manage-users" },
     manageRepository: { title: "manage repository", path: "manage-repository" },
     managePrivileges: { title: "manage privileges", path: "manage-privileges" },
+    generateReport: { title: "generate report", path: "generate-report"}
   };
 
   useEffect(() => {
@@ -45,9 +46,32 @@ const Admin_UI = () => {
 
   if (error) return <div>Error: {error}</div>;
 
+  const privilegeDeptChair = fetch_privileges
+  .filter(val => val.role === 'admin_department_chair')
+  .map(val => ({
+    privilege: val.privilege,
+    privilege_status: val.privilege_status
+  }));
+
+  const privilegeSecretary = fetch_privileges
+    .filter(val => val.role === 'admin_secretary')
+    .map(val => ({
+      privilege: val.privilege,
+      privilege_status: val.privilege_status
+    }));
+
+
   return (
+
     <AuthContext.Provider
-      value={{ role: currentUser.data.role, id: currentUser.data.id }}
+    value={{
+      role: currentUser.data.role,
+      id: currentUser.data.id,
+      privilegeDeptChair: privilegeDeptChair,
+      privilegeSecretary: privilegeSecretary,
+    }}
+  
+  
     >
       <div className="App">
         <Header
@@ -61,12 +85,13 @@ const Admin_UI = () => {
           userId={currentUser.data.id}
           type="admin"
           logoutPath="/admin/login/"
-          myAccount={[]}
-          setDocumentsInfo={setDocuments ? setDocuments : []}
         />
         <MainContent />
         <Footer />
-        <SideBar sideBarOptions={sideBarOptions} type="admin" />
+        <SideBar 
+          sideBarOptions={sideBarOptions} 
+          type="admin"
+        />
       </div>
     </AuthContext.Provider>
   );

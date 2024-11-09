@@ -11,7 +11,7 @@ import { useSearchBar } from "../hooks/useSearchBar";
 import { AuthContext } from "./Admin_UI";
 
 const MyFacultyMemberList = () => {
-  const { role } = useContext(AuthContext);
+  const { role } = useContext(AuthContext) || {};
   const [showFile, setShowFile] = useState(false);
   const [imageToShow, setImageToShow] = useState(null);
   const [showModal, setShowModal] = useState(false);
