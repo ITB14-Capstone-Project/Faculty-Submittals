@@ -107,11 +107,15 @@ class FacultyController
     
     }
 
-    public function facultyNotified($id = 0) {
+    public function setDocumentsNotified($id = 0) {
         try{
-            $model = Submittals::find($id);
-            // $model->flag = 'old';
-            // $model->save();
+            $model = SetDocuments::find($id);
+
+            if(!$model){
+                return response()->json([ 'message' => 'not found!' ] , 404);
+            }
+            $model->flag = 'old';
+            $model->save();
 
             return response()->json([ 'data' => $model ],200);
 
@@ -120,34 +124,74 @@ class FacultyController
         }
     }
 
+    public function teachingLoadNotified($id = 0) {
+        try{
+            $model = TeachingLoad::find($id);
+
+            if(!$model){
+                return response()->json([ 'message' => 'not found!' ] , 404);
+            }
+            $model->flag = 'old';
+            $model->save();
+
+            return response()->json([ 'data' => $model ],200);
+
+        }catch(\Throwable $th){
+            return response()->json([ 'error' => $th->getMessage() ],500);
+        }
+    }
+
+
+    public function resubmitCommentsNotified($id = 0) {
+        try{
+            $model = Submittals::find($id);
+
+            if(!$model){
+                return response()->json([ 'message' => 'not found!' ] , 404);
+            }
+            $model->flag = 'old';
+            $model->save();
+
+            return response()->json([ 'data' => $model ],200);
+
+        }catch(\Throwable $th){
+            return response()->json([ 'error' => $th->getMessage() ],500);
+        }
+    }
+
+
     public function Notifications(Request $request){
 
         $IfUserExists = TeachingLoad::selectRaw('user_id')
                                     ->where('user_id', $request->user_id)->first();
 
         if ($IfUserExists) {
-            $TeachingLoadNotification = TeachingLoad::select('user_id', 'course', 'assigned_by', 'course_description', 'assigned_date')
+            $TeachingLoadNotification = TeachingLoad::select('id','user_id', 'course', 'assigned_by', 'course_description', 'assigned_date')
+                ->where('flag', 'new')
                 ->where('user_id',  $IfUserExists->user_id)
                 ->get();
     
             $DocumentsNotification = SetDocuments::with('teachingLoad')
-                ->select('teaching_loads_id', 'assigned_by', 'document_name', 'document_description', 'assigned_date')
+                ->select('id','teaching_loads_id', 'assigned_by', 'document_name', 'document_description', 'assigned_date')
+                ->where('flag', 'new')
                 ->whereHas('teachingLoad', function($query) use ( $IfUserExists) {
                     $query->where('user_id',  $IfUserExists->user_id);
                 })
                 ->distinct()
                 ->get();
 
-            $resubmissionNotification = Submittals::select('resubmission_message', 'resubmission_date')
+            $resubmissionNotification = Submittals::with('setDocumentData')
+                                ->select('id', 'course_code', 'document_id','document_name','resubmission_message', 'resubmission_date')
+                                    ->where('status', 'resubmission')
+                                    ->where('flag', 'new')
                                     ->where('user_id', $IfUserExists->user_id) 
-                                    ->get();   
-            
+                                    ->get();
+               
             $notifications = [
                 'user_id' => $IfUserExists->user_id,
                 'notifications' => [
                     'teaching_load' => $TeachingLoadNotification,
                     'set_documents' => $DocumentsNotification,
-                    'remind_to_submit' => [],
                     'submittals_resubmission' => $resubmissionNotification
                 ]
             ];     
@@ -194,17 +238,19 @@ class FacultyController
                     ->distinct()
                     ->get();
 
-                $resubmissionReminder = Submittals::select('resubmission_message', 'resubmission_date')
-                                        ->where('user_id', $IfUserExists->user_id) 
-                                        ->get();   
+                $resubmissionNotification = Submittals::with(['user','setDocumentData'])
+                    ->select('id','user_id','document_id','document_name','resubmission_message', 'resubmission_date')
+                    ->where('status', 'resubmission')
+                    ->where('user_id', $IfUserExists->user_id) 
+                    ->get();
                 
+
                 $reminder = [
                     'user_id' => $IfUserExists->user_id,
                     'reminder' => [
                         'teaching_load' => $TeachingLoadReminder,
                         'set_documents' => $DocumentsReminder,
-                        'remind_to_submit' => [],
-                        'submittals_resubmission' => $resubmissionReminder
+                        'submittals_resubmission' => $resubmissionNotification
                     ]
                 ];     
 
@@ -218,8 +264,7 @@ class FacultyController
                     [
                         'teaching_load' => [],
                         'set_documents' => [],
-                        'remind_to_submit' => [],
-                        'document_comment' => []
+                        'submittals_resubmission' => []
                     ]
                 ];  
 

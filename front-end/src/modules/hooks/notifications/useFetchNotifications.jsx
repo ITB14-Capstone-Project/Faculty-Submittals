@@ -46,7 +46,7 @@ export const useFetchNotifications = (type, id) => {
 
   useEffect(() => {
     fetchNotifications();
-  }, [type, id]);
+  }, []);
 
-  return { notifications, loading, error };
+  return { notifications, loading, error, refetchNotification:fetchNotifications };
 };

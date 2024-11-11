@@ -18,41 +18,41 @@ class DatabaseSeeder extends Seeder
     {
         /* - - - - - -(user)- - - - - - */
 
-        // User::factory()->create([
-        //     'id' => 1001,
-        //     'attached_image' => null,
-        //     'firstName' => 'lander',
-        //     'lastName' => 'pelagio',
-        //     'middlename' => 'bueno',
-        //     'gender' => 'male',
-        //     'email' => 'lander@gmail.com',
-        //     'password' => Hash::make('lander123'),
-        //     'role' => 'admin_dean',
-        // ]);
+        User::factory()->create([
+            'id' => 1001,
+            'attached_image' => null,
+            'firstName' => 'lander',
+            'lastName' => 'pelagio',
+            'middlename' => 'bueno',
+            'gender' => 'male',
+            'email' => 'lander@gmail.com',
+            'password' => Hash::make('lander123'),
+            'role' => 'admin_dean',
+        ]);
 
-        // User::factory()->create([
-        //     'id' => 1002,
-        //     'attached_image' => null,
-        //     'firstName' => 'alastair',
-        //     'lastName' => 'ferrer',
-        //     'middlename' => 'olivo',
-        //     'gender' => 'male',
-        //     'email' => 'ferreralastair@gmail.com',
-        //     'password' => Hash::make('123123'),
-        //     'role' => 'faculty_member',
-        // ]);
+        User::factory()->create([
+            'id' => 1002,
+            'attached_image' => null,
+            'firstName' => 'alastair',
+            'lastName' => 'ferrer',
+            'middlename' => 'olivo',
+            'gender' => 'male',
+            'email' => 'ferreralastair@gmail.com',
+            'password' => Hash::make('123123'),
+            'role' => 'faculty_member',
+        ]);
 
-        // User::factory()->create([
-        //     'id' => 1003,
-        //     'attached_image' => null,
-        //     'firstName' => 'kathleen',
-        //     'lastName' => 'equial',
-        //     'middlename' => '',
-        //     'gender' => 'female',
-        //     'email' => 'equialkathleen@gmail.com',
-        //     'password' => Hash::make('123123'),
-        //     'role' => 'admin_department_chair',
-        // ]);
+        User::factory()->create([
+            'id' => 1003,
+            'attached_image' => null,
+            'firstName' => 'kathleen',
+            'lastName' => 'equial',
+            'middlename' => '',
+            'gender' => 'female',
+            'email' => 'equialkathleen@gmail.com',
+            'password' => Hash::make('123123'),
+            'role' => 'admin_department_chair',
+        ]);
 
         /* - - - - - -(privileges)- - - - - - */
 

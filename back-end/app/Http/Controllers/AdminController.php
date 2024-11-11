@@ -486,14 +486,11 @@ class AdminController
 
     function viewSetDocuments()
     {   
-        DB::beginTransaction();
         try{
             $documents = SetDocuments::with(['teachingLoad','submittals'])->get();
-            DB::commit();
             
             return response()->json(['status' => 200 ,'data' => $documents],200);
         } catch (\Throwable $th) {
-            DB::rollBack();
             return response()->json([
                 'message' => 'Internal Server Error',
                 'error' => $th->getMessage()
@@ -780,13 +777,37 @@ class AdminController
         }    
     }
 
-    public function adminNotified($id = 0) {
+    public function remindtoSubmit($id) {
+        try{
+            $model = SetDocuments::find($id);
+
+            if($model->flag === 'old'){
+                $model->flag = 'new';
+                $model->save();
+    
+                return response()->json([ 'message' => 'Successfully reminded to faculty!' ],200);
+
+            } else {
+                return response()->json([ 'message' => 'Reminded already!' ],404);
+            }
+
+        }catch(\Throwable $th){
+            return response()->json([ 'error' => $th->getMessage() ],500);
+        }
+    }
+
+    public function submittalsNotified($id) {
         try{
             $model = Submittals::find($id);
-            // $model->flag = 'old';
-            // $model->save();
 
-            return response()->json([ 'data' => $model ],200);
+            if($model){
+                $model->flag = 'old';
+                $model->save();
+    
+                return response()->json([ 'data' => $model ],200);
+            } else {
+                return response()->json([ 'message' => 'not found!' ],404);
+            }
 
         }catch(\Throwable $th){
             return response()->json([ 'error' => $th->getMessage() ],500);
@@ -796,7 +817,8 @@ class AdminController
    public function Notifications()
     {
         $SubmittedNotification = Submittals::with('user','setDocumentData')
-            ->select('document_id','user_id', 'status', 'submitted_date', 'document_name', 'document_path')
+            ->select('id','document_id','user_id', 'status', 'submitted_date', 'document_name', 'document_path')
+            ->where('status', 'submitted')
             ->where('flag', 'new')
             ->get();
         
@@ -815,7 +837,7 @@ class AdminController
 
             $SubmittedReminder = Submittals::with('user')
                 ->select('user_id', 'status', 'submitted_date', 'document_name', 'document_path')
-                ->where('flag', 'new')
+                ->where('status', 'submitted')
                 ->get();
             
             $reminder = [

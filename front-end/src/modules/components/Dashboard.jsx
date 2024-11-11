@@ -12,15 +12,18 @@ import { AuthContext } from '../minor_class/Faculty_UI';
 import { useOpenDocument } from '../hooks/usePreviewDocument';
 import { useNavigate } from "react-router-dom";
 import { useFetchSubmittals } from "../hooks/submittals/useFetchSubmittals";
+import { useRemindtoSubmit } from "../hooks/notifications/useRemindtoSubmit";
 
 const Dashboard = ({ type }) => {
   const isAdmin = type === "admin";
 
   const navigate = useNavigate()
   const { id } = useContext(AuthContext) || { id: null };
+
   const { users } = useFetchUsers();
   const { setDocuments, documentsLoading } = useFetchSetDocuments();
   const  { submittals } = useFetchSubmittals()
+  const { remindToSubmit } = useRemindtoSubmit()
 
   const { formatDate } = useFormatDate();
   const { setdocumentPath } = useOpenDocument();
@@ -51,6 +54,7 @@ const Dashboard = ({ type }) => {
     if (isAdmin) {
       if (setDocuments) {
         const adminDocumentsData = setDocuments.map(docs => ({
+          document_id: docs.id,
           submittals_id: docs.submittals.map(submittals_Id => submittals_Id.id),
           user_id: docs.submittals.map(userId => userId.user_id) ?? '--',
           Course: docs.course,
@@ -94,7 +98,9 @@ const Dashboard = ({ type }) => {
 
       setFilteredFacultyRecords(facultyDocumentsData);
     }
-  }, [setDocuments, id, isAdmin]);
+
+  }, [ setDocuments, id, isAdmin ]);
+
 
   const handleViewDocuments = (faculty) => {
     setSelectedFaculty(faculty.user_id);
@@ -205,7 +211,8 @@ const Dashboard = ({ type }) => {
                   Check Document
                 </button>
                 :
-                <button className={`${DashboardCSS.button} ${DashboardCSS["submit-now"]}`}>
+                <button className={`${DashboardCSS.button} ${DashboardCSS["submit-now"]}`}
+                  onClick ={()=> remindToSubmit(doc.document_id)}>
                   Remind to Submit
                 </button>
               }
@@ -231,8 +238,9 @@ const Dashboard = ({ type }) => {
                   View Documents
                 </button>
                 :
-                <button className={`${DashboardCSS.button} ${DashboardCSS["submit-now"]}`}>
-                  Remind to Submit
+                <button className={`${DashboardCSS.button} ${DashboardCSS["submit-now"]}`}
+                  onClick ={()=> remindToSubmit(course.document_id)}>
+                    Remind to Submit
                 </button>
               }
             </td>

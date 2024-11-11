@@ -64,6 +64,10 @@ Route::prefix('admin/')->group(function () {
     Route::delete('privileges/{id}', [AdminController::class, 'deletePrivileges']);
 
     Route::get('notifications', [AdminController::class, 'Notifications']);
+
+    Route::post('remind-to-submit/{id?}', [AdminController::class, 'remindtoSubmit']);    
+    Route::post('submittals-notified/{id?}', [AdminController::class, 'submittalsNotified']);    
+
     Route::get('reminder', [AdminController::class, 'Reminder']);
      /*
     -- naka group sa prefix (faculty) ang crud --
@@ -76,11 +80,15 @@ Route::prefix('admin/')->group(function () {
 
 
 Route::prefix('/faculty/')->group(function () {
-        Route::post('documentViewer', [FacultyController::class, 'submitFaculty']); /*alas 10-1-2024*/
-        Route::post('documentViewer/{id?}', [FacultyController::class, 'resubmitFaculty']); /*alas 10-2-2024*/
+        Route::post('documentViewer', [FacultyController::class, 'submitFaculty']);
+        Route::post('documentViewer/{id?}', [FacultyController::class, 'resubmitFaculty']);
         
-        Route::post('notified/{id?}', [FacultyController::class, 'notified']);
         Route::get('notifications', [FacultyController::class, 'Notifications']);
+
+        Route::post('teaching-loads-notified/{id?}', [FacultyController::class, 'teachingLoadNotified']);
+        Route::post('set-documents-notified/{id?}', [FacultyController::class, 'setDocumentsNotified']);
+        Route::post('resubmit-comments-notified/{id?}', [FacultyController::class, 'resubmitCommentsNotified']);
+
         Route::get('reminder', [FacultyController::class, 'Reminder']);
         
 });
