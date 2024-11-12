@@ -76,6 +76,9 @@ Route::prefix('admin/')->group(function () {
     Route::delete('submittals/{id}', [AdminController::class, 'deleteSubmittals']);
 
     */
+
+    Route::get('submittals-summary', [AdminController::class, 'submittalsSummary']);
+    Route::post('overall-submittals-summary', [AdminController::class, 'overallSubmittalsSummary']);
 });
 
 

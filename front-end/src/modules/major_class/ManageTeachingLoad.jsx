@@ -31,7 +31,7 @@ const Managecourse = () => {
   const { courses, fetchCoursesLoading, fetchCoursesError, refetchCourses } = useFetchCourses();
   const { createTeachingLoad, createTeachingLoadLoading, createTeachingLoadError, createTeachingLoadSuccess } = useCreateTeachingLoad();
   const { facultyMembers, fetchFacultyMembersLoading, fetchFacultyMembersError } = useFetchFacultyMembers();
-  const { role, id } = useContext(AuthContext) || {};
+  const { role, id, fullname } = useContext(AuthContext) || {};
   const [selectedIds, setSelectedIds] = useState([]);
   const [selectedCourses, setSelectedCourses] = useState([]);
   const { getFilteredData } = useSearchBar();
@@ -76,7 +76,7 @@ const Managecourse = () => {
       user_id: id,
       course_code: teachingLoad.course_code,
       course_description: teachingLoad.course_description,
-      created_by: role,
+      created_by: fullname,
       created_date: formattedDate,
     };
 

@@ -39,7 +39,7 @@ const Faculty_UI = () => {
 
   return (
     <AuthContext.Provider
-      value={{ role: currentUser.data.role, id: currentUser.data.id, email: currentUser.data.email,
+      value={{ role: currentUser.data.role, id: currentUser.data.id, fullname: `${currentUser.data.lastname}, ${currentUser.data.firstname}`.toUpperCase(), email: currentUser.data.email,
                privilegesFaculty: privilegesFaculty}}
     >
       <div className="App">

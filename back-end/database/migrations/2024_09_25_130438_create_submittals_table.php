@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('document_name');
             $table->text('document_path');
 
-            $table->enum('approved_by' , ['admin_dean', 'admin_department_chair', 'admin_secretary'])->nullable();
+            $table->string('approved_by')->nullable();
             $table->datetime('approved_date')->nullable();
             
             $table->text('resubmission_message')->nullable();

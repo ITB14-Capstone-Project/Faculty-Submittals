@@ -19,7 +19,7 @@ return new class extends Migration
             $table->text('document_description');
             $table->string('file_format');
             $table->datetime('due_date');
-            $table->enum('created_by', ['admin_dean', 'admin_department_chair', 'admin_secretary']);
+            $table->string('created_by');
             $table->datetime('created_date');
             $table->timestamps();
 

@@ -16,7 +16,7 @@ import { useFormatDate } from "../hooks/useFormatDate";
 
 const SetDocuments = () => {
   const { formatDate } = useFormatDate();
-  const { role, id } = useContext(AuthContext) || {};
+  const { role, id, fullname } = useContext(AuthContext) || {};
   const { createDocument, documentLoading, documentError } = useCreateDocument();
   const { documents, fetchDocumentsLoading, fetchDocumentsError, refetchDocuments } = useFetchDocuments();
   const { visibleRecords, handleToggleRecords, showAllRecords } = useToggleRecords();
@@ -68,11 +68,9 @@ const SetDocuments = () => {
       document_description: inputs.document_description,
       file_format: inputs.file_format.join(", "),
       due_date: inputs.due_date,
-      created_by: role,
+      created_by: fullname,
       created_date: formattedDate,
     };
-
-    console.log(data);
 
     const createdDocument = await createDocument(data);
 
@@ -104,7 +102,7 @@ const SetDocuments = () => {
                 document_description: doc.document_description,
                 file_format: doc.file_format,
                 due_date: doc.due_date,
-                assigned_by: role,
+                assigned_by: fullname,
                 assigned_date: formattedDate,
               };
 

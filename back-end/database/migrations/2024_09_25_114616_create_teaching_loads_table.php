@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('email');
             $table->string('course');
             $table->text('course_description');
-            $table->enum('assigned_by', ['admin_dean', 'admin_department_chair', 'admin_secretary']);
+            $table->string('assigned_by');
             $table->datetime('assigned_date');
             $table->enum('flag',['new', 'old'])->default('new')->nullable();
             $table->timestamps();

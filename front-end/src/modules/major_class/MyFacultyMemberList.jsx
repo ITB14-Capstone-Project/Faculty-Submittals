@@ -11,7 +11,7 @@ import { useSearchBar } from "../hooks/useSearchBar";
 import { AuthContext } from "./Admin_UI";
 
 const MyFacultyMemberList = () => {
-  const { role } = useContext(AuthContext) || {};
+  const { role, fullname } = useContext(AuthContext) || {};
   const [showFile, setShowFile] = useState(false);
   const [imageToShow, setImageToShow] = useState(null);
   const [showModal, setShowModal] = useState(false);
@@ -49,10 +49,9 @@ const MyFacultyMemberList = () => {
   const handleCloseModal = () => setShowModal(false);
 
   const handleApproved = async (id) => {
-    const approved_by = role;
     const confirmMessage = window.confirm("Are you sure you want to approve the file?");
     if (confirmMessage) {
-      await approveSubmittals(approved_by, id);
+      await approveSubmittals(fullname, id);
       refetchSubmittals(); 
     }
   };

@@ -1,18 +1,18 @@
 import React from 'react' //!! DO NOT REMOVE !!
 import { Oval } from "react-loader-spinner";
 
-const useLoading = () => {
+const useLoading = ({height=30, width=30, marginTop=50}) => {
   return (
     <div
       style={{
         display: "flex",
         justifyContent: "center",
-        marginTop: "50px",
+        marginTop: `${marginTop}px`,
       }}
     >
       <Oval
-        height={30}
-        width={30}
+        height={height}
+        width={width}
         color="rgb(230, 121, 50)"
         visible={true}
         ariaLabel="oval-loading"

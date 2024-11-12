@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import styles from "../styles/SubmittedRequirements.module.css";
 import mayCSS from "../styles/ManageAcademicYear.module.css";
 import { useSearchBar } from "../hooks/useSearchBar";
@@ -8,12 +8,16 @@ import { useFetchFacultyMembers } from "../hooks/users/useFetchFacultyMembers";
 import { useFetchTeachingLoads } from "../hooks/teaching-loads/useFetchTeachingLoads";
 import { useAssignedTeachingLoads } from "../hooks/teaching-loads/useAssignedTeachingLoads";
 import MyFacultyMemberList from "./MyFacultyMemberList";
-import NoRecordsFound from "../hooks/useNoRecordsFound"
+import NoRecordsFound from "../hooks/useNoRecordsFound";
 
 const SubmittedRequirements = () => {
-  const [selectedId, setSelectedId ] = useState(null);
+  const [selectedId, setSelectedId] = useState(null);
   const location = useLocation();
-  const { email = [], document = [], selectedCourses = [] } = location.state || {}; 
+  const {
+    email = [],
+    document = [],
+    selectedCourses = [],
+  } = location.state || {};
   const [submittedEmail, setSubmittedEmail] = useState(null);
   const [showCourses, setShowCourses] = useState(false);
   const [selectedFaculty, setSelectedFaculty] = useState("");
@@ -33,7 +37,7 @@ const SubmittedRequirements = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [filteredData, setFilteredData] = useState([]);
 
-  const navigate = useNavigate();  
+  const navigate = useNavigate();
 
   const handleSearchChange = (e) => {
     setSearchTerm(e.target.value);
@@ -58,14 +62,18 @@ const SubmittedRequirements = () => {
     setSelectedId(faculty.id);
     setSubmittedEmail(faculty.email);
     setShowCourses(true);
-    setSelectedFaculty((` ( ${faculty.lastname}, ${faculty.firstname} )`).toUpperCase());
+    setSelectedFaculty(
+      ` ( ${faculty.lastname}, ${faculty.firstname} )`.toUpperCase()
+    );
   };
 
   const handleBack = () => {
     setShowCourses(false);
     setFilteredData(facultyMembers);
     setSelectedFaculty("");
-    navigate('/admin/submitted-requirements', { state:{ email:[], document:[], selectedCourses:[]} })
+    navigate("/admin/submitted-requirements", {
+      state: { email: [], document: [], selectedCourses: [] },
+    });
   };
 
   const getButtonLabel = (faculty) => {
@@ -99,7 +107,9 @@ const SubmittedRequirements = () => {
       ) : (
         <>
           <div className={styles.searchHeader}>
-            <h2>Faculty Members<small>{selectedFaculty}</small></h2>
+            <h2>
+              Faculty Members<small>{selectedFaculty}</small>
+            </h2>
             <input
               type="text"
               placeholder="Search..."
@@ -118,56 +128,70 @@ const SubmittedRequirements = () => {
 
           {showCourses ? (
             <div className={styles.container}>
-              {filteredData.length <= 0 ? <NoRecordsFound/> : 
+              {filteredData.length <= 0 ? (
+                <NoRecordsFound />
+              ) : (
                 filteredData?.map((course, index) => {
-                  const isSelected = selectedCourses.length <= 0 || selectedCourses !== course?.course ? '' : selectedCourses; 
-                  return(
-                      <div 
+                  const isSelected =
+                    selectedCourses.length <= 0 ||
+                    selectedCourses !== course?.course
+                      ? ""
+                      : selectedCourses;
+                  return (
+                    <div
                       key={index}
-                      className={`${styles.card} ${isSelected ? styles.selectedCard : ''}`}
+                      className={`${styles.card} ${
+                        isSelected ? styles.selectedCard : ""
+                      }`}
+                    >
+                      <h3 className={styles.name}>{`${course?.course}`}</h3>
+                      <p className={styles.description}>
+                        {course?.course_description}
+                      </p>
+                      <Link
+                        to="/admin/faculty-member-list"
+                        state={{ course, id: selectedId, document }}
                       >
-                        <h3 className={styles.name}>{`${course?.course}`}</h3>
-                        <p className={styles.description}>{course?.course_description}</p>
-                        <Link to='/admin/faculty-member-list' state={{ course, id:selectedId, document }}>
-                          <button className={styles.detailsButton}>
-                            View Documents
-                          </button>
-                        </Link>
-                      </div>
-                  )
+                        <button className={styles.detailsButton}>
+                          View Documents
+                        </button>
+                      </Link>
+                    </div>
+                  );
                 })
-              }
+              )}
             </div>
           ) : (
-            
             <div className={styles.container}>
               {filteredData.length > 0 ? (
                 filteredData?.map((faculty, index) => {
-                  const isSelected = email.length <= 0 || faculty.email !== email  ? '' : email; 
-                  return(
-                    <div 
-                    key={index} 
-                    className={`${styles.card} ${isSelected ? styles.selectedCard : ''}`}
+                  const isSelected =
+                    email.length <= 0 || faculty.email !== email ? "" : email;
+                  return (
+                    <div
+                      key={index}
+                      className={`${styles.card} ${
+                        isSelected ? styles.selectedCard : ""
+                      }`}
                     >
-                    <h3
-                      className={styles?.name}
-                    >{`${faculty.lastname?.toUpperCase()}, ${faculty.firstname.toUpperCase()}`}</h3>
-                    <p className={styles.description}>
-                      <b>Email:</b> {faculty?.email}
-                    </p>
-                    <p className={styles.description}>
-                      <b>Position:</b> Faculty Member
-                    </p>
-                    <button
-                      className={styles.detailsButton}
-                      onClick={() => handleViewDocuments(faculty)}
-                    >
-                      {getButtonLabel(faculty)}
-                    </button>
-                  </div>
-                  )
-                }
-              )
+                      <h3
+                        className={styles?.name}
+                      >{`${faculty.lastname?.toUpperCase()}, ${faculty.firstname.toUpperCase()}`}</h3>
+                      <p className={styles.description}>
+                        <b>Email:</b> {faculty?.email}
+                      </p>
+                      <p className={styles.description}>
+                        <b>Position:</b> Faculty Member
+                      </p>
+                      <button
+                        className={styles.detailsButton}
+                        onClick={() => handleViewDocuments(faculty)}
+                      >
+                        {getButtonLabel(faculty)}
+                      </button>
+                    </div>
+                  );
+                })
               ) : (
                 <>No Records Found.</>
               )}

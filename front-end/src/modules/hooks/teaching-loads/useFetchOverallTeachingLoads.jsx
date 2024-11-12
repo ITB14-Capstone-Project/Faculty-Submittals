@@ -1,0 +1,37 @@
+import { useState, useEffect } from "react";
+import axios from "axios";
+
+export const useAssignedTeachingLoads = (email) => {
+  const [overallSubmittalsSummary, setOverallSubmittalsSummary] = useState([]);
+  const [overallSubmittalsSummaryLoading, setOverallSubmittalsSummaryLoading] =
+    useState(false);
+  const [overallSubmittalsSummaryError, setOverallSubmittalsSummaryError] =
+    useState(null);
+
+  useEffect(() => {
+    const fetchOverallSubmittalsSummary = async () => {
+        setOverallSubmittalsSummaryLoading(true);
+      try {
+        // Use query parameters to pass email
+        const response = await axios.get(
+          `http://127.0.0.1:8000/api/admin/overall-submittals-summary?email=${email}`
+        );
+        setOverallSubmittalsSummary(response.data); // Adjust based on API response structure
+      } catch (err) {
+        setOverallSubmittalsSummaryError(err.message);
+      } finally {
+        setOverallSubmittalsSummaryLoading(false);
+      }
+    };
+
+    if (email) {
+        fetchOverallSubmittalsSummary(); // Only call API if email is provided
+    }
+  }, [email]);
+
+  return {
+    overallSubmittalsSummary,
+    overallSubmittalsSummaryLoading,
+    overallSubmittalsSummaryError,
+  };
+};

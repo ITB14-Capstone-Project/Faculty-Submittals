@@ -6,6 +6,11 @@ export const useFetchTeachingLoads = () => {
   const [teachingLoadsLoading, setTeachingLoadsLoading] = useState(true);
   const [teachingLoadsError, setTteachingLoadsError] = useState(null);
 
+  const [submittalsSummary, setSubmittalsSummary] = useState([]);
+  const [submittalsSummaryLoading, setSubmittalsSummaryLoading] =
+    useState(true);
+  const [submittalsSummaryError, setSubmittalsSummaryError] = useState(null);
+
   useEffect(() => {
     const fetchTeachingLoads = async () => {
       try {
@@ -21,7 +26,30 @@ export const useFetchTeachingLoads = () => {
     };
 
     fetchTeachingLoads();
+
+    const fetchSubmittalsSummary = async () => {
+      try {
+        const response = await axios.get(
+          "http://127.0.0.1:8000/api/admin/submittals-summary"
+        );
+        
+        setSubmittalsSummary(response.data);
+      } catch (err) {
+        setSubmittalsSummaryError(err.message);
+      } finally {
+        setSubmittalsSummaryLoading(false);
+      }
+    };
+
+    fetchSubmittalsSummary();
   }, []);
 
-  return { teachingLoads, teachingLoadsLoading, teachingLoadsError };
+  return {
+    teachingLoads,
+    teachingLoadsLoading,
+    teachingLoadsError,
+    submittalsSummary,
+    submittalsSummaryLoading,
+    submittalsSummaryError,
+  };
 };

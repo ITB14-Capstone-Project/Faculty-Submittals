@@ -16,7 +16,7 @@ return new class extends Migration
             $table->unsignedBigInteger('user_id');
             $table->string('course_code');
             $table->text('course_description');
-            $table->enum('created_by', ['admin_dean', 'admin_department_chair', 'admin_secretary']);
+            $table->string('created_by');
             $table->datetime('created_date');
             $table->timestamps();
 

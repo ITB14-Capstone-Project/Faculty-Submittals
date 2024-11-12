@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useContext } from "react";
-import { useLocation, useNavigate } from 'react-router-dom'; // Make sure to import this
+import { useLocation, useNavigate } from "react-router-dom"; // Make sure to import this
 import styles from "../styles/SubmittedRequirements.module.css";
 import { useSearchBar } from "../hooks/useSearchBar";
 import UseLoading from "../hooks/useLoading";
@@ -10,10 +10,10 @@ import TeachingLoads from "./TeachingLoads";
 import DocumentViewer from "./DocumentViewer";
 
 const MyCourses = () => {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   const { email } = useContext(AuthContext) || {};
   const location = useLocation();
-  const { document , selectedCourses = [] } = location.state || {}; 
+  const { document, selectedCourses = [] } = location.state || {};
   const [selectedCourse, setSelectedCourse] = useState("");
   const [showDocuments, setShowDocuments] = useState(false);
   const { getFilteredData } = useSearchBar();
@@ -35,7 +35,9 @@ const MyCourses = () => {
 
   useEffect(() => {
     if (!assignedDocumentsLoading && !assignedTeachingLoadLoading) {
-      const activeData = showDocuments ? assignedDocuments : assignedTeachingLoad;
+      const activeData = showDocuments
+        ? assignedDocuments
+        : assignedTeachingLoad;
       const filtered = getFilteredData(searchTerm, activeData);
       setFilteredData(filtered);
     }
@@ -50,7 +52,7 @@ const MyCourses = () => {
   const handleBack = () => {
     setShowDocuments(false);
     setSelectedCourse("");
-    navigate("/faculty/courses", { state:{ selectedCourses: []}})
+    navigate("/faculty/courses", { state: { selectedCourses: [] } });
   };
 
   const handleSearchChange = (e) => {
@@ -60,7 +62,9 @@ const MyCourses = () => {
   if (assignedTeachingLoadLoading) return <UseLoading />;
 
   if (assignedTeachingLoadError)
-    return <p>Error fetching assigned teaching loads: {assignedTeachingLoadError}</p>;
+    return (
+      <p>Error fetching assigned teaching loads: {assignedTeachingLoadError}</p>
+    );
 
   if (showDocuments && assignedDocumentsError)
     return <p>Error fetching assigned documents: {assignedDocumentsError}</p>;
@@ -74,7 +78,9 @@ const MyCourses = () => {
           <div className={styles.searchHeader}>
             <h2>
               Faculty Submittals
-              <small>{selectedCourse && ` ( ${selectedCourse.toUpperCase()} )`}</small>
+              <small>
+                {selectedCourse && ` ( ${selectedCourse.toUpperCase()} )`}
+              </small>
             </h2>
             <input
               type="text"
@@ -96,7 +102,7 @@ const MyCourses = () => {
             <TeachingLoads
               teachingLoads={filteredData}
               onViewDocuments={handleViewDocuments}
-              selectedCourses={selectedCourses} 
+              selectedCourses={selectedCourses}
             />
           )}
         </>

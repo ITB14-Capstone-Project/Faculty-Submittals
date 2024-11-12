@@ -134,7 +134,7 @@ const Header = (props) => {
             </i>
           </li>
           <li className={HeaderCSS['status']}>
-            {sessionStorage.getItem('userRole').replace('_', ' ').toUpperCase()}
+            {sessionStorage.getItem('userRole').replace(/_/g, ' ').toUpperCase()}
           </li>
         </ul>
       </div>

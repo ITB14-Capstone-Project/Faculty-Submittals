@@ -8,8 +8,6 @@ export const useCreateCourse = () => {
   const createCourse = async (courseData) => {
     setCreateCourseLoading(true);
     try {
-      console.log(courseData)
-
       const response = await axios.post(
         "http://127.0.0.1:8000/api/admin/courses",
         courseData
