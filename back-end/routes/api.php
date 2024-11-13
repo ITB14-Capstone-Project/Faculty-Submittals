@@ -79,6 +79,8 @@ Route::prefix('admin/')->group(function () {
 
     Route::get('submittals-summary', [AdminController::class, 'submittalsSummary']);
     Route::post('overall-submittals-summary', [AdminController::class, 'overallSubmittalsSummary']);
+
+    Route::get('generate-report', [AdminController::class, 'generateReport']);
 });
 
 

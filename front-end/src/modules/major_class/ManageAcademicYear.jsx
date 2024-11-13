@@ -5,11 +5,12 @@ import { useSearchBar } from "../hooks/useSearchBar";
 import UseLoading from "../hooks/useLoading";
 import useToggleRecords from "../hooks/useToggleRecords";
 import { useFetchSetDocuments } from "../hooks/set-documents/useFetchSetDocuments";
-import { useFormatDate } from '../hooks/useFormatDate';
+import { useFormatDate } from "../hooks/useFormatDate";
 import { useFetchFacultyMembers } from "../hooks/users/useFetchFacultyMembers";
 
 const ManageAcademicYear = () => {
-  const { facultyMembers, fetchFacultyMembersLoading} = useFetchFacultyMembers();
+  const { facultyMembers, fetchFacultyMembersLoading } =
+    useFetchFacultyMembers();
   const { setDocuments, documentsLoading } = useFetchSetDocuments();
   const { formatDate } = useFormatDate();
 
@@ -19,18 +20,60 @@ const ManageAcademicYear = () => {
   const [firstTableDataAdmin, setFirstTableDataAdmin] = useState([]);
   const [secondTableDataAdmin, setSecondTableDataAdmin] = useState([]);
   const { getFilteredData } = useSearchBar();
-  const { visibleRecords, handleToggleRecords, showAllRecords } = useToggleRecords();
+  const { visibleRecords, handleToggleRecords, showAllRecords } =
+    useToggleRecords();
   const [showSecondTable, setShowSecondTable] = useState(false);
   const [selectedDocumentId, setSelectedDocumentId] = useState(null);
 
+  const generateReport = async () => {
+    try {
+      const response = await fetch(
+        "http://127.0.0.1:8000/api/admin/generate-report",
+        {
+          method: "GET",
+          headers: {
+            Accept: "application/pdf",
+          },
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("Failed to generate report");
+      }
+
+      // Convert response into a Blob object
+      const blob = await response.blob();
+
+      // Create a temporary link element for downloading
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", "report.pdf"); // Specify the download filename
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      // Release the object URL after downloading to avoid memory leaks
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error("Error generating report:", error);
+    }
+  };
+
   useEffect(() => {
     if (setDocuments?.length > 0) {
-      const formattedDocuments = setDocuments.flatMap(item =>
+      const formattedDocuments = setDocuments.flatMap((item) =>
         item.submittals
-          .filter(submittal => submittal.status === "approved")
-          .map(submittal => ({
+          .filter((submittal) => submittal.status === "approved")
+          .map((submittal) => ({
             id: item.id,
-            handledBy: facultyMembers.filter( val=> item.submittals.some(submittalsId =>submittalsId.user_id === val.id )).map(data=>`${data.firstname}, ${data.lastname}`),
+            handledBy: facultyMembers
+              .filter((val) =>
+                item.submittals.some(
+                  (submittalsId) => submittalsId.user_id === val.id
+                )
+              )
+              .map((data) => `${data.firstname}, ${data.lastname}`),
             course: item.course,
             assignedBy: item.assigned_by,
             completedOn: submittal.submitted_date,
@@ -48,7 +91,9 @@ const ManageAcademicYear = () => {
 
   useEffect(() => {
     if (showSecondTable && selectedDocumentId) {
-      const selectedDocument = firstTableDataAdmin.find(doc => doc.id === selectedDocumentId);
+      const selectedDocument = firstTableDataAdmin.find(
+        (doc) => doc.id === selectedDocumentId
+      );
       setSecondTableDataAdmin(selectedDocument ? [selectedDocument] : []);
     } else {
       setSecondTableDataAdmin([]);
@@ -57,11 +102,14 @@ const ManageAcademicYear = () => {
 
   const handleSearchAndFilter = () => {
     const [startYear, endYear] = selectedYear.split("-").map(Number);
-    const activeData = showSecondTable 
+    const activeData = showSecondTable
       ? secondTableDataAdmin
-      : firstTableDataAdmin.filter(record => {
+      : firstTableDataAdmin.filter((record) => {
           const completedDate = new Date(record.completedOn);
-          return completedDate.getFullYear() >= startYear && completedDate.getFullYear() <= endYear;
+          return (
+            completedDate.getFullYear() >= startYear &&
+            completedDate.getFullYear() <= endYear
+          );
         });
 
     return getFilteredData(searchTerm, activeData);
@@ -94,7 +142,11 @@ const ManageAcademicYear = () => {
       <div className={styles.container}>
         <h1 className={styles.title}>Manage Academic Year</h1>
 
-        <select value={selectedYear} onChange={handleYearChange} className={styles.dropdown}>
+        <select
+          value={selectedYear}
+          onChange={handleYearChange}
+          className={styles.dropdown}
+        >
           {years.map((year, index) => (
             <option key={index} value={year}>
               {year}
@@ -170,8 +222,13 @@ const ManageAcademicYear = () => {
                         </button>
                       ) : (
                         <a
-                          style={{ textDecoration: 'none', color: 'white', 
-                                   fontSize: '13px', width:'100px', whiteSpace:'nowrap'}}
+                          style={{
+                            textDecoration: "none",
+                            color: "white",
+                            fontSize: "13px",
+                            width: "100px",
+                            whiteSpace: "nowrap",
+                          }}
                           className={`${styles["view-documents"]} ${styles.button}`}
                           href={`http://127.0.0.1:8000/storage/${record.documentPath}`}
                           target="_blank"
@@ -185,7 +242,10 @@ const ManageAcademicYear = () => {
                 ))
               ) : (
                 <tr>
-                  <td colSpan={showSecondTable ? 6 : 7} style={{ textAlign: "center" }}>
+                  <td
+                    colSpan={showSecondTable ? 6 : 7}
+                    style={{ textAlign: "center" }}
+                  >
                     No records found
                   </td>
                 </tr>
@@ -194,7 +254,10 @@ const ManageAcademicYear = () => {
           </table>
 
           {showSecondTable && (
-            <button onClick={handleBack} className={`${styles.button} ${styles.back}`}>
+            <button
+              onClick={handleBack}
+              className={`${styles.button} ${styles.back}`}
+            >
               Back
             </button>
           )}
@@ -204,10 +267,16 @@ const ManageAcademicYear = () => {
               onClick={() => handleToggleRecords(filteredRecords.length)}
               className={`${styles.seeMoreButton} ${styles.button}`}
             >
-              {showAllRecords ? "See Less" : `See More (${filteredRecords.length - 10})`}
+              {showAllRecords
+                ? "See Less"
+                : `See More (${filteredRecords.length - 10})`}
             </button>
           )}
         </div>
+      </div>
+
+      <div>
+        <button onClick={generateReport}>Download PDF Report</button>
       </div>
     </div>
   );

@@ -15,12 +15,18 @@ use App\Models\Submittals;
 use App\Models\TeachingLoad;
 use App\Models\User;
 use App\Models\UserCredentials;
-use Illuminate\Support\Facades\Storage;
 use Carbon\Carbon;
-use Illuminate\Support\Facades\Log;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class AdminController
 {
+    public function generateReport()
+    {
+        $data = Submittals::all(); // Fetch your data
+        $pdf = Pdf::loadView('reports.report', compact('data'));
+        return $pdf->download('report.pdf'); // To download
+    }
+
     function submittalsSummary()
     {
         $submittals_summary = Submittals::groupBy('course_code')
@@ -45,7 +51,7 @@ class AdminController
             ->where('user_id', $get_user_id)
             ->pluck('total', 'course_code');
 
-            $sample = Submittals::where('user_id', $get_user_id)->get();
+        $sample = Submittals::where('user_id', $get_user_id)->get();
 
         return response()->json([
             'submittals_summary' => $get_user_id
