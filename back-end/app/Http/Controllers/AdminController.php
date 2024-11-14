@@ -37,25 +37,27 @@ class AdminController
     function submittalsSummary()
     {
         $submittals_summary = Submittals::groupBy('course_code')
-            ->select('course_code', DB::raw('count(*) as total'))
+            ->select('course_code', DB::raw('COALESCE(count(*), 0) as total'))
             ->pluck('total', 'course_code');
-
+    
         $total_assigned_documents = SetDocuments::groupBy('course')
-            ->select('course', DB::raw('count(*) as total'))
+            ->select('course', DB::raw('COALESCE(count(*), 0) as total'))
             ->pluck('total', 'course');
-
+    
         return response()->json([
             'submittals_summary' => $submittals_summary,
             'assigned_documents_summary' => $total_assigned_documents
         ]);
     }
+    
 
     function overallSubmittalsSummary(Request $request)
     {
         $get_user_id = User::where('email', $request->email)->first();
+        
         $get_submittals_summary = Submittals::groupBy('course_code')
-            ->select('course_code', DB::raw('count(*) as total'))
-            ->where('user_id', $get_user_id)
+            ->select('course_code', DB::raw('COALESCE(count(*), 0) as total'))
+            ->where('user_id', $get_user_id) 
             ->pluck('total', 'course_code');
 
         $sample = Submittals::where('user_id', $get_user_id)->get();

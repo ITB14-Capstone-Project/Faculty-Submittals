@@ -158,21 +158,21 @@ const SubmittedRequirements = () => {
                         state={{ course, id: selectedId, document }}
                       >
 
-                        { submittalsSummary.submittals_summary.length <= 0  ? (
-                          <button 
+                        {/* { submittalsSummary.submittals_summary.length <= 0  ? ( */}
+                          {/* <button 
                           className={`${styles.disabled}`}
                           disabled
                         >
                           View Documents
-                        </button>
-                        ) : (
+                        </button> */}
+                        {/* ) : ( */}
                           <button 
                           className={`${styles.detailsButton}`}
                         >
                           View Documents
                         </button>
 
-                        )}
+                        {/* )} */}
 
                       </Link>
 
@@ -192,9 +192,10 @@ const SubmittedRequirements = () => {
                           <b>
                             {" "}
                             {`${
-                             submittalsSummary > 0 ? submittalsSummary?.assigned_documents_summary[
-                                `${course.course}`
-                              ] : 0
+                                submittalsSummary?.assigned_documents_summary?.[course.course] ?? 0
+                                ? submittalsSummary?.assigned_documents_summary[
+                                `${course.course}` 
+                              ]: 0
                             }`}
                           </b>{" "}
                           documents has been submitted in this course.
