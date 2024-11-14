@@ -7,7 +7,6 @@ import UseLoading from "../hooks/useLoading";
 import { useFetchFacultyMembers } from "../hooks/users/useFetchFacultyMembers";
 import { useFetchTeachingLoads } from "../hooks/teaching-loads/useFetchTeachingLoads";
 import { useAssignedTeachingLoads } from "../hooks/teaching-loads/useAssignedTeachingLoads";
-import MyFacultyMemberList from "./MyFacultyMemberList";
 import NoRecordsFound from "../hooks/useNoRecordsFound";
 
 const SubmittedRequirements = () => {
@@ -158,9 +157,23 @@ const SubmittedRequirements = () => {
                         to="/admin/faculty-member-list"
                         state={{ course, id: selectedId, document }}
                       >
-                        <button className={styles.detailsButton}>
+
+                        { submittalsSummary.submittals_summary.length <= 0  ? (
+                          <button 
+                          className={`${styles.disabled}`}
+                          disabled
+                        >
                           View Documents
                         </button>
+                        ) : (
+                          <button 
+                          className={`${styles.detailsButton}`}
+                        >
+                          View Documents
+                        </button>
+
+                        )}
+
                       </Link>
 
                       <div style={{ marginTop: "10px" }}>
@@ -179,9 +192,9 @@ const SubmittedRequirements = () => {
                           <b>
                             {" "}
                             {`${
-                              submittalsSummary?.assigned_documents_summary[
+                             submittalsSummary > 0 ? submittalsSummary?.assigned_documents_summary[
                                 `${course.course}`
-                              ]
+                              ] : 0
                             }`}
                           </b>{" "}
                           documents has been submitted in this course.

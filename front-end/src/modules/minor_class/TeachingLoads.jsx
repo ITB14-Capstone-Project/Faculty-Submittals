@@ -55,9 +55,9 @@ const TeachingLoads = ({ teachingLoads, onViewDocuments, selectedCourses }) => {
                     <b>
                       {" "}
                       {`${
-                        submittalsSummary.assigned_documents_summary[
+                        submittalsSummary > 0? submittalsSummary.assigned_documents_summary[
                           `${course.course}`
-                        ]
+                        ] : 0
                       }`}
                     </b>{" "}
                     documents has been submitted in this course.
