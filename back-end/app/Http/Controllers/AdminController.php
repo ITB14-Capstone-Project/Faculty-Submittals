@@ -138,6 +138,7 @@ class AdminController
 
     function assignUsers(Request $request)
     {
+        try{
         // Validate the incoming request data
         $validator = Validator::make($request->all(), [
             'attached_image' => 'nullable|string',
@@ -146,13 +147,13 @@ class AdminController
             'middlename' => 'nullable|string|max:255',
             'gender' => 'required|in:male,female',
             'email' => 'required|email|unique:users,email',
-            'password' => 'required|string|min:8',
+            'password' => 'required|string',
             'role' => 'required|in:admin_dean,admin_department_chair,admin_secretary,faculty_member',
         ]);
 
         // Handle validation errors
         if ($validator->fails()) {
-            return response()->json($validator->errors(), 422);
+            return response()->json([ "message" => $validator->errors(), 422]);
         }
 
         // Hash the password
@@ -163,6 +164,9 @@ class AdminController
         $user = User::create($validatedData);
 
         return response()->json(['status' => 201, 'data' => $user]);
+        }catch(Throwable $th){
+            return response()->json(['message' => $th->getMessage()]);
+        }
     }
 
 
@@ -182,7 +186,7 @@ class AdminController
                 'middlename' => 'nullable|string|max:255',
                 'gender' => 'required|in:male,female',
                 'email' => 'required|email|unique:users,email,' . $user->id,
-                'password' => 'nullable|string|min:8',
+                'password' => 'nullable|string',
                 'role' => 'required|in:admin_dean,admin_department_chair,admin_secretary,faculty_member',
 
                 'civil_status' => 'nullable|string',

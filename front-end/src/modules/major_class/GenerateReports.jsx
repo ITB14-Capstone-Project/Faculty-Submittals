@@ -10,7 +10,6 @@ const GenerateReports = () => {
   const { teachingLoads, teachingLoadsLoading } = useFetchTeachingLoads();
 
   const [selectedYear, setSelectedYear] = useState("2023-2024");
-  const [selectedSemester, setSelectedSemester] = useState("");
   const [semesterReportData, setSemesterReportData] = useState([]);
   const [documentReportData, setDocumentReportData] = useState([]);
   const [isGeneratingBySemester, setIsGeneratingBySemester] = useState(false);
@@ -85,7 +84,6 @@ const GenerateReports = () => {
     );
   };
 
-  // Filter and render reports based on academic year and semester
   useEffect(() => {
     handleSearchAndFilter();
   }, [selectedYear, submittals]);

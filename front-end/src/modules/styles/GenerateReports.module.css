@@ -49,6 +49,8 @@
 
 
 .generate-reports-container button {
+  border-bottom: 0.1px solid #488772;
+  box-shadow: 0 4px 8px rgba(0, 0, 0.1, 0.5);
   margin: 1rem;
   transition: all 0.2s ease-in-out;
 }
