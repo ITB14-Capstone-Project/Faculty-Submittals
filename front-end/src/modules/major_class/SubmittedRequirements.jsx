@@ -33,6 +33,12 @@ const SubmittedRequirements = () => {
     assignedTeachingLoadError,
   } = useAssignedTeachingLoads(submittedEmail);
 
+  const {
+    submittalsSummary,
+    submittalsSummaryLoading,
+    submittalsSummaryError,
+  } = useFetchTeachingLoads();
+
   const { getFilteredData } = useSearchBar();
   const [searchTerm, setSearchTerm] = useState("");
   const [filteredData, setFilteredData] = useState([]);
@@ -156,7 +162,34 @@ const SubmittedRequirements = () => {
                           View Documents
                         </button>
                       </Link>
+
+                      <div style={{ marginTop: "10px" }}>
+                        <small>
+                          <b>
+                            {" "}
+                            {submittalsSummary?.submittals_summary[`${course.course}`]
+                              ? `${
+                                  submittalsSummary?.submittals_summary[
+                                    `${course.course}`
+                                  ]
+                                }`
+                              : ` ${0}`}
+                          </b>{" "}
+                          out of
+                          <b>
+                            {" "}
+                            {`${
+                              submittalsSummary?.assigned_documents_summary[
+                                `${course.course}`
+                              ]
+                            }`}
+                          </b>{" "}
+                          documents has been submitted in this course.
+                        </small>
+                      </div>
+                      
                     </div>
+                       
                   );
                 })
               )}

@@ -321,24 +321,30 @@ const SideBar = (props) => {
                   </Link>
                 </div>
               )}
-            {/* -- -- -- (up-next)-- -- -- --
-                  { privilegeDeptChair.some(
+
+                  { 
+                    (privilegeDeptChair.some(
                        val=>val.privilege === 'generateReports' &&
-                        val.privilege_status === 'true') || role === 'admin_dean' ) && 
+                        val.privilege_status === 'true') || role === 'admin_dean' ) && (
                           <div  className={`${SideBarCSS["nav-item"]} ${
-                             selectedItem === props.sideBarOptions.generateReport.title
-                              ? SideBarCSS["selected"]
-                              : ""
-                            }`} 
-                            onClick={() => handleNavItemClick(props.sideBarOptions.generateReport)}>
-                            <FaRegFileAlt className={SideBarCSS["icons"]}/> 
-                            <Link to={props.sideBarOptions.generateReport.path}>
-                              <span>Generate Report</span>
-                                 </Link>
-                              </div> 
+                            selectedItem === props.sideBarOptions.generateReport.title
+                             ? SideBarCSS["selected"]
+                             : ""
+                           }`} 
+                           onClick={() => handleNavItemClick(props.sideBarOptions.generateReport)}>
+                           <FaRegFileAlt className={SideBarCSS["icons"]}/> 
+                           <Link to={props.sideBarOptions.generateReport.path}>
+                           <span>
+                              <p className={SideBarCSS["hide"]}>
+                                {props.sideBarOptions.generateReport.title}
+                              </p>
+                            </span>
+                                </Link>
+                         </div> 
+                        ) 
+                        
                     }
-            -- -- -- (up-next)-- -- -- --*/}
-            
+      
             </div>
           </>
         )}

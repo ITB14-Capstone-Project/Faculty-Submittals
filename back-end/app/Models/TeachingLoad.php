@@ -26,12 +26,5 @@ class TeachingLoad extends Model
     {
         return $this->belongsTo(User::class, 'user_id' , 'id');
     }
-
-    // Optionally, relationship with the user who assigned the load
-    /* 
-    public function assignedByUser()
-    {
-        return $this->belongsTo(User::class, 'assigned_by');
-    }
-    */    
+  
 }

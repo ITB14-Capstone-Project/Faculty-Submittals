@@ -295,7 +295,6 @@ const ManageUsers = () => {
                   name="middlename"
                   value={newFaculty.middlename}
                   onChange={handleInputChange}
-                  required
                 />
               </div>
               <div>

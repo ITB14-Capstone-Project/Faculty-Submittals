@@ -20,11 +20,18 @@ use Barryvdh\DomPDF\Facade\Pdf;
 
 class AdminController
 {
-    public function generateReport()
+    public function reportsPerSemester()
     {
-        $data = Submittals::all(); // Fetch your data
-        $pdf = Pdf::loadView('reports.report', compact('data'));
-        return $pdf->download('report.pdf'); // To download
+        $perSemester = Submittals::all(); 
+        $pdf = Pdf::loadView('reports.report', compact('perSemester'));
+        return $pdf->download('report.pdf');
+    }
+
+    public function reportsPerDocument()
+    {
+        $document = TeachingLoad::all(); 
+        $pdf = Pdf::loadView('reports.report', compact('document'));
+        return $pdf->download('report.pdf');
     }
 
     function submittalsSummary()
@@ -444,30 +451,36 @@ class AdminController
 
     function assignDocuments(Request $request)
     {
-        // Validate the incoming request data
-        $validator = Validator::make($request->all(), [
-            'user_id' => 'required|exists:users,id', // Ensure the user_id exists in users table
-            'document_name' => 'required|string|max:255',
-            'document_description' => 'required|string',
-            'file_format' => 'required|string',
-            'due_date' => 'required|date',
-            'created_by' => 'required|string', // Ensure created_by user exists
-            'created_date' => 'required|date',
-        ]);
+        try{
 
-        // Handle validation errors
-        if ($validator->fails()) {
-            return response()->json($validator->errors(), 422);
+            // Validate the incoming request data
+            $validator = Validator::make($request->all(), [
+                'user_id' => 'required|exists:users,id', // Ensure the user_id exists in users table
+                'document_name' => 'required|string|max:255',
+                'document_description' => 'required|string',
+                'file_format' => 'required|string',
+                'due_date' => 'required|date',
+                'created_by' => 'required|string', // Ensure created_by user exists
+                'created_date' => 'required|date',
+            ]);
+
+            // Handle validation errors
+            if ($validator->fails()) {
+                return response()->json($validator->errors(), 422);
+            }
+
+            $validatedData = $validator->validated();
+
+            $validatedData['created_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
+
+
+            $document = Documents::create($validatedData);
+
+            return response()->json(['status' => 201, 'message' => 'Document Created', 'data' => $document]);
+
+        }catch(Throwable $th){
+            return response()->json(['message' => $th->getMessage()], 500);
         }
-
-        $validatedData = $validator->validated();
-
-        $validatedData['created_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
-        $validatedData['due_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
-
-        $document = Documents::create($validatedData);
-
-        return response()->json(['status' => 201, 'message' => 'Document Created', 'data' => $document]);
     }
 
 
@@ -497,7 +510,6 @@ class AdminController
         $validatedData = $validator->validated();
 
         $validatedData['created_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
-        $validatedData['due_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
 
         // Update the document
         $document->update($validatedData);
@@ -571,8 +583,6 @@ class AdminController
             return response()->json(['message' => 'Document Already Assigned to Faculty!'], 400);
         }
 
-
-        $validatedData['due_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
         $validatedData['assigned_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
 
         // Create the document
@@ -610,7 +620,6 @@ class AdminController
         }
         $validatedData = $validator->validated();
 
-        $validatedData['due_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
         $validatedData['assigned_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
 
         // Update the document with the new data

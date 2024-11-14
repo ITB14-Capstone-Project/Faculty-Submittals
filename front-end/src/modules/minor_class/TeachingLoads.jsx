@@ -11,8 +11,6 @@ const TeachingLoads = ({ teachingLoads, onViewDocuments, selectedCourses }) => {
     submittalsSummaryError,
   } = useFetchTeachingLoads();
 
-  console.log(submittalsSummary);
-
   return (
     <div className={styles.container}>
       {teachingLoads.length <= 0 ? (

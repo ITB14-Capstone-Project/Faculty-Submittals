@@ -17,18 +17,17 @@ use App\Models\Submittals;
 class FacultyController 
 {  
     function submitFaculty(Request $request) {
-
         DB::beginTransaction();
-
-        try{
-
+    
+        try {
             $get_user_id = $request->input('id');
             $get_document_id = $request->input('document_id');
             $get_course_code = $request->input('course');
             $get_formatted_submitted_date = Carbon::now('Asia/Manila');
-
+    
             $file = $request->file('file');
             
+            // Create a new submission record
             Submittals::create([
                 'user_id' =>  $get_user_id,
                 'submitted_by' => 'faculty_member',
@@ -36,52 +35,52 @@ class FacultyController
                 'document_id' =>  $get_document_id,
                 'document_name' => $file->getClientOriginalName(),
                 'mime_type' => $file->getClientOriginalExtension(),
-                'size' => filesize($file) ,
+                'size' => number_format($file->getSize() / 1024 / 1024, 2),
                 'submitted_date' => $get_formatted_submitted_date->Format('Y-m-d H:i:s'),
-                'document_path' => $request->file('file')->store( $get_user_id . '/' . $get_course_code , 'public' ) ,
-                'status' => 'submitted',
+                'document_path' => $request->file('file')->store($get_user_id . '/' . $get_course_code, 'public'),
+                'status' => 'submitted', // Make sure to set the status here
             ]);
             DB::commit();
-        
-            return response()->json(['message' => 'Successfully Submitted!' ], 201);
-            
-        }catch(\Throwable $th){
+    
+            return response()->json(['message' => 'Successfully Submitted!'], 201);
+    
+        } catch (\Throwable $th) {
             DB::rollback();
             return response()->json(['error' => $th->getMessage()], 500);
         }
-    
     }
-
+    
     function resubmitFaculty(Request $request, $id = 0) {
         DB::beginTransaction();
-
-        try{
-           
+    
+        try {
             $get_user_id = $request->input('id');
             $get_document_id = $request->input('document_id');
             $get_course_code = $request->input('course');
-            $get_existing_document_path = Submittals::find($id);
             $get_formatted_submitted_date = Carbon::now('Asia/Manila');
             
-            /* che-check if may nag-exist sa Documents table and user_id at document_name */
-            $validator = Validator::make($request->all(),[
+            // Validate the request
+            $validator = Validator::make($request->all(), [
                 'id' => 'required|exists:users',
                 'course' => 'required|exists:teaching_loads',
             ]);
-
-            if($validator->fails()){
+    
+            if ($validator->fails()) {
                 return response()->json(['message' => $validator->messages()], 422);
             }
-            
-
-            $file = $request->file('file');
-            
-
-            if(Storage::disk('public')->exists($get_existing_document_path->document_path)){
-                Storage::disk('public')->delete($get_existing_document_path->document_path);
-            }
-
-            if($get_existing_document_path){
+    
+            // Find the existing submittal entry
+            $get_existing_document_path = Submittals::find($id);
+    
+            if ($get_existing_document_path) {
+                // Delete the old file if it exists
+                if (Storage::disk('public')->exists($get_existing_document_path->document_path)) {
+                    Storage::disk('public')->delete($get_existing_document_path->document_path);
+                }
+    
+                $file = $request->file('file');
+                
+                // Update the existing submittal with the new file and status
                 $get_existing_document_path->update([
                     'user_id' =>  $get_user_id,
                     'submitted_by' => 'faculty_member',
@@ -89,23 +88,25 @@ class FacultyController
                     'document_id' =>  $get_document_id,
                     'document_name' => $file->getClientOriginalName(),
                     'mime_type' => $file->getClientOriginalExtension(),
-                    'size' => filesize($file) ,
+                    'size' => number_format($file->getSize() / 1024 / 1024, 2),
                     'submitted_date' => $get_formatted_submitted_date->Format('Y-m-d H:i:s'),
-                    'document_path' => $request->file('file')->store( $get_user_id . '/' . $get_course_code , 'public' ) ,
+                    'document_path' => $request->file('file')->store($get_user_id . '/' . $get_course_code, 'public'),
                     'status' => 'submitted',
                 ]);
-
-                return response()->json(['message' => 'Successfully Submitted!' ], 200);
-            } 
-            DB::commit();
-
-            
-        }catch(\Throwable $th){
+    
+                DB::commit();
+                return response()->json(['message' => 'Successfully Resubmitted!'], 200);
+            } else {
+                DB::rollback();
+                return response()->json(['error' => 'Submission not found.'], 404);
+            }
+    
+        } catch (\Throwable $th) {
             DB::rollback();
             return response()->json(['error' => $th->getMessage()], 500);
         }
-    
     }
+    
 
     public function setDocumentsNotified($id = 0) {
         try{

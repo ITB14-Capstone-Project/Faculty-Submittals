@@ -1,64 +1,184 @@
+/* Main container for the report generation section */
 .generate-reports-container {
-  max-width: 90rem;
+  max-width: 1000px;
   margin: 0 auto;
-  padding: 20px;
-  font-family: Arial, sans-serif;
-  background-color: rgba(255, 255, 255, 0.9);
-  border-radius: 10px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  text-align: center; 
+  padding: 40px;
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1), 0 6px 24px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: all 0.3s ease-in-out;
+  border: 1px solid #e4e4e4; 
 }
 
-.generate-reports-container h1 {
-  background-color: rgba(255, 213, 192, 0.5);
-  padding: 10px;  
-  margin-top: 0;
-  margin:0 0 1rem;  
-  border-top-left-radius: 10px;
-  border-top-right-radius: 10px;
+.generate-reports-container:hover {
+  transform: translateY(-1px);
+}
+
+.generate-reports-container h1,
+.generate-reports-container h2 {
+  background-color: #4A90E2;
+  color: white;
+  padding: 20px 30px;
+  margin: 0;
+  border-radius: 12px;
+  font-size: 28px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+}
+.generate-reports-container h1{
+  border-bottom: 3px solid #2C6E9F;
+}
+
+.generate-reports-container h1{
+  background-color: #e2733b;
+  border-bottom: 3px solid #e2733b;
 }
 
 
-.generate-reports-container button{
+.reports-section div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  margin-bottom: 30px;
+  gap: 30px;
+}
+
+
+.generate-reports-container button {
   margin: 1rem;
+  transition: all 0.2s ease-in-out;
 }
+
 
 .generate-button {
-  background-color: #007BFF;
+  background-color: #66c2a4;
   color: white;
   border: none;
-  padding: 10px 20px;
-  border-radius: 5px;
+  padding: 16px 40px;
+  border-radius: 10px;
   cursor: pointer;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  width: auto;
+}
+
+.generate-button:hover {
+  background-color: #58b38e;
+}
+
+.generate-button:active {
+  background-color: #48a073;
+  transform: translateY(0);
+}
+
+
+.reports-table th, .reports-table td {
+  padding: 18px 25px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 16px;
+  color: #333;
+}
+
+.reports-table th {
+  background-color: #f0f0f0;
+  font-weight: 700;
+  color: #333;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.reports-table tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+.reports-table tr:hover {
+  background-color: #f2f2f2;
+  cursor: pointer;
+  transform: translateY(-1px);
+  transition: all 0.2s ease-in-out;
+}
+
+.reports-table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 20px;
+  border-radius: 8px; 
+  overflow: hidden; 
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); 
 }
 
 @media screen and (max-width: 768px) {
   .generate-reports-container {
     max-width: 90%;
-    padding: 10px;
-    border-radius: 0;
+    padding: 20px;
+    border-radius: 12px;
     box-shadow: none;
+  }
+
+  .generate-button {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 16px;
+  }
+
+  .reports-table th, .reports-table td {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .generate-reports-container h1 {
+    font-size: 24px;
+    padding: 18px;
   }
 
   .semester-select select {
     width: 100%;
-  }
-
-  th, td {
-    padding: 8px;
-  }
-
-  .course-list-header h1 {
-    font-size: 20px;
-  }
-
-  .course-list-header h3 {
+    padding: 14px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
     font-size: 16px;
   }
 
-  .course-list-controls {
-    flex-direction: column;
-    align-items: flex-start;
+  .course-list-header h1 {
+    font-size: 18px;
   }
 
+  .course-list-header h3 {
+    font-size: 14px;
+  }
+}
+
+/* Focused input field */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border: 2px solid #4A90E2;
+  box-shadow: 0 0 5px rgba(74, 144, 226, 0.5);
+}
+
+/* More polished select dropdown for semester */
+.semester-select select {
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 16px;
+  background-color: #fafafa;
+  transition: all 0.2s ease-in-out;
+}
+
+.semester-select select:hover {
+  background-color: #f4f4f4;
+}
+
+.semester-select select:focus {
+  border-color: #66c2a4;
+  background-color: #fff;
 }

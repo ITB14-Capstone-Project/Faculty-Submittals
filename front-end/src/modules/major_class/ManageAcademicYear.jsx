@@ -25,40 +25,6 @@ const ManageAcademicYear = () => {
   const [showSecondTable, setShowSecondTable] = useState(false);
   const [selectedDocumentId, setSelectedDocumentId] = useState(null);
 
-  const generateReport = async () => {
-    try {
-      const response = await fetch(
-        "http://127.0.0.1:8000/api/admin/generate-report",
-        {
-          method: "GET",
-          headers: {
-            Accept: "application/pdf",
-          },
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error("Failed to generate report");
-      }
-
-      // Convert response into a Blob object
-      const blob = await response.blob();
-
-      // Create a temporary link element for downloading
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.setAttribute("download", "report.pdf"); // Specify the download filename
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-
-      // Release the object URL after downloading to avoid memory leaks
-      window.URL.revokeObjectURL(url);
-    } catch (error) {
-      console.error("Error generating report:", error);
-    }
-  };
 
   useEffect(() => {
     if (setDocuments?.length > 0) {
@@ -275,9 +241,6 @@ const ManageAcademicYear = () => {
         </div>
       </div>
 
-      <div>
-        <button onClick={generateReport}>Download PDF Report</button>
-      </div>
     </div>
   );
 };

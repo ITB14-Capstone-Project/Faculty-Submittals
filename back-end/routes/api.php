@@ -80,7 +80,8 @@ Route::prefix('admin/')->group(function () {
     Route::get('submittals-summary', [AdminController::class, 'submittalsSummary']);
     Route::post('overall-submittals-summary', [AdminController::class, 'overallSubmittalsSummary']);
 
-    Route::get('generate-report', [AdminController::class, 'generateReport']);
+    Route::get('report-per-semester', [AdminController::class, 'reportsPerSemester']);
+    Route::get('report-per-document', [AdminController::class, 'reportsPerDocument']);
 });
 
 
