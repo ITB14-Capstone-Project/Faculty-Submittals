@@ -14,8 +14,13 @@ import { useCreateTeachingLoad } from "../hooks/teaching-loads/useCreateTeaching
 import { useFetchFacultyMembers } from "../hooks/users/useFetchFacultyMembers";
 import { useFormatDate } from "../hooks/useFormatDate";
 
+import { ToastContainer } from 'react-toastify';
+import { useToastMessage } from "../hooks/useToastMessage";
+import 'react-toastify/dist/ReactToastify.css'; 
+
 const Managecourse = () => {
   const { formatDate } = useFormatDate();
+  const { notify } = useToastMessage()
   const [isAddLoad, setAddLoad] = useState(false);
   const [isAssigned, setAssigned] = useState(false);
   const [multipleFaculty, setMultipleFaculty] = useState([]);
@@ -27,11 +32,12 @@ const Managecourse = () => {
   });
 
   const { visibleRecords, handleToggleRecords, showAllRecords } = useToggleRecords();
-  const { createCourse, createCourseLoading, createCourseError } = useCreateCourse();
-  const { courses, fetchCoursesLoading, fetchCoursesError, refetchCourses } = useFetchCourses();
-  const { createTeachingLoad, createTeachingLoadLoading, createTeachingLoadError, createTeachingLoadSuccess } = useCreateTeachingLoad();
+  const { createCourse, createCourseLoading, createCourseSuccess, createCourseError, setCreateCourseError,
+    setCreateCourseSuccess } = useCreateCourse();
+  const { courses, fetchCoursesLoading, refetchCourses } = useFetchCourses();
+  const { createTeachingLoad, createTeachingLoadLoading, createTeachingLoadError, createTeachingLoadSuccess, setCreateTeachingLoadError,setCreateTeachingLoadSuccess } = useCreateTeachingLoad();
   const { facultyMembers, fetchFacultyMembersLoading, fetchFacultyMembersError } = useFetchFacultyMembers();
-  const { role, id, fullname } = useContext(AuthContext) || {};
+  const { id, fullname } = useContext(AuthContext) || {};
   const [selectedIds, setSelectedIds] = useState([]);
   const [selectedCourses, setSelectedCourses] = useState([]);
   const { getFilteredData } = useSearchBar();
@@ -80,64 +86,81 @@ const Managecourse = () => {
       created_date: formattedDate,
     };
 
-    const createdCourse = await createCourse(data);
+    const isCreate = await createCourse(data);
 
-    if (createdCourse) {
-      alert("New course has been created successfully.");
+    if (isCreate) {
       setAddLoad(false);
-      await refetchCourses();
-    }
+      setTeachingLoad({
+        course_code: "",
+        course_description: "",
+        searchTerm: "",
+        course: "",
+      });
 
-    setTeachingLoad({
-      course_code: "",
-      course_description: "",
-      searchTerm: "",
-      course: "",
-    });
+      if (createCourseSuccess) {
+        await refetchCourses();
+      }
+    }
   };
 
   const handleCreateTeachingLoad = async () => {
     try {
-      // Collect promises for all teaching loads creation
       const promises = selectedCourses.flatMap(async (course) => {
         return multipleFaculty.map(async (faculty) => {
           const data = {
-            user_id: Number(faculty.id), // Use the faculty ID directly
+            user_id: Number(faculty.id), 
             email: faculty.email,
             course: course.course_code,
             course_description: course.course_description,
             assigned_by: course.created_by,
             assigned_date: formattedDate,
           };
-
-          // Call createTeachingLoad and return the result
-          return await createTeachingLoad(data);
+          await createTeachingLoad(data);
         });
       });
 
-      // Await all promises
       await Promise.all(promises);
 
       setSelectedCourses([]);
       setSelectedIds([]);
-      setAssigned(false); // Close modal or reset the state after success
+      setAssigned(false); 
     } catch (error) {
       console.error("Error creating teaching loads: ", error);
-      alert("There was an error creating the teaching load.");
+      notify("error", "There was an error creating the teaching load.");
     }
   };
-
-  /* real-time api response, if failed or if success */
   useEffect(() => {
-    if (createTeachingLoadSuccess || createTeachingLoadError) {
-      alert(createTeachingLoadSuccess || createTeachingLoadError);
+    if (createCourseError) {
+      notify('error', createCourseError);
+      setCreateCourseError(null)
+    } else if (createCourseSuccess) {
+      notify('success', createCourseSuccess);
+      setCreateCourseSuccess(null)
+
+      setTimeout(() => {
+        refetchCourses();
+      }, 5000); 
+    } else if (createTeachingLoadSuccess) {
+      notify('success', createTeachingLoadSuccess);
+ 
+      setTeachingLoad({
+        course_code: "",
+        course_description: "",
+        searchTerm: "",
+        course: "",
+      }); 
+      setCreateTeachingLoadSuccess(null)
+    } else if (createTeachingLoadError) {
+      notify('error', createTeachingLoadError);
+      setCreateTeachingLoadError(null)
     }
-  }, [createTeachingLoadSuccess, createTeachingLoadError]);
+  }, [createCourseSuccess, createCourseError, createTeachingLoadSuccess, createTeachingLoadError, refetchCourses, notify]);
 
   if (fetchCoursesLoading) return <UseLoading />;
 
   return (
     <div className={styles["main-content"]}>
+      <ToastContainer />
       <div className={styles["sub-content"]}>
         <div className={styles["search-container"]}>
           <label htmlFor="search" className={styles["search-label"]}>

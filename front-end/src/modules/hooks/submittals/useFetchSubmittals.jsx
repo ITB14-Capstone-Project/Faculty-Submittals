@@ -8,8 +8,9 @@ export const useFetchSubmittals = () => {
 
 
     const fetchSubmittals = async () => {
-      setSubmittalsLoading(true);
       try {
+        setSubmittalsLoading(true);
+        
         const response = await axios.get(
           "http://127.0.0.1:8000/api/admin/submittals"
         );

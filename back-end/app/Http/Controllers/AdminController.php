@@ -22,17 +22,59 @@ class AdminController
 {
     public function reportsPerSemester()
     {
-        $perSemester = Submittals::all(); 
-        $pdf = Pdf::loadView('reports.report', compact('perSemester'));
-        return $pdf->download('report.pdf');
+        try {
+            $perSemester = Submittals::all();
+    
+            foreach ($perSemester as $sem) {
+                $size = $sem->size;
+                
+                if ($size >= 1073741824) { 
+                    $sem->formatted_size = number_format($size / 1073741824, 2) . ' GB';
+                } elseif ($size >= 1048576) {
+                    $sem->formatted_size = number_format($size / 1048576, 2) . ' MB';
+                } elseif ($size >= 1024) { 
+                    $sem->formatted_size = number_format($size / 1024, 2) . ' KB';
+                } else {
+                    $sem->formatted_size = $size . ' Bytes';
+                }
+            }
+    
+            $pdf = Pdf::loadView('reports.report', compact('perSemester'));
+            return $pdf->download('report.pdf');
+        } catch (\Throwable $th) {
+            return response()->json(['message' => $th->getMessage()], 500);
+        }
     }
+    
 
     public function reportsPerDocument()
     {
-        $document = TeachingLoad::all(); 
-        $pdf = Pdf::loadView('reports.report', compact('document'));
-        return $pdf->download('report.pdf');
+        try{
+            $document = TeachingLoad::all(); 
+            $pdf = Pdf::loadView('reports.report', compact('document'));
+            return $pdf->download('report.pdf');
+        }catch(\Throwable $th){
+            return response()->json(['message' => $th->getMessage()],500);
+        }
     }
+
+    public function reportsPerNotCompleted()
+    {
+    try {
+        $notYetCompleted = SetDocuments::with('teachingLoad', 'submittals')
+        ->select('id','teaching_loads_id','course')
+        ->whereHas('submittals', function($query){
+            $query->where('status', '!=', 'approved');
+        })->get();
+        
+        // return response()->json(['data'  => $notYetCompleted], 200);
+       $pdf = Pdf::loadView('reports.report', compact('notYetCompleted'));
+       return $pdf->download("report.pdf");
+
+    } catch (\Throwable $th) {
+        return response()->json(['message'  => $th->getMessage()], 500);
+    }
+}
 
     function submittalsSummary()
     {
@@ -370,27 +412,29 @@ class AdminController
 
     function assignCourses(Request $request)
     {
-        // Validate the incoming request data
-        $validator = Validator::make($request->all(), [
-            'user_id' => 'required|exists:users,id', // Ensure the user_id exists in users table
-            'course_code' => 'required|string|max:255',
-            'course_description' => 'required|string',
-            'created_by' => 'required|string', // Ensure created_by user exists
-            'created_date' => 'required|date',
-        ]);
+        try{    
+            $validator = Validator::make($request->all(), [
+                'user_id' => 'required|exists:users,id', 
+                'course_code' => 'required|string|max:255|unique:Courses',
+                'course_description' => 'required|string',
+                'created_by' => 'required|string',
+                'created_date' => 'required|date',
+            ]);
 
-        // Handle validation errors
-        if ($validator->fails()) {
-            return response()->json($validator->errors(), 422);
+            if ($validator->fails()) {
+                return response()->json(['message' => $validator->errors()], 422);
+            }
+            $validatedData = $validator->validated();
+
+            $validatedData['created_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
+
+            $course = Courses::create($validatedData);
+
+            return response()->json(['status' => 201, 'message' => 'Course Created', 'data' => $course]);
+
+        }catch(\Throwable $th){
+            return response()->json(['message' => $th->getMessage()] ,500);
         }
-        $validatedData = $validator->validated();
-
-        $validatedData['created_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
-
-        // Create a new course
-        $course = Courses::create($validatedData);
-
-        return response()->json(['status' => 201, 'message' => 'Course Created', 'data' => $course]);
     }
 
     function updateCourses(Request $request, $id)
@@ -401,7 +445,6 @@ class AdminController
             return response()->json(['status' => 404, 'message' => 'Course Not Found'], 404);
         }
 
-        // Validate the incoming request data
         $validator = Validator::make($request->all(), [
             'user_id' => 'required|exists:users,id',
             'course_code' => 'required|string|max:255',
@@ -410,7 +453,6 @@ class AdminController
             'created_date' => 'required|date',
         ]);
 
-        // Handle validation errors
         if ($validator->fails()) {
             return response()->json($validator->errors(), 422);
         }
@@ -419,7 +461,6 @@ class AdminController
 
         $validatedData['created_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
 
-        // Update the course
         $course->update($validatedData);
 
         return response()->json(['status' => 200, 'message' => 'Course Updated', 'data' => $course]);
@@ -433,14 +474,13 @@ class AdminController
             return response()->json(['status' => 404, 'message' => 'Course Not Found'], 404);
         }
 
-        // Delete the course
         $course->delete();
 
         return response()->json(['status' => 200, 'message' => 'Course Deleted']);
     }
 
     function viewDocuments()
-    {        // Retrieve all documents with their related user who created them
+    {       
         $documents = Documents::select(
             'id',
             'user_id',
@@ -462,7 +502,7 @@ class AdminController
             // Validate the incoming request data
             $validator = Validator::make($request->all(), [
                 'user_id' => 'required|exists:users,id', // Ensure the user_id exists in users table
-                'document_name' => 'required|string|max:255',
+                'document_name' => 'required|string|unique:Documents|max:255',
                 'document_description' => 'required|string',
                 'file_format' => 'required|string',
                 'due_date' => 'required|date',
@@ -472,7 +512,7 @@ class AdminController
 
             // Handle validation errors
             if ($validator->fails()) {
-                return response()->json($validator->errors(), 422);
+                return response()->json(['message' => $validator->errors()], 422);
             }
 
             $validatedData = $validator->validated();
@@ -482,7 +522,7 @@ class AdminController
 
             $document = Documents::create($validatedData);
 
-            return response()->json(['status' => 201, 'message' => 'Document Created', 'data' => $document]);
+            return response()->json(['message' => 'Document Created Successfully!', 'data' => $document], 201);
 
         }catch(Throwable $th){
             return response()->json(['message' => $th->getMessage()], 500);
@@ -568,18 +608,17 @@ class AdminController
             'document_name' => 'required|string|max:255',
             'document_description' => 'nullable|string',
             'file_format' => 'required|string|max:50',
-            'due_date' => 'required|date',
-            'assigned_by' => 'required|string', // Ensure 'assigned_by' references the user's ID
+            'due_date' => 'required|date_format:Y-m-d H:i:s',
+            'assigned_by' => 'required|string', 
             'assigned_date' => 'required|date',
         ]);
 
-        $validatedData = $validator->validated();
-
         // Handle validation errors
         if ($validator->fails()) {
-            return response()->json($validator->errors(), 422);
+            return response()->json(['message' => $validator->errors()], 422);
         }
 
+        $validatedData = $validator->validated();
         // Check if the document already exists
         $documentExists = SetDocuments::where('teaching_loads_id', $validatedData['teaching_loads_id'])
             ->where('document_name', $validatedData['document_name'])
@@ -595,7 +634,7 @@ class AdminController
         $document = SetDocuments::create($validatedData);
 
         return response()->json([
-            'message' => 'Document created successfully',
+            'message' => 'Document created successfully!',
             'data' => $document
         ], 201);
     }

@@ -43,5 +43,7 @@ export const useCreateTeachingLoad = () => {
     }
   };
 
-  return { createTeachingLoad, createTeachingLoadLoading, createTeachingLoadError, createTeachingLoadSuccess};
+  return { createTeachingLoad, createTeachingLoadLoading, createTeachingLoadError, createTeachingLoadSuccess,
+    setCreateTeachingLoadError,setCreateTeachingLoadSuccess
+  };
 };

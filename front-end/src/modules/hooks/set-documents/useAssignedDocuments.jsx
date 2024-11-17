@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
+import { useToastMessage } from "../useToastMessage";
 
 export const useAssignedDocuments = (course) => {
   const [assignedDocuments, setAssignedDocuments] = useState([]);
@@ -7,6 +8,7 @@ export const useAssignedDocuments = (course) => {
     useState(false);
   const [assignedDocumentsError, setAssignedDocumentsError] = useState(null);
 
+  const { notify } = useToastMessage()
 
     const fetchAssignedDocuments = async () => {
       setAssignedDocumentsLoading(true);
@@ -14,9 +16,24 @@ export const useAssignedDocuments = (course) => {
         const response = await axios.get(
           `http://127.0.0.1:8000/api/admin/assigned-documents?course=${course}`
         );
+        
         setAssignedDocuments(response.data.data); // Adjust based on API response structure
       } catch (err) {
-        setAssignedDocumentsError(err.message);
+        if (err.response) {
+          switch (err.response.status) {
+            case 400:
+            case 422:
+              setAssignedDocumentsError(Object.values(err.response.data.message));
+              break;
+            case 500:
+              setAssignedDocumentsError('Internal Server Error. Please try again later. ' + err.response.data.message);
+              break;
+            default:
+              setAssignedDocumentsError('An unexpected error occurred.');
+          }
+        } else {
+          setAssignedDocumentsError('Network error. Please check your connection.');
+        }
       } finally {
         setAssignedDocumentsLoading(false);
       }

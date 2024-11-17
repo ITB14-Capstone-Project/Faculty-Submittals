@@ -4,121 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel='stylesheet' href="{{ public_path('css/app.css') }}">
     <title>Generate Report</title>
-    <style>
-                body {
-                    font-family: 'Arial', sans-serif;
-                    margin: 0;
-                    padding: 0;
-                    display: flex;
-                    flex-direction: column;
-                    min-height: 100vh;
-                }
 
-                .report-container {
-                    width: 90%; 
-                    max-width: 1200px;
-                    margin: 20px auto;
-                    background-color: #ffffff;
-                    padding: 30px;
-                    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
-                    border-radius: 10px;
-                    flex-grow: 1;
-                }
-
-                .header {
-                    text-align: center;
-                    margin-bottom: 30px;
-                }
-
-                .header .logo {
-                    max-width: 150px; 
-                    margin-bottom: 15px;
-                }
-
-                .header h1 {
-                    font-size: 36px;
-                    color: rgb(244, 121, 58);
-                    margin-bottom: 15px;
-                }
-
-                .report-date {
-                    font-size: 16px;
-                    color: #555;
-                    text-align: right;
-                    margin-top: -10px;
-                }
-
-                .report-table {
-                    width: 100%;
-                    border-collapse: collapse;
-                    margin-top: 20px;
-                    font-size: 16px;
-                }
-
-                .report-table th, .report-table td {
-                    padding: 12px 20px;
-                    text-align: left;
-                    border: 1px solid #ddd;
-                    font-weight: normal;
-                }
-
-                .report-table th {
-                    background-color: #f7f7f7;
-                    color: #333;
-                    font-weight: bold;
-                }
-
-                .report-table td {
-                    background-color: #fff;
-                    color: #333;
-                }
-
-                .report-table tr:nth-child(even) {
-                    background-color: #fafafa;
-                }
-
-                .report-table tr:hover {
-                    background-color: #f1f1f1;
-                }
-
-                footer {
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: center;
-                    background-color: rgb(244, 121, 58);
-                    color: white;
-                    padding: 15px 20px;
-                    font-size: 14px;
-                    margin-top: 30px;
-                    border-radius: 8px;
-                }
-
-                .footer-left, .footer-right {
-                    display: inline-block;
-                    vertical-align: middle;
-                }
-
-                .footer-logo {
-                    max-width: 60px;
-                    margin-right: 10px;
-                }
-
-                img.img-fluid {
-                    max-width: 100%;
-                    height: auto;
-                }
-
-    <style>
 </head>
   
 <body>
     @if(isset($perSemester))
         <div class="report-container">
             <div class="header">
-                <img src="{{ asset('images/ccs-logo.png') }}" alt="Logo" class="logo">
+            <img src="{{ public_path('images/ccs-logo.png') }}" alt="Logo" class="logo">
+
                 <h1>Reports Per Semester</h1>
-                <p class="report-date">Generated on: {{ \Carbon\Carbon::now('Asia/Manila')->format('F j,Y') }}</p>
+                <p class="report-date">Generated on: {{ \Carbon\Carbon::now('Asia/Manila')->format('F j,Y @ h:i:s A') }}</p>
             </div>
 
             <table class="report-table">
@@ -134,33 +32,31 @@
                         <tr>
                             <td>{{ $sem->id }}</td>
                             <td>{{ $sem->document_name ?? '--' }}</td>
-                            <td>{{ $sem->size . ' MB ' }}</td>
+                            <td>{{ $sem->formatted_size }}</td>
                         </tr>
                     @endforeach
                 </tbody>
             </table>
 
-            <footer>
+            <div class='footer'>
                 <div class="footer-left">
-                    <!-- Use absolute URL for image paths in footer as well -->
-                    <img src="{{ asset('images/css-logo.png') }}" alt="DeptLogo" class="footer-logo">
+                    <img src="{{ public_path('images/ccs-logo.png') }}" alt="DeptLogo" class="footer-logo">
                     <span> | CCS Department: Document Submittals Monitoring System</span>
                 </div>
                 <div class="footer-right">
-                    <img src="{{ asset('images/pnc_logo.png') }}" alt="UniLogo" class="footer-logo">
+                    <img src="{{ public_path('images/pnc-logo.png') }}" alt="UniLogo" class="footer-logo">
                     <span> | PnC(UC) Dangal ng Bayan, bringing pride and honor to the nation.</span>
                 </div>
-            </footer>
+            </div>
         </div>
 
     @elseif(isset($document))
     
         <div class="report-container">
             <div class="header">
-                <!-- Use absolute URL for image paths to ensure they load in PDF generation -->
-                <img src="{{ asset('images/ccs-logo.png') }}" alt="Logo" class="logo">
+                <img src="{{ public_path('images/ccs-logo.png') }}" alt="Logo" class="logo">
                 <h1>Reports Per Document</h1>
-                <p class="report-date">Generated on: {{ \Carbon\Carbon::now('Asia/Manila')->format('d-m-Y H:i:s') }}</p>
+                <p class="report-date">Generated on: {{ \Carbon\Carbon::now('Asia/Manila')->format('F j,Y @ h:i:s A') }}</p>
             </div>
 
             <table class="report-table">
@@ -186,19 +82,61 @@
                 </tbody>
             </table>
 
-            <footer>
+            <footer class="footer">
                 <div class="footer-left">
-                    <!-- Use absolute URL for image paths in footer as well -->
-                    <img src="{{ asset('images/dept_logo.png') }}" alt="DeptLogo" class="footer-logo">
+                    <img src="{{ public_path('images/ccs-logo.png') }}" alt="DeptLogo" class="footer-logo">
                     <span> | CCS Department: Document Submittals Monitoring System</span>
                 </div>
                 <div class="footer-right">
-                    <img src="{{ asset('images/uni_logo.png') }}" alt="UniLogo" class="footer-logo">
+                    <img src="{{ public_path('images/pnc-logo.png') }}" alt="UniLogo" class="footer-logo">
                     <span> | PnC(UC) Dangal ng Bayan, bringing pride and honor to the nation.</span>
                 </div>
             </footer>
         </div>
 
+    @elseif($notYetCompleted)
+    
+    <div class="report-container">
+            <div class="header">
+                <img src="{{ public_path('images/ccs-logo.png') }}" alt="Logo" class="logo">
+                <h1>Reports for Not Yet Completed</h1>
+                <p class="report-date">Generated on: {{ \Carbon\Carbon::now('Asia/Manila')->format('F j,Y @ h:i:s A') }}</p>
+            </div>
+
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Faculty ID</th>
+                        <th>Course</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($notYetCompleted as $doc)
+                        <tr>
+                            <td>{{ $doc->id }}</td>
+                            <td>{{ $doc->teachingLoad->user_id ?? '--' }}</td>
+                            <td>{{ $doc->course ?? '--' }}</td>
+                            <td>{{ $doc->teachingLoad->email ?? '--' }}</td>
+                            <td>{{ $doc->submittals[0]->status ?? '--' }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+
+            <footer class="footer">
+                <div class="footer-left">
+                    <img src="{{ public_path('images/ccs-logo.png') }}" alt="DeptLogo" class="footer-logo">
+                    <span> | CCS Department: Document Submittals Monitoring System</span>
+                </div>
+                <div class="footer-right">
+                    <img src="{{ public_path('images/pnc-logo.png') }}" alt="UniLogo" class="footer-logo">
+                    <span> | PnC(UC) Dangal ng Bayan, bringing pride and honor to the nation.</span>
+                </div>
+            </footer>
+        </div>
     @endif
 
 </body>

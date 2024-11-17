@@ -5,7 +5,15 @@ import UseLoading from "../hooks/useLoading";
 import { useFetchPrivileges } from "../hooks/privileges/useFetchPrivileges";
 import { useUpdatePrivilege } from "../hooks/privileges/useUpdatePrivilege";
 
+import { ToastContainer } from "react-toastify";
+import { useToastMessage } from "../hooks/useToastMessage";
+import { useConfirmation } from "../hooks/useConfirmation";
+
 const ManagePrivileges = () => {
+
+  const { showSavePrivilege } = useConfirmation()
+  const { notify } = useToastMessage()
+
   const { createPrivilege, create_privilege_loading, create_privilege_error, create_privilege_success } = useUpdatePrivilege();
   const { fetch_privileges, privilege_loading } = useFetchPrivileges();
   const { id } = useContext(AuthContext) || {};
@@ -88,7 +96,7 @@ const ManagePrivileges = () => {
 
   const handleCreatePrivilege = async () => {
     if (!checkedCount) {
-      alert("You have to select at least one (1) privilege.");
+      notify("info","You have to select at least one (1) privilege.");
       return;
     }
   
@@ -110,15 +118,14 @@ const ManagePrivileges = () => {
     });
 
   
-    const yesNoDialog = confirm("Save the Privileges?");
+    const yesNoDialog = await showSavePrivilege("Save the Privileges?");
     if (yesNoDialog) {
       try {
-        alert("Privileges successfully updated!");
         await createPrivilege(privilegesToUpdate);
 
       } catch (error) {
         console.error("Error updating privileges", error);
-        alert("There was an error updating the privileges. Please try again.");
+        notify("error","There was an error updating the privileges. Please try again.");
       }
     }
   };
@@ -211,6 +218,7 @@ const ManagePrivileges = () => {
       <button onClick={handleCreatePrivilege} className={styles.save}>
         Save
       </button>
+      <ToastContainer/>
     </div>
   );
 };

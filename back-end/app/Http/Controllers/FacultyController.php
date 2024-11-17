@@ -35,10 +35,10 @@ class FacultyController
                 'document_id' =>  $get_document_id,
                 'document_name' => $file->getClientOriginalName(),
                 'mime_type' => $file->getClientOriginalExtension(),
-                'size' => number_format($file->getSize() / 1024 / 1024, 2),
+                'size' => filesize($file),
                 'submitted_date' => $get_formatted_submitted_date->Format('Y-m-d H:i:s'),
                 'document_path' => $request->file('file')->store($get_user_id . '/' . $get_course_code, 'public'),
-                'status' => 'submitted', // Make sure to set the status here
+                'status' => 'submitted',
             ]);
             DB::commit();
     
@@ -88,7 +88,7 @@ class FacultyController
                     'document_id' =>  $get_document_id,
                     'document_name' => $file->getClientOriginalName(),
                     'mime_type' => $file->getClientOriginalExtension(),
-                    'size' => number_format($file->getSize() / 1024 / 1024, 2),
+                    'size' => filesize($file),
                     'submitted_date' => $get_formatted_submitted_date->Format('Y-m-d H:i:s'),
                     'document_path' => $request->file('file')->store($get_user_id . '/' . $get_course_code, 'public'),
                     'status' => 'submitted',

@@ -14,14 +14,21 @@ import { useFetchTeachingLoads } from "../hooks/teaching-loads/useFetchTeachingL
 import { useCreateSetDocument } from "../hooks/set-documents/useCreateSetDocument";
 import { useFormatDate } from "../hooks/useFormatDate";
 
+import { useToastMessage } from "../hooks/useToastMessage";
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css'; 
+
 const SetDocuments = () => {
   const { formatDate } = useFormatDate();
-  const { role, id, fullname } = useContext(AuthContext) || {};
-  const { createDocument, documentLoading, documentError } = useCreateDocument();
+
+  const { notify } = useToastMessage()
+  
+  const { id, fullname } = useContext(AuthContext) || {};
+  const { createDocument, documentLoading , documentSuccess, documentError } = useCreateDocument();
   const { documents, fetchDocumentsLoading, fetchDocumentsError, refetchDocuments } = useFetchDocuments();
   const { visibleRecords, handleToggleRecords, showAllRecords } = useToggleRecords();
   const { teachingLoads, teachingLoadsLoading, teachingLoadsError } = useFetchTeachingLoads();
-  const { createSetDocument, createSetDocumentLoading, createSetDocumentError } = useCreateSetDocument();
+  const { createSetDocument, createSetDocumentLoading } = useCreateSetDocument();
 
   const [isAddLoad, setAddLoad] = useState(false);
   const [isAssigned, setAssigned] = useState(false);
@@ -57,36 +64,44 @@ const SetDocuments = () => {
       const filtered = getFilteredData(searchTerm, documents);
       setFilteredRecords(filtered);
     }
-
-    documentError && alert(documentError)
-  }, [searchTerm, documents, documentError]);
+      documentSuccess && notify('success', documentSuccess);
+      documentError && notify('error', documentError)
+   
+  }, [searchTerm, documents, documentSuccess, documentError  ]);
 
   const handleSubmitTeacherLoad = async () => {
     const data = {
-      user_id: id,
+      user_id: id,  
       document_name: inputs.document_name,
       document_description: inputs.document_description,
-      file_format: inputs.file_format.join(", "),
+      file_format: inputs.file_format.join(", "),  
       due_date: inputs.due_date,
-      created_by: fullname,
-      created_date: formattedDate,
+      created_by: fullname,  
+      created_date: formattedDate,  
     };
 
-    const createdDocument = await createDocument(data);
+    const created = await createDocument(data);
 
-    if (createdDocument) {
-      alert("New document has been created successfully.");
-      setAddLoad(false);
-      await refetchDocuments();
+    if (created) {
+      setAddLoad(false)
+      setInputs({
+        document_name: "",
+        document_description: "",
+        due_date: "",
+        file_format: [],
+      });
+
+      setTimeout(()=>{
+         refetchDocuments();
+      },5000)
+     
     }
+  
 
-    setInputs({
-      document_name: "",
-      document_description: "",
-      due_date: "",
-      file_format: [],
-    });
   };
+  
+  
+  
 
   const handleAssignToFaculty = async () => {
     setIsClicked(true);
@@ -133,13 +148,6 @@ const SetDocuments = () => {
     setSelectedDocs(selected);
     setAssigned(true);
   };
-
-  useEffect(()=>{
-    if(createSetDocumentError){
-      alert(createSetDocumentError)
-    }
-  },[createSetDocumentError])
-
   if (fetchDocumentsLoading) return <UseLoading />;
 
   return (
@@ -323,7 +331,7 @@ const SetDocuments = () => {
               Select Due Date
             </label>
             <input
-              type="date"
+              type="datetime-local"
               name="due_date"
               id="date"
               className={styles.inputField}
@@ -382,6 +390,7 @@ const SetDocuments = () => {
           </div>
         </div>
       )}
+      <ToastContainer/>  
     </div>
   );
 };

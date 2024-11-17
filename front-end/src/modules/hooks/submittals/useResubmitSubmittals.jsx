@@ -1,7 +1,10 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
+import { useToastMessage } from "../useToastMessage"
 
 export const useResubmitSubmittals = () => {
+  const { notify } = useToastMessage()
+
   const [resubmit_loading, setLoading] = useState(false);
   const [resubmit_error, setError] = useState(null);
   const [resubmit_success, setSuccess] = useState(null);
@@ -42,9 +45,8 @@ export const useResubmitSubmittals = () => {
   };
 
   useEffect(()=>{
-      resubmit_error && alert(resubmit_error)
-      resubmit_success && alert(resubmit_success)
-  },[ resubmit_error , resubmit_success ])
+      resubmit_error && notify('error',resubmit_error)
+  },[ resubmit_error , resubmit_success ], notify)
 
   return { resubmitSubmittals };
 };

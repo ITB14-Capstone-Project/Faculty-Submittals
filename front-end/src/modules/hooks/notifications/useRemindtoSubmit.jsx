@@ -1,8 +1,11 @@
 import { useState, useEffect } from 'react'
 import axios from 'axios';
 
+import { useToastMessage } from "../useToastMessage";
+
 export const useRemindtoSubmit = () => {
-    
+    const { notify } = useToastMessage()
+
     const [remindLoading, setremindLoading] = useState(false);
     const [remindremindSuccess, setremindSuccess] = useState(null)
     const [remindError, setremindError] = useState(null);
@@ -42,8 +45,8 @@ export const useRemindtoSubmit = () => {
         useEffect(()=>{
             remind()
          
-           remindremindSuccess && alert(remindremindSuccess)
-           remindError && alert(remindError)
+           remindremindSuccess && notify('success', remindremindSuccess)
+           remindError && notify("error", remindError)
            
         },[ remindremindSuccess, remindError ])
 

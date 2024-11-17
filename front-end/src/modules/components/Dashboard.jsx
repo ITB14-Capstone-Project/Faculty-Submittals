@@ -14,6 +14,8 @@ import { useNavigate } from "react-router-dom";
 import { useFetchSubmittals } from "../hooks/submittals/useFetchSubmittals";
 import { useRemindtoSubmit } from "../hooks/notifications/useRemindtoSubmit";
 
+import { ToastContainer } from "react-toastify";
+
 const Dashboard = ({ type }) => {
   const isAdmin = type === "admin";
 
@@ -419,6 +421,7 @@ const Dashboard = ({ type }) => {
           </button>
         )}
       </div>
+      <ToastContainer/>
     </div>
   );
 };

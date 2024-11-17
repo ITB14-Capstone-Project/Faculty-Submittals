@@ -1,15 +1,12 @@
-/* General body styles */
 body {
     font-family: 'Arial', sans-serif;
     margin: 0;
     padding: 0;
-    background-color: #f5f5f5;
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
+    height: 100vh; /* Ensures the body takes full height of the page */
 }
 
-/* Report container styles */
 .report-container {
     width: 90%; 
     max-width: 1200px;
@@ -19,9 +16,9 @@ body {
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
     border-radius: 10px;
     flex-grow: 1;
+    padding-bottom: 60px; /* Ensure there's space for the footer */
 }
 
-/* Header styles */
 .header {
     text-align: center;
     margin-bottom: 30px;
@@ -34,7 +31,7 @@ body {
 
 .header h1 {
     font-size: 36px;
-    color: #4A90E2;
+    color: rgb(244, 121, 58);
     margin-bottom: 15px;
 }
 
@@ -45,7 +42,6 @@ body {
     margin-top: -10px;
 }
 
-/* Table styles */
 .report-table {
     width: 100%;
     border-collapse: collapse;
@@ -79,30 +75,37 @@ body {
     background-color: #f1f1f1;
 }
 
-/* Footer styles */
-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #4A90E2;
-    color: white;
-    padding: 15px 20px;
-    font-size: 14px;
-    margin-top: 30px;
-    border-radius: 8px;
+.footer {
+    position: absolute;
+    bottom: 0;
+    left: 0; 
+    right: 0; 
+    width: 100%; 
+    display: block; 
+    padding: 0.5rem 1rem;
+    background-color: #fff;
+    border-top: 1px solid rgb(244, 121, 58);
+    box-shadow: 0 -1px 5px rgba(0, 0, 0, 0.1);
+    z-index: 1; 
 }
 
-.footer-left, .footer-right {
-    display: inline-block;
+.footer-right {
+    display: inline-block; 
     vertical-align: middle;
-}
+    margin-top: 5px;
+}   
 
 .footer-logo {
-    max-width: 60px;
-    margin-right: 10px;
+    width: 1.5rem;
+    margin-right: 0.3rem;
 }
 
-/* Responsive image sizes in header and footer */
+.footer span {
+    font-size: 0.8rem;
+    display: inline-block;
+}
+
+
 img.img-fluid {
     max-width: 100%;
     height: auto;

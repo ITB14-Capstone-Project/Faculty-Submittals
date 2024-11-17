@@ -16,7 +16,15 @@ import NoRecordsFound from '../hooks/useNoRecordsFound';
 import { useOpenDocument } from '../hooks/usePreviewDocument';
 import { useFormatDate } from '../hooks/useFormatDate';
 
+import { ToastContainer } from "react-toastify";
+import { useToastMessage } from "../hooks/useToastMessage";
+import { useConfirmation } from "../hooks/useConfirmation";
+
 const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, refetchAssignedDocuments }) => {
+
+  const { showSubmitDocument, showResubmitDocument } = useConfirmation()
+  const { notify } = useToastMessage()
+
   const { setdocumentPath } = useOpenDocument();
   const [file, setFile] = useState(null);
   const [chooseFileId, setchooseFileId] = useState();
@@ -51,7 +59,7 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
 
   const handleSubmit = async (idx) => {
     if (!file) {
-      alert("Please select a file to upload");
+      notify("error","Please select a file to upload");
       return;
     }
 
@@ -67,83 +75,96 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
       formData.append(key, value);
     });
 
-    try {
-      setLoadingDocumentId(idx); // Set loading state for the specific document
-      const response = await fetch('http://127.0.0.1:8000/api/faculty/documentViewer', {
-        method: 'POST',
-        body: formData
-      });
+    const dialog = await showSubmitDocument()  
 
-      const data = await response.json();
+    if(dialog){
 
-      switch (response.status) {
-        case 201:
-          const success = JSON.stringify(data.message);
-          alert(success.substring(1, success.length - 1));
-          await refetchAssignedDocuments();
-          break;
-        case 422:
-          const unprocessed = JSON.stringify(data.message.user_id || data.message.document_name);
-          alert(unprocessed.substring(1, unprocessed.length - 1));
-          break;
-        case 500:
-          const internal_error = JSON.stringify(data.error);
-          alert(internal_error.substring(1, internal_error.length - 1));
-          break;
-        default:
-          break;
+        try {
+          setLoadingDocumentId(idx); 
+          const response = await fetch('http://127.0.0.1:8000/api/faculty/documentViewer', {
+            method: 'POST',
+            body: formData
+          });
+
+          const data = await response.json();
+
+          switch (response.status) {
+            case 201:
+              const success = JSON.stringify(data.message);      
+              notify("success", success.substring(1, success.length - 1));
+              await refetchAssignedDocuments();
+            
+              break;
+            case 422:
+              const unprocessed = JSON.stringify(data.message.user_id || data.message.document_name);
+              notify("error", unprocessed.substring(1, unprocessed.length - 1));
+              break;
+            case 500:
+              const internal_error = JSON.stringify(data.error);
+              notify("error", internal_error.substring(1, internal_error.length - 1));
+              break;
+            default:
+              break;
+          }
+        } catch (err) {
+          console.error("Error uploading file", err);
+        } finally {
+          setLoadingDocumentId(null); 
+        }
       }
-    } catch (err) {
-      console.error("Error uploading file", err);
-    } finally {
-      setLoadingDocumentId(null); // Reset the loading state after completion
-    }
   };
 
   const handleResubmit = async (idx, submittalsIndex) => {
-    try {
-      setLoadingDocumentId(idx); // Set loading state for the specific document
-      const dataToBePost = { 
-        id, 
-        course: selectedCourse,
-        document_id: idx,
-        file 
-      };
+    const dialog = await showSubmitDocument()  
 
-      const formData = new FormData();
-      Object.entries(dataToBePost).forEach(([key, value]) => {
-        formData.append(key, value);
-      });
-
-      const response = await fetch(`http://127.0.0.1:8000/api/faculty/documentViewer/${submittalsIndex}`, {
-        method: 'POST',
-        body: formData
-      });
-
-      const data = await response.json();
-
-      switch (response.status) {
-        case 200:
-          const success = JSON.stringify(data.message);
-          alert(success.substring(1, success.length - 1));
-          await refetchAssignedDocuments();
-          break;
-        case 422:
-          const unprocessed = JSON.stringify(data.message.user_id || data.message.document_name);
-          alert(unprocessed.substring(1, unprocessed.length - 1));
-          break;
-        case 500:
-          const internal_error = JSON.stringify(data.error);
-          alert(internal_error.substring(1, internal_error.length - 1));
-          break;
-        default:
-          break;
+    if(dialog){
+      try {
+        setLoadingDocumentId(idx);
+        const dataToBePost = { 
+          id, 
+          course: selectedCourse,
+          document_id: idx,
+          file 
+        };
+  
+        const formData = new FormData();
+        Object.entries(dataToBePost).forEach(([key, value]) => {
+          formData.append(key, value);
+        });
+  
+        const response = await fetch(`http://127.0.0.1:8000/api/faculty/documentViewer/${submittalsIndex}`, {
+          method: 'POST',
+          body: formData
+        });
+  
+        const data = await response.json();
+  
+        switch (response.status) {
+          case 200:
+            const success = JSON.stringify(data.message);
+            notify('success',success.substring(1, success.length - 1));
+            await refetchAssignedDocuments();
+           
+              
+            break;
+          case 422:
+            const unprocessed = JSON.stringify(data.message.user_id || data.message.document_name);
+            notify('error',unprocessed.substring(1, unprocessed.length - 1));
+            break;
+          case 500:
+            const internal_error = JSON.stringify(data.error);
+            notify("error",internal_error.substring(1, internal_error.length - 1));
+            break;
+          default:
+            break;
+        }
+      } catch (error) {
+        console.error("Error uploading file", error);
+      } finally {
+        setLoadingDocumentId(null); 
       }
-    } catch (error) {
-      console.error("Error uploading file", error);
-    } finally {
-      setLoadingDocumentId(null); // Reset the loading state after completion
     }
+   
   };
 
   return (
@@ -226,6 +247,7 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
                     <button
                       className={MyCoursesCSS["resubmit-file-button"]}
                       onClick={() => handleResubmit(document.id, document.submittals?.map(val => val.id))}
+                      disabled={loadingDocumentId === document.id}
                     >
                       {loadingDocumentId === document.id ? <div className={LoginCSS["spinner"]} /> : "Resubmit"}
                     </button>
@@ -238,7 +260,8 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
                           {loadingDocumentId === document.id ? <div className={LoginCSS["spinner"]} /> : "Submit"}
                         </button>
                       ) : (
-                        <button key={document.id} className={MyCoursesCSS["submit-file-button"]} onClick={() => handleSubmit(document.id)}>
+                        <button key={document.id} className={MyCoursesCSS["submit-file-button"]} onClick={() => handleSubmit(document.id)}
+                        disabled={loadingDocumentId === document.id}>
                           {loadingDocumentId === document.id ? <div className={LoginCSS["spinner"]} /> : "Submit"}
                         </button>   
                       )}
@@ -258,6 +281,7 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
             </div>
         ))}
       </div>
+      <ToastContainer/>
     </div>  
   );
 };

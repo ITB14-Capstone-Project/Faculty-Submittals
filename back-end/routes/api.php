@@ -82,6 +82,7 @@ Route::prefix('admin/')->group(function () {
 
     Route::get('report-per-semester', [AdminController::class, 'reportsPerSemester']);
     Route::get('report-per-document', [AdminController::class, 'reportsPerDocument']);
+    Route::get('report-per-not-completed', [AdminController::class, 'reportsPerNotCompleted']);
 });
 
 

@@ -9,8 +9,16 @@ import { useResubmitSubmittals } from "../hooks/submittals/useResubmitSubmittals
 import Loading from "../hooks/useLoading";
 import { useSearchBar } from "../hooks/useSearchBar";
 import { AuthContext } from "./Admin_UI";
+import { useConfirmation } from "../hooks/useConfirmation";
+
+import { ToastContainer } from "react-toastify";
+import { useToastMessage } from "../hooks/useToastMessage";
 
 const MyFacultyMemberList = () => {
+
+  const { showApproveConfirmation, showResubmitConfirmation }= useConfirmation()
+  const { notify } = useToastMessage()
+
   const { role, fullname } = useContext(AuthContext) || {};
   const [showFile, setShowFile] = useState(false);
   const [imageToShow, setImageToShow] = useState(null);
@@ -49,7 +57,7 @@ const MyFacultyMemberList = () => {
   const handleCloseModal = () => setShowModal(false);
 
   const handleApproved = async (id) => {
-    const confirmMessage = window.confirm("Are you sure you want to approve the file?");
+    const confirmMessage = await showApproveConfirmation("Are you sure you want to approve the file?");
     if (confirmMessage) {
       await approveSubmittals(fullname, id);
       refetchSubmittals(); 
@@ -58,11 +66,11 @@ const MyFacultyMemberList = () => {
 
   const handleSubmitComment = async () => {
     if (!comment) {
-      alert("Please input a comment first!");
+      notify('info',"Please input a comment first");
       return;
     }
-
-    const confirmMessage = window.confirm("Are you sure you want to request a resubmission?");
+   
+    const confirmMessage = await showResubmitConfirmation("Are you sure you want to request a resubmission?");
     if (confirmMessage) {
       await resubmitSubmittals(selectedDocumentId, comment);
       refetchSubmittals();
@@ -71,10 +79,6 @@ const MyFacultyMemberList = () => {
     }
   };
 
-  useEffect(() => {
-    if (approve_error) alert(approve_error);
-    if (approved_message) alert(approved_message);
-  }, [approve_error, approved_message]);
 
   if (submittalsLoading) return <Loading />;
 
@@ -207,6 +211,7 @@ const MyFacultyMemberList = () => {
           </div>
         )}
       </div>
+      <ToastContainer/>
     </div>
   );
 };

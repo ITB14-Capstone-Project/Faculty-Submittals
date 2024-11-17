@@ -9,7 +9,16 @@ import { useCreateUser } from "../hooks/users/useCreateUser";
 import { useUpdateUser } from "../hooks/users/useUpdateUser";
 import { useDeleteUser } from "../hooks/users/useDeleteUser";
 
+
+import { ToastContainer } from "react-toastify";
+import { useToastMessage } from "../hooks/useToastMessage";
+import { useConfirmation } from "../hooks/useConfirmation";
+
 const ManageUsers = () => {
+
+  const { showDeleteUser } = useConfirmation()
+  const { notify } = useToastMessage()
+  
   const [showModal, setShowModal] = useState(false);
   const [modalMode, setModalMode] = useState("add");
   const [selectedFaculty, setSelectedFaculty] = useState(null);
@@ -49,8 +58,8 @@ const ManageUsers = () => {
   }, [newFaculty.searchTerm, users, fetchUsersLoading]);
 
   useEffect(() => {
-    updateErrorMessage && alert(updateErrorMessage);
-    deleteErrorMessage && alert(deleteErrorMessage);
+    updateErrorMessage && notify("error",updateErrorMessage);
+    deleteErrorMessage && notify('error',deleteErrorMessage);
   }, [updateErrorMessage, deleteErrorMessage]);
 
   const handleAddNewFacultyMember = () => {
@@ -109,12 +118,12 @@ const ManageUsers = () => {
       const createdUser = await createUser(data);
 
       if (createdUser) {
-        alert("New faculty member has been created successfully.");
+        notify("success","New faculty member has been created successfully.");
         setShowModal(false);
         await refetchUsers();
       }
     } catch {
-      alert("Failed to create faculty member. Please try again.");
+      notify("error","Failed to create faculty member. Please try again.");
     }
   };
 
@@ -163,12 +172,12 @@ const ManageUsers = () => {
       const updatedUser = await updateUser(selectedFaculty.id, updatedMember);
 
       if (updatedUser) {
-        alert("Faculty member updated successfully.");
+        notify("success","Faculty member updated successfully.");
         setShowModal(false);
         await refetchUsers();
       }
     } catch {
-      alert("Failed to update faculty member. Please try again.");
+      notify("error","Failed to update faculty member. Please try again.");
     }
   };
 
@@ -177,14 +186,13 @@ const ManageUsers = () => {
   };
 
   const handleDelete = async (member) => {
-    const confirmDelete = window.confirm(`Are you sure you want to delete ${member.firstname} ${member.lastname}?`);
+    const confirmDelete = await showDeleteUser(`Are you sure you want to delete ${member.firstname} ${member.lastname}?`);
     if (confirmDelete) {
       try {
         await deleteUser(member.id);
-        alert("Faculty member deleted successfully.");
         await refetchUsers();
       } catch {
-        alert("Failed to delete faculty member. Please try again.");
+        notify("error","Failed to delete faculty member. Please try again.");
       }
     }
   };
@@ -438,6 +446,7 @@ const ManageUsers = () => {
           </div>
         </div>
       )}
+      <ToastContainer/>
     </div>
   );
 };
