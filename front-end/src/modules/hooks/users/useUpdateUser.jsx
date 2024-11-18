@@ -7,6 +7,8 @@ export const useUpdateUser = () => {
 
   const updateUser = async (id, updatedData) => {
     setLoading(true);
+    setError(null)
+
     try {
       const response = await axios.put(`http://127.0.0.1:8000/api/users/${id}`, updatedData);
       return response.data;
@@ -15,7 +17,14 @@ export const useUpdateUser = () => {
         switch (err.response.status) {
           case 400:
           case 422:
-            setError(Object.values(err.response.data.message));
+            setError(String(
+                err.response.data.message.firstname ||
+                err.response.data.message.lastname ||
+                err.response.data.message.middlename || 
+                err.response.data.message.gender || 
+                err.response.data.message.email || 
+                err.response.data.message.password
+            ));
             break;
           case 500:
             setError('Internal Server Error. Please try again later.');

@@ -7,8 +7,8 @@ export const useFetchSetDocuments = () => {
   const [documentsError, setDocumentsError] = useState(null);
 
   const fetchSetDocuments = async () => {
-    setDocumentsLoading(true);
     try {
+      setDocumentsLoading(true);
       const response = await axios.get(
         "http://127.0.0.1:8000/api/admin/set-documents"
       );

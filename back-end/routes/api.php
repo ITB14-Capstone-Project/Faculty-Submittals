@@ -55,6 +55,7 @@ Route::prefix('admin/')->group(function () {
     Route::delete('set-documents/{id}', [AdminController::class, 'deleteSetDocuments']);
 
     Route::get('submittals', [AdminController::class, 'viewSubmittals']);
+    Route::get('submittals-completed', [AdminController::class, 'submittalsCompleted']);
     Route::post('approve-submittals/{id?}', [AdminController::class , 'approveSubmittals']);
     Route::post('resubmit-submittals/{id?}', [AdminController::class , 'resubmitSubmittals']);
 

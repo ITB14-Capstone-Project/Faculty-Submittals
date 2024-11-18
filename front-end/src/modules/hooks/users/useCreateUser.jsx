@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 
+import { useToastMessage } from '../useToastMessage';
 export const useCreateUser = () => {
+  const { notify } = useToastMessage()
   const [createUserLoading, setCreateUserLoading] = useState(false);
   const [createUserError, setCreateUserError] = useState(null);
 
   const createUser = async (userData) => {
     setCreateUserLoading(true);
+    setCreateUserError(null)
+
     try {
       const response = await axios.post('http://127.0.0.1:8000/api/users', userData);
       return response.data;
@@ -15,7 +19,15 @@ export const useCreateUser = () => {
         switch (err.response.status) {
           case 400:
           case 422:
-            setCreateUserError(err.response.data.message); 
+            setCreateUserError(String(
+                err.response.data.message.firstname ||
+                err.response.data.message.lastname ||
+                err.response.data.message.middlename || 
+                err.response.data.message.gender || 
+                err.response.data.message.email || 
+                err.response.data.message.password
+            )); 
+
             break;
           case 500:
             setCreateUserError('Internal Server Error. Please try again later.');
@@ -30,9 +42,6 @@ export const useCreateUser = () => {
       setCreateUserLoading(false);
     }
   };
-  useEffect(()=>{
-    createUserError && alert(createUserError)
-  },[createUserError])
 
   return { createUser, createUserLoading, createUserError };
 };

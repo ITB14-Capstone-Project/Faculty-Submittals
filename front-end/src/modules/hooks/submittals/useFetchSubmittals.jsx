@@ -3,6 +3,7 @@ import axios from "axios";
 
 export const useFetchSubmittals = () => {
   const [submittals, setSubmittals] = useState([]);
+  const [notYetCompletedSubmittals, setnotYetCompletedSubmittals] = useState([]);
   const [submittalsLoading, setSubmittalsLoading] = useState(true);
   const [submittalsError, setSubmittalsError] = useState(null);
 
@@ -15,6 +16,11 @@ export const useFetchSubmittals = () => {
           "http://127.0.0.1:8000/api/admin/submittals"
         );
         setSubmittals(response.data.data);
+
+        const response2 = await axios.get("http://127.0.0.1:8000/api/admin/submittals-completed")
+
+        setnotYetCompletedSubmittals(response2.data.data)
+
       } catch (err) {
         setSubmittalsError(err.message);
       } finally {
@@ -26,5 +32,5 @@ export const useFetchSubmittals = () => {
     fetchSubmittals();
   }, []);
 
-  return { submittals, submittalsLoading, submittalsError, refetchSubmittals: fetchSubmittals};
+  return { submittals, notYetCompletedSubmittals, submittalsLoading, submittalsError, refetchSubmittals: fetchSubmittals};
 };

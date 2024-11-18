@@ -115,7 +115,7 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
   };
 
   const handleResubmit = async (idx, submittalsIndex) => {
-    const dialog = await showSubmitDocument()  
+    const dialog = await showResubmitDocument()  
 
     if(dialog){
       try {

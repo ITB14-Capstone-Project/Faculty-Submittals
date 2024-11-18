@@ -507,13 +507,26 @@
   color: white;
 }
 
+@media screen and (max-width: 1468px) {
+  #tabular-design {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  #tabular-design th,
+  #tabular-design td {
+    padding: 8px; 
+  }
+}
+
 .button {
   margin: 5px;
   cursor: pointer;
   border: none;
   border-radius: 1rem;
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
-  padding: 1rem;
+  padding: 13px;
   text-transform: capitalize;
   font-size: 1rem;
   font-weight: bold;
@@ -539,11 +552,8 @@
 }
 
 .align {
-  margin: 5px;
+  display:flex; 
   cursor: pointer;
-  border: none;
-  border-radius: 1rem;
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
   padding: 1rem;
   text-transform: capitalize;
   font-size: 1rem;
@@ -561,7 +571,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1;
+  z-index: 2;
   overflow: auto;
 }
 

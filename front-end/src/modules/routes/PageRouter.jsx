@@ -18,7 +18,7 @@ import ForgotPassword from "../components/ForgotPassword";
 import ChangePassword from "../components/ChangePassword";
 import ManageAcademicYear from "../major_class/ManageAcademicYear";
 import ManagePrivileges from "../major_class/ManagePrivileges";
-import ManageRepositoryList from "../major_class/ManageRepositoryList";
+// import ManageRepositoryList from "../major_class/ManageRepositoryList";
 import SetDocuments from "../major_class/SetDocuments";
 import SubmittedRequirements from "../major_class/SubmittedRequirements";
 import GenerateReports from "../major_class/GenerateReports";
@@ -90,10 +90,10 @@ const PageRouter = () => {
             <Route path="manage-users" element={<ManageUsers />} />
             <Route path="manage-repository" element={<ManageRepository />} />
             <Route path="manage-privileges" element={<ManagePrivileges />} />
-            <Route
+            {/* <Route
               path="manage-repository-list"
               element={<ManageRepositoryList />}
-            />
+            /> */}
             <Route path="view-reminder" element={<ViewReminder />} />
             <Route path='generate-report'   element={<GenerateReports/>}/> 
             {/* 

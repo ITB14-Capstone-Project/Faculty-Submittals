@@ -13,6 +13,7 @@ import { useDeleteUser } from "../hooks/users/useDeleteUser";
 import { ToastContainer } from "react-toastify";
 import { useToastMessage } from "../hooks/useToastMessage";
 import { useConfirmation } from "../hooks/useConfirmation";
+import 'react-toastify/dist/ReactToastify.css'; 
 
 const ManageUsers = () => {
 
@@ -24,7 +25,7 @@ const ManageUsers = () => {
   const [selectedFaculty, setSelectedFaculty] = useState(null);
 
   const { users, fetchUsersLoading, refetchUsers } = useFetchUsers();
-  const { createUser, createUserLoading } = useCreateUser();
+  const { createUser, createUserLoading, createUserError } = useCreateUser();
   const { updateUser, updateErrorMessage } = useUpdateUser();
   const { deleteUser, deleteErrorMessage } = useDeleteUser();
 
@@ -58,9 +59,15 @@ const ManageUsers = () => {
   }, [newFaculty.searchTerm, users, fetchUsersLoading]);
 
   useEffect(() => {
-    updateErrorMessage && notify("error",updateErrorMessage);
-    deleteErrorMessage && notify('error',deleteErrorMessage);
-  }, [updateErrorMessage, deleteErrorMessage]);
+
+    if(updateErrorMessage){
+      notify("error", updateErrorMessage);
+    } else if(deleteErrorMessage){
+      notify('error', deleteErrorMessage);
+    } else if(createUserError){
+      notify("error", createUserError)
+    }
+  }, [updateErrorMessage, deleteErrorMessage, createUserError]);
 
   const handleAddNewFacultyMember = () => {
     setModalMode("add");

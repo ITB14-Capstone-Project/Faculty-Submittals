@@ -67,7 +67,6 @@ class AdminController
             $query->where('status', '!=', 'approved');
         })->get();
         
-        // return response()->json(['data'  => $notYetCompleted], 200);
        $pdf = Pdf::loadView('reports.report', compact('notYetCompleted'));
        return $pdf->download("report.pdf");
 
@@ -75,6 +74,12 @@ class AdminController
         return response()->json(['message'  => $th->getMessage()], 500);
     }
 }
+
+    function submittalsCompleted(){
+        $submittals = Submittals::with('user')->where('status', "!=", 'approved')->get();
+
+        return response()->json(['data' => $submittals], 200);
+    }
 
     function submittalsSummary()
     {
@@ -195,7 +200,7 @@ class AdminController
 
         // Handle validation errors
         if ($validator->fails()) {
-            return response()->json([ "message" => $validator->errors(), 422]);
+            return response()->json([ "message" => $validator->errors()] , 422);
         }
 
         // Hash the password

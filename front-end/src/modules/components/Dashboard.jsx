@@ -22,9 +22,9 @@ const Dashboard = ({ type }) => {
   const navigate = useNavigate()
   const { id } = useContext(AuthContext) || { id: null };
 
-  const { users } = useFetchUsers();
+  const { users, fetchUsersLoading} = useFetchUsers();
   const { setDocuments, documentsLoading } = useFetchSetDocuments();
-  const  { submittals } = useFetchSubmittals()
+  const  { submittals, submittalsLoading } = useFetchSubmittals()
   const { remindToSubmit } = useRemindtoSubmit()
 
   const { formatDate } = useFormatDate();
@@ -54,7 +54,7 @@ const Dashboard = ({ type }) => {
 
   useEffect(() => {
     if (isAdmin) {
-      if (setDocuments) {
+      if (setDocuments && submittals) {
         const adminDocumentsData = setDocuments.map(docs => ({
           document_id: docs.id,
           submittals_id: docs.submittals.map(submittals_Id => submittals_Id.id),
@@ -373,8 +373,8 @@ const Dashboard = ({ type }) => {
     },
   };
 
-  if (documentsLoading) return <UseLoading />;
-  if (setDocuments.length <= 0) return <NoRecordsFound />;
+  if (documentsLoading || submittalsLoading || fetchUsersLoading) return <UseLoading />;
+  if (submittals.length <= 0 || setDocuments.length <= 0 || users.length <= 0) return <NoRecordsFound />;
 
   const totalSubmittals = filteredFacultyRecords.length;
   const progressPercentage = totalSubmittals > 0 ? (completed / totalSubmittals) * 100 : 0;

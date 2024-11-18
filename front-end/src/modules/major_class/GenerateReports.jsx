@@ -4,12 +4,10 @@ import SubmittedRequirementsCSS from "../styles/SubmittedRequirements.module.css
 import { useFetchSubmittals } from "../hooks/submittals/useFetchSubmittals";
 import { useFetchTeachingLoads } from "../hooks/teaching-loads/useFetchTeachingLoads";
 import UseLoading from "../hooks/useLoading";
-import { useFetchSetDocuments } from "../hooks/set-documents/useFetchSetDocuments";
 
 const GenerateReports = () => {
-  const { submittals, submittalsLoading } = useFetchSubmittals();
+  const { submittals, notYetCompletedSubmittals, submittalsLoading } = useFetchSubmittals();
   const { teachingLoads, teachingLoadsLoading } = useFetchTeachingLoads();
-  const { setDocuments , documentsLoading } = useFetchSetDocuments()
   const [selectedYear, setSelectedYear] = useState("2023-2024");
   const [semesterReportData, setSemesterReportData] = useState([]);
   const [documentReportData, setDocumentReportData] = useState([]);
@@ -37,12 +35,11 @@ const GenerateReports = () => {
     } 
     else if (teachingLoads && teachingLoads.set_document_data) {
       setCurrentAcademicYear(teachingLoads.set_document_data.assigned_date);
-    }  
-    else if (setDocuments){
-      setnotYetCompletedData(setDocuments.data)
     }
+      notYetCompletedSubmittals && setnotYetCompletedData(notYetCompletedSubmittals)
+  
 
-  }, [submittals, teachingLoads, setDocuments, notYetCompletedData]);
+  }, [submittals, teachingLoads, notYetCompletedData]);
 
   const handleSearchAndFilter = () => {
     const filteredSemesterReportData = submittals.filter((field) => {
@@ -121,7 +118,7 @@ const GenerateReports = () => {
     handleSearchAndFilter();
   }, [selectedYear, submittals]);
 
-  if (submittalsLoading || teachingLoadsLoading || documentsLoading) return <UseLoading />;
+  if (submittalsLoading || teachingLoadsLoading) return <UseLoading />;
 
   return (
     <div className={SubmittedRequirementsCSS.container}>
@@ -230,13 +227,13 @@ const GenerateReports = () => {
             </tr>
           </thead>
           <tbody>
-            {documentReportData.map((field, index) => (
+            {notYetCompletedData.map((field, index) => (
               <tr key={index}>
                 <td>{field.id}</td>
                 <td>{field.user_id}</td>
-                <td>{field.course}</td>
-                <td>{field.users?.email}</td>
-                <td>{field.submittals?.status ?? 'Not Yet Submitted'}</td>
+                <td>{field.course_code}</td>
+                <td>{field.user?.email}</td>
+                <td>{field.status}</td>
               </tr>
             ))}
           </tbody>

@@ -25,9 +25,9 @@ const SetDocuments = () => {
   
   const { id, fullname } = useContext(AuthContext) || {};
   const { createDocument, documentLoading , documentSuccess, documentError } = useCreateDocument();
-  const { documents, fetchDocumentsLoading, fetchDocumentsError, refetchDocuments } = useFetchDocuments();
+  const { documents, fetchDocumentsLoading, refetchDocuments } = useFetchDocuments();
   const { visibleRecords, handleToggleRecords, showAllRecords } = useToggleRecords();
-  const { teachingLoads, teachingLoadsLoading, teachingLoadsError } = useFetchTeachingLoads();
+  const { teachingLoads, teachingLoadsLoading } = useFetchTeachingLoads();
   const { createSetDocument, createSetDocumentLoading } = useCreateSetDocument();
 
   const [isAddLoad, setAddLoad] = useState(false);
@@ -49,6 +49,7 @@ const SetDocuments = () => {
 
   const currentDate = new Date();
   const formattedDate = currentDate.toISOString().split("T")[0];
+  const [selectAllFaculty, setSelectAllFaculty] = useState(false);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -148,6 +149,20 @@ const SetDocuments = () => {
     setSelectedDocs(selected);
     setAssigned(true);
   };
+
+  const handleSelectAllFaculty = () => {
+    if (selectAllFaculty) {
+      setMultipleCourses([]);
+    } else {
+      setMultipleCourses(teachingLoads.map((teachingLoad) => ({
+        ...teachingLoad,
+        displayValue: `${teachingLoad.course} - ${teachingLoad.users.lastname.toUpperCase()}, ${teachingLoad.users.firstname.toUpperCase()}`
+      })));
+    }
+    setSelectAllFaculty(!selectAllFaculty); 
+  };
+
+  
   if (fetchDocumentsLoading) return <UseLoading />;
 
   return (
@@ -377,6 +392,15 @@ const SetDocuments = () => {
               displayValue='displayValue'
               className={styles.multiSelect}
             />
+
+            <label>
+              <input type="checkbox"
+              checked={selectAllFaculty}
+              onChange={handleSelectAllFaculty}
+              style={{ marginRight:"5px" }}
+            /> Required for all Faculty 
+            </label>
+
             <button
               className={styles.submitButton}
               onClick={handleAssignToFaculty}
