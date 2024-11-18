@@ -5,7 +5,7 @@ export const useConfirmation = () => {
     const result = await Swal.fire({
       title: "Are you sure?",
       text: "Approve the document.",
-      icon: "information",
+      icon: "info",
       showCancelButton: true,
       confirmButtonColor: "#3085d6",
       cancelButtonColor: "#d33",
@@ -29,11 +29,11 @@ export const useConfirmation = () => {
     const result = await Swal.fire({
       title: "Are you sure?",
       text: "Resubmit the document.",
-      icon: "information",
+      icon: "info",
       showCancelButton: true,
       confirmButtonColor: "#3085d6",
       cancelButtonColor: "#d33",
-      confirmButtonText: "Yes, Approve!"
+      confirmButtonText: "Yes, Resubmit!"
     });
 
     if (result.isConfirmed) {
@@ -54,7 +54,7 @@ export const useConfirmation = () => {
     const result = await Swal.fire({
       title: "Are you save changes?",
       // text: "Privilege will be fetch once saved.",
-      icon: "information",
+      icon: "info",
       showCancelButton: true,
       confirmButtonColor: "#3085d6",
       cancelButtonColor: "#d33",
@@ -102,7 +102,7 @@ export const useConfirmation = () => {
     const result = await Swal.fire({
       title: "Are you sure you want to submit?",
       text: "Your document will be visible to admin.",
-      icon: "information",
+      icon: "info",
       showCancelButton: true,
       confirmButtonColor: "#3085d6",
       cancelButtonColor: "#d33",
@@ -127,7 +127,7 @@ export const useConfirmation = () => {
     const result = await Swal.fire({
       title: "Are you sure you want to resubmit?",
       text: "Your document will be visible to admin.",
-      icon: "information",
+      icon: "info",
       showCancelButton: true,
       confirmButtonColor: "#3085d6",
       cancelButtonColor: "#d33",

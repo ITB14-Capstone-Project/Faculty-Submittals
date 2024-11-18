@@ -57,7 +57,7 @@ const MyFacultyMemberList = () => {
   const handleCloseModal = () => setShowModal(false);
 
   const handleApproved = async (id) => {
-    const confirmMessage = await showApproveConfirmation("Are you sure you want to approve the file?");
+    const confirmMessage = await showApproveConfirmation();
     if (confirmMessage) {
       await approveSubmittals(fullname, id);
       refetchSubmittals(); 
@@ -70,7 +70,7 @@ const MyFacultyMemberList = () => {
       return;
     }
    
-    const confirmMessage = await showResubmitConfirmation("Are you sure you want to request a resubmission?");
+    const confirmMessage = await showResubmitConfirmation();
     if (confirmMessage) {
       await resubmitSubmittals(selectedDocumentId, comment);
       refetchSubmittals();
