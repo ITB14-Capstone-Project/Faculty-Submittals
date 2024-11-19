@@ -3,7 +3,7 @@ import { Navigate } from "react-router-dom";
 import { useAuth } from "../hooks/AuthProvider";
 
 const ProtectedFacultyRoute = ({ children }) => {
-  const isAuthenticated = sessionStorage.getItem('authenticated');
+  const isAuthenticated = localStorage.getItem('token');
 
   if (isAuthenticated) return children;
   

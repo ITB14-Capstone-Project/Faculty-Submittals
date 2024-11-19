@@ -14,7 +14,12 @@ export const useAssignedTeachingLoads = (email) => {
       try {
         // Use query parameters to pass email
         const response = await axios.get(
-          `http://127.0.0.1:8000/api/admin/overall-submittals-summary?email=${email}`
+          `http://127.0.0.1:8000/api/admin/overall-submittals-summary?email=${email}`,
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem('token')}`
+            }
+          }
         );
         setOverallSubmittalsSummary(response.data); // Adjust based on API response structure
       } catch (err) {

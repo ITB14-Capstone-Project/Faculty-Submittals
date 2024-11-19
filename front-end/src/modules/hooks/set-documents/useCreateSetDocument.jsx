@@ -16,7 +16,12 @@ export const useCreateSetDocument = () => {
     try {
       const response = await axios.post(
         "http://127.0.0.1:8000/api/admin/set-documents",
-        setDocumentData
+        setDocumentData,
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('token')}`
+          }
+        }
       );
 
       if (response.status === 201) {

@@ -12,7 +12,12 @@ export const useCreateUser = () => {
     setCreateUserError(null)
 
     try {
-      const response = await axios.post('http://127.0.0.1:8000/api/users', userData);
+      const response = await axios.post('http://127.0.0.1:8000/api/users', userData,
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('token')}`
+          }
+        });
       return response.data;
     } catch (err) {
       if (err.response) {

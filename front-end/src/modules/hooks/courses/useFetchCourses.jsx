@@ -38,7 +38,11 @@ export const useFetchCourses = () => {
     setFetchCoursesLoading(true); // Set loading state before the request
     try {
       const response = await axios.get(
-        "http://127.0.0.1:8000/api/admin/courses"
+        "http://127.0.0.1:8000/api/admin/courses", {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('token')}`
+          }
+        }
       );
       setCourses(response.data);
       setFetchCoursesError(null); // Clear any previous errors

@@ -10,7 +10,12 @@ export const useFetchSetDocuments = () => {
     try {
       setDocumentsLoading(true);
       const response = await axios.get(
-        "http://127.0.0.1:8000/api/admin/set-documents"
+        "http://127.0.0.1:8000/api/admin/set-documents",
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('token')}`
+          }
+        }
       );
       setSetDocuments(response.data.data);
     } catch (err) {

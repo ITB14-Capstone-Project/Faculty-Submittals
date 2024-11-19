@@ -10,13 +10,18 @@ export const useFetchReminders = (type, id) => {
     setLoading(true);  
     setError(null);   
 
-    let url = 'http://127.0.0.1:8000/api/admin/reminder';
-    if (type === 'faculty_member' && id) {
-      url = `http://127.0.0.1:8000/api/faculty/reminder?user_id=${id}`;
-    }
+    let url = (type === 'faculty_member' && id) ? 
+    'http://127.0.0.1:8000/api/admin/reminder'
+    :
+    `http://127.0.0.1:8000/api/faculty/reminder?user_id=${id}`;
 
     try {
-      const response = await axios.get(url);
+      const response = await axios.get(url,
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('token')}`
+          }
+        });
       setLoading(false); 
 
       if (response.status === 200) {

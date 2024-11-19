@@ -22,85 +22,87 @@ use App\Http\Controllers\FacultyController;  /*alas 10-1-2024*/
 
 Route::post('login', [AdminController::class, 'login']);
 
-Route::get('faculty-members', [AdminController::class, 'fetchFacultyUsers']);
-Route::get('current-user/{id}', [AdminController::class, 'fetchCurrentUser']);
+Route::middleware("auth:sanctum")->group(function(){
 
-Route::get('users', [AdminController::class, 'viewUsers']);
-Route::post('users', [AdminController::class, 'assignUsers']);
-Route::put('users/{id}', [AdminController::class, 'updateUsers']);
-Route::delete('users/{id}', [AdminController::class, 'deleteUsers']);
+        Route::get('faculty-members', [AdminController::class, 'fetchFacultyUsers']);
+        Route::get('current-user/{id}', [AdminController::class, 'fetchCurrentUser']);
 
-Route::prefix('admin/')->group(function () {
+        Route::get('users', [AdminController::class, 'viewUsers']);
+        Route::post('users', [AdminController::class, 'assignUsers']);
+        Route::put('users/{id}', [AdminController::class, 'updateUsers']);
+        Route::delete('users/{id}', [AdminController::class, 'deleteUsers']);
 
-    Route::get('teaching-load', [AdminController::class, 'viewTeachingLoad']);
-    Route::post('teaching-load', [AdminController::class, 'assignTeachingLoad']);
-    Route::get('assigned-teaching-load', [AdminController::class, 'assignedTeachingLoad']);
-    Route::put('teaching-load/{id}', [AdminController::class, 'updateTeachingLoad']);
-    Route::delete('teaching-load/{id}', [AdminController::class, 'deleteTeachingLoad']);
+        Route::prefix('admin/')->group(function () {
 
-    Route::get('courses', [AdminController::class, 'viewCourses']);
-    Route::post('courses', [AdminController::class, 'assignCourses']);
-    Route::put('courses/{id}', [AdminController::class, 'updateCourses']);
-    Route::delete('courses/{id}', [AdminController::class, 'deleteCourses']);
+            Route::get('teaching-load', [AdminController::class, 'viewTeachingLoad']);
+            Route::post('teaching-load', [AdminController::class, 'assignTeachingLoad']);
+            Route::get('assigned-teaching-load', [AdminController::class, 'assignedTeachingLoad']);
+            Route::put('teaching-load/{id}', [AdminController::class, 'updateTeachingLoad']);
+            Route::delete('teaching-load/{id}', [AdminController::class, 'deleteTeachingLoad']);
 
-    Route::get('documents', [AdminController::class, 'viewDocuments']);
-    Route::post('documents', [AdminController::class, 'assignDocuments']);
-    Route::get('assigned-documents', [AdminController::class, 'assignedDocuments']);
-    Route::put('documents/{id}', [AdminController::class, 'updateDocuments']);
-    Route::delete('documents/{id}', [AdminController::class, 'deleteDocuments']);
+            Route::get('courses', [AdminController::class, 'viewCourses']);
+            Route::post('courses', [AdminController::class, 'assignCourses']);
+            Route::put('courses/{id}', [AdminController::class, 'updateCourses']);
+            Route::delete('courses/{id}', [AdminController::class, 'deleteCourses']);
 
-    Route::get('set-documents', [AdminController::class, 'viewSetDocuments']);
-    Route::post('set-documents', [AdminController::class, 'assignSetDocuments']);
-    Route::put('set-documents/{id}', [AdminController::class, 'updateSetDocuments']);
-    Route::delete('set-documents/{id}', [AdminController::class, 'deleteSetDocuments']);
+            Route::get('documents', [AdminController::class, 'viewDocuments']);
+            Route::post('documents', [AdminController::class, 'assignDocuments']);
+            Route::get('assigned-documents', [AdminController::class, 'assignedDocuments']);
+            Route::put('documents/{id}', [AdminController::class, 'updateDocuments']);
+            Route::delete('documents/{id}', [AdminController::class, 'deleteDocuments']);
 
-    Route::get('submittals', [AdminController::class, 'viewSubmittals']);
-    Route::get('submittals-completed', [AdminController::class, 'submittalsCompleted']);
-    Route::post('approve-submittals/{id?}', [AdminController::class , 'approveSubmittals']);
-    Route::post('resubmit-submittals/{id?}', [AdminController::class , 'resubmitSubmittals']);
+            Route::get('set-documents', [AdminController::class, 'viewSetDocuments']);
+            Route::post('set-documents', [AdminController::class, 'assignSetDocuments']);
+            Route::put('set-documents/{id}', [AdminController::class, 'updateSetDocuments']);
+            Route::delete('set-documents/{id}', [AdminController::class, 'deleteSetDocuments']);
 
-    Route::get('privileges', [AdminController::class, 'viewPrivileges']);
-    Route::post('privileges', [AdminController::class, 'assignPrivileges']);
-    Route::put('privileges/batch-update', [AdminController::class, 'updatePrivilegesBatch']);
-    Route::delete('privileges/{id}', [AdminController::class, 'deletePrivileges']);
+            Route::get('submittals', [AdminController::class, 'viewSubmittals']);
+            Route::get('submittals-completed', [AdminController::class, 'submittalsCompleted']);
+            Route::post('approve-submittals/{id?}', [AdminController::class , 'approveSubmittals']);
+            Route::post('resubmit-submittals/{id?}', [AdminController::class , 'resubmitSubmittals']);
 
-    Route::get('notifications', [AdminController::class, 'Notifications']);
+            Route::get('privileges', [AdminController::class, 'viewPrivileges']);
+            Route::post('privileges', [AdminController::class, 'assignPrivileges']);
+            Route::put('privileges/batch-update', [AdminController::class, 'updatePrivilegesBatch']);
+            Route::delete('privileges/{id}', [AdminController::class, 'deletePrivileges']);
 
-    Route::post('remind-to-submit/{id?}', [AdminController::class, 'remindtoSubmit']);    
-    Route::post('submittals-notified/{id?}', [AdminController::class, 'submittalsNotified']);    
+            Route::get('notifications', [AdminController::class, 'Notifications']);
 
-    Route::get('reminder', [AdminController::class, 'Reminder']);
-     /*
-    -- naka group sa prefix (faculty) ang crud --
-    Route::post('submittals', [AdminController::class, 'assignSubmittals']);
-    Route::put('submittals/{id}', [AdminController::class, 'updateSubmittals']);
-    Route::delete('submittals/{id}', [AdminController::class, 'deleteSubmittals']);
+            Route::post('remind-to-submit/{id?}', [AdminController::class, 'remindtoSubmit']);    
+            Route::post('submittals-notified/{id?}', [AdminController::class, 'submittalsNotified']);    
 
-    */
+            Route::get('reminder', [AdminController::class, 'Reminder']);
+            /*
+            -- naka group sa prefix (faculty) ang crud --
+            Route::post('submittals', [AdminController::class, 'assignSubmittals']);
+            Route::put('submittals/{id}', [AdminController::class, 'updateSubmittals']);
+            Route::delete('submittals/{id}', [AdminController::class, 'deleteSubmittals']);
 
-    Route::get('submittals-summary', [AdminController::class, 'submittalsSummary']);
-    Route::post('overall-submittals-summary', [AdminController::class, 'overallSubmittalsSummary']);
+            */
 
-    Route::get('report-per-semester', [AdminController::class, 'reportsPerSemester']);
-    Route::get('report-per-document', [AdminController::class, 'reportsPerDocument']);
-    Route::get('report-per-not-completed', [AdminController::class, 'reportsPerNotCompleted']);
-});
+            Route::get('submittals-summary', [AdminController::class, 'submittalsSummary']);
+            Route::post('overall-submittals-summary', [AdminController::class, 'overallSubmittalsSummary']);
+
+            Route::get('report-per-semester', [AdminController::class, 'reportsPerSemester']);
+            Route::get('report-per-document', [AdminController::class, 'reportsPerDocument']);
+            Route::get('report-per-not-completed', [AdminController::class, 'reportsPerNotCompleted']);
+        });
 
 
-Route::prefix('/faculty/')->group(function () {
-        Route::post('documentViewer', [FacultyController::class, 'submitFaculty']);
-        Route::post('documentViewer/{id?}', [FacultyController::class, 'resubmitFaculty']);
-        
-        Route::get('notifications', [FacultyController::class, 'Notifications']);
+        Route::prefix('/faculty/')->group(function () {
+                Route::post('documentViewer', [FacultyController::class, 'submitFaculty']);
+                Route::post('documentViewer/{id?}', [FacultyController::class, 'resubmitFaculty']);
+                
+                Route::get('notifications', [FacultyController::class, 'Notifications']);
 
-        Route::post('teaching-loads-notified/{id?}', [FacultyController::class, 'teachingLoadNotified']);
-        Route::post('set-documents-notified/{id?}', [FacultyController::class, 'setDocumentsNotified']);
-        Route::post('resubmit-comments-notified/{id?}', [FacultyController::class, 'resubmitCommentsNotified']);
+                Route::post('teaching-loads-notified/{id?}', [FacultyController::class, 'teachingLoadNotified']);
+                Route::post('set-documents-notified/{id?}', [FacultyController::class, 'setDocumentsNotified']);
+                Route::post('resubmit-comments-notified/{id?}', [FacultyController::class, 'resubmitCommentsNotified']);
 
-        Route::get('reminder', [FacultyController::class, 'Reminder']);
-        
-});
-
+                Route::get('reminder', [FacultyController::class, 'Reminder']);
+                
+        });
+    });
 // Route::prefix('admin/')->group(function () {
 //     Route::middleware('auth:sanctum')->group(function () {
 //         Route::get('viewAllFaculties', [UserController::class, 'viewAll']);

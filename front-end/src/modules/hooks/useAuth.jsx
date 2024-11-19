@@ -12,12 +12,21 @@ export const useAuth = () => {
     setIsLoading(true);
 
     try {
-      const res = await axios.post("http://127.0.0.1:8000/api/login", {
-        email,
-        password,
-      });
+      // const res = await axios.post("http://127.0.0.1:8000/api/login", {
+      //   email,
+      //   password,
+      // });
 
-      const responseData = res.data; // Axios automatically parses JSON
+      const res = await fetch(`${import.meta.env.VITE_APP_BACKEND_URL}/api/login`, {
+        method: "POST",
+        headers:{
+          "Content-Type" : "application/json",
+          "Authorization" : `Bearer ${localStorage.getItem('token')}`
+        },
+        body: JSON.stringify({ email, password })
+      })
+
+      const responseData = await res.json(); // Axios automatically parses JSON
       const userRole = responseData.data.role.split("_")[0]; // Extract the user role from response
 
       if (role === userRole) {
@@ -25,8 +34,9 @@ export const useAuth = () => {
         setRole(userRole); // Store the role
         setUserData(responseData); // Save user data from response
         setError(""); // Reset error
-        sessionStorage.setItem("userRole", responseData.data.role);
-        sessionStorage.setItem("authenticated", responseData.data.id);
+        localStorage.setItem("token", responseData.token);
+        localStorage.setItem("userRole", responseData.data.role);
+        localStorage.setItem("authenticated", responseData.data.id);
         return { success: true, correctRole: true }; // Indicate success and correct role
       } else {
         setIsAuthenticated(false);

@@ -10,11 +10,15 @@ export const useCurrentUser = () => {
     try {
       setLoading(true);
       const response = await axios.get(
-        `http://127.0.0.1:8000/api/current-user/${id}`
+        `http://127.0.0.1:8000/api/current-user/${id}`, {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('token')}`
+          }
+        }
       );
       setCurrentUser(response.data);
     } catch (err) {
-      setError(err.message);
+      setError(console.log(err.message));
     } finally {
       setLoading(false);
     }

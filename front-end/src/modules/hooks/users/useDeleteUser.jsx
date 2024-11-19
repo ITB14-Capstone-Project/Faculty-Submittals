@@ -9,7 +9,12 @@ export const useDeleteUser = () => {
     setLoading(true);
     try {
       const response = await axios.delete(
-        `http://127.0.0.1:8000/api/users/${id}`
+        `http://127.0.0.1:8000/api/users/${id}`,
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('token')}`
+          }
+        }
       );
       return response.data;
     } catch (err) {

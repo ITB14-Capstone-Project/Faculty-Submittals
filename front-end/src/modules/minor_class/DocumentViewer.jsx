@@ -83,6 +83,9 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
           setLoadingDocumentId(idx); 
           const response = await fetch('http://127.0.0.1:8000/api/faculty/documentViewer', {
             method: 'POST',
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem('token')}`
+            },
             body: formData
           });
 
@@ -133,7 +136,10 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
         });
   
         const response = await fetch(`http://127.0.0.1:8000/api/faculty/documentViewer/${submittalsIndex}`, {
-          method: 'POST',
+          method: 'POST', 
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem('token')}`
+            },
           body: formData
         });
   

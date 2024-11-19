@@ -10,8 +10,10 @@ export const useDeletePrivilege = () => {
       setDeleteLoading(true);
 
       const response = await axios.delete(
-        `http://127.0.0.1:8000/api/admin/privileges`, 
-        {
+        `http://127.0.0.1:8000/api/admin/privileges`,{
+          headers:{
+               "Authorization" : `Bearer ${localStorage.getItem('token')}`
+            },
           data: {
             user_id: id,  // The user ID
             role: role,  // The role of the user

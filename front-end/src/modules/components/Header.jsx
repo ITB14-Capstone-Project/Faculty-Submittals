@@ -17,7 +17,7 @@ import { useResubmitCommentsNotified } from '../hooks/notifications/useResubmitC
 const Header = (props) => {
   const { formatDate } = useFormatDate();
 
-  const { notifications , refetchNotification } = useFetchNotifications(props.type, props.userId);
+  const { notifications , refetchNotifications } = useFetchNotifications(props.type, props.userId);
   const { submittalsNotified } = useSubmittalsNotified()
   const { resubmitCommentsNotified } = useResubmitCommentsNotified()
   const { teachingLoadsNotified } = useTeachingLoadsNotified()
@@ -31,6 +31,12 @@ const Header = (props) => {
 
   const context = adminContext || facultyContext;
   const { privilegesFaculty, role } = context || {};
+
+  const logout = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('userRole');
+    localStorage.removeItem('authenticated');
+  }
 
   useEffect(() => {
     const allNotifications = [];
@@ -118,7 +124,7 @@ const Header = (props) => {
      await resubmitCommentsNotified(resubmit_id)
      await setDocumentsNotified(set_documents_id)
      await teachingLoadsNotified(teaching_loads_id)
-     await refetchNotification()
+     await refetchNotifications()
   }
 
   return (
@@ -134,7 +140,7 @@ const Header = (props) => {
             </i>
           </li>
           <li className={HeaderCSS['status']}>
-            {sessionStorage.getItem('userRole').replace(/_/g, ' ').toUpperCase()}
+            {localStorage.getItem('userRole').replace(/_/g, ' ').toUpperCase()}
           </li>
         </ul>
       </div>
@@ -235,7 +241,7 @@ const Header = (props) => {
               <Link to="change-password">
                 <FiUnlock className={HeaderCSS['dropdown-menu-icon']} /> Change Password
               </Link>
-              <a href={props.logoutPath}>
+              <a href={props.logoutPath} onClick={() => logout()}>
                 <MdLogout className={HeaderCSS['dropdown-menu-icon']} /> Logout
               </a>
             </div>

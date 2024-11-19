@@ -14,7 +14,12 @@ export const useApproveSubmittals = () => {
     try {
       const response = await axios.post(
         `http://127.0.0.1:8000/api/admin/approve-submittals/${id}`, 
-        { approved_by } 
+        { approved_by },
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('token')}`
+          }
+        }
       );
 
       if (response.status === 200) {

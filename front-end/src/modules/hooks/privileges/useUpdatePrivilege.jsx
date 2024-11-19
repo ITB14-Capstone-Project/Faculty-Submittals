@@ -14,7 +14,12 @@ export const useUpdatePrivilege = () => {
 
       const response = await axios.put(
         "http://127.0.0.1:8000/api/admin/privileges/batch-update",
-        privilegesToUpdate
+        privilegesToUpdate,
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('token')}`
+          }
+        }
       );
 
       if (response.status === 200) {

@@ -62,9 +62,12 @@ const GenerateReports = () => {
     setIsGenerating(true);
     try {
       const response = await fetch(url, {
-        method: "GET",
-        headers: { Accept: "application/pdf , application/json"  },
-      });
+        method: "GET", 
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('token')}`,
+            Accept: "application/pdf , application/json"
+          }
+        });
 
   
       if (!response.ok) {

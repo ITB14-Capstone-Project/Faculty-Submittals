@@ -14,7 +14,12 @@ export const useCreateTeachingLoad = () => {
     try {
       const response = await axios.post(
         "http://127.0.0.1:8000/api/admin/teaching-load",
-        teachingLoadData
+        teachingLoadData,
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('token')}`
+          }
+        }
       );
 
       if(response.status === 201){

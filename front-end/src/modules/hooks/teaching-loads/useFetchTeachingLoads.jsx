@@ -15,7 +15,12 @@ export const useFetchTeachingLoads = () => {
     const fetchTeachingLoads = async () => {
       try {
         const response = await axios.get(
-          "http://127.0.0.1:8000/api/admin/teaching-load"
+          "http://127.0.0.1:8000/api/admin/teaching-load",
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem('token')}`
+            }
+          }
         );
         setTeachingLoads(response.data.data);
       } catch (err) {
@@ -30,7 +35,12 @@ export const useFetchTeachingLoads = () => {
     const fetchSubmittalsSummary = async () => {
       try {
         const response = await axios.get(
-          "http://127.0.0.1:8000/api/admin/submittals-summary"
+          "http://127.0.0.1:8000/api/admin/submittals-summary",
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem('token')}`
+            }
+          }
         );
         
         setSubmittalsSummary(response.data);

@@ -10,7 +10,12 @@ export const useUpdateCourse = () => {
     try {
       const response = await axios.put(
         `http://127.0.0.1:8000/api/admin/courses/${id}`,
-        updatedData
+        updatedData,
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('token')}`
+          }
+        }
       );
       return response.data;
     } catch (err) {

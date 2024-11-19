@@ -10,7 +10,12 @@ export const useSetDocumentsNotified = () => {
         try{
             setnotificationLoading(true)
 
-              response = await axios.post(`http://127.0.0.1:8000/api/faculty/set-documents-notified/${set_documents_id}`)
+              response = await axios.post(`http://127.0.0.1:8000/api/faculty/set-documents-notified/${set_documents_id}`, {} ,
+                {
+                  headers: {
+                    Authorization: `Bearer ${localStorage.getItem('token')}`
+                  }
+                })
 
             return response.data
         }catch(err){

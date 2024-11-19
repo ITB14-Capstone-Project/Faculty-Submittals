@@ -36,7 +36,7 @@ const Admin_UI = () => {
   };
 
   useEffect(() => {
-    const userId = sessionStorage.getItem("authenticated");
+    const userId = localStorage.getItem("authenticated");
     if (userId) {
       fetchCurrentUser(userId);
     }

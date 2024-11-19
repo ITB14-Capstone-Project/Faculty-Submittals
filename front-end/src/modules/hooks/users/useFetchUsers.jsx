@@ -9,7 +9,12 @@ export const useFetchUsers = () => {
   const fetchUsers = async () => {
     try {
       setFetchUsersLoading(true);
-      const response = await axios.get("http://127.0.0.1:8000/api/users");
+      const response = await axios.get("http://127.0.0.1:8000/api/users",
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('token')}`
+          }
+        });
       setUsers(response.data.data);
     } catch (err) {
       setFetchUsersError(err.message);

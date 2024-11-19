@@ -136,7 +136,8 @@ class AdminController
         } else if (!Hash::check($request->password, $currentUser->password)) {
             return response()->json(['status' => 401, 'message' => 'Wrong Password!'], 401);
         } else {
-            return response()->json(['status' => 200, 'data' => $currentUser], 200);
+            return response()->json(['status' => 200, 'data' => $currentUser, 
+            'token' => $currentUser->createToken('token')->plainTextToken], 200);
         }
     }
 

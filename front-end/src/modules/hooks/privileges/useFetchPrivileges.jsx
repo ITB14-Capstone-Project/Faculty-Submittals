@@ -9,7 +9,11 @@ export const useFetchPrivileges = () => {
     const fetchPrivileges = async () => {
       try {
         const response = await axios.get(
-          "http://127.0.0.1:8000/api/admin/privileges"
+          "http://127.0.0.1:8000/api/admin/privileges", {
+            headers:{
+               "Authorization" : `Bearer ${localStorage.getItem('token')}`
+            }
+          }
         );
         if(response.status === 200){
           setPrivileges(response.data.data);  // Store the fetched privileges

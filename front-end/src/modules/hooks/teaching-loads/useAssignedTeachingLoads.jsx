@@ -14,7 +14,12 @@ export const useAssignedTeachingLoads = (email) => {
       try {
         // Use query parameters to pass email
         const response = await axios.get(
-          `http://127.0.0.1:8000/api/admin/assigned-teaching-load?email=${email}`
+          `http://127.0.0.1:8000/api/admin/assigned-teaching-load?email=${email}`,
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem('token')}`
+            }
+          }
         );
         setAssignedTeachingLoad(response.data.data); // Adjust based on API response structure
       } catch (err) {

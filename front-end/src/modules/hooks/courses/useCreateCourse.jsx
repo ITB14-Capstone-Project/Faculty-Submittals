@@ -17,8 +17,14 @@ export const useCreateCourse = () => {
     try {
       const response = await axios.post(
         "http://127.0.0.1:8000/api/admin/courses",
-        courseData
+        courseData, 
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('token')}`
+          }
+        }
       );
+      
       setCreateCourseSuccess(response.data.message);  
       return response.data;
     } catch (err) {

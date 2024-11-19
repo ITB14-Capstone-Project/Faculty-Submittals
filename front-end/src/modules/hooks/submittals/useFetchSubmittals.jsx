@@ -13,11 +13,21 @@ export const useFetchSubmittals = () => {
         setSubmittalsLoading(true);
         
         const response = await axios.get(
-          "http://127.0.0.1:8000/api/admin/submittals"
+          "http://127.0.0.1:8000/api/admin/submittals",
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem('token')}`
+            }
+          }
         );
         setSubmittals(response.data.data);
 
-        const response2 = await axios.get("http://127.0.0.1:8000/api/admin/submittals-completed")
+        const response2 = await axios.get("http://127.0.0.1:8000/api/admin/submittals-completed",
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem('token')}`
+            }
+          })
 
         setnotYetCompletedSubmittals(response2.data.data)
 

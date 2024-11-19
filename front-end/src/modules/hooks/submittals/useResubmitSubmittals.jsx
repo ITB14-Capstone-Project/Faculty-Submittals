@@ -17,7 +17,12 @@ export const useResubmitSubmittals = () => {
     try {
       const response = await axios.post(
         `http://127.0.0.1:8000/api/admin/resubmit-submittals/${id}`, 
-        { resubmission_message:comment }
+        { resubmission_message:comment },
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('token')}`
+          }
+        }
       );
       if(response.status === 200){
         setSuccess(response.data.message)

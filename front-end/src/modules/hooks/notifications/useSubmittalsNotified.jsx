@@ -10,7 +10,11 @@ export const useSubmittalsNotified = () => {
 
         try{
             setnotificationLoading(true)
-            const response = await axios.post(`http://127.0.0.1:8000/api/admin/submittals-notified/${submittals_id}`)
+            const response = await axios.post(`http://127.0.0.1:8000/api/admin/submittals-notified/${submittals_id}`, {} ,{
+              headers: {
+                Authorization: `Bearer ${localStorage.getItem('token')}`
+              }
+            })
 
             return response.data
         }catch(err){
