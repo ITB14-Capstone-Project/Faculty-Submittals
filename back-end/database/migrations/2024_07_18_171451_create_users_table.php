@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('attached_image')->nullable(); // Nullable instead of default empty string
             $table->string('firstname', 100);  // Set max length for names
             $table->string('lastname', 100);
-            $table->string('middlename', 100);
+            $table->string('middlename', 100)->nullable();
             $table->enum('gender', ['male', 'female'])->nullable(); // Use enum for gender
             $table->string('email')->unique();  // Ensure email is unique
             $table->string('password', 255);  // Explicit password length

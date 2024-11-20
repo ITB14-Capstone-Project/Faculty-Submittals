@@ -16,7 +16,7 @@ const ManagePrivileges = () => {
 
   const { createPrivilege, create_privilege_loading, create_privilege_error, create_privilege_success } = useUpdatePrivilege();
   const { fetch_privileges, privilege_loading } = useFetchPrivileges();
-  const { id } = useContext(AuthContext) || {};
+  const { id, role } = useContext(AuthContext) || {};
   const userId = id;
 
   const [privileges, setPrivileges] = useState({
@@ -158,10 +158,11 @@ const ManagePrivileges = () => {
       <div className={styles.privilegesCard}>
         <div className={styles["privilege-card-header"]}>
           <h3 className={styles.sectionTitle}>
-            {role
-              .replace(/([A-Z])/g, " $1")
-              .trim()
-              .toUpperCase()}
+          {role === 'admin_dean' ? 'Dean' : 
+           role === 'admin_department_chair' ? 'Department Chair' : 
+           role === 'admin_secretary' ? 'Secretary' : 
+           role === 'faculty_member' ? 'Faculty Member' : 
+          '--'}
           </h3>
           <label>
             Select All

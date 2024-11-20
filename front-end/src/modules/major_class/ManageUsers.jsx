@@ -25,8 +25,8 @@ const ManageUsers = () => {
   const [selectedFaculty, setSelectedFaculty] = useState(null);
 
   const { users, fetchUsersLoading, refetchUsers } = useFetchUsers();
-  const { createUser, createUserLoading, createUserError } = useCreateUser();
-  const { updateUser, updateErrorMessage } = useUpdateUser();
+  const { createUser, createUserLoading, createUserError, createUserSuccess, setCreateUserSuccess} = useCreateUser();
+  const { updateUser, updateErrorMessage, updateSuccessMessage, setupdateSuccessMessage } = useUpdateUser();
   const { deleteUser, deleteErrorMessage } = useDeleteUser();
 
   const { getFilteredData } = useSearchBar();
@@ -60,14 +60,28 @@ const ManageUsers = () => {
 
   useEffect(() => {
 
-    if(updateErrorMessage){
+    updateErrorMessage &&  
       notify("error", updateErrorMessage);
-    } else if(deleteErrorMessage){
+    deleteErrorMessage &&
       notify('error', deleteErrorMessage);
-    } else if(createUserError){
+    createUserError &&
       notify("error", createUserError)
-    }
-  }, [updateErrorMessage, deleteErrorMessage, createUserError]);
+      if(createUserSuccess){
+        notify("success", createUserSuccess) 
+        setCreateUserSuccess(null)
+        setTimeout(()=>{
+          refetchUsers();
+        }, 5000)
+      } 
+      if(updateSuccessMessage) {
+        notify('success', updateSuccessMessage)
+        setupdateSuccessMessage(null)
+        setTimeout(()=>{
+          refetchUsers();
+       },5000)
+      } 
+
+  }, [updateErrorMessage, deleteErrorMessage, createUserError, createUserSuccess, updateSuccessMessage]);
 
   const handleAddNewFacultyMember = () => {
     setModalMode("add");
@@ -125,9 +139,7 @@ const ManageUsers = () => {
       const createdUser = await createUser(data);
 
       if (createdUser) {
-        notify("success","New faculty member has been created successfully.");
         setShowModal(false);
-        await refetchUsers();
       }
     } catch {
       notify("error","Failed to create faculty member. Please try again.");
@@ -175,17 +187,15 @@ const ManageUsers = () => {
       residency: newFaculty.residency   
     };
 
-    try {
+    // try {
       const updatedUser = await updateUser(selectedFaculty.id, updatedMember);
 
       if (updatedUser) {
-        notify("success","Faculty member updated successfully.");
         setShowModal(false);
-        await refetchUsers();
       }
-    } catch {
-      notify("error","Failed to update faculty member. Please try again.");
-    }
+    // } catch {
+    //   notify("error","Failed to update faculty member. Please try again.");
+    // }
   };
 
   const handleView = (member) => {
@@ -254,7 +264,7 @@ const ManageUsers = () => {
                 <td>{member.id}</td>
                 <td>{member.lastname.toUpperCase()}</td>
                 <td>{member.firstname.toUpperCase()}</td>
-                <td>{member.middlename.toUpperCase()}</td>
+                <td>{member.middlename ? member.middlename.toUpperCase() : '--'}</td>
                 <td>{member.gender.toUpperCase()}</td>
                 <td>{member.email}</td>
                 <td>{member.role}</td>

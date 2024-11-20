@@ -57,7 +57,7 @@ Route::middleware("auth:sanctum")->group(function(){
             Route::delete('set-documents/{id}', [AdminController::class, 'deleteSetDocuments']);
 
             Route::get('submittals', [AdminController::class, 'viewSubmittals']);
-            Route::get('submittals-completed', [AdminController::class, 'submittalsCompleted']);
+            Route::get('submittals-incomplete', [AdminController::class, 'documentInComplete']);
             Route::post('approve-submittals/{id?}', [AdminController::class , 'approveSubmittals']);
             Route::post('resubmit-submittals/{id?}', [AdminController::class , 'resubmitSubmittals']);
 

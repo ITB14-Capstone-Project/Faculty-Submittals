@@ -120,7 +120,7 @@
                             <td>{{ $doc->teachingLoad->user_id ?? '--' }}</td>
                             <td>{{ $doc->course ?? '--' }}</td>
                             <td>{{ $doc->teachingLoad->email ?? '--' }}</td>
-                            <td>{{ $doc->submittals[0]->status ?? '--' }}</td>
+                            <td>{{ $doc->submittals[0]->status ?? 'Not Yet Completed' }}</td>
                         </tr>
                     @endforeach
                 </tbody>

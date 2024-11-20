@@ -1,15 +1,15 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import axios from 'axios';
 
-import { useToastMessage } from '../useToastMessage';
 export const useCreateUser = () => {
-  const { notify } = useToastMessage()
   const [createUserLoading, setCreateUserLoading] = useState(false);
   const [createUserError, setCreateUserError] = useState(null);
+  const [createUserSuccess, setCreateUserSuccess] = useState(null)
 
   const createUser = async (userData) => {
     setCreateUserLoading(true);
     setCreateUserError(null)
+    setCreateUserSuccess(null)
 
     try {
       const response = await axios.post('http://127.0.0.1:8000/api/users', userData,
@@ -18,6 +18,10 @@ export const useCreateUser = () => {
             Authorization: `Bearer ${localStorage.getItem('token')}`
           }
         });
+
+        if(response.status === 201){
+          setCreateUserSuccess(response.data.message)
+        }
       return response.data;
     } catch (err) {
       if (err.response) {
@@ -48,5 +52,5 @@ export const useCreateUser = () => {
     }
   };
 
-  return { createUser, createUserLoading, createUserError };
+  return { createUser, createUserLoading, createUserError, createUserSuccess, setCreateUserSuccess };
 };

@@ -34,7 +34,6 @@ const Header = (props) => {
 
   const logout = () => {
     localStorage.removeItem('token');
-    localStorage.removeItem('userRole');
     localStorage.removeItem('authenticated');
   }
 
@@ -140,7 +139,12 @@ const Header = (props) => {
             </i>
           </li>
           <li className={HeaderCSS['status']}>
-            {localStorage.getItem('userRole').replace(/_/g, ' ').toUpperCase()}
+          {role === 'admin_dean' ? 'Dean' : 
+            role === 'admin_department_chair' ? 'Department Chair' : 
+            role === 'admin_secretary' ? 'Secretary' : 
+            role === 'faculty_member' ? 'Faculty Member' : 
+          '--'}
+            { /* role.replace(/_/g, ' ').toUpperCase() */ }
           </li>
         </ul>
       </div>

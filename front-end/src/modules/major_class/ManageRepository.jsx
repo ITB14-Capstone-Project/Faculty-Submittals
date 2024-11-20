@@ -14,7 +14,7 @@ import { FaFolderOpen } from 'react-icons/fa';
 const ManageRepository = () => {
   const { getFilteredData } = useSearchBar();
   const { facultyMembers, fetchFacultyMembersLoading } = useFetchFacultyMembers();
-  const { courses } = useFetchCourses();
+  const { courses, fetchCoursesLoading } = useFetchCourses();
   const { setDocuments, documentsLoading } = useFetchSetDocuments();
   const { formatDate } = useFormatDate();
 
@@ -30,7 +30,7 @@ const ManageRepository = () => {
   const [modalDocument, setModalDocument] = useState(null);
 
   useEffect(() => {
-    if (facultyMembers && setDocuments && setDocuments.length > 0 && courses) {
+    if ( facultyMembers && setDocuments && courses && setDocuments && Array.isArray(courses.data)) {
       const formattedDocuments = setDocuments.flatMap(item =>
         item.submittals
           .filter(submittal => submittal.status === "approved")
@@ -47,12 +47,14 @@ const ManageRepository = () => {
             academicYear: "--",
             documentPath: submittal.document_path,
             courseCode: item.teaching_load.course
-          })));
+          }))
+      );
       setRepoDocuments(formattedDocuments);
       setFilteredData(formattedDocuments); 
       setCoursesData(courses.data);
-    }
+    } 
   }, [setDocuments, courses, facultyMembers]);
+  
 
   const handleSearchChange = (e) => {
     setSearchTerm(e.target.value);
@@ -93,7 +95,7 @@ const ManageRepository = () => {
     setModalDocument(null);
   };
 
-  if (documentsLoading || fetchFacultyMembersLoading) {
+  if (documentsLoading || fetchFacultyMembersLoading || fetchCoursesLoading) {
     return <UseLoading />;
   }
 

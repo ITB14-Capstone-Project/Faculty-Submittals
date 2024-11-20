@@ -61,12 +61,14 @@ class AdminController
     public function reportsPerNotCompleted()
     {
     try {
-        $notYetCompleted = SetDocuments::with('teachingLoad', 'submittals')
-        ->select('id','teaching_loads_id','course')
-        ->whereHas('submittals', function($query){
-            $query->where('status', '!=', 'approved');
-        })->get();
+        $notYetCompleted = SetDocuments::with(['teachingLoad', 'submittals' => function($query) {
+            $query->where(function($q) {
+                $q->where('status', '')
+                  ->orWhere('status', 'submitted');
+            });
+        }])->get();
         
+
        $pdf = Pdf::loadView('reports.report', compact('notYetCompleted'));
        return $pdf->download("report.pdf");
 
@@ -75,10 +77,14 @@ class AdminController
     }
 }
 
-    function submittalsCompleted(){
-        $submittals = Submittals::with('user')->where('status', "!=", 'approved')->get();
+    function documentInComplete(){
+        $submittals = SetDocuments::with(['teachingLoad', 'submittals' => function($query) {
+            $query->where('status', '')
+            ->orWhere('status', 'submitted')
+            ->orWhere('status', 'resubmission');
+        }])->get();
 
-        return response()->json(['data' => $submittals], 200);
+        return response()->json($submittals, 200);
     }
 
     function submittalsSummary()
@@ -211,7 +217,7 @@ class AdminController
         // Create a new user
         $user = User::create($validatedData);
 
-        return response()->json(['status' => 201, 'data' => $user]);
+        return response()->json(['data' => $user, "message" => "New faculty member has been created successfully.!"], 201);
         }catch(Throwable $th){
             return response()->json(['message' => $th->getMessage()]);
         }
@@ -284,7 +290,7 @@ class AdminController
                 }
             }
 
-            return response()->json(['status' => 200, 'data' => $user]);
+            return response()->json(['data' => $user,  "message" => "Successfully Updated!"], 200);
         } catch (\Throwable $th) {
 
             return response()->json(['error' => $th->getMessage()], 500);

@@ -33,13 +33,14 @@ const GenerateReports = () => {
     if (teachingLoads){
       setDocumentReportData(teachingLoads);
     } 
-    else if (teachingLoads && teachingLoads.set_document_data) {
+    if (teachingLoads && teachingLoads.set_document_data) {
       setCurrentAcademicYear(teachingLoads.set_document_data.assigned_date);
     }
-      notYetCompletedSubmittals && setnotYetCompletedData(notYetCompletedSubmittals)
-  
+    if(notYetCompletedSubmittals){
+      setnotYetCompletedData(notYetCompletedSubmittals)
+    }
 
-  }, [submittals, teachingLoads, notYetCompletedData]);
+  }, [submittals, teachingLoads, notYetCompletedSubmittals]);
 
   const handleSearchAndFilter = () => {
     const filteredSemesterReportData = submittals.filter((field) => {
@@ -230,13 +231,13 @@ const GenerateReports = () => {
             </tr>
           </thead>
           <tbody>
-            {notYetCompletedData.map((field, index) => (
+            {notYetCompletedData?.map((field, index) => (
               <tr key={index}>
                 <td>{field.id}</td>
-                <td>{field.user_id}</td>
-                <td>{field.course_code}</td>
-                <td>{field.user?.email}</td>
-                <td>{field.status}</td>
+                <td>{field.teaching_load?.user_id}</td>
+                <td>{field.course}</td>
+                <td>{field.teaching_load?.email}</td>
+                <td>{field.submittals.length > 0 ? field?.submittals?.map(val=>val.status) : "Not Yet Submitted"}</td>
               </tr>
             ))}
           </tbody>

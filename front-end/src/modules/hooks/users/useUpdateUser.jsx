@@ -4,10 +4,12 @@ import axios from 'axios';
 export const useUpdateUser = () => {
   const [loading, setLoading] = useState(false);
   const [updateErrorMessage , setError] = useState(null);
+  const [updateSuccessMessage , setupdateSuccessMessage] = useState(null);
 
   const updateUser = async (id, updatedData) => {
     setLoading(true);
     setError(null)
+    setupdateSuccessMessage(null)
 
     try {
       const response = await axios.put(`http://127.0.0.1:8000/api/users/${id}`, updatedData,
@@ -16,6 +18,9 @@ export const useUpdateUser = () => {
             Authorization: `Bearer ${localStorage.getItem('token')}`
           }
         });
+        if(response.status === 200){
+          setupdateSuccessMessage(response.data.message)
+        }
       return response.data;
     } catch (err) {
        if (err.response) {
@@ -32,7 +37,7 @@ export const useUpdateUser = () => {
             ));
             break;
           case 500:
-            setError('Internal Server Error. Please try again later.');
+            setError('Internal Server Error. Please try again later.' + err.response.data.error);
             break;
           default:
             setError('An unexpected error occurred.');
@@ -45,5 +50,5 @@ export const useUpdateUser = () => {
     }
   };
 
-  return { updateUser, loading, updateErrorMessage };
+  return { updateUser, loading, updateErrorMessage, updateSuccessMessage, setupdateSuccessMessage};
 };
