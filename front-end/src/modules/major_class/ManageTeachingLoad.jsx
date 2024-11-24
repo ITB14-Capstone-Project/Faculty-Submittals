@@ -311,7 +311,10 @@ const Managecourse = () => {
               />
             </label>
             <MultiSelect
-              options={!fetchFacultyMembersLoading && facultyMembers}
+              options={!fetchFacultyMembersLoading && facultyMembers.map(faculty=>({
+                ...faculty,
+                faculty_name: `${faculty.lastname.toUpperCase()}, ${faculty.firstname.toUpperCase()}`
+              }))}
               selectedValues={multipleFaculty}
               onSelect={(selectedList) => {
                 setMultipleFaculty(selectedList);
@@ -319,7 +322,7 @@ const Managecourse = () => {
               onRemove={(selectedList) => {
                 setMultipleFaculty(selectedList);
               }}
-              displayValue="email"
+              displayValue="faculty_name"
               className={styles.multiSelect}
             />
             <button

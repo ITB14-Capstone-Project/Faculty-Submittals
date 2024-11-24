@@ -103,7 +103,7 @@ const SubmittedRequirements = () => {
     );
   }
 
-  if (fetchFacultyMembersLoading) return <UseLoading />;
+  if (fetchFacultyMembersLoading || submittalsSummaryLoading || assignedTeachingLoadLoading) return <UseLoading />;
 
   return (
     <>

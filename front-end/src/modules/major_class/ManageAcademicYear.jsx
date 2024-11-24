@@ -9,22 +9,23 @@ import { useFormatDate } from "../hooks/useFormatDate";
 import { useFetchFacultyMembers } from "../hooks/users/useFetchFacultyMembers";
 
 const ManageAcademicYear = () => {
-  const { facultyMembers, fetchFacultyMembersLoading } =
-    useFetchFacultyMembers();
+  const { facultyMembers } = useFetchFacultyMembers();
   const { setDocuments, documentsLoading } = useFetchSetDocuments();
   const { formatDate } = useFormatDate();
 
   const [selectedYear, setSelectedYear] = useState("2022-2023");
   const years = ["2022-2023", "2023-2024"];
+
+  const [selectedSemester, setSelectedSemester] = useState("All");
+  const semesters = ["All", "1st Semester", "2nd Semester"];
+
   const [searchTerm, setSearchTerm] = useState("");
   const [firstTableDataAdmin, setFirstTableDataAdmin] = useState([]);
   const [secondTableDataAdmin, setSecondTableDataAdmin] = useState([]);
   const { getFilteredData } = useSearchBar();
-  const { visibleRecords, handleToggleRecords, showAllRecords } =
-    useToggleRecords();
+  const { visibleRecords, handleToggleRecords, showAllRecords } = useToggleRecords();
   const [showSecondTable, setShowSecondTable] = useState(false);
   const [selectedDocumentId, setSelectedDocumentId] = useState(null);
-
 
   useEffect(() => {
     if (setDocuments?.length > 0) {
@@ -44,6 +45,7 @@ const ManageAcademicYear = () => {
             assignedBy: item.assigned_by,
             completedOn: submittal.submitted_date,
             term: "--",
+            semester: item.semester || "Unknown Semester", // Ensure semester field is present
             documentName: submittal.document_name,
             submittedDate: submittal.submitted_date,
             documentPath: submittal.document_path,
@@ -72,9 +74,13 @@ const ManageAcademicYear = () => {
       ? secondTableDataAdmin
       : firstTableDataAdmin.filter((record) => {
           const completedDate = new Date(record.completedOn);
+          const semesterMatches =
+            selectedSemester === "All" || record.semester === selectedSemester;
+
           return (
             completedDate.getFullYear() >= startYear &&
-            completedDate.getFullYear() <= endYear
+            completedDate.getFullYear() <= endYear &&
+            semesterMatches
           );
         });
 
@@ -97,6 +103,10 @@ const ManageAcademicYear = () => {
     setSelectedYear(event.target.value);
   };
 
+  const handleSemesterChange = (event) => {
+    setSelectedSemester(event.target.value);
+  };
+
   const handleSearchChange = (event) => {
     setSearchTerm(event.target.value);
   };
@@ -108,7 +118,11 @@ const ManageAcademicYear = () => {
       <div className={styles.container}>
         <h1 className={styles.title}>Manage Academic Year</h1>
 
+        <label htmlFor="label-year" className={styles.dropdownLabel}>
+          Select School Year
+        </label>
         <select
+          id="label-year"
           value={selectedYear}
           onChange={handleYearChange}
           className={styles.dropdown}
@@ -120,17 +134,33 @@ const ManageAcademicYear = () => {
           ))}
         </select>
 
-        <label htmlFor="filterResult">
-          Filter the result
-          <input
-            type="text"
-            placeholder="Search..."
-            value={searchTerm}
-            onChange={handleSearchChange}
-            className={styles.searchInput}
-            id="filterResult"
-          />
+        <label htmlFor="label-sem" className={styles.dropdownLabel}>
+          Select Semester
         </label>
+        <select
+          id="label-sem"
+          value={selectedSemester}
+          onChange={handleSemesterChange}
+          className={styles.dropdown}
+        >
+          {semesters.map((semester, index) => (
+            <option key={index} value={semester}>
+              {semester}
+            </option>
+          ))}
+        </select>
+
+        <label htmlFor="filterResult" className={styles.searchLabel}>
+          Filter Results
+        </label>
+        <input
+          type="text"
+          placeholder="Search..."
+          value={searchTerm}
+          onChange={handleSearchChange}
+          className={styles.searchInput}
+          id="filterResult"
+        />
 
         <div className={styles.recordList}>
           <h2>Records for {selectedYear}</h2>
@@ -145,6 +175,7 @@ const ManageAcademicYear = () => {
                     <th>Assigned By</th>
                     <th>Completed on...</th>
                     <th>Term</th>
+                    <th>Semester</th>
                   </>
                 ) : (
                   <>
@@ -169,6 +200,7 @@ const ManageAcademicYear = () => {
                         <td>{record.assignedBy}</td>
                         <td>{formatDate(record.completedOn)}</td>
                         <td>{record.term}</td>
+                        <td>{record.semester}</td>
                       </>
                     ) : (
                       <>
@@ -188,13 +220,6 @@ const ManageAcademicYear = () => {
                         </button>
                       ) : (
                         <a
-                          style={{
-                            textDecoration: "none",
-                            color: "white",
-                            fontSize: "13px",
-                            width: "100px",
-                            whiteSpace: "nowrap",
-                          }}
                           className={`${styles["view-documents"]} ${styles.button}`}
                           href={`http://127.0.0.1:8000/storage/${record.documentPath}`}
                           target="_blank"
@@ -240,7 +265,6 @@ const ManageAcademicYear = () => {
           )}
         </div>
       </div>
-
     </div>
   );
 };
