@@ -1,154 +1,110 @@
 import Swal from 'sweetalert2';
 
 export const useConfirmation = () => {
-  const showApproveConfirmation = async () => {
+
+
+  const showConfirmationDialog = async ({
+    title,
+    text,
+    icon = 'info',
+    confirmButtonText = 'Yes',
+    cancelButtonText = 'Cancel',
+    confirmButtonColor = '#3085d6',
+    cancelButtonColor = '#d33',
+    successTitle,
+    successText,
+  }) => {
     const result = await Swal.fire({
-      title: "Are you sure?",
-      text: "Approve the document.",
-      icon: "info",
+      title,
+      text,
+      icon,
       showCancelButton: true,
-      confirmButtonColor: "#3085d6",
-      cancelButtonColor: "#d33",
-      confirmButtonText: "Yes, Approve!"
+      confirmButtonColor,
+      cancelButtonColor,
+      confirmButtonText,
+      cancelButtonText,
     });
 
     if (result.isConfirmed) {
       await Swal.fire({
-        title: "Successfully Approved!",
-        // text: "Your file has been deleted.",
-        icon: "success"
+        title: successTitle,
+        text: successText,
+        icon: 'success',
       });
       
-      return true; 
+      return true;
     }
-
+    
     return false;
+  };
+
+  const showApproveConfirmation = async () => {
+    return await showConfirmationDialog({
+      title: "Are you sure?",
+      text: "Approve the document.",
+      confirmButtonText: "Yes, Approve!",
+      successTitle: "Successfully Approved!",
+      successText: "Your document has been approved.",
+    });
   };
 
   const showResubmitConfirmation = async () => {
-    const result = await Swal.fire({
+    return await showConfirmationDialog({
       title: "Are you sure?",
       text: "Resubmit the document.",
-      icon: "info",
-      showCancelButton: true,
-      confirmButtonColor: "#3085d6",
-      cancelButtonColor: "#d33",
-      confirmButtonText: "Yes, Resubmit!"
+      confirmButtonText: "Yes, Resubmit!",
+      successTitle: "Document Resubmitted!",
+      successText: "Document status is now resubmitted.",
     });
-
-    if (result.isConfirmed) {
-      await Swal.fire({
-        title: "Document Resubmitted!",
-        text: "Document status is now resubmitted.",
-        icon: "success"
-      });
-      
-      return true; 
-    }
-
-    return false;
   };
 
-
   const showSavePrivilege = async () => {
-    const result = await Swal.fire({
-      title: "Are you save changes?",
-      // text: "Privilege will be fetch once saved.",
-      icon: "info",
-      showCancelButton: true,
-      confirmButtonColor: "#3085d6",
-      cancelButtonColor: "#d33",
-      confirmButtonText: "Yes, Save!"
+    return await showConfirmationDialog({
+      title: "Are you sure you want to save changes?",
+      text: "Privilege will be fetched once saved.",
+      confirmButtonText: "Yes, Save!",
+      successTitle: "Privileges successfully updated!",
+      successText: "Your privilege is now saved.",
     });
-
-    if (result.isConfirmed) {
-      await Swal.fire({
-        title: "Privileges successfully updated!",
-        text: "Your privilege is now saved.",
-        icon: "success"
-      });
-      
-      return true; 
-    }
-
-    return false;
   };
 
   const showDeleteUser = async () => {
-    const result = await Swal.fire({
+    return await showConfirmationDialog({
       title: "Are you sure you want to delete?",
-      text: "Once deleted, you cannot retrieve user anymore.",
+      text: "Once deleted, you cannot retrieve this user.",
       icon: "warning",
-      showCancelButton: true,
-      confirmButtonColor:  "#d33",
-      cancelButtonColor:"#3085d6",
-      confirmButtonText: "Yes, Delete!"
+      confirmButtonText: "Yes, Delete!",
+      successTitle: "Successfully Deleted!",
+      successText: "User has been deleted.",
     });
-
-    if (result.isConfirmed) {
-      await Swal.fire({
-        title: "Successfully Deleted!",
-        // text: "User is Deleted.",
-        icon: "success"
-      });
-      
-      return true; 
-    }
-
-    return false;
   };
 
   const showSubmitDocument = async () => {
-    const result = await Swal.fire({
+    return await showConfirmationDialog({
       title: "Are you sure you want to submit?",
       text: "Your document will be visible to admin.",
-      icon: "info",
-      showCancelButton: true,
-      confirmButtonColor: "#3085d6",
-      cancelButtonColor: "#d33",
-      confirmButtonText: "Yes, Submit!"
+      confirmButtonText: "Yes, Submit!",
+      successTitle: "Successfully Submitted!",
+      successText: "Your document has been submitted.",
     });
-
-    if (result.isConfirmed) {
-      await Swal.fire({
-        title: "Successfully Submitted!",
-        // text: "User is Deleted.",
-        icon: "success"
-      });
-      
-      return true; 
-    }
-
-    return false;
   };
 
-  
   const showResubmitDocument = async () => {
-    const result = await Swal.fire({
+    return await showConfirmationDialog({
       title: "Are you sure you want to resubmit?",
       text: "Your document will be visible to admin.",
-      icon: "info",
-      showCancelButton: true,
-      confirmButtonColor: "#3085d6",
-      cancelButtonColor: "#d33",
-      confirmButtonText: "Yes, Resubmit!"
+      confirmButtonText: "Yes, Resubmit!",
+      successTitle: "Successfully Resubmitted!",
+      successText: "Your document has been resubmitted.",
     });
-
-    if (result.isConfirmed) {
-      await Swal.fire({
-        title: "Successfully Resubmitted!",
-        // text: "User is Deleted.",
-        icon: "success"
-      });
-      
-      return true; 
-    }
-
-    return false;
   };
 
-
-
-  return { showApproveConfirmation, showResubmitConfirmation, showSavePrivilege, showDeleteUser, showSubmitDocument, showResubmitDocument};
+  return {
+    showApproveConfirmation,
+    showResubmitConfirmation,
+    showSavePrivilege,
+    showDeleteUser,
+    showSubmitDocument,
+    showResubmitDocument,
+  };
 };
-

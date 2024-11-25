@@ -35,6 +35,7 @@ const Header = (props) => {
   const logout = () => {
     localStorage.removeItem('token');
     localStorage.removeItem('authenticated');
+    localStorage.removeItem('userRole');
   }
 
   useEffect(() => {

@@ -15,13 +15,13 @@ const LogIn = (props) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const { success, correctRole} = await login(email, password, props.userType); 
+    const { success, correctRole } = await login(email, password, props.userType); 
 
     if (success && correctRole) navigate(props.path);
 
     setIsClick(true);
   };
-
+  
   return (
     <div className={LoginCSS["login-page"]}>
       <div className={LoginCSS["login-form"]}>
