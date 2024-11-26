@@ -37,15 +37,7 @@ const MyAccount = () => {
 
   if (loading) return <UseLoading />;
 
-  const { firstname, lastname, middlename, gender, user_credentials } = currentUser || {};
-  const {
-    civil_status,
-    nationality,
-    religion,
-    date_of_birth,
-    place_of_birth,
-    residency,
-  } = user_credentials || {};
+  const { firstname, lastname, middlename, gender, department } = currentUser || {};
 
   return (
     <div className={MyAccountCSS["profile-container"]}>
@@ -61,7 +53,11 @@ const MyAccount = () => {
 
           <h2>{`${firstname} ${middlename} ${lastname}` || "Please Contact Admin for Support"}</h2>
           <p className={MyAccountCSS["profile-role"]}>
-            {role === "faculty_member" ? "Faculty" : role}
+            {role === 'admin_dean' ? 'Dean' : 
+              role === 'admin_department_chair' ? 'Department Chair' : 
+              role === 'admin_secretary' ? 'Secretary' : 
+              role === 'faculty_member' ? 'Faculty Member' : 
+              '--'}
           </p>
         </div>
         <div className={MyAccountCSS["profile-details"]}>
@@ -76,28 +72,8 @@ const MyAccount = () => {
             <span className={MyAccountCSS["profile-value"]}>{gender || "--"}</span>
           </div>
           <div className={MyAccountCSS["profile-row"]}>
-            <span className={MyAccountCSS["profile-label"]}>Civil Status:</span>
-            <span className={MyAccountCSS["profile-value"]}>{civil_status || "--"}</span>
-          </div>
-          <div className={MyAccountCSS["profile-row"]}>
-            <span className={MyAccountCSS["profile-label"]}>Nationality:</span>
-            <span className={MyAccountCSS["profile-value"]}>{nationality || "--"}</span>
-          </div>
-          <div className={MyAccountCSS["profile-row"]}>
-            <span className={MyAccountCSS["profile-label"]}>Religion:</span>
-            <span className={MyAccountCSS["profile-value"]}>{religion || "--"}</span>
-          </div>
-          <div className={MyAccountCSS["profile-row"]}>
-            <span className={MyAccountCSS["profile-label"]}>Date of Birth:</span>
-            <span className={MyAccountCSS["profile-value"]}>{date_of_birth || "--"}</span>
-          </div>
-          <div className={MyAccountCSS["profile-row"]}>
-            <span className={MyAccountCSS["profile-label"]}>Place of Birth:</span>
-            <span className={MyAccountCSS["profile-value"]}>{place_of_birth || "--"}</span>
-          </div>
-          <div className={MyAccountCSS["profile-row"]}>
-            <span className={MyAccountCSS["profile-label"]}>Residency:</span>
-            <span className={MyAccountCSS["profile-value"]}>{residency || "--"}</span>
+            <span className={MyAccountCSS["profile-label"]}>Department:</span>
+            <span className={MyAccountCSS["profile-value"]}>{department?.replace(/_/g, " ") || "--"}</span>
           </div>
         </div>
       </div>

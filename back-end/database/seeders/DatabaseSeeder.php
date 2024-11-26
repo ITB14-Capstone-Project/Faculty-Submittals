@@ -4,10 +4,11 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use App\Models\Privileges;
-use App\Models\SystemData;
+use App\Models\Documents;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Carbon\Carbon;
 
 class DatabaseSeeder extends Seeder
 {
@@ -28,6 +29,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'lander@gmail.com',
             'password' => Hash::make('lander123'),
             'role' => 'admin_dean',
+            'department' => 'information_technology'
         ]);
 
         User::factory()->create([
@@ -40,6 +42,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'ferreralastair@gmail.com',
             'password' => Hash::make('123123'),
             'role' => 'faculty_member',
+            'department' => 'information_technology'
         ]);
 
         User::factory()->create([
@@ -52,6 +55,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'equialkathleen@gmail.com',
             'password' => Hash::make('123123'),
             'role' => 'admin_department_chair',
+            'department' => 'information_technology'
         ]);
 
         /* - - - - - -(privileges)- - - - - - */
@@ -104,194 +108,64 @@ class DatabaseSeeder extends Seeder
                 ]); 
             }
 
+             /* - - - - - -(default document)- - - - - - */
+       
+        $defaultDocuments = [
+            [
+                "document_name" => "OBTLP", 
+                "document_description" => "Outcome-Based Teaching Learning Plan",
+                "file_format" => "pdf"
+            ],
+            [
+                "document_name" => "Workbook", 
+                "document_description" => "Workbook",
+                "file_format" => "xls"
+            ],
+            [
+                "document_name" => "Consultation", 
+                "document_description" => "Consultation",
+                "file_format" => "pdf"
+            ],
+            [
+                "document_name" => "Exams", 
+                "document_description" => "Prelim-Finals",
+                "file_format" => "pdf"
+            ],
+            [
+                "document_name" => "Answer Sheet", 
+                "document_description" => "Answer Sheet",
+                "file_format" => "pdf"
+            ],
+            [
+                "document_name" => "Lab manual", 
+                "document_description" => "Lab manual",
+                "file_format" => "pdf"
+            ],
+            [
+                "document_name" => "Advising forms", 
+                "document_description" => "Advising forms",
+                "file_format" => "pdf"
+            ],
+            [
+                "document_name" => "Grades", 
+                "document_description" => "Grades",
+                "file_format" => "xls"
+            ]
+        ];
 
+        foreach($defaultDocuments as $default) {
+            Documents::create([
+                'user_id' => 1001,
+                'document_name' => $default['document_name'],
+                'document_description' => $default['document_description'],
+                'file_format' => $default['file_format'],
+                'due_date' => Carbon::createFromFormat('Y-m-d', '2025-12-21')->format('Y-m-d H:i:s'),
+                'created_by' => 'admin_dean',
+                'created_date' => Carbon::now()->format('Y-m-d H:i:s'),
+                'created_at' => Carbon::now()->format('Y-m-d H:i:s'),
+                'updated_at' => Carbon::now()->format('Y-m-d H:i:s'),
+            ]);
+        }
 
-        // Define an array of dummy user data
-        // $users = [
-        //     [
-        //         'role' => 'admin_dean',
-        //         'firstname' => 'lander',
-        //         'lastname' => 'pelagio',
-        //         'middlename' => 'buelo',
-        //         'gender' => 'male',
-        //         'email' => 'lander@gmail.com',
-        //         'password' => bcrypt('lander123'), // Hash the password
-        //         'token' => null,
-        //         'profile_image_path' => null,
-        //         'assignedDocument' => null,
-        //         'documentDescription' => null,
-        //         'fileFormat' => null,
-        //         'filename' => null,
-        //         'file_path' => null,
-        //         'assignedBy' => 'dean',
-        //         'assignedDate' => '2024-09-24',
-        //         'dueDate' => null,
-        //         'status' => 'pending',
-        //         'flag' => 'new',
-        //         'privilege' => 'none',
-        //     ],
-        //     [
-        //         'role' => 'admin_department_chair',
-        //         'firstname' => 'Anna',
-        //         'lastname' => 'Smith',
-        //         'middlename' => 'C.',
-        //         'gender' => 'female',
-        //         'email' => 'anna@gmail.com',
-        //         'password' => bcrypt('anna123'),
-        //         'token' => null,
-        //         'profile_image_path' => null,
-        //         'assignedDocument' => null,
-        //         'documentDescription' => null,
-        //         'fileFormat' => null,
-        //         'filename' => null,
-        //         'file_path' => null,
-        //         'assignedBy' => 'dean',
-        //         'assignedDate' => '2024-09-24',
-        //         'dueDate' => null,
-        //         'status' => 'pending',
-        //         'flag' => 'new',
-        //         'privilege' => 'none',
-        //     ],
-        //     [
-        //         'role' => 'admin_secretary',
-        //         'firstname' => 'John',
-        //         'lastname' => 'Doe',
-        //         'middlename' => 'A.',
-        //         'gender' => 'male',
-        //         'email' => 'john@gmail.com',
-        //         'password' => bcrypt('john123'),
-        //         'token' => null,
-        //         'profile_image_path' => null,
-        //         'assignedDocument' => null,
-        //         'documentDescription' => null,
-        //         'fileFormat' => null,
-        //         'filename' => null,
-        //         'file_path' => null,
-        //         'assignedBy' => 'dean',
-        //         'assignedDate' => '2024-09-24',
-        //         'dueDate' => null,
-        //         'status' => 'pending',
-        //         'flag' => 'new',
-        //         'privilege' => 'none',
-        //     ],
-        //     [
-        //         'role' => 'faculty_member',
-        //         'firstname' => 'Emily',
-        //         'lastname' => 'Johnson',
-        //         'middlename' => null,
-        //         'gender' => 'female',
-        //         'email' => 'emily@gmail.com',
-        //         'password' => bcrypt('emily123'),
-        //         'token' => null,
-        //         'profile_image_path' => null,
-        //         'assignedDocument' => null,
-        //         'documentDescription' => null,
-        //         'fileFormat' => null,
-        //         'filename' => null,
-        //         'file_path' => null,
-        //         'assignedBy' => 'dean',
-        //         'assignedDate' => '2024-09-24',
-        //         'dueDate' => null,
-        //         'status' => 'pending',
-        //         'flag' => 'new',
-        //         'privilege' => 'none',
-        //     ],
-        // ];
-
-        // // Loop through the user data and create entries
-        // foreach ($users as $user) {
-        //     SystemData::create($user);
-        // }
-
-        // // Array of users to be created
-        // $users = [
-        //     [
-        //         'firstName' => 'lander',
-        //         'lastName' => 'pelagio',
-        //         'email' => 'lander@gmail.com',
-        //         'password' => '123123',
-        //         'role' => 'admin_department_chair'
-        //     ],
-        //     [
-        //         'firstName' => 'alatair',
-        //         'lastName' => 'ferrer',
-        //         'email' => 'alastair@gmail.com',
-        //         'password' => '123123',
-        //         'role' => 'admin_dean'
-        //     ],
-        //     [
-        //         'firstName' => 'kathleen',
-        //         'lastName' => 'equial',
-        //         'email' => 'kathleen@gmail.com',
-        //         'password' => '123123',
-        //         'role' => 'admin_secretary'
-        //     ],
-        //     [
-        //         'firstName' => 'xyrus',
-        //         'lastName' => 'abucal',
-        //         'email' => 'xyrus@gmail.com',
-        //         'password' => '123123',
-        //         'role' => 'faculty_member'
-        //     ]
-        // ];
-
-        // // Loop to create users
-        // foreach ($users as $user) {
-        //     User::factory()->create([
-        //         'firstName' => $user['firstName'],
-        //         'lastName' => $user['lastName'],
-        //         'email' => $user['email'],
-        //         'password' => Hash::make($user['password']),
-        //         'role' => $user['role']
-        //     ]);
-        // }
-
-        // // Array of teacher loads to be created
-        // $teacherLoads = [
-        //     [
-        //         'documentLoad' => 'OBTLP',
-        //         'documentDescription' => 'Outcome Based Teaching Plan',
-        //         'fileFormat' => 'pdf',
-        //         'requiredFileName' => 'OBTLP-SURNAME-FIRSTNAME',
-        //         'dueDate' => '2024-09-10',
-        //         'createdBy' => 'dean'
-        //     ],
-        //     [
-        //         'documentLoad' => 'Learning Materials',
-        //         'documentDescription' => 'WEEK1-17-LEARNING-MATERIALS',
-        //         'fileFormat' => 'pdf',
-        //         'requiredFileName' => 'LEARNING-MAT-SURNAME-FIRSTNAME',
-        //         'dueDate' => '2024-09-10',
-        //         'createdBy' => 'dean'
-        //     ],
-        //     [
-        //         'documentLoad' => 'Quizzes',
-        //         'documentDescription' => 'SEMESTRAL-QUIZZES',
-        //         'fileFormat' => 'pdf',
-        //         'requiredFileName' => 'QUIZZES-SURNAME-FIRSTNAME',
-        //         'dueDate' => '2024-09-10',
-        //         'createdBy' => 'dean'
-        //     ],
-        //     [
-        //         'documentLoad' => 'Examination',
-        //         'documentDescription' => 'SCHOOL-YEAR-EXAMINATION',
-        //         'fileFormat' => 'pdf',
-        //         'requiredFileName' => 'EXAMINATION-SURNAME-FIRSTNAME',
-        //         'dueDate' => '2024-09-10',
-        //         'createdBy' => 'dean'
-        //     ]
-        // ];
-
-        // // Loop to create teacher loads
-        // foreach ($teacherLoads as $load) {
-        //     TeacherLoads::factory()->create([
-        //         'documentLoad' => $load['documentLoad'],
-        //         'documentDescription' => $load['documentDescription'],
-        //         'fileFormat' => $load['fileFormat'],
-        //         'requiredFileName' => $load['requiredFileName'],
-        //         'dueDate' => $load['dueDate'],
-        //         'createdBy' => $load['createdBy'],
-        //     ]);
-        // }
-    }
+        }
 }

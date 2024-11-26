@@ -34,8 +34,6 @@ const Header = (props) => {
 
   const logout = () => {
     localStorage.removeItem('token');
-    localStorage.removeItem('authenticated');
-    localStorage.removeItem('userRole');
   }
 
   useEffect(() => {
@@ -158,78 +156,78 @@ const Header = (props) => {
               {formattedNotifications.length}
             </span>
 
-            <div className={`${HeaderCSS['dropdown-notification']} ${isNotificationOpen ? HeaderCSS['show-notification'] : ''}`}>
-              <h4>Reminders</h4>
-              {formattedNotifications.length > 0 ? (
-                formattedNotifications.map((notification, index) => (
-                  <Link
-                  key={index}
-                  to={notification.link}
-                  state={
-                    notification.type === 'set_documents'
-                      ? { document: notification.state?.document, selectedCourses: notification.state?.course_code }
-                      : notification.type === 'teaching_load'
-                      ? { selectedCourses: notification.state?.course_code }
-                      : notification.type === 'submitted'
-                      ? { email: notification.state?.email, document: notification.state?.document, selectedCourses: notification.state?.course_code }
-                      : notification.type === 'submittals_resubmission' 
-                      ? { document: notification.state?.document, selectedCourses: notification.state?.course_code }
+              <div className={`${HeaderCSS['dropdown-notification']} ${isNotificationOpen ? HeaderCSS['show-notification'] : ''}`}>
+                <h4>Reminders</h4>
+                {formattedNotifications.length > 0 ? (
+                  formattedNotifications.map((notification, index) => (
+                    <Link
+                    key={index}
+                    to={notification.link}
+                    state={
+                      notification.type === 'set_documents'
+                        ? { document: notification.state?.document, selectedCourses: notification.state?.course_code }
+                        : notification.type === 'teaching_load'
+                        ? { selectedCourses: notification.state?.course_code }
+                        : notification.type === 'submitted'
+                        ? { email: notification.state?.email, document: notification.state?.document, selectedCourses: notification.state?.course_code }
+                        : notification.type === 'submittals_resubmission' 
+                        ? { document: notification.state?.document, selectedCourses: notification.state?.course_code }
 
-                      : { email:[], document: [], selectedCourses: [] } 
-                  }
-                >
-                    <div className={HeaderCSS['notification-item']}>
-                      {notification.type === 'submitted' ? (
-                        <div 
-                          onClick={()=>handleNotified( { submittals_id : notification.submittals_id } )}
-                        >
-                          <b className={HeaderCSS['text-capitalize']}>{notification.username}</b>
-                          <span> submitted </span>
-                          <b>{notification.course_code}</b> <span> - </span>
-                          <b>{notification.document_name}</b>
-                          {notification.submitted_date && <span> at {formatDate(notification.submitted_date)}</span>}
-                          <span>.</span>
-                        </div>
-                      ) : notification.type === 'teaching_load' ? (
-                        <div
-                          onClick={()=>handleNotified( { teaching_loads_id: notification.teaching_loads_id } )}
-                        >
-                          <b className={HeaderCSS['text-capitalize']}>{notification.assigned_by}</b>
-                          <span> created </span>
-                          <b>{notification.course_description}</b>
-                          {notification.assigned_date && <span> at {formatDate(notification.assigned_date)}</span>}
-                          <span>.</span>
-                        </div>
-                      ) : notification.type === 'set_documents' ? (
-                        <div
-                          onClick={()=>handleNotified( { set_documents_id:notification.set_documents_id } )}
-                        >
-                          <b className={HeaderCSS['text-capitalize']}>{notification.assigned_by}</b>
-                          <span> created </span>
-                          <b>{notification.course_code}</b>  <span> - </span>
-                          <b>{notification.document_name}</b>
-                          {notification.assigned_date && <span> at {formatDate(notification.assigned_date)}</span>}
-                          <span>.</span>
-                        </div>
-                      ) : notification.type === 'submittals_resubmission' ? (
-                        <div onClick={() => handleNotified({ resubmit_id : notification.submittals_id })}>
-                          <b className={HeaderCSS['text-capitalize']}>{notification.assigned_by}</b>
-                          's message:<i> "{notification.resubmission_message}" </i>
-                             <span> on document </span>
-                          <b>{notification.document_name}</b>
-                          <span>.</span>
-                        </div>
-                      
-                      ) : null}
-                    </div>
-                  </Link>
-                ))
-              ) : (
-                <div className={HeaderCSS['no-notification']}>No New Notifications</div>
-              )}
+                        : { email:[], document: [], selectedCourses: [] } 
+                    }
+                  >
+                      <div className={HeaderCSS['notification-item']}>
+                        {notification.type === 'submitted' ? (
+                          <div 
+                            onClick={()=>handleNotified( { submittals_id : notification.submittals_id } )}
+                          >
+                            <b className={HeaderCSS['text-capitalize']}>{notification.username}</b>
+                            <span> submitted </span>
+                            <b>{notification.course_code}</b> <span> - </span>
+                            <b>{notification.document_name}</b>
+                            {notification.submitted_date && <span> at {formatDate(notification.submitted_date)}</span>}
+                            <span>.</span>
+                          </div>
+                        ) : notification.type === 'teaching_load' ? (
+                          <div
+                            onClick={()=>handleNotified( { teaching_loads_id: notification.teaching_loads_id } )}
+                          >
+                            <b className={HeaderCSS['text-capitalize']}>{notification.assigned_by}</b>
+                            <span> created </span>
+                            <b>{notification.course_description}</b>
+                            {notification.assigned_date && <span> at {formatDate(notification.assigned_date)}</span>}
+                            <span>.</span>
+                          </div>
+                        ) : notification.type === 'set_documents' ? (
+                          <div
+                            onClick={()=>handleNotified( { set_documents_id:notification.set_documents_id } )}
+                          >
+                            <b className={HeaderCSS['text-capitalize']}>{notification.assigned_by}</b>
+                            <span> created </span>
+                            <b>{notification.course_code}</b>  <span> - </span>
+                            <b>{notification.document_name}</b>
+                            {notification.assigned_date && <span> at {formatDate(notification.assigned_date)}</span>}
+                            <span>.</span>
+                          </div>
+                        ) : notification.type === 'submittals_resubmission' ? (
+                          <div onClick={() => handleNotified({ resubmit_id : notification.submittals_id })}>
+                            <b className={HeaderCSS['text-capitalize']}>{notification.assigned_by}</b>
+                            's message:<i> "{notification.resubmission_message}" </i>
+                              <span> on document </span>
+                            <b>{notification.document_name}</b>
+                            <span>.</span>
+                          </div>
+                        
+                        ) : null}
+                      </div>
+                    </Link>
+                  ))
+                ) : (
+                  <div className={HeaderCSS['no-notification']}>No New Notifications</div>
+                )}
 
-              <Link to="view-reminder">See All New Reminders</Link>
-            </div>
+                <Link to="view-reminder">See All New Reminders</Link>
+              </div>           
           </li>
 
           <li className={HeaderCSS['dropdown']} onClick={toggleDropdown}>

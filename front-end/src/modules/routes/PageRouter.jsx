@@ -18,14 +18,12 @@ import ForgotPassword from "../components/ForgotPassword";
 import ChangePassword from "../components/ChangePassword";
 import ManageAcademicYear from "../major_class/ManageAcademicYear";
 import ManagePrivileges from "../major_class/ManagePrivileges";
-// import ManageRepositoryList from "../major_class/ManageRepositoryList";
 import SetDocuments from "../major_class/SetDocuments";
 import SubmittedRequirements from "../major_class/SubmittedRequirements";
 import GenerateReports from "../major_class/GenerateReports";
 import { AuthProvider } from "../hooks/AuthProvider";
 import ProtectedFacultyRoute from "./ProtectedFacultyRoute";
 import ProtectedAdminRoute from "./ProtectedAdminRoute";
-// import useNoRecordsFound from '../hooks/useNoRecordsFound';
 
 const PageRouter = () => {
   return (
@@ -68,7 +66,6 @@ const PageRouter = () => {
               </ProtectedAdminRoute>
             }
           >
-            {/* <Route path='*' element={<useNoRecordsFound/>}/> */}
             <Route path="dashboard" element={<Dashboard type="admin" />} />
             <Route path="set-documents" element={<SetDocuments />} />
             <Route path="submitted-requirements" element={<SubmittedRequirements />} />
@@ -90,15 +87,8 @@ const PageRouter = () => {
             <Route path="manage-users" element={<ManageUsers />} />
             <Route path="manage-repository" element={<ManageRepository />} />
             <Route path="manage-privileges" element={<ManagePrivileges />} />
-            {/* <Route
-              path="manage-repository-list"
-              element={<ManageRepositoryList />}
-            /> */}
             <Route path="view-reminder" element={<ViewReminder />} />
             <Route path='generate-report'   element={<GenerateReports/>}/> 
-            {/* 
-          --------------DRAFT MUNA--------------
-          */}
           </Route>
         </Routes>
       </Router>

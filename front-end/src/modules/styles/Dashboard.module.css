@@ -124,6 +124,9 @@
   .dashboard {
     padding: 10px;
   }
+  .table-container{
+    overflow-x: auto;
+  }
 
   .dashboard-card {
     padding: 15px;

@@ -154,11 +154,11 @@ class AdminController
         return response()->json(['status' => 200, 'data' => $data]);
     }
 
-    public function fetchCurrentUser($id)
+    public function fetchCurrentUser()
     {
         // Find user by ID
-        $user = User::find($id);
-
+        $user = Auth::user();
+                
         // Check if user exists
         if ($user) {
             return response()->json([
@@ -184,7 +184,8 @@ class AdminController
             'middlename',
             'gender',
             'email',
-            'role'
+            'role',
+            'department'
         )->get();
 
         return response()->json(['status' => 200, 'data' => $data], 200);
@@ -203,6 +204,7 @@ class AdminController
             'email' => 'required|email|unique:users,email',
             'password' => 'required|string',
             'role' => 'required|in:admin_dean,admin_department_chair,admin_secretary,faculty_member',
+            'department' => 'required|in:information_technology,computer_science'
         ]);
 
         // Handle validation errors
@@ -217,8 +219,8 @@ class AdminController
         // Create a new user
         $user = User::create($validatedData);
 
-        return response()->json(['data' => $user, "message" => "New faculty member has been created successfully.!"], 201);
-        }catch(Throwable $th){
+        return response()->json(['data' => $user, "message" => "New faculty member has been created successfully."], 201);
+        }catch(\Throwable $th){
             return response()->json(['message' => $th->getMessage()]);
         }
     }
@@ -239,16 +241,17 @@ class AdminController
                 'lastname' => 'required|string|max:255',
                 'middlename' => 'nullable|string|max:255',
                 'gender' => 'required|in:male,female',
-                'email' => 'required|email|unique:users,email,' . $user->id,
+                'email' => 'required|email|unique:users,email,'. $user->id,
                 'password' => 'nullable|string',
                 'role' => 'required|in:admin_dean,admin_department_chair,admin_secretary,faculty_member',
+                'department' => 'required|in:information_technology,computer_science'
 
-                'civil_status' => 'nullable|string',
-                'nationality' => 'nullable|string',
-                'religion' => 'nullable|string',
-                'date_of_birth' => 'nullable|date',
-                'place_of_birth' => 'nullable|string',
-                'residency' => 'nullable|string'
+                // 'civil_status' => 'nullable|string',
+                // 'nationality' => 'nullable|string',
+                // 'religion' => 'nullable|string',
+                // 'date_of_birth' => 'nullable|date',
+                // 'place_of_birth' => 'nullable|string',
+                // 'residency' => 'nullable|string'
             ]);
 
             if ($validator->fails()) {
@@ -263,32 +266,32 @@ class AdminController
 
             $user->update($validatedData);
 
-            TeachingLoad::where('user_id', $user->id)->update([
-                'email' => $validatedData['email'],
-            ]);
+            // TeachingLoad::where('user_id', $user->id)->update([
+            //     'email' => $validatedData['email'],
+            // ]);
 
-            $UserCredentialModel = UserCredentials::where('user_id', $id)->first();
+            // $UserCredentialModel = UserCredentials::where('user_id', $id)->first();
 
-            $credentialsData = [
-                'civil_status' => $validatedData['civil_status'] ?? null,
-                'nationality' => $validatedData['nationality'] ?? null,
-                'religion' => $validatedData['religion'] ?? null,
-                'date_of_birth' => $validatedData['date_of_birth'] ?? null,
-                'place_of_birth' => $validatedData['place_of_birth'] ?? null,
-                'residency' => $validatedData['residency'] ?? null,
-            ];
+            // $credentialsData = [
+            //     'civil_status' => $validatedData['civil_status'] ?? null,
+            //     'nationality' => $validatedData['nationality'] ?? null,
+            //     'religion' => $validatedData['religion'] ?? null,
+            //     'date_of_birth' => $validatedData['date_of_birth'] ?? null,
+            //     'place_of_birth' => $validatedData['place_of_birth'] ?? null,
+            //     'residency' => $validatedData['residency'] ?? null,
+            // ];
 
-            $credentialsData = array_filter($credentialsData);
+            // $credentialsData = array_filter($credentialsData);
 
-            if ($UserCredentialModel) {
-                if (!empty($credentialsData)) {
-                    $UserCredentialModel->update($credentialsData);
-                }
-            } else {
-                if (!empty($credentialsData)) {
-                    UserCredentials::create(array_merge(['user_id' => $id], $credentialsData));
-                }
-            }
+            // if ($UserCredentialModel) {
+            //     if (!empty($credentialsData)) {
+            //         $UserCredentialModel->update($credentialsData);
+            //     }
+            // } else {
+            //     if (!empty($credentialsData)) {
+            //         UserCredentials::create(array_merge(['user_id' => $id], $credentialsData));
+            //     }
+            // }
 
             return response()->json(['data' => $user,  "message" => "Successfully Updated!"], 200);
         } catch (\Throwable $th) {

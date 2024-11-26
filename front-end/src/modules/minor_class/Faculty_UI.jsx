@@ -11,7 +11,7 @@ import { useFetchPrivileges } from "../hooks/privileges/useFetchPrivileges";
 export const AuthContext = createContext();
 
 const Faculty_UI = () => {
-  const { currentUser, loading, fetchCurrentUser, error } = useCurrentUser();
+  const { currentUser, loading, error } = useCurrentUser();
   const { fetch_privileges } = useFetchPrivileges()
   
   const sideBarOptions = {
@@ -19,12 +19,6 @@ const Faculty_UI = () => {
     myCourses: "my courses",
   };
 
-  useEffect(() => {
-    const userId = localStorage.getItem("authenticated");
-    if (userId) {
-      fetchCurrentUser(userId);
-    }
-  }, []);
 
   if (loading) return <UseLoading />;
 

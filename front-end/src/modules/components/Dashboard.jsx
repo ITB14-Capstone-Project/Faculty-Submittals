@@ -429,12 +429,12 @@ const Dashboard = ({ type }) => {
       <label htmlFor="video-tutorial" className={DashboardCSS["matrics-title"]}>
         Faculty Submittals Monitoring System Video Tutorial
       </label>
+    
         <iframe 
           id="video-tutorial"
           src="https://drive.google.com/file/d/1P5IDcKwoT3L2YT05xDa3xk-JodTAeedg/preview?fbclid=IwY2xjawGrhGFleHRuA2FlbQIxMAABHezg1Bn9moKCmIMtvZ6CTbK_Ut-n1g37TBJUXC-r22hQyd0N2chwgLVFXw_aem_F24I0hCPn06q0iwRKVB-BA&pli=1"
-          width="1500" 
-          height="450" 
-          style={{ border: 0, display:'block', margin: '0 auto' }}  
+          height="500px"
+          frameborder="0"
           allowfullscreen="" 
           loading="lazy" 
           referrerpolicy="no-referrer-when-downgrade"/>

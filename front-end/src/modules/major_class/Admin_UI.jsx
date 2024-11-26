@@ -11,7 +11,7 @@ import { useFetchPrivileges } from "../hooks/privileges/useFetchPrivileges";
 export const AuthContext = createContext();
 
 const Admin_UI = () => {
-  const { currentUser, loading, fetchCurrentUser, error } = useCurrentUser();
+  const { currentUser, loading, error } = useCurrentUser();
   const { fetch_privileges } = useFetchPrivileges()
 
   const sideBarOptions = {
@@ -34,13 +34,6 @@ const Admin_UI = () => {
     managePrivileges: { title: "manage privileges", path: "manage-privileges" },
     generateReport: { title: "generate report", path: "generate-report"}
   };
-
-  useEffect(() => {
-    const userId = localStorage.getItem("authenticated");
-    if (userId) {
-      fetchCurrentUser(userId);
-    }
-  }, []);
 
   if (loading) return <UseLoading />;
 

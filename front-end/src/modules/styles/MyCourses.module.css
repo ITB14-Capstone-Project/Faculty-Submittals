@@ -288,3 +288,14 @@
     font-size: 0.6rem;
   }
 }
+
+@media screen and (max-width: 868px) {
+  .document-card{
+    padding: 20px;
+  }
+  .mid-card-container{
+    display: flex;
+    flex-direction: column;
+    overflow-x: auto;
+  }
+}

@@ -26,7 +26,7 @@ export const useAuth = () => {
       const responseData = response.data; 
       const userRole = responseData.data.role.split("_")[0] ?? null;
 
-      if (localStorage.getItem('userRole')) {
+      if (localStorage.getItem('token')) {
         return { success: false, correctRole: false };
       } else {
         if (role === userRole) {
@@ -35,8 +35,6 @@ export const useAuth = () => {
           setUserData(responseData);
           setError("");
           localStorage.setItem("token", responseData.token);
-          localStorage.setItem("userRole", responseData.data.role);
-          localStorage.setItem("authenticated", responseData.data.id);
           return { success: true, correctRole: true };
         } else {
           setIsAuthenticated(false);

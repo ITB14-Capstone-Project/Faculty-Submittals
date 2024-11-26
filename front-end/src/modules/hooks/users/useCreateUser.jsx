@@ -34,7 +34,8 @@ export const useCreateUser = () => {
                 err.response.data.message.middlename || 
                 err.response.data.message.gender || 
                 err.response.data.message.email || 
-                err.response.data.message.password
+                err.response.data.message.password || 
+                err.response.data.message.department 
             )); 
 
             break;

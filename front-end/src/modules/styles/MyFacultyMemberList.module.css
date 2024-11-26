@@ -293,4 +293,18 @@
     } 
    }
 
+   @media screen and (max-width: 868px) {
+    .searchHeader{
+      display: flex;
+      gap: 10px;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .searchHeader input{
+      width: 50%;
+    }
+  }
+  
+
   

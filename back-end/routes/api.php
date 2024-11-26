@@ -25,7 +25,7 @@ Route::post('login', [AdminController::class, 'login']);
 Route::middleware("auth:sanctum")->group(function(){
 
         Route::get('faculty-members', [AdminController::class, 'fetchFacultyUsers']);
-        Route::get('current-user/{id}', [AdminController::class, 'fetchCurrentUser']);
+        Route::get('current-user', [AdminController::class, 'fetchCurrentUser']);
 
         Route::get('users', [AdminController::class, 'viewUsers']);
         Route::post('users', [AdminController::class, 'assignUsers']);

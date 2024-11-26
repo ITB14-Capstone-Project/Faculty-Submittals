@@ -149,11 +149,9 @@ const ManageRepository = () => {
                   <div className={styles.card} style={{ maxWidth: '300px'}}>
                     <h3 className={styles.name}>"<i>{document.documentName.toUpperCase()}</i>"</h3>
                     <p className={styles.description}>
-                      {/* <b>User ID: </b> */}
                       <span>{document.user_id}</span>
                     </p>
                     <p className={styles.description}>
-                      {/* <b>Submitted By: </b> */}
                       <span style={{ textTransform: "capitalize" }}>
                         {document.handledBy}
                       </span>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
 
 export const useCurrentUser = () => {
@@ -6,11 +6,11 @@ export const useCurrentUser = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const fetchCurrentUser = async (id) => {
+  const fetchCurrentUser = async () => {
     try {
       setLoading(true);
       const response = await axios.get(
-        `http://127.0.0.1:8000/api/current-user/${id}`, {
+        'http://127.0.0.1:8000/api/current-user', {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`
           }
@@ -18,16 +18,24 @@ export const useCurrentUser = () => {
       );
       setCurrentUser(response.data);
     } catch (err) {
-      setError(console.log(err.message));
+      if(err.response){
+        setError(console.log(err.response.data.message));
+      }
+    
     } finally {
       setLoading(false);
     }
   };
 
+  useEffect(()=>{
+    if( localStorage.getItem('token') ){
+      fetchCurrentUser() 
+    }
+  }, [ localStorage.getItem('token') ])
+
   return {
     currentUser,
     loading,
     error,
-    fetchCurrentUser,
   };
 };

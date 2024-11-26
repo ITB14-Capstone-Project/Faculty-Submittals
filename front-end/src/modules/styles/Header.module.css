@@ -23,7 +23,7 @@ header {
   flex: 1;
 }
 
-.header-left-info, .header-right-info, .hamburger-icon {
+.header-left-info, .header-right-info {
   display: flex;
   height: 100%;
   align-items: center;
@@ -219,9 +219,17 @@ header {
       display: grid;
       grid-template-columns: 30px 1fr; 
     }
-    .faculty-header-right-container ul{
+    /* .faculty-header-right-container ul{
       display: grid;
       grid-template-columns: 59px 1fr; 
-    }
+    } */
 
+}
+
+@media screen and (max-width: 668px) {
+  .dropdown-notification {
+    gap: 10px;
+    margin-right: -20px;
+    overflow-x: auto;
+  }
 }

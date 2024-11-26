@@ -45,14 +45,7 @@ const SideBar = (props) => {
   const handleNavItemClick = (item) => {
     setSelectedItem(item.title);
     navigate(item.path);
-
-    const getJSON = JSON.stringify({
-      courseCode: item.courseCode,
-      description: item.description,
-    });
-
-    localStorage.setItem("course", getJSON);
-  };
+  }
 
   return (
     <div className={SideBarCSS["side-bar"]}>
@@ -127,7 +120,7 @@ const SideBar = (props) => {
         ) : (
           <>
             {/* Admin Secretary/Dept Chair dashboard access */}
-            {( privilegeSecretary.some(
+            {( privilegeSecretary?.some(
                 (val) => val.privilege === "viewDashboard" && val.privilege_status === "true") &&
               privilegeDeptChair.some(
                 (val) => val.privilege === "viewDashboard" && val.privilege_status === "true"
@@ -151,7 +144,7 @@ const SideBar = (props) => {
             )}
 
             {/* Admin Secretary/Dept Chair manage academic year access */}
-            {( privilegeSecretary.some(
+            {( privilegeSecretary?.some(
                 (val) => val.privilege === "manageAcademicYear" && val.privilege_status === "true") &&
               privilegeDeptChair.some(
                 (val) => val.privilege === "manageAcademicYear" && val.privilege_status === "true"
@@ -178,7 +171,7 @@ const SideBar = (props) => {
             )}
 
             {/* Admin/Dept Chair set documents access */}
-            {(privilegeDeptChair.some(
+            {(privilegeDeptChair?.some(
               (val) => val.privilege === "setDocuments" && val.privilege_status === "true"
              ) || role === 'admin_dean' ) && (
 
@@ -202,7 +195,7 @@ const SideBar = (props) => {
             )}
 
             {/* Admin/Dept Chair manage teaching load access */}
-            {( privilegeDeptChair.some(
+            {( privilegeDeptChair?.some(
               (val) => val.privilege === "manageTeachingLoad" && val.privilege_status === "true"
             ) || role === 'admin_dean' ) && (
               <div
@@ -229,7 +222,7 @@ const SideBar = (props) => {
             {/* Additional admin/Dept Chair options */}
             <div className={SideBarCSS["additional-nav-item"]}>
               {/* Manage submitted requirements */}
-              {( privilegeDeptChair.some(
+              {( privilegeDeptChair?.some(
                 (val) => val.privilege === "manageSubmittedRequirements" && val.privilege_status === "true"
               ) || role === 'admin_dean' ) && (
                 <div
@@ -254,7 +247,7 @@ const SideBar = (props) => {
               )}
 
               {/* Manage users */}
-              {( privilegeDeptChair.some(
+              {( privilegeDeptChair?.some(
                 (val) => val.privilege === "manageUsers" && val.privilege_status === "true"
               ) || role === 'admin_dean' ) && (
                 <div
@@ -277,7 +270,7 @@ const SideBar = (props) => {
               )}
 
               {/* Manage repository */}
-              {( privilegeDeptChair.some(
+              {( privilegeDeptChair?.some(
                 (val) => val.privilege === "manageRepository" && val.privilege_status === "true"
               ) || role === 'admin_dean' ) && (
                 <div
@@ -323,7 +316,7 @@ const SideBar = (props) => {
               )}
 
                   { 
-                    (privilegeDeptChair.some(
+                    (privilegeDeptChair?.some(
                        val=>val.privilege === 'generateReports' &&
                         val.privilege_status === 'true') || role === 'admin_dean' ) && (
                           <div  className={`${SideBarCSS["nav-item"]} ${

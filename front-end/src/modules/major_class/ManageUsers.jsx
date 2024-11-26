@@ -1,14 +1,18 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
+
+import ManageRepositoryCSS from "../styles/ManageRepository.module.css";
+
 import styles from "../styles/ManageUser.module.css";
 import { IoSearch, IoClose } from "react-icons/io5";
-import { FaPlus } from "react-icons/fa";
+import { FaPlus, FaUser, FaEye, FaEyeSlash } from "react-icons/fa";
 import { useSearchBar } from "../hooks/useSearchBar";
 import { useFetchUsers } from "../hooks/users/useFetchUsers";
 import UseLoading from "../hooks/useLoading";
 import { useCreateUser } from "../hooks/users/useCreateUser";
 import { useUpdateUser } from "../hooks/users/useUpdateUser";
 import { useDeleteUser } from "../hooks/users/useDeleteUser";
-
+import { AuthContext as facultyContext } from '../minor_class/Faculty_UI';
+import { AuthContext as adminContext } from '../major_class/Admin_UI';
 
 import { ToastContainer } from "react-toastify";
 import { useToastMessage } from "../hooks/useToastMessage";
@@ -17,9 +21,20 @@ import 'react-toastify/dist/ReactToastify.css';
 
 const ManageUsers = () => {
 
+  const context = adminContext || facultyContext;
+  const { role } = context || {};
   const { showDeleteUser } = useConfirmation()
   const { notify } = useToastMessage()
-  
+
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+
+  const togglePasswordVisibility = () => {
+    setIsPasswordVisible((prevState) => !prevState);
+  };
+
+  const [ UserInfo, setUserInfo ] = useState(false)
+  const [ UserInfoData, setUserInfoData ] = useState({})
+
   const [showModal, setShowModal] = useState(false);
   const [modalMode, setModalMode] = useState("add");
   const [selectedFaculty, setSelectedFaculty] = useState(null);
@@ -27,10 +42,10 @@ const ManageUsers = () => {
   const { users, fetchUsersLoading, refetchUsers } = useFetchUsers();
   const { createUser, createUserLoading, createUserError, createUserSuccess, setCreateUserSuccess} = useCreateUser();
   const { updateUser, updateErrorMessage, updateSuccessMessage, setupdateSuccessMessage } = useUpdateUser();
-  const { deleteUser, deleteErrorMessage } = useDeleteUser();
-
+  const { deleteUser, deleteErrorMessage } = useDeleteUser()
   const { getFilteredData } = useSearchBar();
   const [filteredRecords, setFilteredRecords] = useState([]);
+
 
   const [newFaculty, setNewFaculty] = useState({
     attached_image: "",
@@ -41,14 +56,8 @@ const ManageUsers = () => {
     email: "",
     password: "",
     role: "",
+    department: "",
     searchTerm: "",
-
-    civil_status:"",
-    nationality:"",
-    religion:"",
-    date_of_birth:"",
-    place_of_birth:"",
-    residency:""
   });
 
   useEffect(() => {
@@ -95,14 +104,8 @@ const ManageUsers = () => {
       email: "",
       password: "",
       role: "",
+      department: "",
       searchTerm: "",
-
-      civil_status:"",
-      nationality:"",
-      religion:"",
-      date_of_birth:"",
-      place_of_birth:"",
-      residency:""
     });
   };
 
@@ -126,13 +129,7 @@ const ManageUsers = () => {
       email: newFaculty.email,
       password: `${newFaculty.firstname}123`,
       role: newFaculty.role,
-
-      civil_status: newFaculty.civil_status,
-      nationality: newFaculty.nationality,
-      religion: newFaculty.religion,
-      date_of_birth: newFaculty.date_of_birth,
-      place_of_birth: newFaculty.place_of_birth,
-      residency: newFaculty.residency
+      department: newFaculty.department,
     };
 
     try {
@@ -156,15 +153,11 @@ const ManageUsers = () => {
       lastname: member.lastname || "",
       email: member.email || "",
       gender: member.gender || "",
+      password: member.password || "",
       role: member.role || "",
+      department: member.department || "",
       searchTerm: "",
 
-      civil_status: member.user_credentials?.civil_status || "",
-      nationality: member.user_credentials?.nationality || "",
-      religion: member.user_credentials?.religion || "",
-      date_of_birth: member.user_credentials?.date_of_birth || "",
-      place_of_birth: member.user_credentials?.place_of_birth || "",
-      residency: member.user_credentials?.residency || "",
     });
     setShowModal(true);
   };
@@ -177,33 +170,32 @@ const ManageUsers = () => {
       lastname: newFaculty.lastname,
       email: newFaculty.email,
       gender: newFaculty.gender,
+      password: newFaculty.password,
       role: newFaculty.role,
+      department: newFaculty.department
 
-      civil_status: newFaculty.civil_status,
-      nationality: newFaculty.nationality,
-      religion: newFaculty.religion,
-      date_of_birth: newFaculty.date_of_birth,
-      place_of_birth: newFaculty.place_of_birth,
-      residency: newFaculty.residency   
     };
 
-    // try {
       const updatedUser = await updateUser(selectedFaculty.id, updatedMember);
 
       if (updatedUser) {
         setShowModal(false);
       }
-    // } catch {
-    //   notify("error","Failed to update faculty member. Please try again.");
-    // }
+
   };
 
   const handleView = (member) => {
-    alert(`Faculty Name: ${member.firstname}, ${member.lastname}\nEmail: ${member.email}`);
+    setUserInfoData(member)
+    setUserInfo(true)
   };
 
+  const closeModal = () => {
+    setUserInfo(false)
+  };
+
+
   const handleDelete = async (member) => {
-    const confirmDelete = await showDeleteUser(`Are you sure you want to delete ${member.firstname} ${member.lastname}?`);
+    const confirmDelete = await showDeleteUser();
     if (confirmDelete) {
       try {
         await deleteUser(member.id);
@@ -238,8 +230,8 @@ const ManageUsers = () => {
           onClick={handleAddNewFacultyMember}
           className={styles["add-new-faculty"]}
         >
-          <FaPlus id={styles["plus-icon"]} />
-          Add New Faculty Member
+          <FaPlus id={styles["plus-icon"]} style={{ marginRight: "10px" }}/>
+          Add Account
         </button>
       </div>
 
@@ -251,8 +243,9 @@ const ManageUsers = () => {
             <th>Firstname</th>
             <th>Middlename</th>
             <th>Gender</th>
-            <th>Email</th>
             <th>Role</th>
+            <th>Email</th>
+            <th>Department</th>
             <th>Action</th>
 
           </tr>
@@ -266,8 +259,15 @@ const ManageUsers = () => {
                 <td>{member.firstname.toUpperCase()}</td>
                 <td>{member.middlename ? member.middlename.toUpperCase() : '--'}</td>
                 <td>{member.gender.toUpperCase()}</td>
+
+                <td>{member.role === 'admin_dean' ? 'Dean' : 
+                     member.role === 'admin_department_chair' ? 'Department Chair' : 
+                     member.role === 'admin_secretary' ? 'Secretary' : 
+                     member.role === 'faculty_member' ? 'Faculty Member' : 
+                      '--'}</td>
+
                 <td>{member.email}</td>
-                <td>{member.role}</td>
+                <td>{member.department ?? '--'}</td>
                 <td className={styles.align}>
                   <button className={styles.button} onClick={() => handleView(member)}>
                     View
@@ -312,7 +312,7 @@ const ManageUsers = () => {
                 />
               </div>
               <div>
-                <label htmlFor="middlename">Middle Name:</label>
+                <label htmlFor="middlename">Middle Name: <small>(Optional)</small></label>
                 <input
                   type="text"
                   className={styles.inputField}
@@ -349,6 +349,32 @@ const ManageUsers = () => {
                   <option value='female'>Female</option>
                 </select>
               </div>
+
+          {modalMode === 'edit' && (
+            <>
+             <label htmlFor="password" >Password: <small>(Optional)</small> </label>
+             <div style={{ display: 'flex',  justifyContent: 'space-between', alignItems: 'center'}}>
+           
+                <input
+                  type={isPasswordVisible ? 'text' : 'password'}
+                  show="true"
+                  className={styles.inputField}
+                  id="password"
+                  name="password"
+                  onChange={handleInputChange}
+                  required
+                />
+                 <button
+                    type="button"
+                    onClick={togglePasswordVisibility}
+                    className={styles.eyeButton}
+                  >
+                    {isPasswordVisible ? <FaEyeSlash size={20} /> : <FaEye size={20} />}
+                  </button>
+            </div>
+            </>
+          )}
+
               <div>
                 <label htmlFor="email">Email:</label>
                 <input
@@ -367,11 +393,11 @@ const ManageUsers = () => {
                   className={styles.inputField}
                   id="role"
                   name="role"
-                  value={newFaculty.role || ""}
+                  value={newFaculty.role || "" }
                   onChange={handleInputChange}
                   required
                 >
-                  <option value=''>Please Select Role</option>
+                  <option value="">Please Select Role</option>
                   <option value='faculty_member'>Faculty Member</option>
                   <option value='admin_dean'>Dean</option>
                   <option value='admin_department_chair'>Department Chair</option>
@@ -379,78 +405,23 @@ const ManageUsers = () => {
                 </select>
               </div>
 
-              <div>
-                <label htmlFor="civil_status">Civil Status:</label>
-                <input
-                  type="text"
-                  className={styles.inputField}
-                  id="civil_status"
-                  name="civil_status"
-                  value={newFaculty.civil_status}
-                  onChange={handleInputChange}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="nationality">Nationality:</label>
-                <input
-                  type="text"
-                  className={styles.inputField}
-                  id="nationality"
-                  name="nationality"
-                  value={newFaculty.nationality}
-                  onChange={handleInputChange}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="religion">Religion:</label>
-                <input
-                  type="text"
-                  className={styles.inputField}
-                  id="religion"
-                  name="religion"
-                  value={newFaculty.religion}
-                  onChange={handleInputChange}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="date_of_birth">Date of Birth:</label>
-                <input
-                  type="date"
-                  className={styles.inputField}
-                  id="date_of_birth"
-                  name="date_of_birth"
-                  value={newFaculty.date_of_birth}
-                  onChange={handleInputChange}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="place_of_birth">Place of Birth:</label>
-                <input
-                  type="text"
-                  className={styles.inputField}
-                  id="place_of_birth"
-                  name="place_of_birth"
-                  value={newFaculty.place_of_birth}
-                  onChange={handleInputChange}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="residency">Residency:</label>
-                <input
-                  type="text"
-                  className={styles.inputField}
-                  id="residency"
-                  name="residency"
-                  value={newFaculty.residency}
-                  onChange={handleInputChange}
-                />
-              </div>
-
+            {role === 'admin_department_chair' && 
+            ( <div>
+              <label htmlFor="department">Department:</label>
+               <select
+                 className={styles.inputField}
+                 id="department"
+                 name="department"
+                 value={newFaculty.department || ""}
+                 onChange={handleInputChange}
+                 required
+               >
+                 <option value=''>Please Select Department</option>
+                 <option value='information_technology'>IT</option>
+                 <option value='computer_science'>CS</option>
+               </select>
+            </div>
+          )}
 
               <button type="submit" className={styles.doneButton}>
                 {createUserLoading
@@ -463,6 +434,40 @@ const ManageUsers = () => {
           </div>
         </div>
       )}
+
+      {UserInfo && (
+
+          <div className={ManageRepositoryCSS["modal-overlay"]}>
+            <div className={ManageRepositoryCSS["modal-content"]}>
+              <span onClick={closeModal} className={ManageRepositoryCSS["modal-close-btn"]}>&times;</span>
+              <div 
+                className={ManageRepositoryCSS["modal-header"]} 
+                style={{ backgroundColor: "rgb(0, 123, 255)"}}>
+
+                <FaUser className={ManageRepositoryCSS["icon"]} style={{ marginRight: '10px' }} />
+
+                <h3 
+                  className={ManageRepositoryCSS["title"]}
+                  style={{ color: "white"}}
+                  >User Information</h3>
+              </div>
+
+              <p><b>ID:</b> {UserInfoData.id}</p>
+              <p><b>First Name:</b> {UserInfoData.firstname}</p>
+              <p><b>Last Name:</b> {UserInfoData.lastname}</p>
+              <p><b>Email:</b> {UserInfoData.email}</p>
+              <p><b>Role: {UserInfoData.department}</b> 
+                {UserInfoData.role === 'admin_dean' ? 'Dean' : 
+                 UserInfoData.role === 'admin_department_chair' ? 'Department Chair' : 
+                 UserInfoData.role === 'admin_secretary' ? 'Secretary' : 
+                 UserInfoData.role === 'faculty_member' ? 'Faculty Member' : 
+                 '--'}
+              </p>
+              <p><b>Department:</b> {UserInfoData.department ?? '--'}</p>
+
+            </div>
+          </div>
+        )}
       <ToastContainer/>
     </div>
   );

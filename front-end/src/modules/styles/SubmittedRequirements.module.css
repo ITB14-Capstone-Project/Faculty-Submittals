@@ -46,6 +46,7 @@
   justify-content: space-evenly;
   gap: 20px;
   padding: 20px;
+  width: 100%;
 }
 
 .container::after{
@@ -69,10 +70,11 @@
   border: 1px solid #e0e0e0;
   border-radius: 8px;
   padding: 20px;
-  width: calc(33% - 40px); /* Adjust width for 3 cards in a row */
+  width: calc(33% - 40px); 
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   text-align: center;
   transition: transform 0.2s ease;
+  overflow-x: auto;
 }
 
 .card:hover {
@@ -215,8 +217,27 @@
   }
 }
 
-@media screen and (max-width: 768px) {
-  .tableContainer {
+@media screen and (max-width: 1668px) {
+  .table {
+    display: block;
     overflow-x: auto;
+    white-space: nowrap;
+  }
+ 
+}
+
+@media screen and (max-width: 868px) {
+  .searchHeader{
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+    align-items: center;
+  }
+  .searchHeader input{
+    width: 50%;
+  }
+  .card {
+    width: calc(100% - 40px); 
   }
 }
+
