@@ -217,16 +217,12 @@
   }
 }
 
-@media screen and (max-width: 1668px) {
+@media screen and (max-width: 868px) {
   .table {
     display: block;
     overflow-x: auto;
     white-space: nowrap;
   }
- 
-}
-
-@media screen and (max-width: 868px) {
   .searchHeader{
     display: flex;
     gap: 10px;

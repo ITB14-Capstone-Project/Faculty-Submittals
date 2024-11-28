@@ -16,29 +16,35 @@ use App\Models\TeachingLoad;
 use App\Models\User;
 use App\Models\UserCredentials;
 use Carbon\Carbon;
+
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\Cache;
 
 class AdminController
 {
     public function reportsPerSemester()
     {
         try {
-            $perSemester = Submittals::all();
-    
-            foreach ($perSemester as $sem) {
-                $size = $sem->size;
-                
-                if ($size >= 1073741824) { 
-                    $sem->formatted_size = number_format($size / 1073741824, 2) . ' GB';
-                } elseif ($size >= 1048576) {
-                    $sem->formatted_size = number_format($size / 1048576, 2) . ' MB';
-                } elseif ($size >= 1024) { 
-                    $sem->formatted_size = number_format($size / 1024, 2) . ' KB';
-                } else {
-                    $sem->formatted_size = $size . ' Bytes';
+            $cacheKey = 'reports_per_semester';
+
+            $perSemester = Cache::remember($cacheKey, now()->addHours(1), function(){
+                 return Submittals::all();
+            
+                    foreach ($perSemester as $sem) {
+                        $size = $sem->size;
+                        
+                        if ($size >= 1073741824) { 
+                            $sem->formatted_size = number_format($size / 1073741824, 2) . ' GB';
+                        } elseif ($size >= 1048576) {
+                            $sem->formatted_size = number_format($size / 1048576, 2) . ' MB';
+                        } elseif ($size >= 1024) { 
+                            $sem->formatted_size = number_format($size / 1024, 2) . ' KB';
+                        } else {
+                            $sem->formatted_size = $size . ' Bytes';
+                        }
                 }
-            }
-    
+            });
+
             $pdf = Pdf::loadView('reports.report', compact('perSemester'));
             return $pdf->download('report.pdf');
         } catch (\Throwable $th) {
@@ -50,7 +56,12 @@ class AdminController
     public function reportsPerDocument()
     {
         try{
-            $document = TeachingLoad::all(); 
+            $cacheKey = 'reports_per_document';
+
+            $document = Cache::remember($cacheKey, now()->addHours(1), function(){
+                return TeachingLoad::all(); 
+            });
+
             $pdf = Pdf::loadView('reports.report', compact('document'));
             return $pdf->download('report.pdf');
         }catch(\Throwable $th){
@@ -61,13 +72,19 @@ class AdminController
     public function reportsPerNotCompleted()
     {
     try {
-        $notYetCompleted = SetDocuments::with(['teachingLoad', 'submittals' => function($query) {
-            $query->where(function($q) {
-                $q->where('status', '')
-                  ->orWhere('status', 'submitted');
-            });
-        }])->get();
+
+        $cacheKey = 'reports_per_not_completed';
+
+        $notYetCompleted = Cache::remember($cacheKey, now()->addHours(1), function(){
+
+            return SetDocuments::with(['teachingLoad', 'submittals' => function($query) {
+                $query->where(function($q) {
+                    $q->where('status', '')
+                    ->orWhere('status', 'submitted');
+                });
+            }])->get();
         
+        });
 
        $pdf = Pdf::loadView('reports.report', compact('notYetCompleted'));
        return $pdf->download("report.pdf");
@@ -78,25 +95,39 @@ class AdminController
 }
 
     function documentInComplete(){
-        $submittals = SetDocuments::with(['teachingLoad', 'submittals' => function($query) {
-            $query->where('status', '')
-            ->orWhere('status', 'submitted')
-            ->orWhere('status', 'resubmission');
-        }])->get();
+        $cacheKey = 'document_incomplete';
+
+        $submittals = Cache::remember($cacheKey, now()->addHours(1), function(){
+
+           return SetDocuments::with(['teachingLoad', 'submittals' => function($query) {
+                $query->where('status', '')
+                ->orWhere('status', 'submitted')
+                ->orWhere('status', 'resubmission');
+            }])->get();
+        });
 
         return response()->json($submittals, 200);
     }
 
     function submittalsSummary()
     {
-        $submittals_summary = Submittals::groupBy('course_code')
-            ->select('course_code', DB::raw('COALESCE(count(*), 0) as total'))
-            ->pluck('total', 'course_code');
-    
-        $total_assigned_documents = SetDocuments::groupBy('course')
-            ->select('course', DB::raw('COALESCE(count(*), 0) as total'))
-            ->pluck('total', 'course');
-    
+        $submittals_summary_cache = 'submittals_summary';
+        $total_assigned_documents_cache = 'assigned_document';
+
+        $submittals_summary = Cache::remember($submittals_summary_cache, now()->addHours(1), function(){
+
+           return Submittals::groupBy('course_code')
+                ->select('course_code', DB::raw('COALESCE(count(*), 0) as total'))
+                ->pluck('total', 'course_code');
+        });
+
+
+        $total_assigned_documents = Cache::remember($total_assigned_documents_cache, now()->addHours(1), function(){
+            return SetDocuments::groupBy('course')
+                ->select('course', DB::raw('COALESCE(count(*), 0) as total'))
+                ->pluck('total', 'course');
+        });
+
         return response()->json([
             'submittals_summary' => $submittals_summary,
             'assigned_documents_summary' => $total_assigned_documents
@@ -105,15 +136,18 @@ class AdminController
     
 
     function overallSubmittalsSummary(Request $request)
-    {
+    {   
         $get_user_id = User::where('email', $request->email)->first();
         
-        $get_submittals_summary = Submittals::groupBy('course_code')
-            ->select('course_code', DB::raw('COALESCE(count(*), 0) as total'))
-            ->where('user_id', $get_user_id) 
-            ->pluck('total', 'course_code');
+            $cacheKey = 'overall_submittals_Summary';
 
-        $sample = Submittals::where('user_id', $get_user_id)->get();
+            $get_submittals_summary  = Cache::remember($cacheKey, now()->addHours(1), function(){
+                
+            return Submittals::groupBy('course_code')
+                    ->select('course_code', DB::raw('COALESCE(count(*), 0) as total'))
+                    ->where('user_id', $get_user_id) 
+                    ->pluck('total', 'course_code');
+            });
 
         return response()->json([
             'submittals_summary' => $get_user_id
@@ -149,22 +183,24 @@ class AdminController
 
     function fetchFacultyUsers()
     {
-        $data = User::select('id', 'firstname', 'lastname', 'email')->where('role', 'faculty_member')->get();
+        $cacheKey = 'fetch_faculty_users';
 
+            $data  = Cache::remember($cacheKey, now()->addHours(1), function(){
+                return User::select('id', 'firstname', 'lastname', 'email')->where('role', 'faculty_member')->get();
+            });
+            
         return response()->json(['status' => 200, 'data' => $data]);
     }
 
     public function fetchCurrentUser()
     {
-        // Find user by ID
-        $user = Auth::user();
-                
-        // Check if user exists
-        if ($user) {
+        $data = Auth::user();
+
+        if ( $data ) {
             return response()->json([
                 'status' => 200,
                 'message' => 'User found',
-                'data' => $user
+                'data' => $data 
             ], 200);
         } else {
             return response()->json([
@@ -172,24 +208,37 @@ class AdminController
                 'message' => 'User not found'
             ], 404);
         }
+        
     }
 
-    function viewUsers()
-    {
-        $data = User::with('user_credentials')->select(
-            // 'attached_image',
-            'id',
-            'firstname',
-            'lastname',
-            'middlename',
-            'gender',
-            'email',
-            'role',
-            'department'
-        )->get();
+  
+function viewUsers()
+{
+    try {
+
+        $cacheKey = 'view_users_data';
+
+        $data = Cache::remember($cacheKey, now()->addHours(1), function () {
+            return  User::with('user_credentials')->select(
+                'id',
+                'firstname',
+                'lastname',
+                'middlename',
+                'gender',
+                'email',
+                'role',
+                'department'
+            )->get();
+        });
 
         return response()->json(['status' => 200, 'data' => $data], 200);
+    } catch (\Throwable $th) {
+        return response()->json([
+            'message' => 'Internal Server Error',
+            'error' => $th->getMessage()
+        ], 500);
     }
+}
 
     function assignUsers(Request $request)
     {
@@ -245,13 +294,6 @@ class AdminController
                 'password' => 'nullable|string',
                 'role' => 'required|in:admin_dean,admin_department_chair,admin_secretary,faculty_member',
                 'department' => 'required|in:information_technology,computer_science'
-
-                // 'civil_status' => 'nullable|string',
-                // 'nationality' => 'nullable|string',
-                // 'religion' => 'nullable|string',
-                // 'date_of_birth' => 'nullable|date',
-                // 'place_of_birth' => 'nullable|string',
-                // 'residency' => 'nullable|string'
             ]);
 
             if ($validator->fails()) {
@@ -265,33 +307,6 @@ class AdminController
             }
 
             $user->update($validatedData);
-
-            // TeachingLoad::where('user_id', $user->id)->update([
-            //     'email' => $validatedData['email'],
-            // ]);
-
-            // $UserCredentialModel = UserCredentials::where('user_id', $id)->first();
-
-            // $credentialsData = [
-            //     'civil_status' => $validatedData['civil_status'] ?? null,
-            //     'nationality' => $validatedData['nationality'] ?? null,
-            //     'religion' => $validatedData['religion'] ?? null,
-            //     'date_of_birth' => $validatedData['date_of_birth'] ?? null,
-            //     'place_of_birth' => $validatedData['place_of_birth'] ?? null,
-            //     'residency' => $validatedData['residency'] ?? null,
-            // ];
-
-            // $credentialsData = array_filter($credentialsData);
-
-            // if ($UserCredentialModel) {
-            //     if (!empty($credentialsData)) {
-            //         $UserCredentialModel->update($credentialsData);
-            //     }
-            // } else {
-            //     if (!empty($credentialsData)) {
-            //         UserCredentials::create(array_merge(['user_id' => $id], $credentialsData));
-            //     }
-            // }
 
             return response()->json(['data' => $user,  "message" => "Successfully Updated!"], 200);
         } catch (\Throwable $th) {
@@ -321,11 +336,12 @@ class AdminController
         /* -- DRAFT -- */
         //  ->selectRaw('MIN(id) as id , course')
         //  ->groupBy('course')   
-        $teachingLoads = TeachingLoad::with("users")
+        
+            $data = TeachingLoad::with("users")
             ->select('id', 'user_id', 'course')
             ->get();
 
-        return response()->json(['status' => 200, 'data' => $teachingLoads]);
+        return response()->json(['status' => 200, 'data' => $data]);
     }
 
     function assignTeachingLoad(Request $request)
@@ -371,32 +387,36 @@ class AdminController
 
     function updateTeachingLoad(Request $request, $id)
     {
-        $teachingLoad = TeachingLoad::find($id);
+        try{
 
-        if (!$teachingLoad) {
-            return response()->json(['status' => 404, 'message' => 'Teaching Load Not Found'], 404);
+            $teachingLoad = TeachingLoad::find($id);
+
+            if (!$teachingLoad) {
+                return response()->json(['status' => 404, 'message' => 'Teaching Load Not Found!'], 404);
+            }
+
+            $validator = Validator::make($request->all(), [
+                'user_id' => 'required|exists:users,id',
+                'course' => 'required|string|max:255',
+                'course_description' => 'required|string',
+                'assigned_by' => 'required|string',
+                'assigned_date' => 'required|date',
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json($validator->errors(), 422);
+            }
+            $validatedData = $validator->validated();
+
+            $validatedData['assigned_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
+
+            $teachingLoad->update($validatedData);
+
+            return response()->json(['status' => 200, 'message' => 'Teaching Load Updated', 'data' => $teachingLoad]);
+
+        }catch(\Throwable $th){
+            return response()->json(["message" => $th->getMessage()], 500);
         }
-
-        // Validate the incoming request data
-        $validator = Validator::make($request->all(), [
-            'user_id' => 'required|exists:users,id',
-            'course' => 'required|string|max:255',
-            'course_description' => 'required|string',
-            'assigned_by' => 'required|string',
-            'assigned_date' => 'required|date',
-        ]);
-
-        // Handle validation errors
-        if ($validator->fails()) {
-            return response()->json($validator->errors(), 422);
-        }
-        $validatedData = $validator->validated();
-
-        $validatedData['assigned_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
-
-        $teachingLoad->update($validatedData);
-
-        return response()->json(['status' => 200, 'message' => 'Teaching Load Updated', 'data' => $teachingLoad]);
     }
 
     function deleteTeachingLoad($id)
@@ -413,14 +433,22 @@ class AdminController
     }
 
     function viewCourses()
-    {   // Retrieve specific columns from the courses table
-        $courses = Courses::select(
-            'id',
-            'course_code',
-            'course_description',
-            'created_by',
-            'created_date'
-        )->get();
+    {   
+        $cacheKey = "view_courses";
+
+        $courses = Cache::remember($cacheKey, now()->addHours(1), function(){
+            return Courses::select(
+                'id',
+                'user_id',
+                'course_code',
+                'course_description',
+                'created_by',
+                'created_date',
+                "year_level",
+                "semester",
+                'department'
+            )->get();
+        });
 
         return response()->json(['status' => 200, 'data' => $courses]);
     }
@@ -432,6 +460,8 @@ class AdminController
                 'user_id' => 'required|exists:users,id', 
                 'course_code' => 'required|string|max:255|unique:Courses',
                 'course_description' => 'required|string',
+                'year_level' => 'required|in:1,2,3,4',
+                'semester' => 'required|in:first_semester,second_semester',
                 'created_by' => 'required|string',
                 'created_date' => 'required|date',
             ]);
@@ -439,13 +469,16 @@ class AdminController
             if ($validator->fails()) {
                 return response()->json(['message' => $validator->errors()], 422);
             }
+            /* refresh the courses if updated */
+             Cache::forget("view_courses");
+             
             $validatedData = $validator->validated();
 
             $validatedData['created_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
 
             $course = Courses::create($validatedData);
 
-            return response()->json(['status' => 201, 'message' => 'Course Created', 'data' => $course]);
+            return response()->json(['status' => 201, 'message' => 'Course Created!', 'data' => $course]);
 
         }catch(\Throwable $th){
             return response()->json(['message' => $th->getMessage()] ,500);
@@ -457,13 +490,15 @@ class AdminController
         $course = Courses::find($id);
 
         if (!$course) {
-            return response()->json(['status' => 404, 'message' => 'Course Not Found'], 404);
+            return response()->json(['status' => 404, 'message' => 'Course Not Found!'], 404);
         }
 
         $validator = Validator::make($request->all(), [
             'user_id' => 'required|exists:users,id',
             'course_code' => 'required|string|max:255',
             'course_description' => 'required|string',
+            'year_level' => 'required|in:1,2,3,4',
+            'semester' => 'required|in:first_semester,second_semester',
             'created_by' => 'required|string',
             'created_date' => 'required|date',
         ]);
@@ -472,40 +507,55 @@ class AdminController
             return response()->json($validator->errors(), 422);
         }
 
+        /* refresh the courses if updated */
+        Cache::forget("view_courses");
+
         $validatedData = $validator->validated();
 
         $validatedData['created_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
 
         $course->update($validatedData);
 
-        return response()->json(['status' => 200, 'message' => 'Course Updated', 'data' => $course]);
+        return response()->json(['status' => 200, 'message' => 'Course Updated!', 'data' => $course]);
     }
 
     function deleteCourses($id)
     {
-        $course = Courses::find($id);
+        try{
+            $course = Courses::find($id);
 
-        if (!$course) {
-            return response()->json(['status' => 404, 'message' => 'Course Not Found'], 404);
-        }
+            if (!$course) {
+                return response()->json(['message' => 'Course Not Found!'], 404);
+            }
 
-        $course->delete();
+            /* refresh the courses if deleted */
+             Cache::forget("view_courses");
+             
+            $course->delete();
 
-        return response()->json(['status' => 200, 'message' => 'Course Deleted']);
+            return response()->json(['message' => 'Course Deleted!'], 200);
+
+        }catch(\Throwable $th){
+            return response()->json(['message' => $th->getMessage()], 500 );
+        }    
     }
 
     function viewDocuments()
     {       
-        $documents = Documents::select(
-            'id',
-            'user_id',
-            'document_name',
-            'document_description',
-            'file_format',
-            'due_date',
-            'created_by',
-            'created_date'
-        )->with(['user'])->get();
+        $cacheKey = 'view_document';
+
+        $documents = Cache::remember($cacheKey, now()->addHours(1), function(){
+            return Documents::select(
+                    'id',
+                    'user_id',
+                    'document_name',
+                    'document_description',
+                    'file_format',
+                    'due_date',
+                    'created_by',
+                    'created_date'
+                )->with(['user'])->get();
+         });
 
         return response()->json(['status' => 200, 'data' => $documents]);
     }
@@ -514,18 +564,16 @@ class AdminController
     {
         try{
 
-            // Validate the incoming request data
             $validator = Validator::make($request->all(), [
-                'user_id' => 'required|exists:users,id', // Ensure the user_id exists in users table
+                'user_id' => 'required|exists:users,id',
                 'document_name' => 'required|string|unique:Documents|max:255',
                 'document_description' => 'required|string',
                 'file_format' => 'required|string',
                 'due_date' => 'required|date',
-                'created_by' => 'required|string', // Ensure created_by user exists
+                'created_by' => 'required|string',
                 'created_date' => 'required|date',
             ]);
 
-            // Handle validation errors
             if ($validator->fails()) {
                 return response()->json(['message' => $validator->errors()], 422);
             }
@@ -534,6 +582,8 @@ class AdminController
 
             $validatedData['created_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
 
+            /* re-fetch the request, if there's changes */
+            Cache::forget('view_document');
 
             $document = Documents::create($validatedData);
 
@@ -553,7 +603,6 @@ class AdminController
             return response()->json(['status' => 404, 'message' => 'Document Not Found'], 404);
         }
 
-        // Validate the incoming request data
         $validator = Validator::make($request->all(), [
             'user_id' => 'required|exists:users,id',
             'document_name' => 'required|string|max:255',
@@ -564,7 +613,6 @@ class AdminController
             'created_date' => 'required|date',
         ]);
 
-        // Handle validation errors
         if ($validator->fails()) {
             return response()->json($validator->errors(), 422);
         }
@@ -572,10 +620,13 @@ class AdminController
 
         $validatedData['created_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
 
-        // Update the document
+         
+        /* re-fetch the request, if there's changes */
+        Cache::forget('view_document');
+
         $document->update($validatedData);
 
-        return response()->json(['status' => 200, 'message' => 'Document Updated', 'data' => $document]);
+        return response()->json(['message' => 'Document Updated!', 'data' => $document], 200);
     }
 
     function deleteDocuments($id)
@@ -586,7 +637,9 @@ class AdminController
             return response()->json(['status' => 404, 'message' => 'Document Not Found'], 404);
         }
 
-        // Delete the document
+        /* re-fetch the request, if there's changes */
+        Cache::forget('view_document');
+
         $document->delete();
 
         return response()->json(['status' => 200, 'message' => 'Document Deleted']);
@@ -595,8 +648,12 @@ class AdminController
     function viewSetDocuments()
     {
         try {
-            $documents = SetDocuments::with(['teachingLoad', 'submittals'])->get();
-
+            $cacheKey = 'view_set_documents';
+    
+            $documents = Cache::remember($cacheKey, now()->addHours(1), function () {
+                return SetDocuments::with(['teachingLoad', 'submittals', 'courses'])->get();
+            });
+    
             return response()->json(['status' => 200, 'data' => $documents], 200);
         } catch (\Throwable $th) {
             return response()->json([
@@ -628,12 +685,12 @@ class AdminController
             'assigned_date' => 'required|date',
         ]);
 
-        // Handle validation errors
         if ($validator->fails()) {
             return response()->json(['message' => $validator->errors()], 422);
         }
 
         $validatedData = $validator->validated();
+
         // Check if the document already exists
         $documentExists = SetDocuments::where('teaching_loads_id', $validatedData['teaching_loads_id'])
             ->where('document_name', $validatedData['document_name'])
@@ -645,7 +702,9 @@ class AdminController
 
         $validatedData['assigned_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
 
-        // Create the document
+        /* re-fetch the request, if there's changes */
+        Cache::forget('view_set_documents');
+
         $document = SetDocuments::create($validatedData);
 
         return response()->json([
@@ -655,7 +714,7 @@ class AdminController
     }
 
     function updateSetDocuments(Request $request, $id)
-    { // Validate the incoming request data
+    { 
         $validator = Validator::make($request->all(), [
             'teaching_loads_id' => 'required|exists:teaching_loads,id',
             'course' => 'required|string|max:255',
@@ -667,12 +726,10 @@ class AdminController
             'assigned_date' => 'required|date',
         ]);
 
-        // Handle validation errors
         if ($validator->fails()) {
             return response()->json($validator->errors(), 422);
         }
 
-        // Find the document to update
         $document = SetDocuments::find($id);
 
         if (!$document) {
@@ -682,7 +739,9 @@ class AdminController
 
         $validatedData['assigned_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
 
-        // Update the document with the new data
+        /* re-fetch the request, if there's changes */
+        Cache::forget('view_set_documents'); 
+
         $document->update($validatedData);
 
         return response()->json([
@@ -692,14 +751,16 @@ class AdminController
     }
 
     function deleteSetDocuments($id)
-    { // Find the document by its ID
+    { 
         $document = SetDocuments::find($id);
 
         if (!$document) {
             return response()->json(['message' => 'Document not found'], 404);
         }
 
-        // Delete the document
+        /* re-fetch the request, if there's changes */
+        Cache::forget('view_set_documents'); 
+
         $document->delete();
 
         return response()->json([
@@ -708,138 +769,24 @@ class AdminController
     }
 
     function viewSubmittals()
-    { // Fetch all submittals along with the relationships
-        $submittals = Submittals::with(['user', 'setDocumentData'])->get();  // Assuming a 'user' relationship exists
+    { 
+        $cacheKey = 'view_submittals';
+     
+        $submittals = Cache::remember($cacheKey, now()->addHours(1), function(){
+            return Submittals::with(['user', 'setDocumentData'])->get(); 
+        });
+
         return response()->json(['status' => 200, 'data' => $submittals]);
     }
 
-    /*-- -- -- nasa (FacultyController) na ito, pero comment-out ko lang baka magamit mo pa erp
-    function assignSubmittals(Request $request)
-    { // Validate the incoming request data
-        // $validator = Validator::make($request->all(), [
-        //     'user_id' => 'required|exists:users,id',  // Optional update of user
-        //     'submitted_by' => 'required|exists:users,id',
-        //     'document_name' => 'required|string|max:255',
-        //     'document_path' => 'required|string|max:255',
-        //     'submitted_date' => 'required|date',
-        //     'status' => 'required|in:submitted,resubmission,approved',  // Consider ENUM for controlled values
-        //     'flag' => 'required|in:new,old',
-        // ]);
-
-        // // Handle validation errors
-        // if ($validator->fails()) {
-        //     return response()->json($validator->errors(), 422);
-        // }
-
-        // // Create a new submittal entry
-        // $submittal = Submittals::create($validator->validated());
-
-        // return response()->json([
-        //     'message' => 'Submittal created successfully',
-        //     'data' => $submittal
-        // ], 201);
-
-        dd($request->all());
-
-        try {
-            // Validate the incoming request
-            $request->validate([
-                'user_id' => 'required|exists:users,id',
-                'submitted_by' => 'required|in:faculty_member',
-                'course_code' => 'required|string',
-                'status' => 'required|in:submitted,resubmission,approved',
-                'flag' => 'required|in:new,old',
-                'file' => 'required|mimes:jpeg,pdf,doc,docx|max:10240',
-            ]);
-
-            // Handle file upload
-            if ($request->hasFile('file')) {
-                $file = $request->file('file');
-                $filename = time() . '_' . $file->getClientOriginalName();
-                $filePath = $file->storeAs('public/documents', $filename);
-
-                // Save file details to the database
-                $submittal = Submittals::create([
-                    'user_id' => $request->user_id,
-                    'submitted_by' => $request->submitted_by,
-                    'document_name' => $filename,
-                    'document_path' => $filePath,
-                    'mime_type' => $file->getMimeType(),
-                    'size' => $file->getSize(),
-                    'submitted_date' => Carbon::now('Asia/Manila')->format('Y-m-d H:i:s'),
-                    'status' => $request->status,
-                    'flag' => $request->flag,
-                ]);
-
-                return response()->json([
-                    'message' => 'File uploaded successfully!',
-                    'data' => $submittal
-                ], 201);
-            }
-
-            return response()->json(['message' => 'No file uploaded'], 400);
-        } catch (\Exception $e) {
-            // Log the exception for debugging
-            Log::error('File upload failed: ' . $e->getMessage());
-            return response()->json(['message' => 'An error occurred while uploading the file', 'error' => $e->getMessage()], 500);
-        }
-    }
-
-    function updateSubmittals(Request $request, $id)
-    { // Validate the incoming request data
-        $validator = Validator::make($request->all(), [
-            'user_id' => 'required|exists:users,id',  // Optional update of user
-            'submitted_by' => 'required|exists:users,id',
-            'document_name' => 'required|string|max:255',
-            'document_path' => 'required|string|max:255',
-            'submitted_date' => 'required|date',
-            'status' => 'required|in:submitted,resubmission,approved',  // Consider ENUM for controlled values
-            'flag' => 'required|in:new,old',
-        ]);
-
-        // Handle validation errors
-        if ($validator->fails()) {
-            return response()->json($validator->errors(), 422);
-        }
-
-        // Find the submittal to update
-        $submittal = Submittals::find($id);
-
-        if (!$submittal) {
-            return response()->json(['message' => 'Submittal not found'], 404);
-        }
-
-        // Update the submittal with new data
-        $submittal->update($validator->validated());
-
-        return response()->json([
-            'message' => 'Submittal updated successfully',
-            'data' => $submittal
-        ], 200);
-    }
-
-    function deleteSubmittals($id)
-    { // Find the submittal by its ID
-        $submittal = Submittals::find($id);
-
-        if (!$submittal) {
-            return response()->json(['message' => 'Submittal not found'], 404);
-        }
-
-        // Delete the submittal
-        $submittal->delete();
-
-        return response()->json([
-            'message' => 'Submittal deleted successfully'
-        ], 200);
-    }
-    -- -- --*/
     function approveSubmittals(Request $request, $id = 0)
     {
         try {
             $findId = Submittals::find($id);
             if ($findId) {
 
+            /* re-fetch the request, if there's changes */
+            Cache::forget('view_submittals');
 
                 $findId->update([
                     'status' => 'approved',
@@ -864,6 +811,10 @@ class AdminController
             $findId = Submittals::find($id);
 
             if ($findId) {
+                
+                /* re-fetch the request, if there's changes */
+                Cache::forget('view_submittals');
+
                 $findId->resubmission_message = $request->resubmission_message;
                 $findId->resubmission_date = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
                 $findId->status = 'resubmission';
@@ -887,6 +838,9 @@ class AdminController
                 $model->flag = 'new';
                 $model->save();
 
+                /* re-fetch the request, if there's changes */
+                Cache::forget('admin_notification');
+
                 return response()->json(['message' => 'Successfully reminded to faculty!'], 200);
             } else {
                 return response()->json(['message' => 'Reminded already!'], 404);
@@ -905,6 +859,9 @@ class AdminController
                 $model->flag = 'old';
                 $model->save();
 
+                /* re-fetch the request, if there's changes */
+                Cache::forget('admin_notification');
+
                 return response()->json(['data' => $model], 200);
             } else {
                 return response()->json(['message' => 'not found!'], 404);
@@ -916,11 +873,16 @@ class AdminController
 
     public function Notifications()
     {
-        $SubmittedNotification = Submittals::with('user', 'setDocumentData')
+        $cacheKey = "admin_notification";
+        
+        $SubmittedNotification = Cache::remember( $cacheKey, now()->addHours(1), function(){
+            return Submittals::with('user', 'setDocumentData')
             ->select('id', 'document_id', 'user_id', 'status', 'submitted_date', 'document_name', 'document_path')
             ->where('status', 'submitted')
             ->where('flag', 'new')
             ->get();
+        });
+        
 
         $notifications = [
             'notifications' => [
@@ -935,10 +897,14 @@ class AdminController
     {
         try {
 
-            $SubmittedReminder = Submittals::with('user')
-                ->select('user_id', 'status', 'submitted_date', 'document_name', 'document_path')
-                ->where('status', 'submitted')
-                ->get();
+            $cacheKey = "reminder";
+        
+            $SubmittedReminder = Cache::remember( $cacheKey, now()->addHours(1), function(){
+                return Submittals::with('user')
+                    ->select('user_id', 'status', 'submitted_date', 'document_name', 'document_path')
+                    ->where('status', 'submitted')
+                    ->get();
+            });
 
             $reminder = [
                 'reminder' => [
@@ -947,17 +913,20 @@ class AdminController
             ];
 
             return response()->json($reminder, 200);
+
         } catch (\Throwable $th) {
             return response()->json(['errors' => $th->getMessage()], 500);
         }
     }
 
 
-
-
     function viewPrivileges()
     {
-        $privileges = Privileges::with(['user'])->get();
+        $cacheKey = "view_privileges";
+        
+        $privileges = Cache::remember( $cacheKey, now()->addHours(1), function(){
+             return Privileges::with(['user'])->get();
+        });
         return response()->json(['data' => $privileges], 200);
     }
 
@@ -982,6 +951,9 @@ class AdminController
                 ], 422);
             }
 
+            /* re-fetch the request, if there's changes */
+            Cache::forget('view_privileges');
+
             foreach ($request->all() as $privilegeData) {
                 $privilege = Privileges::find($privilegeData['id']);
 
@@ -1003,52 +975,4 @@ class AdminController
             ], 500);
         }
     }
-
-
-    // function assignPrivileges(Request $request)
-    // { // Validate the incoming request data
-    //     $validator = Validator::make($request->all(), [
-    //         'user_id' => 'required|exists:users,id',  // Optional update of user
-    //         'privilege' => 'required|string|max:255',
-    //         'role' => 'required|in:admin_department_chair,admin_secretary,faculty_member',
-    //         'assigned_by' => 'required|exists:users,role',
-    //     ]);
-
-    //     // Handle validation errors
-    //     if ($validator->fails()) {
-    //         return response()->json(['message' => $validator->errors()], 422);
-    //     }
-
-    //     // Create a new privilege entry
-    //     $privilege = Privileges::create([
-    //         'user_id' => $request->user_id,
-    //         'privilege' => $request->privilege,
-    //         'role' => $request->role,
-    //         'assigned_by' => $request->assigned_by,
-    //         'assigned_date' => Carbon::now('Asia/Manila')->format('Y-m-d H:i:s'),
-    //     ]);
-
-    //     return response()->json([
-    //         'message' => 'Privilege created successfully',
-    //         'data' => $privilege
-    //     ], 201);
-    // }
-
-    // function deletePrivileges(Request $request)
-    // { // Find the privilege by its ID
-    //     $privilege = Privileges::where('privilege', $request->privilege)
-    //                             ->where('role', $request->role)
-    //                             ->first();
-
-    //     if (!$privilege) {
-    //         return response()->json(['message' => 'Privilege not found'], 404);
-    //     }
-
-    //     // Delete the privilege
-    //     $privilege->delete();
-
-    //     return response()->json([
-    //         'message' => 'Privilege deleted successfully'
-    //     ], 200);
-    // }
 }

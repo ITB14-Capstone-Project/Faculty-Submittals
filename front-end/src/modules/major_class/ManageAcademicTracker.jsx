@@ -8,16 +8,18 @@ import { useFetchSetDocuments } from "../hooks/set-documents/useFetchSetDocument
 import { useFormatDate } from "../hooks/useFormatDate";
 import { useFetchFacultyMembers } from "../hooks/users/useFetchFacultyMembers";
 
-const ManageAcademicYear = () => {
+const ManageAcademicTracker = () => {
   const { facultyMembers } = useFetchFacultyMembers();
   const { setDocuments, documentsLoading } = useFetchSetDocuments();
   const { formatDate } = useFormatDate();
 
-  const [selectedYear, setSelectedYear] = useState("2022-2023");
-  const years = ["2022-2023", "2023-2024"];
+  const [academicYears, setAcademicYears] = useState([
+    { startYear: "2022", endYear: "2023" },
+    { startYear: "2023", endYear: "2024" },
+  ]);
+  const [selectedYearSemester, setSelectedYearSemester] = useState("2022-2023");
 
-  const [selectedSemester, setSelectedSemester] = useState("All");
-  const semesters = ["All", "1st Semester", "2nd Semester"];
+  const semesters = ["1st Semester", "2nd Semester"];
 
   const [searchTerm, setSearchTerm] = useState("");
   const [firstTableDataAdmin, setFirstTableDataAdmin] = useState([]);
@@ -26,6 +28,10 @@ const ManageAcademicYear = () => {
   const { visibleRecords, handleToggleRecords, showAllRecords } = useToggleRecords();
   const [showSecondTable, setShowSecondTable] = useState(false);
   const [selectedDocumentId, setSelectedDocumentId] = useState(null);
+
+  // State for new academic year input
+  const [newStartYear, setNewStartYear] = useState("");
+  const [newEndYear, setNewEndYear] = useState("");
 
   useEffect(() => {
     if (setDocuments?.length > 0) {
@@ -45,7 +51,7 @@ const ManageAcademicYear = () => {
             assignedBy: item.assigned_by,
             completedOn: submittal.submitted_date,
             term: "--",
-            semester: item.semester || "Unknown Semester", // Ensure semester field is present
+            semester: item.semester || "Unknown Semester", 
             documentName: submittal.document_name,
             submittedDate: submittal.submitted_date,
             documentPath: submittal.document_path,
@@ -69,7 +75,8 @@ const ManageAcademicYear = () => {
   }, [showSecondTable, selectedDocumentId, firstTableDataAdmin]);
 
   const handleSearchAndFilter = () => {
-    const [startYear, endYear] = selectedYear.split("-").map(Number);
+    const [startYear, endYear] = selectedYearSemester.split(" - ")[0].split("-").map(Number);
+    const selectedSemester = selectedYearSemester.split(" - ")[1];
     const activeData = showSecondTable
       ? secondTableDataAdmin
       : firstTableDataAdmin.filter((record) => {
@@ -99,16 +106,34 @@ const ManageAcademicYear = () => {
     setSelectedDocumentId(null);
   };
 
-  const handleYearChange = (event) => {
-    setSelectedYear(event.target.value);
-  };
-
-  const handleSemesterChange = (event) => {
-    setSelectedSemester(event.target.value);
+  const handleYearSemesterChange = (event) => {
+    setSelectedYearSemester(event.target.value);
   };
 
   const handleSearchChange = (event) => {
     setSearchTerm(event.target.value);
+  };
+
+  // Function to add the new academic year
+  const addNewAcademicYear = () => {
+    // Validate input format (e.g., "2024-2025")
+    const yearPattern = /^\d{4}$/;
+    if (newStartYear && newEndYear && yearPattern.test(newStartYear) && yearPattern.test(newEndYear)) {
+      if (parseInt(newStartYear) < parseInt(newEndYear)) {
+        const newAcademicYearObj = { startYear: newStartYear, endYear: newEndYear };
+        if (!academicYears.some(year => year.startYear === newAcademicYearObj.startYear && year.endYear === newAcademicYearObj.endYear)) {
+          setAcademicYears([...academicYears, newAcademicYearObj]);
+          setNewStartYear("");  // Clear input field after adding
+          setNewEndYear("");    // Clear input field after adding
+        } else {
+          alert("This academic year already exists.");
+        }
+      } else {
+        alert("Start year must be less than the end year.");
+      }
+    } else {
+      alert("Please enter valid start and end years.");
+    }
   };
 
   if (documentsLoading) return <UseLoading />;
@@ -116,40 +141,56 @@ const ManageAcademicYear = () => {
   return (
     <div className={styles["main-content"]}>
       <div className={styles.container}>
-        <h1 className={styles.title}>Manage Academic Year</h1>
+        <h1 className={styles.title}>Manage Academic Tracker</h1>
 
-        <label htmlFor="label-year" className={styles.dropdownLabel}>
-          Select School Year
+        {/* Merged Select Academic Year and Semester */}
+        <label htmlFor="year-semester" className={styles.dropdownLabel}>
+          Select Year & Semester
         </label>
         <select
-          id="label-year"
-          value={selectedYear}
-          onChange={handleYearChange}
+          id="year-semester"
+          value={selectedYearSemester}
+          onChange={handleYearSemesterChange}
           className={styles.dropdown}
         >
-          {years.map((year, index) => (
-            <option key={index} value={year}>
-              {year}
-            </option>
-          ))}
+          {academicYears.map((year, index) =>
+            semesters.map((semester, semIndex) => (
+              <option key={`${index}-${semIndex}`} value={`${year.startYear}-${year.endYear} - ${semester}`}>
+                {year.startYear}-{year.endYear} - {semester}
+              </option>
+            ))
+          )}
         </select>
 
-        <label htmlFor="label-sem" className={styles.dropdownLabel}>
-          Select Semester
+        {/* Add New Academic Year Form */}
+        <label htmlFor="newStartYear" className={styles.dropdownLabel}>
+          New Start Year
         </label>
-        <select
-          id="label-sem"
-          value={selectedSemester}
-          onChange={handleSemesterChange}
+        <input
+          type="number"
+          id="newStartYear"
+          value={newStartYear}
+          onChange={(e) => setNewStartYear(e.target.value)}
           className={styles.dropdown}
-        >
-          {semesters.map((semester, index) => (
-            <option key={index} value={semester}>
-              {semester}
-            </option>
-          ))}
-        </select>
+          placeholder="Enter start year (e.g., 2024)"
+        />
 
+        <label htmlFor="newEndYear" className={styles.dropdownLabel}>
+          New End Year
+        </label>
+        <input
+          type="number"
+          id="newEndYear"
+          value={newEndYear}
+          onChange={(e) => setNewEndYear(e.target.value)}
+          className={styles.dropdown}
+          placeholder="Enter end year (e.g., 2025)"
+        />
+        <button onClick={addNewAcademicYear} className={`${styles.button} ${styles.addButton}`}>
+          Add New Academic Year
+        </button>
+
+        {/* Search Bar */}
         <label htmlFor="filterResult" className={styles.searchLabel}>
           Filter Results
         </label>
@@ -162,8 +203,9 @@ const ManageAcademicYear = () => {
           id="filterResult"
         />
 
+        {/* Table */}
         <div className={styles.recordList}>
-          <h2>Records for {selectedYear}</h2>
+          <h2>Records for {selectedYearSemester.split(" - ")[0]}</h2>
           <table className={styles_Submitted_Requirements.table}>
             <thead>
               <tr>
@@ -234,7 +276,7 @@ const ManageAcademicYear = () => {
               ) : (
                 <tr>
                   <td
-                    colSpan={showSecondTable ? 6 : 7}
+                    colSpan={showSecondTable ? 6 : 8}
                     style={{ textAlign: "center" }}
                   >
                     No records found
@@ -269,4 +311,4 @@ const ManageAcademicYear = () => {
   );
 };
 
-export default ManageAcademicYear;
+export default ManageAcademicTracker;

@@ -3,10 +3,14 @@ import axios from "axios";
 
 export const useDeleteCourse = () => {
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [deleteCourseSuccess , setDeleteCourseSuccess ] = useState(null)
+  const [deleteCourseError , setDeleteCourseError ] = useState(null)
 
   const deleteCourse = async (id) => {
     setLoading(true);
+    setDeleteCourseSuccess(null)
+    setDeleteCourseError(null)
+
     try {
       const response = await axios.delete(
         `http://127.0.0.1:8000/api/admin/courses/${id}`,
@@ -16,13 +20,29 @@ export const useDeleteCourse = () => {
           }
         }
       );
+      if(response.status === 200){
+        setDeleteCourseSuccess(response.data.message)
+      }
       return response.data;
     } catch (err) {
-      setError(err.message);
+      if (err.response) {
+        switch (err.response.status) {
+          case 404:
+            setDeleteCourseError(err.response.data.message);
+            break;
+          case 500:
+            setDeleteCourseError('Internal Server Error. Please try again later. ');
+            break;
+          default:
+            setDeleteCourseError('An unexpected error occurred.');
+        }
+      } else {
+        setDeleteCourseError('Network error. Please check your connection.');
+      }
     } finally {
       setLoading(false);
     }
   };
 
-  return { deleteCourse, loading, error };
+  return { deleteCourse, loading, deleteCourseSuccess, setDeleteCourseSuccess, deleteCourseError, setDeleteCourseError  };
 };

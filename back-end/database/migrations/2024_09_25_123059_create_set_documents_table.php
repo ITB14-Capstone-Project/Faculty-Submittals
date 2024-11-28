@@ -27,7 +27,7 @@ return new class extends Migration
             $table->foreign('teaching_loads_id')
                 ->references('id')
                 ->on('teaching_loads')
-                ->onDelete('cascade');  // Optionally, cascade deletes
+                ->onDelete('cascade');  
         });
     }
 

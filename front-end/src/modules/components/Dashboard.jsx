@@ -374,7 +374,7 @@ const Dashboard = ({ type }) => {
   };
 
   if (documentsLoading || submittalsLoading || fetchUsersLoading) return <UseLoading />;
-  if (submittals.length <= 0 || setDocuments.length <= 0 || users.length <= 0) return <NoRecordsFound />;
+  if (submittals === 0 || setDocuments === 0 || users === 0) return <NoRecordsFound />;
 
   const totalSubmittals = filteredFacultyRecords.length;
   const progressPercentage = totalSubmittals > 0 ? (completed / totalSubmittals) * 100 : 0;
@@ -430,14 +430,17 @@ const Dashboard = ({ type }) => {
         Faculty Submittals Monitoring System Video Tutorial
       </label>
     
-        <iframe 
-          id="video-tutorial"
-          src="https://drive.google.com/file/d/1P5IDcKwoT3L2YT05xDa3xk-JodTAeedg/preview?fbclid=IwY2xjawGrhGFleHRuA2FlbQIxMAABHezg1Bn9moKCmIMtvZ6CTbK_Ut-n1g37TBJUXC-r22hQyd0N2chwgLVFXw_aem_F24I0hCPn06q0iwRKVB-BA&pli=1"
-          height="500px"
-          frameborder="0"
-          allowfullscreen="" 
-          loading="lazy" 
-          referrerpolicy="no-referrer-when-downgrade"/>
+      <iframe
+        id="video-tutorial"
+        src="https://drive.google.com/file/d/1P5IDcKwoT3L2YT05xDa3xk-JodTAeedg/preview?fbclid=IwY2xjawGrhGFleHRuA2FlbQIxMAABHezg1Bn9moKCmIMtvZ6CTbK_Ut-n1g37TBJUXC-r22hQyd0N2chwgLVFXw_aem_F24I0hCPn06q0iwRKVB-BA&pli=1"
+        height="500px"
+        frameBorder="0"           
+        allowFullScreen=""      
+        loading="lazy" 
+        referrerPolicy="no-referrer-when-downgrade"
+        title="Google Drive Video Tutorial"
+      />
+
     </div>
     <ToastContainer/>
     </>

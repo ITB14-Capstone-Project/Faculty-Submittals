@@ -140,7 +140,7 @@ const GenerateReports = () => {
         <div className={GenerateReportsCSS["cards-container"]}>
           {semesterReportData.map((field, index) => (
             <div key={index} className={GenerateReportsCSS["report-card"]}>
-              <h3>{field.set_document_data.document_name}</h3>
+              <h3 style={{ textAlign: "center" }}>{field.set_document_data.document_name}</h3>
               <p><strong>Description:</strong> {field.set_document_data.document_description}</p>
               <p><strong>File Name:</strong> {field.document_name}</p>
               <p><strong>File Size:</strong> <span>{formatSize(field.size)}</span></p>

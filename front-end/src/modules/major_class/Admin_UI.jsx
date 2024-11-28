@@ -1,4 +1,4 @@
-import React, { createContext, useEffect } from "react";
+import React, { createContext } from "react";
 import Header from "../components/Header";
 import MainContent from "../components/MainContent";
 import Footer from "../components/Footer";
@@ -16,14 +16,14 @@ const Admin_UI = () => {
 
   const sideBarOptions = {
     myDashboard: { title: "my dashboard", path: "dashboard" },
-    setDocuments: { title: "Set Documents", path: "set-documents" },
+    setDocuments: { title: "manage Set Documents", path: "set-documents" },
     manageTeachingLoad: {
       title: "manage teaching load",
       path: "manage-teaching-load",
     },
-    manageAcademicYear: {
-      title: "manage academic year",
-      path: "manage-academic-year",
+    manageAcademicTracker: {
+      title: "manage academic tracker",
+      path: "manage-academic-tracker",
     },
     submittedRequirements: {
       title: "Submitted Requirements",
@@ -61,6 +61,7 @@ const Admin_UI = () => {
       role: currentUser.data.role,
       id: currentUser.data.id,
       fullname: `${currentUser.data.lastname}, ${currentUser.data.firstname}`.toUpperCase(),
+      department: currentUser.data.department,
       privilegeDeptChair: privilegeDeptChair,
       privilegeSecretary: privilegeSecretary,
     }}

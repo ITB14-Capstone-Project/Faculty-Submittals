@@ -3,10 +3,14 @@ import axios from "axios";
 
 export const useUpdateDocument = () => {
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [UpdateDocumentSuccess, setUpdateDocumentSuccess] = useState(null);
+  const [UpdateDocumentError, setUpdateDocumentError] = useState(null);
 
   const updateDocument = async (id, updatedData) => {
     setLoading(true);
+    setUpdateDocumentSuccess(null)
+    setUpdateDocumentError(null)
+
     try {
       const response = await axios.put(
         `http://127.0.0.1:8000/api/admin/documents/${id}`,
@@ -17,13 +21,32 @@ export const useUpdateDocument = () => {
           }
         }
       );
+        if(response.status === 200){
+          setUpdateDocumentSuccess(response.data.message)
+        }
       return response.data;
     } catch (err) {
-      setError(err.message);
+      if (err.response) {
+        switch (err.response.status) {
+          case 400:
+          case 422:
+            setUpdateDocumentError(err.response.data.message);
+            break;
+          case 500:
+            setUpdateDocumentError('Internal Server Error. Please try again later. ');
+            break;
+          default:
+            setUpdateDocumentError('An unexpected error occurred.');
+        }
+      } else {
+        setUpdateDocumentError('Network error. Please check your connection.');
+      }
     } finally {
       setLoading(false);
     }
   };
 
-  return { updateDocument, loading, error };
+  return { updateDocument, loading, 
+           UpdateDocumentSuccess, setUpdateDocumentSuccess, 
+           UpdateDocumentError, setUpdateDocumentError };
 };

@@ -8,6 +8,7 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Cache;
 
 use App\Models\SetDocuments;
 use App\Models\TeachingLoad;
@@ -162,24 +163,25 @@ class FacultyController
 
 
     public function Notifications(Request $request){
-
+        
         $IfUserExists = TeachingLoad::selectRaw('user_id')
-                                    ->where('user_id', $request->user_id)->first();
+                                        ->where('user_id', $request->user_id)->first();
 
         if ($IfUserExists) {
+
             $TeachingLoadNotification = TeachingLoad::select('id','user_id', 'course', 'assigned_by', 'course_description', 'assigned_date')
-                ->where('flag', 'new')
-                ->where('user_id',  $IfUserExists->user_id)
-                ->get();
-    
+                    ->where('flag', 'new')
+                    ->where('user_id',  $IfUserExists->user_id)
+                    ->get();
+
             $DocumentsNotification = SetDocuments::with('teachingLoad')
-                ->select('id','teaching_loads_id', 'assigned_by', 'document_name', 'document_description', 'assigned_date')
-                ->where('flag', 'new')
-                ->whereHas('teachingLoad', function($query) use ( $IfUserExists) {
-                    $query->where('user_id',  $IfUserExists->user_id);
-                })
-                ->distinct()
-                ->get();
+                        ->select('id','teaching_loads_id', 'assigned_by', 'document_name', 'document_description', 'assigned_date')
+                        ->where('flag', 'new')
+                        ->whereHas('teachingLoad', function($query) use ($IfUserExists) {
+                            $query->where('user_id',  $IfUserExists->user_id);
+                        })
+                        ->distinct()
+                        ->get();
 
             $resubmissionNotification = Submittals::with('setDocumentData')
                                 ->select('id', 'course_code', 'document_id','document_name','resubmission_message', 'resubmission_date')
@@ -187,7 +189,7 @@ class FacultyController
                                     ->where('flag', 'new')
                                     ->where('user_id', $IfUserExists->user_id) 
                                     ->get();
-               
+
             $notifications = [
                 'user_id' => $IfUserExists->user_id,
                 'notifications' => [

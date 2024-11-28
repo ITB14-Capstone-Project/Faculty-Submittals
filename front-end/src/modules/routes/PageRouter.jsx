@@ -16,7 +16,7 @@ import ManageUsers from "../major_class/ManageUsers";
 import MyAccount from "../components/MyAccount";
 import ForgotPassword from "../components/ForgotPassword";
 import ChangePassword from "../components/ChangePassword";
-import ManageAcademicYear from "../major_class/ManageAcademicYear";
+import ManageAcademicTracker from "../major_class/ManageAcademicTracker";
 import ManagePrivileges from "../major_class/ManagePrivileges";
 import SetDocuments from "../major_class/SetDocuments";
 import SubmittedRequirements from "../major_class/SubmittedRequirements";
@@ -81,8 +81,8 @@ const PageRouter = () => {
               element={<ManageTeachingLoad />}
             />
             <Route
-              path="manage-academic-year"
-              element={<ManageAcademicYear />}
+              path="manage-academic-tracker"
+              element={<ManageAcademicTracker />}
             />
             <Route path="manage-users" element={<ManageUsers />} />
             <Route path="manage-repository" element={<ManageRepository />} />

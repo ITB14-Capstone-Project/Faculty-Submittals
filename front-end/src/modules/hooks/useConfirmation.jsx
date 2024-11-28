@@ -74,10 +74,45 @@ export const useConfirmation = () => {
       text: "Once deleted, you cannot retrieve this user.",
       icon: "warning",
       confirmButtonText: "Yes, Delete!",
+
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#3085d6', 
+
       successTitle: "Successfully Deleted!",
       successText: "User has been deleted.",
     });
   };
+
+  const showDeleteCourse = async () => {
+    return await showConfirmationDialog({
+      title: "Are you sure you want to course?",
+      text: "Once deleted, you cannot retrieve this course.",
+      icon: "warning",
+      confirmButtonText: "Yes, Delete!",
+
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#3085d6', 
+
+      successTitle: "Successfully Deleted!",
+      successText: "Course has been deleted.",
+    });
+  };
+
+  const showDeleteDocument = async () => {
+    return await showConfirmationDialog({
+      title: "Are you sure you want to document?",
+      text: "Once deleted, you cannot retrieve this document.",
+      icon: "warning",
+      confirmButtonText: "Yes, Delete!",
+
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#3085d6', 
+
+      successTitle: "Successfully Deleted!",
+      successText: "Document has been deleted.",
+    });
+  };
+
 
   const showSubmitDocument = async () => {
     return await showConfirmationDialog({
@@ -106,5 +141,7 @@ export const useConfirmation = () => {
     showDeleteUser,
     showSubmitDocument,
     showResubmitDocument,
+    showDeleteCourse,
+    showDeleteDocument
   };
 };

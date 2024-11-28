@@ -456,13 +456,12 @@ const ManageUsers = () => {
               <p><b>First Name:</b> {UserInfoData.firstname}</p>
               <p><b>Last Name:</b> {UserInfoData.lastname}</p>
               <p><b>Email:</b> {UserInfoData.email}</p>
-              <p><b>Role: {UserInfoData.department}</b> 
+              <p><b>Role:</b>
                 {UserInfoData.role === 'admin_dean' ? 'Dean' : 
                  UserInfoData.role === 'admin_department_chair' ? 'Department Chair' : 
                  UserInfoData.role === 'admin_secretary' ? 'Secretary' : 
                  UserInfoData.role === 'faculty_member' ? 'Faculty Member' : 
-                 '--'}
-              </p>
+                 '--'}</p>
               <p><b>Department:</b> {UserInfoData.department ?? '--'}</p>
 
             </div>

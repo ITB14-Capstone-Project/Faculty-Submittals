@@ -31,4 +31,8 @@ class SetDocuments extends Model
     public function submittals(){
         return $this->hasMany(Submittals::class, 'document_id', 'id');
     }
+
+    public function courses(){
+        return $this->belongsTo(Courses::class, 'course', 'course_code');
+    }
 }

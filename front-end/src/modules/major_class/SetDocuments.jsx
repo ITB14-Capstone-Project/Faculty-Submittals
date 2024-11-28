@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useContext } from "react";
 import styles from "../styles/SetDocuments.module.css";
 import mayCSS from "../styles/ManageAcademicYear.module.css";
+import manageUserCSS from "../styles/ManageUser.module.css";
 import { IoSearch, IoClose } from "react-icons/io5";
 import { FaPlus } from "react-icons/fa";
 import MultiSelect from "multiselect-react-dropdown";
@@ -15,23 +16,31 @@ import { useCreateSetDocument } from "../hooks/set-documents/useCreateSetDocumen
 import { useFormatDate } from "../hooks/useFormatDate";
 
 import { useToastMessage } from "../hooks/useToastMessage";
+import { useConfirmation } from "../hooks/useConfirmation";
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css'; 
+import { useUpdateDocument } from "../hooks/documents/useUpdateDocument";
+import { useDeleteDocument } from "../hooks/documents/useDeleteDocument";
 
 const SetDocuments = () => {
   const { formatDate } = useFormatDate();
-
+  const { showDeleteDocument } = useConfirmation()
   const { notify } = useToastMessage()
   
-  const { id, fullname } = useContext(AuthContext) || {};
-  const { createDocument, documentLoading , documentSuccess, documentError } = useCreateDocument();
+  const { id, fullname, } = useContext(AuthContext) || {};
+  const { createDocument, documentLoading , documentSuccess, documentError, setdocumentSuccess, setDocumentError } = useCreateDocument();
   const { documents, fetchDocumentsLoading, refetchDocuments } = useFetchDocuments();
   const { visibleRecords, handleToggleRecords, showAllRecords } = useToggleRecords();
   const { teachingLoads, teachingLoadsLoading } = useFetchTeachingLoads();
+
   const { createSetDocument, createSetDocumentLoading } = useCreateSetDocument();
+  const { updateDocument, UpdateDocumentSuccess, setUpdateDocumentSuccess, UpdateDocumentError, setUpdateDocumentError} = useUpdateDocument()
+  const { deleteDocument, deleteDocumentSuccess, setdeleteDocumentSuccess } = useDeleteDocument()
 
   const [isAddLoad, setAddLoad] = useState(false);
   const [isAssigned, setAssigned] = useState(false);
+  const [isEditDocument, setisEditDocuments] = useState(true);
+
   const [multipleCourses, setMultipleCourses] = useState([]);
   const [inputs, setInputs] = useState({
     document_name: "",
@@ -39,6 +48,14 @@ const SetDocuments = () => {
     due_date: "",
     file_format: [],
   });
+
+  const [ editDocumentContainer, seteditDocumentContainer ] = useState({
+    id:"",
+    document_name: "",
+    document_description: "",
+    due_date: "",
+    file_format: [],
+  })
 
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedIds, setSelectedIds] = useState([]);
@@ -56,19 +73,42 @@ const SetDocuments = () => {
     setInputs((prevState) => ({ ...prevState, [name]: value }));
   };
 
+  const handleEditInputChange = (e) => {
+    const { name, value } = e.target;
+    seteditDocumentContainer((prevState) => ({ ...prevState, [name]: value }));
+  };
+
   const handleAddLoad = () => {
     setAddLoad(true);
   };
 
   useEffect(() => {
-    if (!fetchDocumentsLoading) {
-      const filtered = getFilteredData(searchTerm, documents);
-      setFilteredRecords(filtered);
+    if (!fetchDocumentsLoading) setFilteredRecords(getFilteredData(searchTerm, documents));
+  
+    if (documentSuccess) {
+      notify('success', documentSuccess);
+      setdocumentSuccess(null);
+    } else if (documentError) {
+      notify('error', documentError);
+      setDocumentError(null);
+    } else if (UpdateDocumentSuccess) {
+      notify('success', UpdateDocumentSuccess);
+      setUpdateDocumentSuccess(null);
+      setTimeout(async () => await refetchDocuments(), 5000);
+    } else if (UpdateDocumentError) {
+      notify('error', UpdateDocumentError);
+      setUpdateDocumentError(null);
+      setTimeout(async () => await refetchDocuments(), 5000);
+    } else if (deleteDocumentSuccess) {
+      setdeleteDocumentSuccess(null);
+      setTimeout(async () => await refetchDocuments(), 100);
     }
-      documentSuccess && notify('success', documentSuccess);
-      documentError && notify('error', documentError)
-   
-  }, [searchTerm, documents, documentSuccess, documentError  ]);
+  }, [
+    searchTerm, documents, documentSuccess, documentError, UpdateDocumentSuccess,
+    setUpdateDocumentSuccess, UpdateDocumentError, setUpdateDocumentError,
+    deleteDocumentSuccess, setdeleteDocumentSuccess
+  ]);
+  
 
   const handleSubmitTeacherLoad = async () => {
     const data = {
@@ -97,13 +137,20 @@ const SetDocuments = () => {
       },5000)
      
     }
-  
-
   };
-  
-  
-  
 
+  const handleExitCreateDocument = () =>{
+    setAddLoad(false)
+    
+    setInputs({
+      document_name: "",
+      document_description: "",
+      due_date: "",
+      file_format: [],
+    });
+  }
+  
+ 
   const handleAssignToFaculty = async () => {
     setIsClicked(true);
     
@@ -162,6 +209,47 @@ const SetDocuments = () => {
     setSelectAllFaculty(!selectAllFaculty); 
   };
 
+
+  const handleModalDocument = async (documentsData) =>{
+    seteditDocumentContainer(documentsData)
+    setisEditDocuments(true)
+  }
+
+  const handleExitEditingDocument = () =>{
+
+    setisEditDocuments(false)
+
+    seteditDocumentContainer({
+      id:"",
+      document_name: "",
+      document_description: "",
+      due_date: "",
+      file_format: [],
+    })
+  }
+
+  const handleUpdateDocument = async () =>{
+    const data = {
+      user_id: id,  
+      document_name: editDocumentContainer.document_name,
+      document_description: editDocumentContainer.document_description,
+      file_format: editDocumentContainer.file_format.join(", "), 
+      due_date: editDocumentContainer.due_date,
+      created_by: fullname,  
+      created_date: formattedDate,  
+    }
+    await updateDocument( editDocumentContainer.id, data )
+
+    setisEditDocuments(false)
+  }
+  const handleDeleteDocument = async (id) =>{
+    const confirmDelete = await showDeleteDocument();
+
+    if(confirmDelete){
+      await deleteDocument(id)
+    }
+  }
+
   
   if (fetchDocumentsLoading) return <UseLoading />;
 
@@ -212,6 +300,7 @@ const SetDocuments = () => {
             <th>Due Date</th>
             <th>Created By</th>
             <th>Created Date</th>
+            <th>Action</th>
           </tr>
         </thead>
         <tbody>
@@ -234,6 +323,20 @@ const SetDocuments = () => {
                   <td>{formatDate(teachingLoad.due_date)}</td>
                   <td>{teachingLoad.created_by}</td>
                   <td>{formatDate(teachingLoad.created_date)}</td>
+                  <td className={manageUserCSS.align}>
+                    <button 
+                      className={manageUserCSS.button} 
+                      onClick={()=>handleModalDocument(teachingLoad)}
+                      >Edit
+                    </button>
+
+                    <button 
+                      className={manageUserCSS.button} 
+                      onClick={()=>handleDeleteDocument(teachingLoad.id)}
+                      style={{ backgroundColor: '#f44336'}}
+                      >Delete
+                    </button>
+                  </td>
                 </tr>
               ))
           ) : (
@@ -255,7 +358,7 @@ const SetDocuments = () => {
         onClick={handleAssignButtonClick}
         disabled={selectedIds.length === 0}
       >
-        Assign to Faculty
+        Assign to Course
       </button>
 
       {filteredRecords.length > 10 && (
@@ -274,74 +377,99 @@ const SetDocuments = () => {
           <div className={styles.modalContent}>
             <IoClose
               className={styles.modalClose}
-              onClick={() => setAddLoad(false)}
+              onClick={() => handleExitCreateDocument()}
             />
             <h1 className={styles.header}>Adding New Document</h1>
+
+            Document Name:
             <input
               type="text"
               name="document_name"
               onChange={handleInputChange}
-              placeholder="Enter the Document Name"
+              placeholder="e.g., OBLTP"
               className={styles.inputField}
             />
+
+            Document Description:
             <input
               type="text"
               name="document_description"
               onChange={handleInputChange}
-              placeholder="Enter the Document Description"
+              placeholder="e.g., Outcome-Based Learning Plan"
               className={styles.inputField}
             />
-            <fieldset className={styles.checkboxGroup}>
+           <fieldset className={styles.checkboxGroup}>
               <legend>Select the File Format(s)</legend>
+              <div>
+                <label>
+                  <input
+                    type="checkbox"
+                    onChange={(e) => {
+                      const isChecked = e.target.checked;
+                      setInputs((prev) => ({
+                        ...prev,
+                        file_format: isChecked
+                          ? [
+                              "pdf", "docx", "xls", "ppt", "txt", "rtf", "odt", 
+                              "jpg", "png", "gif", "bmp", "svg", "webp", "ico",
+                            ]
+                          : []
+                      }));
+                    }}
+                  />
+                  Select All
+                </label>
+              </div>
+
               <div className={styles.checkboxCategory}>
                 <h2 className={styles.categoryHeader}>Document Extensions</h2>
-                {["pdf", "docx", "xls", "ppt", "txt", "rtf", "odt"].map(
-                  (ext) => (
-                    <label key={ext}>
-                      <input
-                        type="checkbox"
-                        name="fileFormat"
-                        value={ext}
-                        onChange={(e) => {
-                          const { checked, value } = e.target;
-                          setInputs((prev) => {
-                            const newFormats = checked
-                              ? [...prev.file_format, value]
-                              : prev.file_format.filter((fmt) => fmt !== value);
-                            return { ...prev, file_format: newFormats };
-                          });
-                        }}
-                      />
-                      .{ext}
-                    </label>
-                  )
-                )}
+                {["pdf", "docx", "xls", "ppt", "txt", "rtf", "odt"].map((ext) => (
+                  <label key={ext}>
+                    <input
+                      type="checkbox"
+                      name="fileFormat"
+                      value={ext}
+                      checked={inputs.file_format.includes(ext)}  
+                      onChange={(e) => {
+                        const { checked, value } = e.target;
+                        setInputs((prev) => {
+                          const newFormats = checked
+                            ? [...prev.file_format, value]
+                            : prev.file_format.filter((fmt) => fmt !== value);
+                          return { ...prev, file_format: newFormats };
+                        });
+                      }}
+                    />
+                    .{ext}
+                  </label>
+                ))}
               </div>
+
               <div className={styles.checkboxCategory}>
                 <h2 className={styles.categoryHeader}>Image Extensions</h2>
-                {["jpg", "png", "gif", "bmp", "svg", "webp", "ico"].map(
-                  (ext) => (
-                    <label key={ext}>
-                      <input
-                        type="checkbox"
-                        name="fileFormat"
-                        value={ext}
-                        onChange={(e) => {
-                          const { checked, value } = e.target;
-                          setInputs((prev) => {
-                            const newFormats = checked
-                              ? [...prev.file_format, value]
-                              : prev.file_format.filter((fmt) => fmt !== value);
-                            return { ...prev, file_format: newFormats };
-                          });
-                        }}
-                      />
-                      .{ext}
-                    </label>
-                  )
-                )}
+                {["jpg", "png", "gif", "bmp", "svg", "webp", "ico"].map((ext) => (
+                  <label key={ext}>
+                    <input
+                      type="checkbox"
+                      name="fileFormat"
+                      value={ext}
+                      checked={inputs.file_format.includes(ext)} 
+                      onChange={(e) => {
+                        const { checked, value } = e.target;
+                        setInputs((prev) => {
+                          const newFormats = checked
+                            ? [...prev.file_format, value]
+                            : prev.file_format.filter((fmt) => fmt !== value);
+                          return { ...prev, file_format: newFormats };
+                        });
+                      }}
+                    />
+                    .{ext}
+                  </label>
+                ))}
               </div>
             </fieldset>
+
             <label htmlFor="date" className={styles.label}>
               Select Due Date
             </label>
@@ -413,6 +541,126 @@ const SetDocuments = () => {
             </button>
           </div>
         </div>
+      )}
+
+      { isEditDocument && (
+           <div className={styles.modal}>
+           <div className={styles.modalContent}>
+             <IoClose
+               className={styles.modalClose}
+               onClick={() => handleExitEditingDocument(false)}
+             />
+             <h1 className={styles.header}>Edit Selected Document</h1>
+
+             Document Name:
+             <input
+               type="text"
+               name="document_name"
+               onChange={handleEditInputChange}
+               value={editDocumentContainer.document_name}
+               placeholder="e.g., OBTLP"
+               className={styles.inputField}
+             />
+
+            Document Description:
+             <input
+               type="text"
+               name="document_description"
+               onChange={handleEditInputChange}
+               value={editDocumentContainer.document_description}
+               placeholder="e.g., Outcome-Based Learning Plan"
+               className={styles.inputField}
+             />
+             <fieldset className={styles.checkboxGroup}>
+               <legend>Select the File Format(s)</legend>
+               <label>
+                  <input
+                    type="checkbox"
+                    onChange={(e) => {
+                      const isChecked = e.target.checked;
+                      seteditDocumentContainer((prev) => ({
+                        ...prev,
+                        file_format: isChecked
+                          ? [
+                              "pdf", "docx", "xls", "ppt", "txt", "rtf", "odt", 
+                              "jpg", "png", "gif", "bmp", "svg", "webp", "ico",
+                            ]
+                          : []
+                      }));
+                    }}
+                  />
+                  Select All
+                </label>  
+               <div className={styles.checkboxCategory}>
+                 <h2 className={styles.categoryHeader}>Document Extensions</h2>
+                 {["pdf", "docx", "xls", "ppt", "txt", "rtf", "odt"].map(
+                   (ext) => (
+                     <label key={ext}>
+                       <input
+                         type="checkbox"
+                         checked={ editDocumentContainer.file_format.includes(ext) }
+                         name="fileFormat"
+                         value={ext}
+                         onChange={(e) => {
+                           const { checked, value } = e.target;
+                           seteditDocumentContainer((prev) => {
+                             const newFormats = checked
+                               ? [...prev.file_format, value]
+                               : prev.file_format.filter((fmt) => fmt !== value);
+                             return { ...prev, file_format: newFormats };
+                           });
+                         }}
+                       />
+                       .{ext}
+                     </label>
+                   )
+                 )}
+               </div>
+               <div className={styles.checkboxCategory}>
+                 <h2 className={styles.categoryHeader}>Image Extensions</h2>
+                 {["jpg", "png", "gif", "bmp", "svg", "webp", "ico"].map(
+                   (ext) => (
+                     <label key={ext}>
+                       <input
+                         type="checkbox"
+                         checked={ editDocumentContainer.file_format.includes(ext) }
+                         name="fileFormat"
+                         value={ext}
+                         onChange={(e) => {
+                           const { checked, value } = e.target;
+                           seteditDocumentContainer((prev) => {
+                             const newFormats = checked
+                               ? [...prev.file_format, value]
+                               : prev.file_format.filter((fmt) => fmt !== value);
+                             return { ...prev, file_format: newFormats };
+                           });
+                         }}
+                       />
+                       .{ext}
+                     </label>
+                   )
+                 )}
+               </div>
+             </fieldset>
+             <label htmlFor="date" className={styles.label}>
+               Select Due Date
+             </label>
+             <input
+               type="datetime-local"
+               name="due_date"
+               id="date"
+               value={editDocumentContainer.due_date}
+               className={styles.inputField}
+               onChange={handleEditInputChange}
+             />
+             <button
+               className={styles.submitButton}
+               onClick={handleUpdateDocument}
+             >
+               {documentLoading ? "Loading..." : "Save"}
+             </button>
+           </div>
+         </div>
       )}
       <ToastContainer/>  
     </div>

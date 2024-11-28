@@ -3,10 +3,14 @@ import axios from "axios";
 
 export const useUpdateTeachingLoad = () => {
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [UpdateTeachingLoadSuccess, setUpdateTeachingLoadSuccess] = useState(null);
+  const [UpdateTeachingLoadError, setUpdateTeachingLoadError] = useState(null);
 
   const updateTeachingLoad = async (id, updatedData) => {
     setLoading(true);
+    setUpdateTeachingLoadSuccess(null)
+    setUpdateTeachingLoadError(null)
+
     try {
       const response = await axios.put(
         `http://127.0.0.1:8000/api/admin/teaching-load/${id}`,
@@ -17,13 +21,32 @@ export const useUpdateTeachingLoad = () => {
           }
         }
       );
+      if(response.status === 200){
+        setUpdateTeachingLoadSuccess(response.data.message)
+      }
+
       return response.data;
     } catch (err) {
-      setError(err.message);
+      if (err.response) {
+        switch (err.response.status) {
+          case 400:
+          case 422:
+            setUpdateTeachingLoadError(err.response.data.message);
+            break;
+          case 500:
+            setUpdateTeachingLoadError('Internal Server Error. Please try again later. ');
+            break;
+          default:
+            setUpdateTeachingLoadError('An unexpected error occurred.');
+        }
+      } else {
+        setUpdateTeachingLoadError('Network error. Please check your connection.');
+      }
     } finally {
       setLoading(false);
     }
   };
 
-  return { updateTeachingLoad, loading, error };
+  return { updateTeachingLoad, loading, UpdateTeachingLoadSuccess, UpdateTeachingLoadError,
+           setUpdateTeachingLoadSuccess, setUpdateTeachingLoadError  };
 };

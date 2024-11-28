@@ -18,13 +18,18 @@ return new class extends Migration
             $table->text('course_description');
             $table->string('created_by');
             $table->datetime('created_date');
-            $table->timestamps();
 
-            // Add a foreign key constraint to link to the users table
+            $table->enum('year_level', [1, 2, 3, 4]);
+            $table->enum('semester', ["first_semester", "second_semester"]);
+            $table->enum('department', ["information_technology", "computer_science"]);
+
+            $table->timestamps();   
+
+           
             $table->foreign('user_id')
                 ->references('id')
                 ->on('users')
-                ->onDelete('cascade');  // Optionally, cascade deletes
+                ->onDelete('cascade');  
         });
     }
 

@@ -13,6 +13,8 @@ class Courses extends Model
         'user_id',
         'course_code',
         'course_description',
+        'year_level',
+        'semester',
         'created_by',
         'created_date',
     ];

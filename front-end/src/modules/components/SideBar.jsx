@@ -9,7 +9,8 @@ import {
   FaChalkboardTeacher,
   FaCalendarAlt,
   FaKey,
-  FaRegFileAlt
+  FaRegFileAlt,
+  FaCompass
 } from "react-icons/fa";
 import { FaFileCirclePlus } from "react-icons/fa6";
 import { FiLayout } from "react-icons/fi";
@@ -145,25 +146,25 @@ const SideBar = (props) => {
 
             {/* Admin Secretary/Dept Chair manage academic year access */}
             {( privilegeSecretary?.some(
-                (val) => val.privilege === "manageAcademicYear" && val.privilege_status === "true") &&
+                (val) => val.privilege === "manageAcademicTracker" && val.privilege_status === "true") &&
               privilegeDeptChair.some(
-                (val) => val.privilege === "manageAcademicYear" && val.privilege_status === "true"
+                (val) => val.privilege === "manageAcademicTracker" && val.privilege_status === "true"
               ) || role === 'admin_dean' ) && (
               <div
                 className={`${SideBarCSS["nav-item"]} ${
-                  selectedItem === props.sideBarOptions.manageAcademicYear.title
+                  selectedItem === props.sideBarOptions.manageAcademicTracker.title
                     ? SideBarCSS["selected"]
                     : ""
                 }`}
                 onClick={() =>
-                  handleNavItemClick(props.sideBarOptions.manageAcademicYear)
+                  handleNavItemClick(props.sideBarOptions.manageAcademicTracker)
                 }
               >
-                <FaCalendarAlt className={SideBarCSS["icons"]} />
-                <Link to={props.sideBarOptions.manageAcademicYear.path}>
+                <FaCompass className={SideBarCSS["icons"]} />
+                <Link to={props.sideBarOptions.manageAcademicTracker.path}>
                   <span>
                     <p className={SideBarCSS["hide"]}>
-                      {props.sideBarOptions.manageAcademicYear.title}
+                      {props.sideBarOptions.manageAcademicTracker.title}
                     </p>
                   </span>
                 </Link>
