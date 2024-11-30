@@ -59,7 +59,7 @@ const ViewReminder = () => {
       setUserReminders(allReminders);
     }
 
-    if (role === 'admin_dean' || role === 'admin_department_chair' || role === 'admin_secretary') {
+    if (role === 'admin_dean' || role === 'admin_department_chair' || role === 'admin_secretary') { 
       if (reminder?.submitted) {
         const adminReminders = reminder.submitted.map((remind) => ({
           type: 'submitted',

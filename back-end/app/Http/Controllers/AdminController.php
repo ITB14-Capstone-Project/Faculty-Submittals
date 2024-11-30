@@ -217,7 +217,7 @@ function viewUsers()
     try {
 
         $cacheKey = 'view_users_data';
-
+        
         $data = Cache::remember($cacheKey, now()->addHours(1), function () {
             return  User::with('user_credentials')->select(
                 'id',
@@ -253,7 +253,7 @@ function viewUsers()
             'email' => 'required|email|unique:users,email',
             'password' => 'required|string',
             'role' => 'required|in:admin_dean,admin_department_chair,admin_secretary,faculty_member',
-            'department' => 'required|in:information_technology,computer_science'
+            'department' => 'nullable|in:information_technology,computer_science'
         ]);
 
         // Handle validation errors
@@ -265,7 +265,8 @@ function viewUsers()
         $validatedData = $validator->validated();
         $validatedData['password'] = Hash::make($validatedData['password']);
 
-        // Create a new user
+        Cache::forget('view_users_data');
+
         $user = User::create($validatedData);
 
         return response()->json(['data' => $user, "message" => "New faculty member has been created successfully."], 201);
@@ -293,12 +294,14 @@ function viewUsers()
                 'email' => 'required|email|unique:users,email,'. $user->id,
                 'password' => 'nullable|string',
                 'role' => 'required|in:admin_dean,admin_department_chair,admin_secretary,faculty_member',
-                'department' => 'required|in:information_technology,computer_science'
+                'department' => 'nullable|in:information_technology,computer_science'
             ]);
 
             if ($validator->fails()) {
                 return response()->json(['message' => $validator->errors()], 422);
             }
+
+            Cache::forget('view_users_data');
 
             $validatedData = $validator->validated();
 
@@ -326,6 +329,7 @@ function viewUsers()
             return response()->json(['status' => 404, 'message' => 'User not found'], 404);
         }
 
+        Cache::forget('view_users_data');
         $user->delete();
 
         return response()->json(['status' => 200, 'message' => 'User deleted successfully']);
@@ -838,9 +842,6 @@ function viewUsers()
                 $model->flag = 'new';
                 $model->save();
 
-                /* re-fetch the request, if there's changes */
-                Cache::forget('admin_notification');
-
                 return response()->json(['message' => 'Successfully reminded to faculty!'], 200);
             } else {
                 return response()->json(['message' => 'Reminded already!'], 404);
@@ -859,9 +860,6 @@ function viewUsers()
                 $model->flag = 'old';
                 $model->save();
 
-                /* re-fetch the request, if there's changes */
-                Cache::forget('admin_notification');
-
                 return response()->json(['data' => $model], 200);
             } else {
                 return response()->json(['message' => 'not found!'], 404);
@@ -873,15 +871,12 @@ function viewUsers()
 
     public function Notifications()
     {
-        $cacheKey = "admin_notification";
-        
-        $SubmittedNotification = Cache::remember( $cacheKey, now()->addHours(1), function(){
-            return Submittals::with('user', 'setDocumentData')
+
+            $SubmittedNotification = Submittals::with('user', 'setDocumentData')
             ->select('id', 'document_id', 'user_id', 'status', 'submitted_date', 'document_name', 'document_path')
             ->where('status', 'submitted')
             ->where('flag', 'new')
             ->get();
-        });
         
 
         $notifications = [

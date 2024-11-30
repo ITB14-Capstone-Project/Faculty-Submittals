@@ -283,7 +283,7 @@ const ManageUsers = () => {
             ))
           ) : (
             <tr>
-              <td colSpan={8} style={{ textAlign: "center" }}>
+              <td colSpan={9} style={{ textAlign: "center" }}>
                 No records found
               </td>
             </tr>
@@ -356,21 +356,22 @@ const ManageUsers = () => {
              <div style={{ display: 'flex',  justifyContent: 'space-between', alignItems: 'center'}}>
            
                 <input
-                  type={isPasswordVisible ? 'text' : 'password'}
-                  show="true"
+                  // type={isPasswordVisible ? 'text' : 'password'}
+                  type="password"
+                  // show="true"
                   className={styles.inputField}
                   id="password"
                   name="password"
                   onChange={handleInputChange}
                   required
                 />
-                 <button
+                 {/* <button
                     type="button"
                     onClick={togglePasswordVisibility}
                     className={styles.eyeButton}
                   >
                     {isPasswordVisible ? <FaEyeSlash size={20} /> : <FaEye size={20} />}
-                  </button>
+                  </button> */}
             </div>
             </>
           )}

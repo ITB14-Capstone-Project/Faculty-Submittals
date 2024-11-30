@@ -135,9 +135,21 @@ const GenerateReports = () => {
               <option value="2022-2023">2022-2023</option>
             </select>
           </div>
+          <div className="year-select">
+          <br/> 
+            <label>Select Semester</label>
+            <select
+              id="year-select"
+              value={selectedYear}
+              onChange={handleYearChange}
+            >
+              <option value="first_semester">First Semester</option>
+              <option value="second_semester">Second Semester</option>
+            </select>
+          </div>
         </div>
 
-        <div className={GenerateReportsCSS["cards-container"]}>
+        {/* <div className={GenerateReportsCSS["cards-container"]}>
           {semesterReportData.map((field, index) => (
             <div key={index} className={GenerateReportsCSS["report-card"]}>
               <h3 style={{ textAlign: "center" }}>{field.set_document_data.document_name}</h3>
@@ -146,7 +158,7 @@ const GenerateReports = () => {
               <p><strong>File Size:</strong> <span>{formatSize(field.size)}</span></p>
             </div>
           ))}
-        </div>
+        </div> */}
 
         <button
           onClick={generateReportBySemester}
@@ -160,7 +172,7 @@ const GenerateReports = () => {
       <div className={GenerateReportsCSS["generate-reports-container"]}>
         <h2>Reports by Document</h2>
 
-        <div className={GenerateReportsCSS["cards-container"]}>
+        {/* <div className={GenerateReportsCSS["cards-container"]}>
           {documentReportData.map((field, index) => (
             <div key={index} className={GenerateReportsCSS["report-card"]}>
               <h3>{field.course}</h3>
@@ -169,7 +181,7 @@ const GenerateReports = () => {
               <p><strong>Email:</strong> {field.users?.email}</p>
             </div>
           ))}
-        </div>
+        </div> */}
 
         <button
           onClick={generateReportByDocument}
@@ -183,7 +195,7 @@ const GenerateReports = () => {
       <div className={GenerateReportsCSS["generate-reports-container"]}>
         <h2>Reports by Not Yet Completed</h2>
 
-        <div className={GenerateReportsCSS["cards-container"]}>
+        {/* <div className={GenerateReportsCSS["cards-container"]}>
           {notYetCompletedData?.map((field, index) => (
             <div key={index} className={GenerateReportsCSS["report-card"]}>
               <h3>{field.course}</h3>
@@ -192,7 +204,7 @@ const GenerateReports = () => {
               <p><strong>Remarks:</strong> {field.submittals.length > 0 ? field.submittals.map(val => val.status).join(", ") : "Not Yet Submitted"}</p>
             </div>
           ))}
-        </div>
+        </div> */}
 
         <button
           onClick={generateReportByNotYetCompleted}

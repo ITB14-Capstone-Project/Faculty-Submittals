@@ -39,7 +39,7 @@ const SetDocuments = () => {
 
   const [isAddLoad, setAddLoad] = useState(false);
   const [isAssigned, setAssigned] = useState(false);
-  const [isEditDocument, setisEditDocuments] = useState(true);
+  const [isEditDocument, setisEditDocuments] = useState(false);
 
   const [multipleCourses, setMultipleCourses] = useState([]);
   const [inputs, setInputs] = useState({

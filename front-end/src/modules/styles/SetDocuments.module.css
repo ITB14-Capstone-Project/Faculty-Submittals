@@ -305,6 +305,15 @@
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
+.dropdown-department-2 select{
+  padding: 12px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  color: #333;
+  background-color: #fff;
+  transition: border-color 0.3s ease;
+}
 .dropdown-department select {
   width: 100%;
   padding: 12px;
@@ -316,6 +325,12 @@
   transition: border-color 0.3s ease;
 }
 
+.align-dropdown{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-evenly;
+}
 
 @media screen and (max-width: 1468px) {
   #tabular-design {

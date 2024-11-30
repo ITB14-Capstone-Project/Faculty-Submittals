@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import styles from "../styles/SubmittedRequirements.module.css";
+import SetDocumentsCSS from "../styles/SetDocuments.module.css";
 import ManageRepositoryCSS from "../styles/ManageRepository.module.css";
 import ManageAcademicYear from "../styles/ManageAcademicYear.module.css";
 import { useSearchBar } from "../hooks/useSearchBar";
@@ -18,6 +19,9 @@ const ManageRepository = () => {
   const { setDocuments, documentsLoading } = useFetchSetDocuments();
   const { formatDate } = useFormatDate();
 
+  const [selectedDepartment, setselectedDepartment ] = useState("")
+  const [selectedYearLevel, setselectedYearLevel ] = useState("")
+  const [selectedSemester, setselectedSemester ] = useState("")
   const [searchTerm, setSearchTerm] = useState("");
   const [filteredData, setFilteredData] = useState([]);
   const [selectedCourse, setSelectedCourse] = useState(null);
@@ -112,9 +116,50 @@ const ManageRepository = () => {
       </div>
 
       {!selectedCourse && !selectedDocument ? (
-        <div className={styles.container}>
+        <>
+          <div className={SetDocumentsCSS["align-dropdown"]}>
+            <div className={SetDocumentsCSS["dropdown-department-2"]}>
+              <label htmlFor="department">
+                  Select Department:
+              </label>
+                <select id="department"
+                onChange={(e)=>setselectedDepartment(e.target.value)}>
+                    <option value="">Select Here</option>
+                    <option value="information_technology">Information Technology</option>
+                    <option value="computer_science">Computer Science</option>
+                </select>
+              </div>
+
+              <div className={SetDocumentsCSS["dropdown-department-2"]}>
+            <label htmlFor="year_level">
+                Select Year Level:
+            </label>
+              <select id="department" onChange={(e)=>setselectedYearLevel(e.target.value)}>
+                  <option value="">Select Here</option>
+                  <option value="1">1st Year</option>
+                  <option value="2">2nd Year</option>
+                  <option value="3">3rd Year</option>
+                  <option value="4">4th Year</option>
+              </select>
+            </div>
+            <div className={SetDocumentsCSS["dropdown-department-2"]}>
+              <label htmlFor="semester">
+                  Select Semester:
+              </label>
+                <select id="semester" onChange={(e)=>setselectedSemester(e.target.value)}>
+                  <option value="">Select Here</option>
+                  <option value="first_semester">First Semester</option>
+                  <option value="second_semester">Second Semester</option>
+                </select>
+            </div>
+        </div>
+      
+        <div className={styles.container}>  
           {filteredData.length > 0 ? (
-            filteredData.map((course, index) => (
+            filteredData.filter(dept=>dept.department === selectedDepartment 
+              && dept.year_level === selectedYearLevel 
+              && dept.semester === selectedSemester )
+              .map((course, index) => (
               <div key={index} className={styles.card}>
                 <h3 className={styles.name}>{course.course_code}</h3>
                 <p className={styles.description}>
@@ -132,6 +177,7 @@ const ManageRepository = () => {
             <NoRecordsFound />
           )}
         </div>
+        </>
       ) : !selectedDocument ? (
         <>
           <button

@@ -313,6 +313,7 @@ const Managecourse = () => {
 
       </div>
 
+    <div className={styles["align-dropdown"]}>
     {role === "admin_dean" && (
        <div className={styles["dropdown-department"]}>
         <label htmlFor="department">
@@ -349,6 +350,7 @@ const Managecourse = () => {
             <option value="second_semester">Second Semester</option>
           </select>
         </div>
+    </div>
 
       <table id={styles["tabular-design"]}>
         <thead>

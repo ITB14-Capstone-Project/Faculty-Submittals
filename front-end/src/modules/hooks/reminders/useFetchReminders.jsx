@@ -11,7 +11,7 @@ export const useFetchReminders = (type, id) => {
     setError(null);   
 
 
-    let url = (type === 'admin_dean' || "admin_department_chair" || "admin_secretary" && id) ? 
+    let url = (type === 'admin_dean' || type === "admin_department_chair" || type === "admin_secretary" && id) ? 
     'http://127.0.0.1:8000/api/admin/reminder'
     :
     `http://127.0.0.1:8000/api/faculty/reminder?user_id=${id}`;
