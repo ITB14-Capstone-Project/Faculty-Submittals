@@ -68,6 +68,38 @@ export const useConfirmation = () => {
     });
   };
 
+  const showAssignToAllCourses = async () => {
+    return await showConfirmationDialog({
+      title: "Are you sure you want to Assign?",
+      text: "Assign to All Courses!",
+      icon: "warning",
+      confirmButtonText: "Yes, Assign All!",
+
+      confirmButtonColor: '#007BFF', 
+      cancelButtonColor: '#28A745', 
+
+      successTitle: "Processing!",
+      successText: "Please wait patiently."
+      
+    });
+  };
+
+  const showAssignToAllFaculty = async () => {
+    return await showConfirmationDialog({
+      title: "Are you sure you want to Assign?",
+      text: "Assign to All Faculty!",
+      icon: "warning",
+      confirmButtonText: "Yes, Assign All!",
+
+      confirmButtonColor: '#007BFF', 
+      cancelButtonColor: '#28A745', 
+
+      successTitle: "Processing!",
+      successText: "Please wait patiently."
+
+    });
+  };
+
   const showDeleteUser = async () => {
     return await showConfirmationDialog({
       title: "Are you sure you want to delete?",
@@ -143,6 +175,9 @@ export const useConfirmation = () => {
     showSubmitDocument,
     showResubmitDocument,
     showDeleteCourse,
-    showDeleteDocument
+    showDeleteDocument,
+
+    showAssignToAllCourses,
+    showAssignToAllFaculty
   };
 };

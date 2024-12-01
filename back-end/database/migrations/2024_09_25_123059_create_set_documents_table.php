@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('set_documents', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('user_id');
             $table->unsignedBigInteger('teaching_loads_id')->nullable();
             $table->string('course')->nullable();
             $table->string('document_name')->nullable();
@@ -27,6 +28,11 @@ return new class extends Migration
             $table->foreign('teaching_loads_id')
                 ->references('id')
                 ->on('teaching_loads')
+                ->onDelete('cascade'); 
+                
+            $table->foreign('user_id')
+                ->references('id')
+                ->on('users')
                 ->onDelete('cascade');  
         });
     }

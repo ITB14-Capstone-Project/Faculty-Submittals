@@ -21,225 +21,349 @@ import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css'; 
 import { useUpdateDocument } from "../hooks/documents/useUpdateDocument";
 import { useDeleteDocument } from "../hooks/documents/useDeleteDocument";
-import { useFetchUsers } from "../hooks/users/useFetchUsers";
+import { useFetchFacultyMembers } from "../hooks/users/useFetchFacultyMembers";
 
 const SetDocuments = () => {
   const { formatDate } = useFormatDate();
-  const { showDeleteDocument } = useConfirmation()
-  const { notify } = useToastMessage()
-  
-  const { id, fullname, } = useContext(AuthContext) || {};
-  const { createDocument, documentLoading , documentSuccess, documentError, setdocumentSuccess, setDocumentError } = useCreateDocument();
-  const { documents, fetchDocumentsLoading, refetchDocuments } = useFetchDocuments();
-  const { visibleRecords, handleToggleRecords, showAllRecords } = useToggleRecords();
+const { showDeleteDocument, showAssignToAllCourses, showAssignToAllFaculty } = useConfirmation();
+const { notify } = useToastMessage();
 
-  const { users, fetchUsersLoading } = useFetchUsers()
-  const { teachingLoads, teachingLoadsLoading } = useFetchTeachingLoads();
+const { id, fullname } = useContext(AuthContext) || {};
+const { createDocument, documentLoading, documentSuccess, documentError, setdocumentSuccess, setDocumentError } = useCreateDocument();
+const { documents, fetchDocumentsLoading, refetchDocuments } = useFetchDocuments();
+const { visibleRecords, handleToggleRecords, showAllRecords } = useToggleRecords();
 
-  const { createSetDocument, createSetDocumentLoading } = useCreateSetDocument();
-  const { updateDocument, UpdateDocumentSuccess, setUpdateDocumentSuccess, UpdateDocumentError, setUpdateDocumentError} = useUpdateDocument()
-  const { deleteDocument, deleteDocumentSuccess, setdeleteDocumentSuccess } = useDeleteDocument()
+const { facultyMembers, fetchFacultyMembersLoading } = useFetchFacultyMembers();
+const { teachingLoads, teachingLoadsLoading } = useFetchTeachingLoads();
 
-  const [isAddLoad, setAddLoad] = useState(false);
-  const [isSpecificCourse, setisSpecificCourse] = useState(false);
-  const [isSpecificFaculty, setisSpecificFaculty] = useState(false);
-  
-  const [isEditDocument, setisEditDocuments] = useState(false);
+const { createSetDocument, createSetDocumentLoading } = useCreateSetDocument();
+const { updateDocument, UpdateDocumentSuccess, setUpdateDocumentSuccess, UpdateDocumentError, setUpdateDocumentError } = useUpdateDocument();
+const { deleteDocument, deleteDocumentSuccess, setdeleteDocumentSuccess } = useDeleteDocument();
 
-  const [multipleCourses, setMultipleCourses] = useState([]);
-  const [multipleFaculty, setMultipleFaculty] = useState([]);
-  const [inputs, setInputs] = useState({
-    document_name: "",
-    document_description: "",
-    due_date: "",
-    file_format: [],
-  });
+const [isAddLoad, setAddLoad] = useState(false);
+const [isSpecificCourse, setisSpecificCourse] = useState(false);
+const [isSpecificFaculty, setisSpecificFaculty] = useState(false);
 
-  const [ editDocumentContainer, seteditDocumentContainer ] = useState({
-    id:"",
-    document_name: "",
-    document_description: "",
-    due_date: "",
-    file_format: [],
-  })
+const [isEditDocument, setisEditDocuments] = useState(false);
 
-  const [searchTerm, setSearchTerm] = useState("");
-  const [selectedIds, setSelectedIds] = useState([]);
-  const [selectedDocs, setSelectedDocs] = useState([]);
-  const [isClicked, setIsClicked] = useState(false);
-  const { getFilteredData } = useSearchBar();
-  const [filteredRecords, setFilteredRecords] = useState([]);
+const [multipleCourses, setMultipleCourses] = useState([]);
+const [multipleFaculty, setMultipleFaculty] = useState([]);
 
-  const currentDate = new Date();
-  const formattedDate = currentDate.toISOString().split("T")[0];
+const [multipleAllCourses, setmultipleAllCourses] = useState([]);
+const [multipleAllFaculty, setmultipleAllFaculty] = useState([]);
 
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setInputs((prevState) => ({ ...prevState, [name]: value }));
-  };
+const [inputs, setInputs] = useState({
+  document_name: "",
+  document_description: "",
+  due_date: "",
+  file_format: [],
+});
 
-  const handleEditInputChange = (e) => {
-    const { name, value } = e.target;
-    seteditDocumentContainer((prevState) => ({ ...prevState, [name]: value }));
-  };
+const [editDocumentContainer, seteditDocumentContainer] = useState({
+  id: "",
+  document_name: "",
+  document_description: "",
+  due_date: "",
+  file_format: [],
+});
 
-  const handleAddLoad = () => {
-    setAddLoad(true);
-  };
+const [searchTerm, setSearchTerm] = useState("");
+const [selectedIds, setSelectedIds] = useState([]);
+const [selectedDocs, setSelectedDocs] = useState([]);
 
-  useEffect(() => {
-    if (!fetchDocumentsLoading) setFilteredRecords(getFilteredData(searchTerm, documents));
-  
-    if (documentSuccess) {
-      notify('success', documentSuccess);
-      setdocumentSuccess(null);
-    } else if (documentError) {
-      notify('error', documentError);
-      setDocumentError(null);
-    } else if (UpdateDocumentSuccess) {
-      notify('success', UpdateDocumentSuccess);
-      setUpdateDocumentSuccess(null);
-      setTimeout(async () => await refetchDocuments(), 5000);
-    } else if (UpdateDocumentError) {
-      notify('error', UpdateDocumentError);
-      setUpdateDocumentError(null);
-      setTimeout(async () => await refetchDocuments(), 5000);
-    } else if (deleteDocumentSuccess) {
-      setdeleteDocumentSuccess(null);
-      setTimeout(async () => await refetchDocuments(), 100);
+const [isClicked, setIsClicked] = useState(false);
+const { getFilteredData } = useSearchBar();
+const [filteredRecords, setFilteredRecords] = useState([]);
+
+const currentDate = new Date();
+const formattedDate = currentDate.toISOString().split("T")[0];
+
+const handleInputChange = (e) => {
+  const { name, value } = e.target;
+  setInputs((prevState) => ({ ...prevState, [name]: value }));
+};
+
+const handleEditInputChange = (e) => {
+  const { name, value } = e.target;
+  seteditDocumentContainer((prevState) => ({ ...prevState, [name]: value }));
+};
+
+const handleAddLoad = () => {
+  setAddLoad(true);
+};
+
+useEffect(() => {
+  if (!fetchDocumentsLoading) setFilteredRecords(getFilteredData(searchTerm, documents));
+
+  if (documentSuccess) {
+    notify('success', documentSuccess);
+    setdocumentSuccess(null);
+  } else if (documentError) {
+    notify('error', documentError);
+    setDocumentError(null);
+  } else if (UpdateDocumentSuccess) {
+    notify('success', UpdateDocumentSuccess);
+    setUpdateDocumentSuccess(null);
+    setTimeout(async () => await refetchDocuments(), 5000);
+  } else if (UpdateDocumentError) {
+    notify('error', UpdateDocumentError);
+
+    setUpdateDocumentError(null);
+    setTimeout(async () => await refetchDocuments(), 5000);
+  } else if (deleteDocumentSuccess) {
+    setdeleteDocumentSuccess(null);
+    setTimeout(async () => await refetchDocuments(), 100);
+  }
+
+  if (multipleAllCourses.length > 0 && selectedDocs.length > 0) {
+
+    handleAssignToAllCourses();
+  }else if (multipleAllFaculty.length > 0 && selectedDocs.length > 0) {
+      handleAssignToAllFaculty();
     }
-  }, [
-    searchTerm, documents, documentSuccess, documentError, UpdateDocumentSuccess,
-    setUpdateDocumentSuccess, UpdateDocumentError, setUpdateDocumentError,
-    deleteDocumentSuccess, setdeleteDocumentSuccess
-  ]);
   
+}, [
+  searchTerm, documents, documentSuccess, documentError, UpdateDocumentSuccess,
+  setUpdateDocumentSuccess, UpdateDocumentError, setUpdateDocumentError,
+  deleteDocumentSuccess, setdeleteDocumentSuccess, 
 
-  const handleSubmitTeacherLoad = async () => {
-    const data = {
-      user_id: id,  
-      document_name: inputs.document_name,
-      document_description: inputs.document_description,
-      file_format: inputs.file_format.join(", "),  
-      due_date: inputs.due_date,
-      created_by: fullname,  
-      created_date: formattedDate,  
-    };
+  multipleAllFaculty, multipleAllCourses,
+  selectedDocs
+]);
 
-    const created = await createDocument(data);
-
-    if (created) {
-      setAddLoad(false)
-      setInputs({
-        document_name: "",
-        document_description: "",
-        due_date: "",
-        file_format: [],
-      });
-
-      setTimeout(()=>{
-         refetchDocuments();
-      },5000)
-     
-    }
+const handleSubmitTeacherLoad = async () => {
+  const data = {
+    user_id: id,
+    document_name: inputs.document_name,
+    document_description: inputs.document_description,
+    file_format: inputs.file_format.join(", "),
+    due_date: inputs.due_date,
+    created_by: fullname,
+    created_date: formattedDate,
   };
 
-  const handleExitCreateDocument = () =>{
-    setAddLoad(false)
-    
+  const created = await createDocument(data);
+
+  if (created) {
+    setAddLoad(false);
     setInputs({
       document_name: "",
       document_description: "",
       due_date: "",
       file_format: [],
     });
-  }
-  
- 
-  const handleAssignSpecificCourse = async () => {
-    setIsClicked(true);
-    
-      await Promise.all(
-        selectedDocs.map(async (doc) => {
-          await Promise.all(
-            multipleCourses.map(async (course) => {
-              const data = {
-                teaching_loads_id: course.id,
-                course: course.course,
-                document_name: doc.document_name,
-                document_description: doc.document_description,
-                file_format: doc.file_format,
-                due_date: doc.due_date,
-                assigned_by: fullname,
-                assigned_date: formattedDate,
-              };
 
-              await createSetDocument(data);
-            })
-          );
+    setTimeout(() => {
+      refetchDocuments();
+    }, 5000);
+  }
+};
+
+const handleExitCreateDocument = () => {
+  setAddLoad(false);
+
+  setInputs({
+    document_name: "",
+    document_description: "",
+    due_date: "",
+    file_format: [],
+  });
+};
+
+const handleAssignSpecificCourse = async () => {
+  setIsClicked(true);
+
+  await Promise.all(
+    selectedDocs.map(async (doc) => {
+      await Promise.all(
+        multipleCourses.map(async (course) => {
+          const data = {
+            user_id: course.user_id,
+            teaching_loads_id: course.id,
+            course: course.course,
+            document_name: doc.document_name,
+            document_description: doc.document_description,
+            file_format: doc.file_format,
+            due_date: doc.due_date,
+            assigned_by: fullname,
+            assigned_date: formattedDate,
+          };
+
+          await createSetDocument(data);
         })
       );
+    })
+  );
 
-      setSelectedDocs([]);
-      setSelectedIds([]);
-      setMultipleCourses([]);
-      setisSpecificCourse(false);
+  setSelectedDocs([]);
+  setSelectedIds([]);
+  setMultipleCourses([]);
+  setisSpecificCourse(false);
+};
 
-  };  
+const handleAssignSpecificFaculty = async () => {
+  setIsClicked(true);
 
-
-  const handleAssignSpecificFaculty = async () => {
-    setIsClicked(true);
-    
+  await Promise.all(
+    selectedDocs.map(async (doc) => {
       await Promise.all(
-        selectedDocs.map(async (doc) => {
-          await Promise.all(
-            multipleFaculty.map(async (course) => {
-              const data = {
-                document_name: doc.document_name,
-                document_description: doc.document_description,
-                file_format: doc.file_format,
-                due_date: doc.due_date,
-                assigned_by: fullname,
-                assigned_date: formattedDate,
-              };
+        multipleFaculty.map(async (faculty) => {
+          const data = {
+            user_id: faculty.id,
+            document_name: doc.document_name,
+            document_description: doc.document_description,
+            file_format: doc.file_format,
+            due_date: doc.due_date,
+            assigned_by: fullname,
+            assigned_date: formattedDate,
+          };
 
-              await createSetDocument(data);
-            })
-          );
+          await createSetDocument(data);
         })
       );
+    })
+  );
 
-      setSelectedDocs([]);
-      setSelectedIds([]);
-      setMultipleFaculty([]);
-      setisSpecificFaculty(false);
+  setSelectedDocs([]);
+  setSelectedIds([]);
+  setMultipleFaculty([]);
+  setisSpecificFaculty(false);
+};
 
-  };  
 
-  const handleCheckboxChange = (e, id) => {
-    const isChecked = e.target.checked;
-    setSelectedIds((prev) =>
-      isChecked ? [...prev, id] : prev.filter((selectedId) => selectedId !== id)
-    );
-  };
+const handleSelectAllCourses = async () => {
+  const confirmMessage = await showAssignToAllCourses(); 
 
-  const handleAssigningSpecificCourse = async () => {
-      const selected = filteredRecords.filter((doc) =>
-        selectedIds.includes(doc.id)
-      );
-      setSelectedDocs(selected);
-      setisSpecificCourse(true);
-  }
-
-  
-  const handleAssigningSpecificFaculty = async () => {
+  if (confirmMessage) {
     const selected = filteredRecords.filter((doc) =>
       selectedIds.includes(doc.id)
     );
-    setSelectedDocs(selected);
-    setisSpecificFaculty(true);
-}
+    setSelectedDocs(selected); 
+
+
+      setmultipleAllCourses(teachingLoads); 
+      handleAssignToAllCourses();
+
+  }
+};
+
+
+const handleSelectAllFaculty = async () => {
+  const confirmMessage = await showAssignToAllFaculty(); 
+
+  if (confirmMessage) {
+    const selected = filteredRecords.filter((doc) =>
+      selectedIds.includes(doc.id)
+    );
+    setSelectedDocs(selected); 
+
+    if (facultyMembers.length > 0) {
+      setmultipleAllFaculty(facultyMembers);  
+      handleAssignToAllFaculty(); 
+    }
+  }
+};
+
+const handleAssignToAllFaculty = async () => {
+  setIsClicked(true);
+
+  try {
+    await Promise.all(
+      selectedDocs.map(async (doc) => {
+        await Promise.all(
+          multipleAllFaculty.map(async (faculty) => {
+            const data = {
+              user_id: faculty.id,
+              document_name: doc.document_name,
+              document_description: doc.document_description,
+              file_format: doc.file_format,
+              due_date: doc.due_date,
+              assigned_by: fullname,
+              assigned_date: formattedDate,
+            };
+
+            await createSetDocument(data);
+
+          })
+        );
+      })
+    );
+
+    setSelectedDocs([]);
+    setSelectedIds([]);
+    setmultipleAllFaculty([]);
+  } catch (error) {
+    console.error('Error while assigning documents to faculty:', error);
+  } finally {
+    setIsClicked(false);
+  }
+};
+
+const handleAssignToAllCourses = async () => {
+  setIsClicked(true);
+
+  try {
+    await Promise.all(
+      selectedDocs.map(async (doc) => {
+        await Promise.all(
+          multipleAllCourses.map(async (course) => {
+            const data = {
+              user_id: course.id,
+              document_name: doc.document_name,
+              document_description: doc.document_description,
+              file_format: doc.file_format,
+              due_date: doc.due_date,
+              assigned_by: fullname,
+              assigned_date: formattedDate,
+            };
+
+            console.log('Assigning document:', data);
+
+            const response = await createSetDocument(data);
+            if (response && response.success) {
+              console.log(`Document ${doc.document_name} assigned to course ${course.course}`);
+            } else {
+              console.error(`Failed to assign document ${doc.document_name} to course ${course.course}`);
+            }
+          })
+        );
+      })
+    );
+
+    setSelectedDocs([]);
+    setSelectedIds([]);
+    setmultipleAllCourses([]);
+    console.log('Assignments to all courses completed.');
+  } catch (error) {
+    console.error('Error while assigning documents to courses:', error);
+  } finally {
+    setIsClicked(false);
+  }
+};
+
+const handleCheckboxChange = (e, id) => {
+  const isChecked = e.target.checked;
+  setSelectedIds((prev) =>
+    isChecked ? [...prev, id] : prev.filter((selectedId) => selectedId !== id)
+  );
+};
+
+const handleAssigningSpecificCourse = async () => {
+  const selected = filteredRecords.filter((doc) =>
+    selectedIds.includes(doc.id)
+  );
+  setSelectedDocs(selected);
+  setisSpecificCourse(true);
+};
+
+const handleAssigningSpecificFaculty = async () => {
+  const selected = filteredRecords.filter((doc) =>
+    selectedIds.includes(doc.id)
+  );
+  setSelectedDocs(selected);
+  setisSpecificFaculty(true);
+};
+
 
   const handleModalDocument = async (documentsData) =>{
     seteditDocumentContainer(documentsData)
@@ -282,7 +406,7 @@ const SetDocuments = () => {
   }
 
   
-  if (fetchDocumentsLoading || fetchUsersLoading) return <UseLoading />;
+  if (fetchDocumentsLoading || fetchFacultyMembersLoading) return <UseLoading />;
 
   return (
     <div className={styles["main-content"]}>
@@ -407,24 +531,24 @@ const SetDocuments = () => {
      
       <button
         className={`${styles.button} ${
-          selectedIds.length === 0
+          selectedIds.length === 0 || teachingLoads.length <= 0
             ? styles["no-selected"]
             : styles["assign-to-faculty"]
         }`}
-        // onClick={}
-        disabled={selectedIds.length === 0}
+        onClick={handleSelectAllCourses}
+        disabled={selectedIds.length === 0 || teachingLoads.length <= 0 }
       >
-        Assign to ALL Faculty
+        Assign to ALL Courses
       </button>
       
       <button
         className={`${styles.button} ${
-          selectedIds.length === 0
+          selectedIds.length === 0 || facultyMembers.length <= 0
             ? styles["no-selected"]
             : styles["assign-to-faculty"]
         }`}
-        //onClick={}
-        disabled={selectedIds.length === 0}
+        onClick={handleSelectAllFaculty}
+        disabled={selectedIds.length === 0 || facultyMembers.length <= 0}
       >
         Assign to ALL Faculty
       </button>
@@ -617,7 +741,7 @@ const SetDocuments = () => {
             </h1>
 
             <MultiSelect
-              options={!fetchUsersLoading && users.map(prev=>({
+              options={!fetchFacultyMembersLoading && facultyMembers.map(prev=>({
                 ...prev,
                 displayValue: `${prev.firstname}, ${prev.lastname}`
               }))}

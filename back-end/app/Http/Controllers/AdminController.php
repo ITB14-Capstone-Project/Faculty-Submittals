@@ -605,9 +605,10 @@ function viewUsers()
 
         // Validate the incoming request data
         $validator = Validator::make($request->all(), [
-            'teaching_loads_id' => 'required',
-            'course' => 'required|string|max:255',
-            'document_name' => 'required|string|max:255',
+            'user_id' => 'required|exists:users,id',
+            'teaching_loads_id' => 'nullable|unique:set_documents,teaching_loads_id',
+            'course' => 'nullable|string|max:255',
+            'document_name' => 'required|string|unique:set_documents,document_name|max:255',
             'document_description' => 'nullable|string',
             'file_format' => 'required|string|max:50',
             'due_date' => 'required|date_format:Y-m-d H:i:s',
@@ -620,15 +621,6 @@ function viewUsers()
         }
 
         $validatedData = $validator->validated();
-
-        // Check if the document already exists
-        $documentExists = SetDocuments::where('teaching_loads_id', $validatedData['teaching_loads_id'])
-            ->where('document_name', $validatedData['document_name'])
-            ->exists();
-
-        if ($documentExists) {
-            return response()->json(['message' => 'Document Already Assigned to Faculty!'], 400);
-        }
 
         $validatedData['assigned_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
 

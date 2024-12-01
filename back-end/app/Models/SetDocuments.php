@@ -11,6 +11,7 @@ class SetDocuments extends Model
 
     protected $fillable = [
         'teaching_loads_id',
+        'user_id',
         'course',
         'document_name',
         'document_description',

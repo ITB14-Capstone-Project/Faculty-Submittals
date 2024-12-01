@@ -78,13 +78,13 @@ const Dashboard = ({ type }) => {
       }
     } else {
       const facultyDocumentsData = setDocuments
-        .filter(doc => doc.teaching_load.user_id === id)
+        .filter(doc => doc.teaching_load?.user_id === id)
         .map(val => ({
           id: val.submittals.length > 0 ? val.submittals.map(submittals => submittals.id) : '--',
           set_document_id:  val.id,
           user_id: val.teaching_load ? val.teaching_load.user_id : '--',
           document: val.document_name,
-          document_name: val.submittals.length > 0 ? val.submittals.map(submittals => submittals.document_name) : '--',
+          document_name: val.submittals.length > 0  ? val.submittals.map(submittals => submittals.document_name) : '--',
           document_path: val.submittals.length > 0 ? val.submittals.map(submittals => submittals.document_path) : '--',
           course: val.course,
           detail: val.document_description,

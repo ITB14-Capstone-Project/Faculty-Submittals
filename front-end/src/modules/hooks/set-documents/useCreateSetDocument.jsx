@@ -3,7 +3,7 @@ import axios from "axios";
 import { useToastMessage } from "../useToastMessage";
 
 export const useCreateSetDocument = () => {
-  const { notify } = useToastMessage(); // use the custom hook for toasts
+  const { notify } = useToastMessage(); 
   const [createSetDocumentLoading, setCreateSetDocumentLoading] = useState(false);
   const [createSetDocumentError, setCreateSetDocumentError] = useState(null);
   const [createSetDocumentSuccess, setCreateSetDocumentSuccess] = useState(null);
@@ -35,7 +35,7 @@ export const useCreateSetDocument = () => {
         switch (err.response.status) {
           case 400:
           case 422:
-            errorMessage = Object.values(err.response.data).join(", ");
+            errorMessage = Object.values(err.response.data.message).join(", ");
             break;
           case 500:
             errorMessage = `Internal Server Error. ${err.response.data.message || ""}`;
@@ -61,5 +61,5 @@ export const useCreateSetDocument = () => {
     
   }, [createSetDocumentError, createSetDocumentSuccess]);
 
-  return { createSetDocument, createSetDocumentLoading, createSetDocumentError, createSetDocumentSuccess };
+  return { createSetDocument, createSetDocumentLoading, createSetDocumentError };
 };
