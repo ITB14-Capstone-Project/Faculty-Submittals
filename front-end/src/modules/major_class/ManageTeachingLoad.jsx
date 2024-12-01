@@ -187,7 +187,7 @@ const Managecourse = () => {
             email: faculty.email,
             course: course.course_code,
             course_description: course.course_description,
-            assigned_by: course.created_by,
+            assigned_by: fullname,
             assigned_date: formattedDate,
           };
           await createTeachingLoad(data);
@@ -219,7 +219,7 @@ const Managecourse = () => {
       course_description: editCourseContainer.course_description,
       year_level: editCourseContainer.year_level,
       semester: editCourseContainer.semester,
-      created_by: editCourseContainer.created_by,
+      created_by: fullname,
       created_date: formattedDate,
     };
     await updateCourse(data.id , data);

@@ -16,7 +16,8 @@ const Faculty_UI = () => {
   
   const sideBarOptions = {
     myDashboard: "my dashboard",
-    myCourses: "my courses",
+    myCourses: "submittals per course",
+    otherSubmittals: "submittals per faculty",
   };
 
 

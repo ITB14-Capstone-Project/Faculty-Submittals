@@ -24,6 +24,7 @@ import GenerateReports from "../major_class/GenerateReports";
 import { AuthProvider } from "../hooks/AuthProvider";
 import ProtectedFacultyRoute from "./ProtectedFacultyRoute";
 import ProtectedAdminRoute from "./ProtectedAdminRoute";
+import OtherSubmittals from '../minor_class/OtherSubmittals';
 
 const PageRouter = () => {
   return (
@@ -53,6 +54,7 @@ const PageRouter = () => {
             <Route path="my-account" element={<MyAccount />} />
             <Route path="change-password" element={<ChangePassword />} />
             <Route path="courses" element={<MyCourses />} />
+            <Route path="other-submittals" element={<OtherSubmittals />} />
 
             <Route path="view-reminder" element={<ViewReminder />} />
           </Route>
