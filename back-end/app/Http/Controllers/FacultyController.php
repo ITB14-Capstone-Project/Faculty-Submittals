@@ -8,7 +8,6 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\Cache;
 
 use App\Models\SetDocuments;
 use App\Models\TeachingLoad;
@@ -28,6 +27,18 @@ class FacultyController
     
             $file = $request->file('file');
             
+            $getRequiredExtension = SetDocuments::where('id', $request->document_id)
+                                    ->value("file_format");
+
+            $validator = Validator::make($request->all(), [
+                'file' => 'required|max:51200|mimes:' . $getRequiredExtension,
+            ]);
+
+
+            if($validator->fails()){
+                return response()->json(['error' => $validator->messages()], 422);
+            }
+
             // Create a new submission record
             Submittals::create([
                 'user_id' =>  $get_user_id,
@@ -60,10 +71,13 @@ class FacultyController
             $get_course_code = $request->input('course');
             $get_formatted_submitted_date = Carbon::now('Asia/Manila');
             
-            // Validate the request
+            $getRequiredExtension = SetDocuments::where('id', $request->document_id)
+                                ->value("file_format");
+
             $validator = Validator::make($request->all(), [
                 'id' => 'required|exists:users',
                 'course' => 'required|exists:teaching_loads',
+                'file' => 'required|max:51200|mimes:' . $getRequiredExtension,
             ]);
     
             if ($validator->fails()) {

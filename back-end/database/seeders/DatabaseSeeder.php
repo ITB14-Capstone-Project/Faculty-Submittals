@@ -54,7 +54,7 @@ class DatabaseSeeder extends Seeder
             'middlename' => '',
             'gender' => 'female',
             'email' => 'equialkathleen@gmail.com',
-            'password' => Hash::make('123123'),
+            'password' => Hash::make('kathleen123'),
             'role' => 'admin_department_chair',
             'department' => 'information_technology'
         ]);
@@ -118,40 +118,35 @@ class DatabaseSeeder extends Seeder
                 "file_format" => "pdf"
             ],
             [
-                "document_name" => "Workbook", 
-                "document_description" => "Workbook",
-                "file_format" => "xls"
+                "document_name" => "Work Declaration", 
+                "document_description" => "Work Declaration",
+                "file_format" => "pdf"
             ],
             [
-                "document_name" => "Consultation", 
+                "document_name" => "IPCR", 
+                "document_description" => "Individual Performance Commitment and Review",
+                "file_format" => "pdf"
+            ],
+            [
+                "document_name" => "TOS", 
+                "document_description" => "Transcript of Sales",
+                "file_format" => "pdf"
+            ],
+            [
+                "document_name" => "Exam Paper", 
+                "document_description" => "Exam",
+                "file_format" => "pdf"
+            ],
+            [
+                "document_name" => "Academic Consultation", 
                 "document_description" => "Consultation",
                 "file_format" => "pdf"
             ],
             [
-                "document_name" => "Exams", 
-                "document_description" => "Prelim-Finals",
+                "document_name" => "Clearance/Portfolio", 
+                "document_description" => "Clearance/Portfolio",
                 "file_format" => "pdf"
             ],
-            [
-                "document_name" => "Answer Sheet", 
-                "document_description" => "Answer Sheet",
-                "file_format" => "pdf"
-            ],
-            [
-                "document_name" => "Lab manual", 
-                "document_description" => "Lab manual",
-                "file_format" => "pdf"
-            ],
-            [
-                "document_name" => "Advising forms", 
-                "document_description" => "Advising forms",
-                "file_format" => "pdf"
-            ],
-            [
-                "document_name" => "Grades", 
-                "document_description" => "Grades",
-                "file_format" => "xls"
-            ]
         ];
 
         foreach($defaultDocuments as $default) {

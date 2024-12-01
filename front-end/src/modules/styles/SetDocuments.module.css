@@ -172,6 +172,11 @@
   margin-right: 1rem;
 }
 
+.buttonSpecific{
+   background-color: #1a41c3;
+}
+
+
 .assign-to-faculty {
     background-color: #4caf50;
 }
@@ -259,6 +264,11 @@
   cursor: pointer;
   width: 100%;
   font-size: 1rem;
+}
+
+#requireToAllCourses{
+  margin-top: 20px;
+  background-color: #331fe7;
 }
 
 .submitButton:hover {

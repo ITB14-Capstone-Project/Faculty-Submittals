@@ -1,10 +1,14 @@
-import React, { useState, useEffect } from "react"; // -- DO NOT REMOVE --
+import React, { useState, useEffect, useContext } from "react"; // -- DO NOT REMOVE --
 import styles from "../styles/SubmittedRequirements.module.css";
 import NoRecordsFound from "../hooks/useNoRecordsFound";
 import { useFetchTeachingLoads } from "../hooks/teaching-loads/useFetchTeachingLoads";
 import UseLoading from "../hooks/useLoading";
+// import { AuthContext } from "./Faculty_UI";
 
 const TeachingLoads = ({ teachingLoads, onViewDocuments, selectedCourses }) => {
+
+  // const { id } = useContext(AuthContext)
+
   const {
     submittalsSummary,
     submittalsSummaryLoading,
@@ -45,7 +49,7 @@ const TeachingLoads = ({ teachingLoads, onViewDocuments, selectedCourses }) => {
                       {" "}
                       {submittalsSummary.submittals_summary[`${course.course}`]
                         ? `${
-                            submittalsSummary.submittals_summary[
+                            submittalsSummary.filter().submittals_summary[
                               `${course.course}`
                             ]
                           }`

@@ -94,12 +94,11 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
           switch (response.status) {
             case 201:
               const success = JSON.stringify(data.message);      
-              notify("success", success.substring(1, success.length - 1));
               await refetchAssignedDocuments();
             
               break;
             case 422:
-              const unprocessed = JSON.stringify(data.message.user_id || data.message.document_name);
+              const unprocessed = JSON.stringify(data.error.user_id || data.error.document_name || data.error.file);
               notify("error", unprocessed.substring(1, unprocessed.length - 1));
               break;
             case 500:
@@ -147,15 +146,12 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
   
         switch (response.status) {
           case 200:
-            const success = JSON.stringify(data.message);
-            notify('success',success.substring(1, success.length - 1));
             await refetchAssignedDocuments();
            
-              
             break;
           case 422:
-            const unprocessed = JSON.stringify(data.message.user_id || data.message.document_name);
-            notify('error',unprocessed.substring(1, unprocessed.length - 1));
+            const unprocessed = JSON.stringify( data.error.file );
+            notify('error', unprocessed.substring(1, unprocessed.length - 1));
             break;
           case 500:
             const internal_error = JSON.stringify(data.error);
@@ -192,7 +188,7 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
                   <p>{document.document_description}</p>
                   <p>
                     <span>
-                      <b>Required Filename: </b>
+                      <b>Acceptable File Format: </b>
                     </span>
                     {document.file_format}
                   </p>
@@ -202,6 +198,14 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
                     </span>
                     {formatDate(document.due_date)}
                   </p>
+
+                  <p>
+                    <span>
+                      <strong>Limit Size: </strong>
+                    </span>
+                    <strong>(</strong> 50MB <strong>)</strong>
+                  </p>
+
                 </div>
                 <div className={MyCoursesCSS["top-right-card"]}>
                   {document.submittals?.length > 0 ? 

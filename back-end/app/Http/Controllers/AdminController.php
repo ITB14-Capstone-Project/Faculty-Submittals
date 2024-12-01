@@ -18,17 +18,14 @@ use App\Models\UserCredentials;
 use Carbon\Carbon;
 
 use Barryvdh\DomPDF\Facade\Pdf;
-use Illuminate\Support\Facades\Cache;
 
 class AdminController
 {
     public function reportsPerSemester()
     {
         try {
-            $cacheKey = 'reports_per_semester';
 
-            $perSemester = Cache::remember($cacheKey, now()->addHours(1), function(){
-                 return Submittals::all();
+            $perSemester = Submittals::all();
             
                     foreach ($perSemester as $sem) {
                         $size = $sem->size;
@@ -43,7 +40,6 @@ class AdminController
                             $sem->formatted_size = $size . ' Bytes';
                         }
                 }
-            });
 
             $pdf = Pdf::loadView('reports.report', compact('perSemester'));
             return $pdf->download('report.pdf');
@@ -56,11 +52,8 @@ class AdminController
     public function reportsPerDocument()
     {
         try{
-            $cacheKey = 'reports_per_document';
 
-            $document = Cache::remember($cacheKey, now()->addHours(1), function(){
-                return TeachingLoad::all(); 
-            });
+            $document = TeachingLoad::all();
 
             $pdf = Pdf::loadView('reports.report', compact('document'));
             return $pdf->download('report.pdf');
@@ -73,18 +66,12 @@ class AdminController
     {
     try {
 
-        $cacheKey = 'reports_per_not_completed';
-
-        $notYetCompleted = Cache::remember($cacheKey, now()->addHours(1), function(){
-
-            return SetDocuments::with(['teachingLoad', 'submittals' => function($query) {
+        $notYetCompleted = SetDocuments::with(['teachingLoad', 'submittals' => function($query) {
                 $query->where(function($q) {
                     $q->where('status', '')
                     ->orWhere('status', 'submitted');
                 });
             }])->get();
-        
-        });
 
        $pdf = Pdf::loadView('reports.report', compact('notYetCompleted'));
        return $pdf->download("report.pdf");
@@ -95,38 +82,26 @@ class AdminController
 }
 
     function documentInComplete(){
-        $cacheKey = 'document_incomplete';
-
-        $submittals = Cache::remember($cacheKey, now()->addHours(1), function(){
-
-           return SetDocuments::with(['teachingLoad', 'submittals' => function($query) {
+           $submittals = SetDocuments::with(['teachingLoad', 'submittals' => function($query) {
                 $query->where('status', '')
                 ->orWhere('status', 'submitted')
                 ->orWhere('status', 'resubmission');
             }])->get();
-        });
 
         return response()->json($submittals, 200);
     }
 
     function submittalsSummary()
     {
-        $submittals_summary_cache = 'submittals_summary';
-        $total_assigned_documents_cache = 'assigned_document';
 
-        $submittals_summary = Cache::remember($submittals_summary_cache, now()->addHours(1), function(){
-
-           return Submittals::groupBy('course_code')
+        $submittals_summary = Submittals::groupBy('course_code')
                 ->select('course_code', DB::raw('COALESCE(count(*), 0) as total'))
                 ->pluck('total', 'course_code');
-        });
+    
 
-
-        $total_assigned_documents = Cache::remember($total_assigned_documents_cache, now()->addHours(1), function(){
-            return SetDocuments::groupBy('course')
+        $total_assigned_documents  = SetDocuments::groupBy('course')
                 ->select('course', DB::raw('COALESCE(count(*), 0) as total'))
                 ->pluck('total', 'course');
-        });
 
         return response()->json([
             'submittals_summary' => $submittals_summary,
@@ -139,15 +114,10 @@ class AdminController
     {   
         $get_user_id = User::where('email', $request->email)->first();
         
-            $cacheKey = 'overall_submittals_Summary';
-
-            $get_submittals_summary  = Cache::remember($cacheKey, now()->addHours(1), function(){
-                
-            return Submittals::groupBy('course_code')
+        $get_submittals_summary =  Submittals::groupBy('course_code')
                     ->select('course_code', DB::raw('COALESCE(count(*), 0) as total'))
                     ->where('user_id', $get_user_id) 
                     ->pluck('total', 'course_code');
-            });
 
         return response()->json([
             'submittals_summary' => $get_user_id
@@ -183,11 +153,8 @@ class AdminController
 
     function fetchFacultyUsers()
     {
-        $cacheKey = 'fetch_faculty_users';
 
-            $data  = Cache::remember($cacheKey, now()->addHours(1), function(){
-                return User::select('id', 'firstname', 'lastname', 'email')->where('role', 'faculty_member')->get();
-            });
+        $data = User::select('id', 'firstname', 'lastname', 'email')->where('role', 'faculty_member')->get();
             
         return response()->json(['status' => 200, 'data' => $data]);
     }
@@ -216,10 +183,7 @@ function viewUsers()
 {
     try {
 
-        $cacheKey = 'view_users_data';
-        
-        $data = Cache::remember($cacheKey, now()->addHours(1), function () {
-            return  User::with('user_credentials')->select(
+            $data = User::with('user_credentials')->select(
                 'id',
                 'firstname',
                 'lastname',
@@ -229,7 +193,6 @@ function viewUsers()
                 'role',
                 'department'
             )->get();
-        });
 
         return response()->json(['status' => 200, 'data' => $data], 200);
     } catch (\Throwable $th) {
@@ -265,8 +228,6 @@ function viewUsers()
         $validatedData = $validator->validated();
         $validatedData['password'] = Hash::make($validatedData['password']);
 
-        Cache::forget('view_users_data');
-
         $user = User::create($validatedData);
 
         return response()->json(['data' => $user, "message" => "New faculty member has been created successfully."], 201);
@@ -301,8 +262,6 @@ function viewUsers()
                 return response()->json(['message' => $validator->errors()], 422);
             }
 
-            Cache::forget('view_users_data');
-
             $validatedData = $validator->validated();
 
             if (isset($validatedData['password'])) {
@@ -319,8 +278,6 @@ function viewUsers()
     }
 
 
-
-
     function deleteUsers($id)
     {
         $user = User::find($id);
@@ -329,7 +286,6 @@ function viewUsers()
             return response()->json(['status' => 404, 'message' => 'User not found'], 404);
         }
 
-        Cache::forget('view_users_data');
         $user->delete();
 
         return response()->json(['status' => 200, 'message' => 'User deleted successfully']);
@@ -438,10 +394,7 @@ function viewUsers()
 
     function viewCourses()
     {   
-        $cacheKey = "view_courses";
-
-        $courses = Cache::remember($cacheKey, now()->addHours(1), function(){
-            return Courses::select(
+        $courses = Courses::select(
                 'id',
                 'user_id',
                 'course_code',
@@ -452,7 +405,6 @@ function viewUsers()
                 "semester",
                 'department'
             )->get();
-        });
 
         return response()->json(['status' => 200, 'data' => $courses]);
     }
@@ -473,8 +425,6 @@ function viewUsers()
             if ($validator->fails()) {
                 return response()->json(['message' => $validator->errors()], 422);
             }
-            /* refresh the courses if updated */
-             Cache::forget("view_courses");
              
             $validatedData = $validator->validated();
 
@@ -511,9 +461,6 @@ function viewUsers()
             return response()->json($validator->errors(), 422);
         }
 
-        /* refresh the courses if updated */
-        Cache::forget("view_courses");
-
         $validatedData = $validator->validated();
 
         $validatedData['created_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
@@ -531,9 +478,6 @@ function viewUsers()
             if (!$course) {
                 return response()->json(['message' => 'Course Not Found!'], 404);
             }
-
-            /* refresh the courses if deleted */
-             Cache::forget("view_courses");
              
             $course->delete();
 
@@ -546,10 +490,7 @@ function viewUsers()
 
     function viewDocuments()
     {       
-        $cacheKey = 'view_document';
-
-        $documents = Cache::remember($cacheKey, now()->addHours(1), function(){
-            return Documents::select(
+        $documents = Documents::select(
                     'id',
                     'user_id',
                     'document_name',
@@ -559,7 +500,6 @@ function viewUsers()
                     'created_by',
                     'created_date'
                 )->with(['user'])->get();
-         });
 
         return response()->json(['status' => 200, 'data' => $documents]);
     }
@@ -585,9 +525,6 @@ function viewUsers()
             $validatedData = $validator->validated();
 
             $validatedData['created_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
-
-            /* re-fetch the request, if there's changes */
-            Cache::forget('view_document');
 
             $document = Documents::create($validatedData);
 
@@ -624,10 +561,6 @@ function viewUsers()
 
         $validatedData['created_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
 
-         
-        /* re-fetch the request, if there's changes */
-        Cache::forget('view_document');
-
         $document->update($validatedData);
 
         return response()->json(['message' => 'Document Updated!', 'data' => $document], 200);
@@ -641,9 +574,6 @@ function viewUsers()
             return response()->json(['status' => 404, 'message' => 'Document Not Found'], 404);
         }
 
-        /* re-fetch the request, if there's changes */
-        Cache::forget('view_document');
-
         $document->delete();
 
         return response()->json(['status' => 200, 'message' => 'Document Deleted']);
@@ -652,11 +582,7 @@ function viewUsers()
     function viewSetDocuments()
     {
         try {
-            $cacheKey = 'view_set_documents';
-    
-            $documents = Cache::remember($cacheKey, now()->addHours(1), function () {
-                return SetDocuments::with(['teachingLoad', 'submittals', 'courses'])->get();
-            });
+            $documents =  SetDocuments::with(['teachingLoad', 'submittals', 'courses'])->get();
     
             return response()->json(['status' => 200, 'data' => $documents], 200);
         } catch (\Throwable $th) {
@@ -706,9 +632,6 @@ function viewUsers()
 
         $validatedData['assigned_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
 
-        /* re-fetch the request, if there's changes */
-        Cache::forget('view_set_documents');
-
         $document = SetDocuments::create($validatedData);
 
         return response()->json([
@@ -743,9 +666,6 @@ function viewUsers()
 
         $validatedData['assigned_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
 
-        /* re-fetch the request, if there's changes */
-        Cache::forget('view_set_documents'); 
-
         $document->update($validatedData);
 
         return response()->json([
@@ -762,9 +682,6 @@ function viewUsers()
             return response()->json(['message' => 'Document not found'], 404);
         }
 
-        /* re-fetch the request, if there's changes */
-        Cache::forget('view_set_documents'); 
-
         $document->delete();
 
         return response()->json([
@@ -774,11 +691,7 @@ function viewUsers()
 
     function viewSubmittals()
     { 
-        $cacheKey = 'view_submittals';
-     
-        $submittals = Cache::remember($cacheKey, now()->addHours(1), function(){
-            return Submittals::with(['user', 'setDocumentData'])->get(); 
-        });
+        $submittals = Submittals::with(['user', 'setDocumentData'])->get(); 
 
         return response()->json(['status' => 200, 'data' => $submittals]);
     }
@@ -788,9 +701,6 @@ function viewUsers()
         try {
             $findId = Submittals::find($id);
             if ($findId) {
-
-            /* re-fetch the request, if there's changes */
-            Cache::forget('view_submittals');
 
                 $findId->update([
                     'status' => 'approved',
@@ -814,10 +724,7 @@ function viewUsers()
 
             $findId = Submittals::find($id);
 
-            if ($findId) {
-                
-                /* re-fetch the request, if there's changes */
-                Cache::forget('view_submittals');
+            if ($findId) {        
 
                 $findId->resubmission_message = $request->resubmission_message;
                 $findId->resubmission_date = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
@@ -891,15 +798,10 @@ function viewUsers()
     public function Reminder()
     {
         try {
-
-            $cacheKey = "reminder";
-        
-            $SubmittedReminder = Cache::remember( $cacheKey, now()->addHours(1), function(){
-                return Submittals::with('user')
+            $SubmittedReminder = Submittals::with('user')
                     ->select('user_id', 'status', 'submitted_date', 'document_name', 'document_path')
                     ->where('status', 'submitted')
                     ->get();
-            });
 
             $reminder = [
                 'reminder' => [
@@ -917,11 +819,8 @@ function viewUsers()
 
     function viewPrivileges()
     {
-        $cacheKey = "view_privileges";
-        
-        $privileges = Cache::remember( $cacheKey, now()->addHours(1), function(){
-             return Privileges::with(['user'])->get();
-        });
+
+        $privileges = Privileges::with(['user'])->get();
         return response()->json(['data' => $privileges], 200);
     }
 
@@ -945,9 +844,6 @@ function viewUsers()
                     'errors' => $validator->errors()
                 ], 422);
             }
-
-            /* re-fetch the request, if there's changes */
-            Cache::forget('view_privileges');
 
             foreach ($request->all() as $privilegeData) {
                 $privilege = Privileges::find($privilegeData['id']);

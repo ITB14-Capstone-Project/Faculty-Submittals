@@ -98,6 +98,7 @@ export const useConfirmation = () => {
     });
   };
 
+  
   const showDeleteDocument = async () => {
     return await showConfirmationDialog({
       title: "Are you sure you want to document?",
@@ -129,8 +130,8 @@ export const useConfirmation = () => {
       title: "Are you sure you want to resubmit?",
       text: "Your document will be visible to admin.",
       confirmButtonText: "Yes, Resubmit!",
-      successTitle: "Successfully Resubmitted!",
-      successText: "Your document has been resubmitted.",
+      successTitle: "Resubmit has been processed!",
+      successText: "Your document is processing to resubmit.",
     });
   };
 

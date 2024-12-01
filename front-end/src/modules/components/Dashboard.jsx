@@ -37,7 +37,7 @@ const Dashboard = ({ type }) => {
   const [filteredAdminRecords, setFilteredAdminRecords] = useState([]);
   const [filteredFacultyRecords, setFilteredFacultyRecords] = useState([]);
   useEffect(() => {
-    if (users) {
+    if (users && submittals.length > 0) {
       const usersData = users
         .filter(({ role }) => role === 'faculty_member')
         .map(({ id, firstname, lastname }) => ({
@@ -433,8 +433,7 @@ const Dashboard = ({ type }) => {
       <iframe
         id="video-tutorial"
         src="https://drive.google.com/file/d/1P5IDcKwoT3L2YT05xDa3xk-JodTAeedg/preview?fbclid=IwY2xjawGrhGFleHRuA2FlbQIxMAABHezg1Bn9moKCmIMtvZ6CTbK_Ut-n1g37TBJUXC-r22hQyd0N2chwgLVFXw_aem_F24I0hCPn06q0iwRKVB-BA&pli=1"
-        height="500px"
-        frameBorder="0"           
+        height="500px"        
         allowFullScreen=""      
         loading="lazy" 
         referrerPolicy="no-referrer-when-downgrade"

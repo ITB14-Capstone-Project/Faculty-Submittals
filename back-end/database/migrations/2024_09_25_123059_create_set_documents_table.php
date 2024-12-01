@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('set_documents', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('teaching_loads_id');
-            $table->string('course');
-            $table->string('document_name');
+            $table->unsignedBigInteger('teaching_loads_id')->nullable();
+            $table->string('course')->nullable();
+            $table->string('document_name')->nullable();
             $table->text('document_description');
             $table->string('file_format');
             $table->datetime('due_date');

@@ -21,6 +21,7 @@ import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css'; 
 import { useUpdateDocument } from "../hooks/documents/useUpdateDocument";
 import { useDeleteDocument } from "../hooks/documents/useDeleteDocument";
+import { useFetchUsers } from "../hooks/users/useFetchUsers";
 
 const SetDocuments = () => {
   const { formatDate } = useFormatDate();
@@ -31,6 +32,8 @@ const SetDocuments = () => {
   const { createDocument, documentLoading , documentSuccess, documentError, setdocumentSuccess, setDocumentError } = useCreateDocument();
   const { documents, fetchDocumentsLoading, refetchDocuments } = useFetchDocuments();
   const { visibleRecords, handleToggleRecords, showAllRecords } = useToggleRecords();
+
+  const { users, fetchUsersLoading } = useFetchUsers()
   const { teachingLoads, teachingLoadsLoading } = useFetchTeachingLoads();
 
   const { createSetDocument, createSetDocumentLoading } = useCreateSetDocument();
@@ -38,10 +41,13 @@ const SetDocuments = () => {
   const { deleteDocument, deleteDocumentSuccess, setdeleteDocumentSuccess } = useDeleteDocument()
 
   const [isAddLoad, setAddLoad] = useState(false);
-  const [isAssigned, setAssigned] = useState(false);
+  const [isSpecificCourse, setisSpecificCourse] = useState(false);
+  const [isSpecificFaculty, setisSpecificFaculty] = useState(false);
+  
   const [isEditDocument, setisEditDocuments] = useState(false);
 
   const [multipleCourses, setMultipleCourses] = useState([]);
+  const [multipleFaculty, setMultipleFaculty] = useState([]);
   const [inputs, setInputs] = useState({
     document_name: "",
     document_description: "",
@@ -66,7 +72,6 @@ const SetDocuments = () => {
 
   const currentDate = new Date();
   const formattedDate = currentDate.toISOString().split("T")[0];
-  const [selectAllFaculty, setSelectAllFaculty] = useState(false);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -151,7 +156,7 @@ const SetDocuments = () => {
   }
   
  
-  const handleAssignToFaculty = async () => {
+  const handleAssignSpecificCourse = async () => {
     setIsClicked(true);
     
       await Promise.all(
@@ -178,7 +183,37 @@ const SetDocuments = () => {
       setSelectedDocs([]);
       setSelectedIds([]);
       setMultipleCourses([]);
-      setAssigned(false);
+      setisSpecificCourse(false);
+
+  };  
+
+
+  const handleAssignSpecificFaculty = async () => {
+    setIsClicked(true);
+    
+      await Promise.all(
+        selectedDocs.map(async (doc) => {
+          await Promise.all(
+            multipleFaculty.map(async (course) => {
+              const data = {
+                document_name: doc.document_name,
+                document_description: doc.document_description,
+                file_format: doc.file_format,
+                due_date: doc.due_date,
+                assigned_by: fullname,
+                assigned_date: formattedDate,
+              };
+
+              await createSetDocument(data);
+            })
+          );
+        })
+      );
+
+      setSelectedDocs([]);
+      setSelectedIds([]);
+      setMultipleFaculty([]);
+      setisSpecificFaculty(false);
 
   };  
 
@@ -189,26 +224,22 @@ const SetDocuments = () => {
     );
   };
 
-  const handleAssignButtonClick = () => {
+  const handleAssigningSpecificCourse = async () => {
+      const selected = filteredRecords.filter((doc) =>
+        selectedIds.includes(doc.id)
+      );
+      setSelectedDocs(selected);
+      setisSpecificCourse(true);
+  }
+
+  
+  const handleAssigningSpecificFaculty = async () => {
     const selected = filteredRecords.filter((doc) =>
       selectedIds.includes(doc.id)
     );
     setSelectedDocs(selected);
-    setAssigned(true);
-  };
-
-  const handleSelectAllFaculty = () => {
-    if (selectAllFaculty) {
-      setMultipleCourses([]);
-    } else {
-      setMultipleCourses(teachingLoads.map((teachingLoad) => ({
-        ...teachingLoad,
-        displayValue: `${teachingLoad.course} - ${teachingLoad.users.lastname.toUpperCase()}, ${teachingLoad.users.firstname.toUpperCase()}`
-      })));
-    }
-    setSelectAllFaculty(!selectAllFaculty); 
-  };
-
+    setisSpecificFaculty(true);
+}
 
   const handleModalDocument = async (documentsData) =>{
     seteditDocumentContainer(documentsData)
@@ -251,7 +282,7 @@ const SetDocuments = () => {
   }
 
   
-  if (fetchDocumentsLoading) return <UseLoading />;
+  if (fetchDocumentsLoading || fetchUsersLoading) return <UseLoading />;
 
   return (
     <div className={styles["main-content"]}>
@@ -353,12 +384,49 @@ const SetDocuments = () => {
         className={`${styles.button} ${
           selectedIds.length === 0
             ? styles["no-selected"]
-            : styles["assign-to-faculty"]
+            : styles["buttonSpecific"]
         }`}
-        onClick={handleAssignButtonClick}
+        onClick={handleAssigningSpecificCourse}
         disabled={selectedIds.length === 0}
       >
-        Assign to Course
+        Assign to SPECIFIC Course
+      </button>
+
+      <button
+   
+        className={`${styles.button} ${styles.buttonSpecific} ${
+          selectedIds.length === 0
+            ? styles["no-selected"]
+            : styles["buttonSpecific"]
+        }`}
+        onClick={handleAssigningSpecificFaculty}
+        disabled={selectedIds.length === 0}
+      >
+        Assign to SPECIFIC Faculty
+      </button>
+     
+      <button
+        className={`${styles.button} ${
+          selectedIds.length === 0
+            ? styles["no-selected"]
+            : styles["assign-to-faculty"]
+        }`}
+        // onClick={}
+        disabled={selectedIds.length === 0}
+      >
+        Assign to ALL Faculty
+      </button>
+      
+      <button
+        className={`${styles.button} ${
+          selectedIds.length === 0
+            ? styles["no-selected"]
+            : styles["assign-to-faculty"]
+        }`}
+        //onClick={}
+        disabled={selectedIds.length === 0}
+      >
+        Assign to ALL Faculty
       </button>
 
       {filteredRecords.length > 10 && (
@@ -490,15 +558,15 @@ const SetDocuments = () => {
         </div>
       )}
 
-      {isAssigned && (
+      {isSpecificCourse && (
         <div className={styles.modal}>
           <div className={styles.modalContent}>
             <IoClose
               className={styles.modalClose}
-              onClick={() => setAssigned(false)}
+              onClick={() => setisSpecificCourse(false)}
             />
             <h1 className={styles.header}>
-              Assign Documents to Faculty Member by Course
+              Assign Documents to Specific Course
             </h1>
             <label htmlFor="selected-courses">
               Documents to be assigned:
@@ -521,29 +589,61 @@ const SetDocuments = () => {
               className={styles.multiSelect}
             />
 
-            <label>
-              <input type="checkbox"
-              checked={selectAllFaculty}
-              onChange={handleSelectAllFaculty}
-              style={{ marginRight:"5px" }}
-            /> Required for all Faculty 
-            </label>
-
             <button
+              disabled={!multipleCourses}
               className={styles.submitButton}
-              onClick={handleAssignToFaculty}
+              onClick={handleAssignSpecificCourse}
             >
               {isClicked
                 ? createSetDocumentLoading
                   ? "Assigning..."
                   : "Assigned"
-                : "Assign"}
+                : "Assign to Course"}
             </button>
           </div>
         </div>
       )}
 
-      { isEditDocument && (
+
+    {isSpecificFaculty && (
+        <div className={styles.modal}>
+          <div className={styles.modalContent}>
+            <IoClose
+              className={styles.modalClose}
+              onClick={() => setisSpecificFaculty(false)}
+            />
+            <h1 className={styles.header}>
+              Assign Documents to Specific Faculty
+            </h1>
+
+            <MultiSelect
+              options={!fetchUsersLoading && users.map(prev=>({
+                ...prev,
+                displayValue: `${prev.firstname}, ${prev.lastname}`
+              }))}
+              selectedValues={multipleFaculty}
+              onSelect={setMultipleFaculty}
+              onRemove={setMultipleFaculty}
+              displayValue='displayValue'
+              className={styles.multiSelect}
+            />
+
+            <button
+              disabled={!multipleFaculty}
+              className={styles.submitButton}
+              onClick={handleAssignSpecificFaculty}
+            >
+              {isClicked
+                ? createSetDocumentLoading
+                  ? "Assigning..."
+                  : "Assigned"
+                : "Assign to Faculty"}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {isEditDocument && (
            <div className={styles.modal}>
            <div className={styles.modalContent}>
              <IoClose
