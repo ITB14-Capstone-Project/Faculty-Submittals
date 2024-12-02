@@ -426,6 +426,11 @@ const handleAssigningSpecificFaculty = async () => {
         </button>
       </div>
 
+      {documentLoading || createSetDocumentLoading && (
+       <div className={styles.modal}>
+            <UseLoading height={50} width={50} />
+      </div>
+       )}
       <table id={styles["tabular-design"]}>
         <thead>
           <tr>

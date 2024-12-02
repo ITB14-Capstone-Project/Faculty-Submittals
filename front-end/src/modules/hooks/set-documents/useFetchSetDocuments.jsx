@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 
-export const useFetchSetDocuments = () => {
+export const useFetchSetDocuments = (id) => {
   const [setDocuments, setSetDocuments] = useState([]);
+  const [otherDocuments, setotherDocuments] = useState([]);
   const [documentsLoading, setDocumentsLoading] = useState(false);
   const [documentsError, setDocumentsError] = useState(null);
 
@@ -17,7 +18,18 @@ export const useFetchSetDocuments = () => {
           }
         }
       );
+
+      const response2 = await axios.get(
+        `http://127.0.0.1:8000/api/admin/other-submittals?user_id=${id}`,
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('token')}`
+          }
+        }
+      );
       setSetDocuments(response.data.data);
+      setotherDocuments(response2.data.data)
+      
     } catch (err) {
       setDocumentsError(err.message);
     } finally {
@@ -29,5 +41,5 @@ export const useFetchSetDocuments = () => {
     fetchSetDocuments();
   }, []);
 
-  return { setDocuments, documentsLoading, documentsError };
+  return { refetchSetDocuments: fetchSetDocuments, fetchSetDocuments, otherDocuments, setDocuments, documentsLoading, documentsError };
 };

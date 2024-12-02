@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 
-export const useAssignedTeachingLoads = (email) => {
+export const useFetchOverallTeachingLoads = (email) => {
   const [overallSubmittalsSummary, setOverallSubmittalsSummary] = useState([]);
   const [overallSubmittalsSummaryLoading, setOverallSubmittalsSummaryLoading] =
     useState(false);

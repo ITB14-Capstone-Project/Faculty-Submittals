@@ -52,11 +52,14 @@ Route::middleware("auth:sanctum")->group(function(){
             Route::delete('documents/{id}', [AdminController::class, 'deleteDocuments']);
 
             Route::get('set-documents', [AdminController::class, 'viewSetDocuments']);
+            Route::get('set-documents-per-course', [AdminController::class, 'viewSetDocumentsPerCourse']);
             Route::post('set-documents', [AdminController::class, 'assignSetDocuments']);
             Route::put('set-documents/{id}', [AdminController::class, 'updateSetDocuments']);
             Route::delete('set-documents/{id}', [AdminController::class, 'deleteSetDocuments']);
 
             Route::get('submittals', [AdminController::class, 'viewSubmittals']);
+            Route::get('other-submittals', [AdminController::class, 'viewOtherSubmittals']);
+
             Route::get('submittals-incomplete', [AdminController::class, 'documentInComplete']);
             Route::post('approve-submittals/{id?}', [AdminController::class , 'approveSubmittals']);
             Route::post('resubmit-submittals/{id?}', [AdminController::class , 'resubmitSubmittals']);
@@ -81,7 +84,7 @@ Route::middleware("auth:sanctum")->group(function(){
             */
 
             Route::get('submittals-summary', [AdminController::class, 'submittalsSummary']);
-            Route::post('overall-submittals-summary', [AdminController::class, 'overallSubmittalsSummary']);
+            Route::get('overall-submittals-summary', [AdminController::class, 'overallSubmittalsSummary']);
 
             Route::get('report-per-semester', [AdminController::class, 'reportsPerSemester']);
             Route::get('report-per-document', [AdminController::class, 'reportsPerDocument']);

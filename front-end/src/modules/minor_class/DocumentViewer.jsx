@@ -23,11 +23,11 @@ import { useToastMessage } from "../hooks/useToastMessage";
 import { useConfirmation } from "../hooks/useConfirmation";
 
 const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, refetchAssignedDocuments }) => {
-
   const { showSubmitDocument, showResubmitDocument } = useConfirmation()
   const { notify } = useToastMessage()
 
-  // const [ submittalsComment, setSubmittalsComment ] = 
+  const [ submittalsComment, setSubmittalsComment ] = useState([])
+
   const { setdocumentPath } = useOpenDocument();
   const [file, setFile] = useState(null);
   const [chooseFileId, setchooseFileId] = useState();
@@ -35,7 +35,7 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
   const { id } = useContext(AuthContext);
   const { formatDate } = useFormatDate();
 
-  const [ isModalViewComment, setisModalViewComment ] = useState(false)
+  const [isModalViewComment, setisModalViewComment ] = useState(false)
 
   const filteredDocumentsData = documents.filter(val => val.teaching_load?.user_id === id);
 
@@ -174,6 +174,11 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
    
   };
 
+  const handleClickModalViewResubmit = (document) => {
+    setSubmittalsComment(document)
+    setisModalViewComment(true)
+  }
+
   return (
     <div className={MyCoursesCSS["course-list"]}> 
       <button onClick={onBack} className={`${mayCSS.button} ${mayCSS.back}`}>
@@ -259,7 +264,7 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
                      <button 
                         style={{ backgroundColor: '#007bff', marginRight: '10px'}}
                         className={MyCoursesCSS["submit-file-button"]} 
-                        onClick={() => setisModalViewComment(true)}>
+                        onClick={() => handleClickModalViewResubmit(document)}>
                             View Comment
                       </button>
 
@@ -312,18 +317,21 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
 
         {isModalViewComment && (
           <div className={SetDocumentsCSS.modal}>
-            <div className={SetDocumentsCSS.modalContent}> 
-              <IoClose
-                className={styles.modalClose}
-                onClick={()=>setisModalViewComment(false)}
-              />
-                <label>Comment:</label>
-                  <textarea 
-                    className={MyCoursesCSS["comment-form"]} 
-                    value={document.submittals.map(val => val.resubmission_message).join("\n")} 
-                    readOnly 
+            
+              <div className={SetDocumentsCSS.modalContent}> 
+                  <IoClose
+                    className={styles.modalClose}
+                    onClick={()=>setisModalViewComment(false)}
                   />
-            </div>
+               
+                  <label>Comment:</label>
+                    <textarea 
+                      className={MyCoursesCSS["comment-form"]} 
+                      value={submittalsComment.submittals.map(val => val.resubmission_message).join("\n")} 
+                      readOnly 
+                    />
+              </div>
+
         </div>
        
         )}

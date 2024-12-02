@@ -62,7 +62,7 @@ const Managecourse = () => {
   
   const { courses, fetchCoursesLoading, refetchCourses } = useFetchCourses();
   const { createTeachingLoad, createTeachingLoadLoading, createTeachingLoadError, createTeachingLoadSuccess,
-          setCreateTeachingLoadError, setCreateTeachingLoadSuccess,
+          setCreateTeachingLoadError, setCreateTeachingLoadSuccess
         } = useCreateTeachingLoad();
 
   const { updateCourse, updateCourseSuccess, updateCourseError, 
@@ -352,7 +352,12 @@ const Managecourse = () => {
         </div>
     </div>
 
-      <table id={styles["tabular-design"]}>
+    {createTeachingLoadLoading && (
+       <div className={styles.modal}>
+            <UseLoading height={50} width={50}/>
+      </div>
+       )}
+        <table id={styles["tabular-design"]}>
         <thead>
           <tr>
             <th>
@@ -401,14 +406,14 @@ const Managecourse = () => {
                     onClick={()=>handleModalUpdateCourse(course)}
                     >Edit
                   </button>
-
+ 
                   <button 
                     className={manageUserCSS.button} 
                     style={{ backgroundColor: '#f44336'}}
                     onClick={()=>handleDeleteCourse(course.id)}
                     >Delete
                   </button>
-
+ 
                   </td>
               </tr>
             ))
@@ -420,8 +425,10 @@ const Managecourse = () => {
           </tr>
         )}
       </tbody>
-
+ 
       </table>
+  
+     
    
       <button
         className={`${styles.button} ${selectedIds.length === 0 ? styles["no-selected"] : styles["assign-to-faculty"]}`}

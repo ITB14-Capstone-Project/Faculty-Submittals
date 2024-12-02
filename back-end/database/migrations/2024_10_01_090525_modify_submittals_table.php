@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::table('submittals', function (Blueprint $table) {
             // Add new columns
-            $table->string('course_code')->after('submitted_by');
+            $table->string('course_code')->after('submitted_by')->nullable();
 
             $table->unsignedBigInteger('document_id')->after('course_code');
 

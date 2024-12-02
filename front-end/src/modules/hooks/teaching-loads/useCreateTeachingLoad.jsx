@@ -1,10 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import axios from "axios";
 
 export const useCreateTeachingLoad = () => {
   const [createTeachingLoadLoading, setCreateTeachingLoadLoading] = useState(false);
   const [createTeachingLoadError, setCreateTeachingLoadError] = useState(null);
   const [createTeachingLoadSuccess, setCreateTeachingLoadSuccess] = useState(null);
+
 
   const createTeachingLoad = async (teachingLoadData) => {
     setCreateTeachingLoadLoading(true);
@@ -17,38 +18,73 @@ export const useCreateTeachingLoad = () => {
         teachingLoadData,
         {
           headers: {
-            Authorization: `Bearer ${localStorage.getItem('token')}`
-          }
+            Authorization: `Bearer ${localStorage.getItem('token')}`,
+          },
         }
       );
 
-      if(response.status === 201){
-        setCreateTeachingLoadSuccess("Teaching loads for the selected courses have been created successfully.");
+      if (response.status === 201) {
+        setCreateTeachingLoadSuccess("Teaching load created successfully.");
       }
-
       return response.data;
     } catch (err) {
+
+      let errorMessage = "An unexpected error occurred.";
+
       if (err.response) {
         switch (err.response.status) {
           case 400:
           case 422:
-            setCreateTeachingLoadError(err.response.data.message);
+            errorMessage = 'Some of Courses already assigned!'
             break;
           case 500:
-            setCreateTeachingLoadError('Internal Server Error. Please try again later. ');
+            errorMessage = `Internal Server Error. ${err.response.data.message || ""}`;
             break;
           default:
-            setCreateTeachingLoadError('An unexpected error occurred.');
+            errorMessage = "An unexpected error occurred.";
         }
       } else {
-        setCreateTeachingLoadError('Network error. Please check your connection.');
+        errorMessage = "Network error. Please check your connection.";
       }
+      setCreateTeachingLoadError(errorMessage);
+      
     } finally {
       setCreateTeachingLoadLoading(false);
     }
   };
 
-  return { createTeachingLoad, createTeachingLoadLoading, createTeachingLoadError, createTeachingLoadSuccess,
-    setCreateTeachingLoadError,setCreateTeachingLoadSuccess
+  // Create multiple teaching loads in batch
+  const createTeachingLoadsInBatch = async (teachingLoadDataArray) => {
+    setCreateTeachingLoadLoading(true);
+    setCreateTeachingLoadError(null);
+    setCreateTeachingLoadSuccess(null);
+
+    try {
+      const requests = teachingLoadDataArray.map((teachingLoadData) =>
+        createTeachingLoad(teachingLoadData)
+      );
+
+      const results = await Promise.all(requests);
+
+      if (results.every((result) => result.success !== false)) {
+        setCreateTeachingLoadSuccess("All teaching loads have been created successfully.");
+      }
+
+      return results;
+    } catch (err) {
+      setCreateTeachingLoadError("An error occurred during the batch creation.");
+    } finally {
+      setCreateTeachingLoadLoading(false);
+    }
+  };
+
+  return {
+    createTeachingLoad,
+    createTeachingLoadsInBatch,
+    createTeachingLoadLoading,
+    createTeachingLoadError,
+    createTeachingLoadSuccess,
+    setCreateTeachingLoadError,
+    setCreateTeachingLoadSuccess,
   };
 };

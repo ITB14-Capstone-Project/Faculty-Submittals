@@ -67,6 +67,7 @@ const SubmittedRequirements = () => {
     setSelectedId(faculty.id);
     setSubmittedEmail(faculty.email);
     setShowCourses(true);
+    setSearchTerm("")
     setSelectedFaculty(
       ` ( ${faculty.lastname}, ${faculty.firstname} )`.toUpperCase()
     );
@@ -87,7 +88,9 @@ const SubmittedRequirements = () => {
         ? "Fetching..."
         : "View Submitted Documents";
     }
+
     return "View Submitted Documents";
+    
   };
 
   if (fetchFacultyMembersError) {
@@ -157,22 +160,11 @@ const SubmittedRequirements = () => {
                         to="/admin/faculty-member-list"
                         state={{ course, id: selectedId, document }}
                       >
-
-                        {/* { submittalsSummary.submittals_summary.length <= 0  ? ( */}
-                          {/* <button 
-                          className={`${styles.disabled}`}
-                          disabled
-                        >
-                          View Documents
-                        </button> */}
-                        {/* ) : ( */}
                           <button 
                           className={`${styles.detailsButton}`}
                         >
                           View Documents
                         </button>
-
-                        {/* )} */}
 
                       </Link>
 

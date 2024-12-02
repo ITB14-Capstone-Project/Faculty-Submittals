@@ -120,7 +120,7 @@ class AdminController
             ->pluck('total', 'course_code');
 
         return response()->json([
-            'submittals_summary' => $get_user_id
+            'submittals_summary' => $get_submittals_summary
         ]);
     }
 
@@ -308,13 +308,17 @@ class AdminController
 
     function assignTeachingLoad(Request $request)
     {
+        try{
+
+        DB::beginTransaction();
+
         // Validate the incoming request data
         $validator = Validator::make($request->all(), [
-            'user_id' => 'required|exists:users,id', // Ensure the user exists
+            'user_id' => 'required|exists:users,id',
             'email' => 'required|email',
             'course' => 'required|string|max:255',
             'course_description' => 'required|string',
-            'assigned_by' => 'required|string', // Ensure the user assigning the course exists
+            'assigned_by' => 'required|string', 
             'assigned_date' => 'required|date',
         ]);
 
@@ -335,14 +339,22 @@ class AdminController
             return response()->json(['message' => 'Teaching Load exist to faculty already!'], 400);
         }
 
+        DB::commit();
+
         $teachingLoad = TeachingLoad::create($validatedData);
 
         return response()->json(['status' => 201, 'message' => 'Teaching Load Created', 'data' => $teachingLoad], 201);
+
+        }catch(\Throwable $th){
+            DB::rollback();
+            return response()->json(['error' => $th->getMessage() ], 500);
+        }
     }
 
     function assignedTeachingLoad(Request $request)
     {
-        $data = TeachingLoad::select('course', 'course_description', 'assigned_by', 'assigned_date')->where('email', $request->email)->get();
+        $data = TeachingLoad::select('user_id', 'course', 'course_description', 'assigned_by', 'assigned_date')->where('email', $request->email)->get();
+        // $other_submittals = SetDocuments::select('document_name', 'document_description', 'file_format', 'assigned_by', 'assigned_date')->where('user_id', $data->user_id)->get();
 
         return response()->json(['status' => 200, 'data' => $data]);
     }
@@ -581,6 +593,22 @@ class AdminController
     {
         try {
             $documents =  SetDocuments::with(['teachingLoad', 'submittals', 'courses'])->get();
+
+            return response()->json(['status' => 200, 'data' => $documents], 200);
+        } catch (\Throwable $th) {
+            return response()->json([
+                'message' => 'Internal Server Error',
+                'error' => $th->getMessage()
+            ], 500);
+        }
+    }
+
+    function viewOtherSubmittals(Request $request){
+        try {
+            $documents =  SetDocuments::with(['teachingLoad', 'submittals', 'courses'])
+                                      ->where('user_id', $request->user_id)
+                                      ->where('course', null)
+                                      ->get();
 
             return response()->json(['status' => 200, 'data' => $documents], 200);
         } catch (\Throwable $th) {

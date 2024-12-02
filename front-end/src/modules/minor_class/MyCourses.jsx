@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useContext } from "react";
-import { useLocation, useNavigate } from "react-router-dom"; // Make sure to import this
+import { useLocation, useNavigate } from "react-router-dom"; 
 import styles from "../styles/SubmittedRequirements.module.css";
 import { useSearchBar } from "../hooks/useSearchBar";
 import UseLoading from "../hooks/useLoading";
@@ -8,11 +8,14 @@ import { AuthContext } from "./Faculty_UI";
 import { useAssignedDocuments } from "../hooks/set-documents/useAssignedDocuments";
 import TeachingLoads from "./TeachingLoads";
 import DocumentViewer from "./DocumentViewer";
+import OtherSubmittals from "./OtherSubmittals";
+
 
 const MyCourses = () => {
   const navigate = useNavigate();
   const { email } = useContext(AuthContext) || {};
   const location = useLocation();
+
   const { document, selectedCourses = [] } = location.state || {};
   const [selectedCourse, setSelectedCourse] = useState("");
   const [showDocuments, setShowDocuments] = useState(false);
@@ -91,13 +94,13 @@ const MyCourses = () => {
           </div>
 
           {!assignedDocumentsLoading && showDocuments ? (
-            <DocumentViewer
-              documents={filteredData}
-              onBack={handleBack}
-              selectedCourse={selectedCourse}
-              selectedDocument={document}
-              refetchAssignedDocuments={refetchAssignedDocuments}
-            />
+           <DocumentViewer
+             documents={filteredData}
+             onBack={handleBack}
+             selectedCourse={selectedCourse}
+             selectedDocument={document}
+             refetchAssignedDocuments={refetchAssignedDocuments}
+           />
           ) : (
             <TeachingLoads
               teachingLoads={filteredData}
