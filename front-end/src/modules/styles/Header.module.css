@@ -123,6 +123,11 @@ header {
   display: flex;  
 }
 
+.dropdown-notification.show-notification {
+  max-height: 15rem;
+  overflow-y: scroll;
+}
+
 .dropdown-notification h4 {
   padding: 1rem;
   font-weight: 500;

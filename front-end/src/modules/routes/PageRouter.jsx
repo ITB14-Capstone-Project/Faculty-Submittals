@@ -25,6 +25,7 @@ import { AuthProvider } from "../hooks/AuthProvider";
 import ProtectedFacultyRoute from "./ProtectedFacultyRoute";
 import ProtectedAdminRoute from "./ProtectedAdminRoute";
 import OtherSubmittals from '../minor_class/OtherSubmittals';
+import ManageDocumentTemplate from '../major_class/ManageDocumentTemplate';
 
 const PageRouter = () => {
   return (
@@ -88,6 +89,7 @@ const PageRouter = () => {
             />
             <Route path="manage-users" element={<ManageUsers />} />
             <Route path="manage-repository" element={<ManageRepository />} />
+            <Route path="manage-document-template" element={<ManageDocumentTemplate />} />
             <Route path="manage-privileges" element={<ManagePrivileges />} />
             <Route path="view-reminder" element={<ViewReminder />} />
             <Route path='generate-report'   element={<GenerateReports/>}/> 

@@ -130,7 +130,7 @@ const SideBar = (props) => {
                 </Link>
               </div>
             )}
-            
+
             <div
               className={`${SideBarCSS["nav-item"]} ${
                 selectedItem === props.sideBarOptions.otherSubmittals
@@ -368,6 +368,26 @@ const SideBar = (props) => {
                   </Link>
                 </div>
               )}
+
+              <div
+                className={`${SideBarCSS["nav-item"]} ${
+                  selectedItem === props.sideBarOptions.manageDocumentTemplate.title
+                    ? SideBarCSS["selected"]
+                    : ""
+                }`}
+                onClick={() =>
+                  handleNavItemClick(props.sideBarOptions.manageDocumentTemplate)
+                }
+              >
+                <FaRegFolderOpen className={SideBarCSS["icons"]} />
+                <Link to={props.sideBarOptions.manageDocumentTemplate.path}>
+                  <span>
+                    <p className={SideBarCSS["hide"]}>
+                      {props.sideBarOptions.manageDocumentTemplate.title}
+                    </p>
+                  </span>
+                </Link>
+              </div>
 
               {/* Manage privileges */}
               {role === "admin_dean" && (
