@@ -11,6 +11,10 @@ import {
   FaKey,
   FaRegFileAlt,
   FaCompass,
+  FaUser,
+  FaUsers,
+  FaFileAlt,
+  FaRegEdit,
 } from "react-icons/fa";
 import { FaFileCirclePlus } from "react-icons/fa6";
 import { FiLayout } from "react-icons/fi";
@@ -145,11 +149,35 @@ const SideBar = (props) => {
                 });
               }}
             >
-              <FaChromecast className={SideBarCSS["icons"]} />
-              <Link to="/faculty/courses">
+              <FaUsers className={SideBarCSS["icons"]} />
+              <Link to="/faculty/other-submittals">
                 <span>
                   <p className={SideBarCSS["hide"]}>
                     {props.sideBarOptions.otherSubmittals}
+                  </p>
+                </span>
+              </Link>
+            </div>
+
+            <div
+              className={`${SideBarCSS["nav-item"]} ${
+                selectedItem === props.sideBarOptions.documentsTemplate
+                  ? SideBarCSS["selected"]
+                  : ""
+              }`}
+              onClick={() => {
+                handleClick();
+                handleNavItemClick({
+                  title: props.sideBarOptions.documentsTemplate,
+                  path: "/faculty/documents-template",
+                });
+              }}
+            >
+              <FaFileAlt className={SideBarCSS["icons"]} />
+              <Link to="/faculty/documents-template">
+                <span>
+                  <p className={SideBarCSS["hide"]}>
+                    {props.sideBarOptions.documentsTemplate}
                   </p>
                 </span>
               </Link>
@@ -371,15 +399,18 @@ const SideBar = (props) => {
 
               <div
                 className={`${SideBarCSS["nav-item"]} ${
-                  selectedItem === props.sideBarOptions.manageDocumentTemplate.title
+                  selectedItem ===
+                  props.sideBarOptions.manageDocumentTemplate.title
                     ? SideBarCSS["selected"]
                     : ""
                 }`}
                 onClick={() =>
-                  handleNavItemClick(props.sideBarOptions.manageDocumentTemplate)
+                  handleNavItemClick(
+                    props.sideBarOptions.manageDocumentTemplate
+                  )
                 }
               >
-                <FaRegFolderOpen className={SideBarCSS["icons"]} />
+                <FaRegEdit className={SideBarCSS["icons"]} />
                 <Link to={props.sideBarOptions.manageDocumentTemplate.path}>
                   <span>
                     <p className={SideBarCSS["hide"]}>

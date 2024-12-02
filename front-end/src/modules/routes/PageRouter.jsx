@@ -26,6 +26,7 @@ import ProtectedFacultyRoute from "./ProtectedFacultyRoute";
 import ProtectedAdminRoute from "./ProtectedAdminRoute";
 import OtherSubmittals from '../minor_class/OtherSubmittals';
 import ManageDocumentTemplate from '../major_class/ManageDocumentTemplate';
+import DocumentsTemplate from '../minor_class/DocumentsTemplate';
 
 const PageRouter = () => {
   return (
@@ -56,6 +57,7 @@ const PageRouter = () => {
             <Route path="change-password" element={<ChangePassword />} />
             <Route path="courses" element={<MyCourses />} />
             <Route path="other-submittals" element={<OtherSubmittals />} />
+            <Route path="documents-template" element={<DocumentsTemplate />} />
 
             <Route path="view-reminder" element={<ViewReminder />} />
           </Route>

@@ -18,6 +18,7 @@ const Faculty_UI = () => {
     myDashboard: "my dashboard",
     myCourses: "submittals per course",
     otherSubmittals: "submittals per faculty",
+    documentsTemplate: "documents template",
   };
 
 
