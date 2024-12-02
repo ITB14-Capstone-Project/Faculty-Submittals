@@ -2,8 +2,10 @@ import React, { useState, useContext, useEffect } from "react";
 import styles from "../styles/SubmittedRequirements.module.css";
 import mayCSS from "../styles/ManageAcademicYear.module.css";
 import MyCoursesCSS from "../styles/MyCourses.module.css";
+import SetDocumentsCSS from "../styles/SetDocuments.module.css"
+
 import LoginCSS from "../styles/Login.module.css";
-import { IoSearch } from "react-icons/io5";
+import { IoSearch, IoClose } from "react-icons/io5";
 import {
   FaExclamationCircle,
   FaCheckCircle,
@@ -28,9 +30,11 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
   const { setdocumentPath } = useOpenDocument();
   const [file, setFile] = useState(null);
   const [chooseFileId, setchooseFileId] = useState();
-  const [loadingDocumentId, setLoadingDocumentId] = useState(null); // Track loading for specific document
+  const [loadingDocumentId, setLoadingDocumentId] = useState(null); 
   const { id } = useContext(AuthContext);
   const { formatDate } = useFormatDate();
+
+  const [ isModalViewComment, setisModalViewComment ] = useState(true)
 
   const filteredDocumentsData = documents.filter(val => val.teaching_load.user_id === id);
 
@@ -250,17 +254,27 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
 
                 {document.submittals?.some(dStatus => dStatus.status === 'resubmission') ? (
                   !file ? (
-                    <button className={MyCoursesCSS["disabled"]} disabled>
+                    <>
+                     <button 
+                        style={{ backgroundColor: '#007bff', marginRight: '10px'}}
+                        className={MyCoursesCSS["submit-file-button"]} 
+                        onClick={() => setisModalViewComment(true)}>
+                            View Comment
+                      </button>
+
+                      <button className={MyCoursesCSS["disabled"]} disabled>
                       {loadingDocumentId === document.id ? <div className={LoginCSS["spinner"]} /> : "Resubmit"}
                     </button>
+                    </>
+                   
                   ) : (
-                    <button
-                      className={MyCoursesCSS["resubmit-file-button"]}
-                      onClick={() => handleResubmit(document.id, document.submittals?.map(val => val.id))}
-                      disabled={loadingDocumentId === document.id}
-                    >
-                      {loadingDocumentId === document.id ? <div className={LoginCSS["spinner"]} /> : "Resubmit"}
-                    </button>
+                      <button
+                        className={MyCoursesCSS["resubmit-file-button"]}
+                        onClick={() => handleResubmit(document.id, document.submittals?.map(val => val.id))}
+                        disabled={loadingDocumentId === document.id}
+                      >
+                        {loadingDocumentId === document.id ? <div className={LoginCSS["spinner"]} /> : "Resubmit"}
+                      </button>
                   )
                 ) : (
                   document.submittals?.some(dStatus => dStatus.status !== 'submitted' || 'approved') ? '' : (
@@ -279,17 +293,46 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
                   )
                 )}
               </div>
-
-              <div className={MyCoursesCSS["bottom-card"]}>
-                <h4>
-                  <span>Assigned By:</span> {document.assigned_by}
-                </h4>
-                <p>
-                  <span>Posted Date:</span> {formatDate(document.assigned_date)}
-                </p>
+              <div
+                className={MyCoursesCSS["bottom-card"]}
+              >
+                <div>
+                  <h4>
+                    <span>Assigned By:</span> {document.assigned_by}
+                  </h4>
+                  <p>
+                    <span>Posted Date:</span> {formatDate(document.assigned_date)}
+                  </p>
+                </div>
               </div>
+
             </div>
         ))}
+
+        {isModalViewComment && (
+          <div className={SetDocumentsCSS.modal}>
+          {(selectedDocument ? 
+            filteredDocumentsData.filter(val => val.document_name === selectedDocument) : 
+            filteredDocumentsData
+          ).map((document, index) => (
+            <div key={index} className={SetDocumentsCSS.modalContent}> 
+              <IoClose
+                className={styles.modalClose}
+                onClick={()=>setisModalViewComment(false)}
+              />
+                <label>Comment:</label>
+                {document.submittals && document.submittals.length > 0 && (
+                  <textarea 
+                    className={MyCoursesCSS["comment-form"]} 
+                    value={document.submittals.map(val => val.resubmission_message).join("\n")} 
+                    readOnly 
+                  />
+                )}
+            </div>
+          ))}
+        </div>
+       
+        )}
       </div>
       <ToastContainer/>
     </div>  

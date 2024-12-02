@@ -101,11 +101,52 @@
   color: rgb(0, 147, 64);
 }
 
+.comment-form {
+  font-family: 'Poppins', sans-serif; 
+  line-height: 1.6; 
+  letter-spacing: 0.5px; 
+  width: 100%; 
+  height: 50px; 
+  padding: 12px; 
+  border: 1px solid #ccc; 
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  font-size: 14px;
+  color: #333;
+  resize: none; 
+  transition: all 0.3s ease; 
+  margin-bottom: 20px;
+}
+
+
+.comment-form:focus {
+  border-color: rgb(248, 141, 70);
+  background-color: #fff;
+  outline: none; 
+}
+
+.comment-form span {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.comment-form span {
+  font-size: 14px;
+  color: #555; 
+  padding: 5px 0;
+  border-bottom: 1px solid #ddd; 
+}
+
+.comment-form:hover {
+  background-color: #f1f1f1;
+}
+
+
 .approval-text {
   font-weight: bold;
   font-size: 0.9rem;
   margin-right: 10px;
-  color: #4caf50;
+  color: #4caf50; 
   display: flex;
   align-items: center;
   text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
@@ -222,9 +263,10 @@
   background-color: rgba(243, 82, 1, 0.9);
 }
 
-.bottom-card {
-  text-align: right;
-}
+.bottom-card{  
+  display:flex;
+  justify-content: end;
+} 
 
 .bottom-card h4 {
   text-transform: capitalize;

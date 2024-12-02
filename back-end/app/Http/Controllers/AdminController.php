@@ -602,34 +602,43 @@ function viewUsers()
 
     function assignSetDocuments(Request $request)
     {
+        try{
 
-        // Validate the incoming request data
-        $validator = Validator::make($request->all(), [
-            'user_id' => 'required|exists:users,id',
-            'teaching_loads_id' => 'nullable|unique:set_documents,teaching_loads_id',
-            'course' => 'nullable|string|max:255',
-            'document_name' => 'required|string|unique:set_documents,document_name|max:255',
-            'document_description' => 'nullable|string',
-            'file_format' => 'required|string|max:50',
-            'due_date' => 'required|date_format:Y-m-d H:i:s',
-            'assigned_by' => 'required|string', 
-            'assigned_date' => 'required|date',
-        ]);
+            DB::beginTransaction();
+            
+            $validator = Validator::make($request->all(), [
+                'user_id' => 'required|exists:users,id',
+                'teaching_loads_id' => 'nullable|unique:set_documents,teaching_loads_id',
+                'course' => 'nullable|string|max:255',
+                'document_name' => 'required|string|unique:set_documents,document_name|max:255',
+                'document_description' => 'nullable|string',
+                'file_format' => 'required|string|max:50',
+                'due_date' => 'required|date_format:Y-m-d H:i:s',
+                'assigned_by' => 'required|string', 
+                'assigned_date' => 'required|date',
+            ]);
 
-        if ($validator->fails()) {
-            return response()->json(['message' => $validator->errors()], 422);
+            if ($validator->fails()) {
+                return response()->json(['message' => $validator->errors()], 422);
+            }
+
+            DB::commit();
+
+            $validatedData = $validator->validated();
+
+            $validatedData['assigned_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
+
+            $document = SetDocuments::create($validatedData);
+
+            return response()->json([
+                'message' => 'Document created successfully!',
+                'data' => $document
+            ], 201);
+            
+        }catch(\Throwable $th){
+            DB::rollback();
+            return response()->json(['error' => $th->getMessage()], 500);
         }
-
-        $validatedData = $validator->validated();
-
-        $validatedData['assigned_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
-
-        $document = SetDocuments::create($validatedData);
-
-        return response()->json([
-            'message' => 'Document created successfully!',
-            'data' => $document
-        ], 201);
     }
 
     function updateSetDocuments(Request $request, $id)
