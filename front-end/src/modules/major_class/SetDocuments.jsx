@@ -308,7 +308,9 @@ const handleAssignToAllCourses = async () => {
         await Promise.all(
           multipleAllCourses.map(async (course) => {
             const data = {
-              user_id: course.id,
+              teaching_loads_id: course.id,
+              user_id: course.user_id,
+              course: course.course,
               document_name: doc.document_name,
               document_description: doc.document_description,
               file_format: doc.file_format,
@@ -317,14 +319,8 @@ const handleAssignToAllCourses = async () => {
               assigned_date: formattedDate,
             };
 
-            console.log('Assigning document:', data);
+             await createSetDocument(data);
 
-            const response = await createSetDocument(data);
-            if (response && response.success) {
-              console.log(`Document ${doc.document_name} assigned to course ${course.course}`);
-            } else {
-              console.error(`Failed to assign document ${doc.document_name} to course ${course.course}`);
-            }
           })
         );
       })
@@ -333,7 +329,7 @@ const handleAssignToAllCourses = async () => {
     setSelectedDocs([]);
     setSelectedIds([]);
     setmultipleAllCourses([]);
-    console.log('Assignments to all courses completed.');
+
   } catch (error) {
     console.error('Error while assigning documents to courses:', error);
   } finally {

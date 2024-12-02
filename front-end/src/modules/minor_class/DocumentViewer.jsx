@@ -27,6 +27,7 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
   const { showSubmitDocument, showResubmitDocument } = useConfirmation()
   const { notify } = useToastMessage()
 
+  // const [ submittalsComment, setSubmittalsComment ] = 
   const { setdocumentPath } = useOpenDocument();
   const [file, setFile] = useState(null);
   const [chooseFileId, setchooseFileId] = useState();
@@ -34,9 +35,9 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
   const { id } = useContext(AuthContext);
   const { formatDate } = useFormatDate();
 
-  const [ isModalViewComment, setisModalViewComment ] = useState(true)
+  const [ isModalViewComment, setisModalViewComment ] = useState(false)
 
-  const filteredDocumentsData = documents.filter(val => val.teaching_load.user_id === id);
+  const filteredDocumentsData = documents.filter(val => val.teaching_load?.user_id === id);
 
   const getStatusIcon = (status) => {
     switch (status) {
@@ -311,25 +312,18 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
 
         {isModalViewComment && (
           <div className={SetDocumentsCSS.modal}>
-          {(selectedDocument ? 
-            filteredDocumentsData.filter(val => val.document_name === selectedDocument) : 
-            filteredDocumentsData
-          ).map((document, index) => (
-            <div key={index} className={SetDocumentsCSS.modalContent}> 
+            <div className={SetDocumentsCSS.modalContent}> 
               <IoClose
                 className={styles.modalClose}
                 onClick={()=>setisModalViewComment(false)}
               />
                 <label>Comment:</label>
-                {document.submittals && document.submittals.length > 0 && (
                   <textarea 
                     className={MyCoursesCSS["comment-form"]} 
                     value={document.submittals.map(val => val.resubmission_message).join("\n")} 
                     readOnly 
                   />
-                )}
             </div>
-          ))}
         </div>
        
         )}

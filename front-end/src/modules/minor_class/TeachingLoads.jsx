@@ -49,7 +49,7 @@ const TeachingLoads = ({ teachingLoads, onViewDocuments, selectedCourses }) => {
                       {" "}
                       {submittalsSummary.submittals_summary[`${course.course}`]
                         ? `${
-                            submittalsSummary.filter().submittals_summary[
+                            submittalsSummary.submittals_summary[
                               `${course.course}`
                             ]
                           }`

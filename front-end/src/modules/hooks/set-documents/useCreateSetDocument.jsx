@@ -35,7 +35,7 @@ export const useCreateSetDocument = () => {
         switch (err.response.status) {
           case 400:
           case 422:
-            errorMessage = Object.values(err.response.data.message).join(", ");
+            errorMessage = 'Some documents are already assigned!'
             break;
           case 500:
             errorMessage = `Internal Server Error. ${err.response.data.message || ""}`;

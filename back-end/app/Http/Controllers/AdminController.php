@@ -26,20 +26,20 @@ class AdminController
         try {
 
             $perSemester = Submittals::all();
-            
-                    foreach ($perSemester as $sem) {
-                        $size = $sem->size;
-                        
-                        if ($size >= 1073741824) { 
-                            $sem->formatted_size = number_format($size / 1073741824, 2) . ' GB';
-                        } elseif ($size >= 1048576) {
-                            $sem->formatted_size = number_format($size / 1048576, 2) . ' MB';
-                        } elseif ($size >= 1024) { 
-                            $sem->formatted_size = number_format($size / 1024, 2) . ' KB';
-                        } else {
-                            $sem->formatted_size = $size . ' Bytes';
-                        }
+
+            foreach ($perSemester as $sem) {
+                $size = $sem->size;
+
+                if ($size >= 1073741824) {
+                    $sem->formatted_size = number_format($size / 1073741824, 2) . ' GB';
+                } elseif ($size >= 1048576) {
+                    $sem->formatted_size = number_format($size / 1048576, 2) . ' MB';
+                } elseif ($size >= 1024) {
+                    $sem->formatted_size = number_format($size / 1024, 2) . ' KB';
+                } else {
+                    $sem->formatted_size = $size . ' Bytes';
                 }
+            }
 
             $pdf = Pdf::loadView('reports.report', compact('perSemester'));
             return $pdf->download('report.pdf');
@@ -47,46 +47,46 @@ class AdminController
             return response()->json(['message' => $th->getMessage()], 500);
         }
     }
-    
+
 
     public function reportsPerDocument()
     {
-        try{
+        try {
 
             $document = TeachingLoad::all();
 
             $pdf = Pdf::loadView('reports.report', compact('document'));
             return $pdf->download('report.pdf');
-        }catch(\Throwable $th){
-            return response()->json(['message' => $th->getMessage()],500);
+        } catch (\Throwable $th) {
+            return response()->json(['message' => $th->getMessage()], 500);
         }
     }
 
     public function reportsPerNotCompleted()
     {
-    try {
+        try {
 
-        $notYetCompleted = SetDocuments::with(['teachingLoad', 'submittals' => function($query) {
-                $query->where(function($q) {
+            $notYetCompleted = SetDocuments::with(['teachingLoad', 'submittals' => function ($query) {
+                $query->where(function ($q) {
                     $q->where('status', '')
-                    ->orWhere('status', 'submitted');
+                        ->orWhere('status', 'submitted');
                 });
             }])->get();
 
-       $pdf = Pdf::loadView('reports.report', compact('notYetCompleted'));
-       return $pdf->download("report.pdf");
-
-    } catch (\Throwable $th) {
-        return response()->json(['message'  => $th->getMessage()], 500);
+            $pdf = Pdf::loadView('reports.report', compact('notYetCompleted'));
+            return $pdf->download("report.pdf");
+        } catch (\Throwable $th) {
+            return response()->json(['message'  => $th->getMessage()], 500);
+        }
     }
-}
 
-    function documentInComplete(){
-           $submittals = SetDocuments::with(['teachingLoad', 'submittals' => function($query) {
-                $query->where('status', '')
+    function documentInComplete()
+    {
+        $submittals = SetDocuments::with(['teachingLoad', 'submittals' => function ($query) {
+            $query->where('status', '')
                 ->orWhere('status', 'submitted')
                 ->orWhere('status', 'resubmission');
-            }])->get();
+        }])->get();
 
         return response()->json($submittals, 200);
     }
@@ -95,29 +95,29 @@ class AdminController
     {
 
         $submittals_summary = Submittals::groupBy('course_code')
-                ->select('course_code', DB::raw('COALESCE(count(*), 0) as total'))
-                ->pluck('total', 'course_code');
-    
+            ->select('course_code', DB::raw('COALESCE(count(*), 0) as total'))
+            ->pluck('total', 'course_code');
+
 
         $total_assigned_documents  = SetDocuments::groupBy('course')
-                ->select('course', DB::raw('COALESCE(count(*), 0) as total'))
-                ->pluck('total', 'course');
+            ->select('course', DB::raw('COALESCE(count(*), 0) as total'))
+            ->pluck('total', 'course');
 
         return response()->json([
             'submittals_summary' => $submittals_summary,
             'assigned_documents_summary' => $total_assigned_documents
         ]);
     }
-    
+
 
     function overallSubmittalsSummary(Request $request)
-    {   
+    {
         $get_user_id = User::where('email', $request->email)->first();
-        
+
         $get_submittals_summary =  Submittals::groupBy('course_code')
-                    ->select('course_code', DB::raw('COALESCE(count(*), 0) as total'))
-                    ->where('user_id', $get_user_id) 
-                    ->pluck('total', 'course_code');
+            ->select('course_code', DB::raw('COALESCE(count(*), 0) as total'))
+            ->where('user_id', $get_user_id)
+            ->pluck('total', 'course_code');
 
         return response()->json([
             'submittals_summary' => $get_user_id
@@ -146,8 +146,11 @@ class AdminController
         } else if (!Hash::check($request->password, $currentUser->password)) {
             return response()->json(['status' => 401, 'message' => 'Wrong Password!'], 401);
         } else {
-            return response()->json(['status' => 200, 'data' => $currentUser, 
-            'token' => $currentUser->createToken('token')->plainTextToken], 200);
+            return response()->json([
+                'status' => 200,
+                'data' => $currentUser,
+                'token' => $currentUser->createToken('token')->plainTextToken
+            ], 200);
         }
     }
 
@@ -155,7 +158,7 @@ class AdminController
     {
 
         $data = User::select('id', 'firstname', 'lastname', 'email')->where('role', 'faculty_member')->get();
-            
+
         return response()->json(['status' => 200, 'data' => $data]);
     }
 
@@ -163,11 +166,11 @@ class AdminController
     {
         $data = Auth::user();
 
-        if ( $data ) {
+        if ($data) {
             return response()->json([
                 'status' => 200,
                 'message' => 'User found',
-                'data' => $data 
+                'data' => $data
             ], 200);
         } else {
             return response()->json([
@@ -175,13 +178,12 @@ class AdminController
                 'message' => 'User not found'
             ], 404);
         }
-        
     }
 
-  
-function viewUsers()
-{
-    try {
+
+    function viewUsers()
+    {
+        try {
 
             $data = User::with('user_credentials')->select(
                 'id',
@@ -194,44 +196,44 @@ function viewUsers()
                 'department'
             )->get();
 
-        return response()->json(['status' => 200, 'data' => $data], 200);
-    } catch (\Throwable $th) {
-        return response()->json([
-            'message' => 'Internal Server Error',
-            'error' => $th->getMessage()
-        ], 500);
+            return response()->json(['status' => 200, 'data' => $data], 200);
+        } catch (\Throwable $th) {
+            return response()->json([
+                'message' => 'Internal Server Error',
+                'error' => $th->getMessage()
+            ], 500);
+        }
     }
-}
 
     function assignUsers(Request $request)
     {
-        try{
-        // Validate the incoming request data
-        $validator = Validator::make($request->all(), [
-            'attached_image' => 'nullable|string',
-            'firstname' => 'required|string|max:255',
-            'lastname' => 'required|string|max:255',
-            'middlename' => 'nullable|string|max:255',
-            'gender' => 'required|in:male,female',
-            'email' => 'required|email|unique:users,email',
-            'password' => 'required|string',
-            'role' => 'required|in:admin_dean,admin_department_chair,admin_secretary,faculty_member',
-            'department' => 'nullable|in:information_technology,computer_science'
-        ]);
+        try {
+            // Validate the incoming request data
+            $validator = Validator::make($request->all(), [
+                'attached_image' => 'nullable|string',
+                'firstname' => 'required|string|max:255',
+                'lastname' => 'required|string|max:255',
+                'middlename' => 'nullable|string|max:255',
+                'gender' => 'required|in:male,female',
+                'email' => 'required|email|unique:users,email',
+                'password' => 'required|string',
+                'role' => 'required|in:admin_dean,admin_department_chair,admin_secretary,faculty_member',
+                'department' => 'nullable|in:information_technology,computer_science'
+            ]);
 
-        // Handle validation errors
-        if ($validator->fails()) {
-            return response()->json([ "message" => $validator->errors()] , 422);
-        }
+            // Handle validation errors
+            if ($validator->fails()) {
+                return response()->json(["message" => $validator->errors()], 422);
+            }
 
-        // Hash the password
-        $validatedData = $validator->validated();
-        $validatedData['password'] = Hash::make($validatedData['password']);
+            // Hash the password
+            $validatedData = $validator->validated();
+            $validatedData['password'] = Hash::make($validatedData['password']);
 
-        $user = User::create($validatedData);
+            $user = User::create($validatedData);
 
-        return response()->json(['data' => $user, "message" => "New faculty member has been created successfully."], 201);
-        }catch(\Throwable $th){
+            return response()->json(['data' => $user, "message" => "New faculty member has been created successfully."], 201);
+        } catch (\Throwable $th) {
             return response()->json(['message' => $th->getMessage()]);
         }
     }
@@ -252,7 +254,7 @@ function viewUsers()
                 'lastname' => 'required|string|max:255',
                 'middlename' => 'nullable|string|max:255',
                 'gender' => 'required|in:male,female',
-                'email' => 'required|email|unique:users,email,'. $user->id,
+                'email' => 'required|email|unique:users,email,' . $user->id,
                 'password' => 'nullable|string',
                 'role' => 'required|in:admin_dean,admin_department_chair,admin_secretary,faculty_member',
                 'department' => 'nullable|in:information_technology,computer_science'
@@ -296,9 +298,9 @@ function viewUsers()
         /* -- DRAFT -- */
         //  ->selectRaw('MIN(id) as id , course')
         //  ->groupBy('course')   
-        
-            $data = TeachingLoad::with("users")
-            ->select('id', 'user_id', 'course')
+
+        $data = TeachingLoad::with("users")
+            ->select('id', 'user_id', 'course', 'course_description')
             ->get();
 
         return response()->json(['status' => 200, 'data' => $data]);
@@ -347,7 +349,7 @@ function viewUsers()
 
     function updateTeachingLoad(Request $request, $id)
     {
-        try{
+        try {
 
             $teachingLoad = TeachingLoad::find($id);
 
@@ -373,8 +375,7 @@ function viewUsers()
             $teachingLoad->update($validatedData);
 
             return response()->json(['status' => 200, 'message' => 'Teaching Load Updated', 'data' => $teachingLoad]);
-
-        }catch(\Throwable $th){
+        } catch (\Throwable $th) {
             return response()->json(["message" => $th->getMessage()], 500);
         }
     }
@@ -393,27 +394,27 @@ function viewUsers()
     }
 
     function viewCourses()
-    {   
+    {
         $courses = Courses::select(
-                'id',
-                'user_id',
-                'course_code',
-                'course_description',
-                'created_by',
-                'created_date',
-                "year_level",
-                "semester",
-                'department'
-            )->get();
+            'id',
+            'user_id',
+            'course_code',
+            'course_description',
+            'created_by',
+            'created_date',
+            "year_level",
+            "semester",
+            'department'
+        )->get();
 
         return response()->json(['status' => 200, 'data' => $courses]);
     }
 
     function assignCourses(Request $request)
     {
-        try{    
+        try {
             $validator = Validator::make($request->all(), [
-                'user_id' => 'required|exists:users,id', 
+                'user_id' => 'required|exists:users,id',
                 'course_code' => 'required|string|max:255|unique:Courses',
                 'course_description' => 'required|string',
                 'year_level' => 'required|in:1,2,3,4',
@@ -425,7 +426,7 @@ function viewUsers()
             if ($validator->fails()) {
                 return response()->json(['message' => $validator->errors()], 422);
             }
-             
+
             $validatedData = $validator->validated();
 
             $validatedData['created_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
@@ -433,9 +434,8 @@ function viewUsers()
             $course = Courses::create($validatedData);
 
             return response()->json(['status' => 201, 'message' => 'Course Created!', 'data' => $course]);
-
-        }catch(\Throwable $th){
-            return response()->json(['message' => $th->getMessage()] ,500);
+        } catch (\Throwable $th) {
+            return response()->json(['message' => $th->getMessage()], 500);
         }
     }
 
@@ -472,41 +472,40 @@ function viewUsers()
 
     function deleteCourses($id)
     {
-        try{
+        try {
             $course = Courses::find($id);
 
             if (!$course) {
                 return response()->json(['message' => 'Course Not Found!'], 404);
             }
-             
+
             $course->delete();
 
             return response()->json(['message' => 'Course Deleted!'], 200);
-
-        }catch(\Throwable $th){
-            return response()->json(['message' => $th->getMessage()], 500 );
-        }    
+        } catch (\Throwable $th) {
+            return response()->json(['message' => $th->getMessage()], 500);
+        }
     }
 
     function viewDocuments()
-    {       
+    {
         $documents = Documents::select(
-                    'id',
-                    'user_id',
-                    'document_name',
-                    'document_description',
-                    'file_format',
-                    'due_date',
-                    'created_by',
-                    'created_date'
-                )->with(['user'])->get();
+            'id',
+            'user_id',
+            'document_name',
+            'document_description',
+            'file_format',
+            'due_date',
+            'created_by',
+            'created_date'
+        )->with(['user'])->get();
 
         return response()->json(['status' => 200, 'data' => $documents]);
     }
 
     function assignDocuments(Request $request)
     {
-        try{
+        try {
 
             $validator = Validator::make($request->all(), [
                 'user_id' => 'required|exists:users,id',
@@ -529,8 +528,7 @@ function viewUsers()
             $document = Documents::create($validatedData);
 
             return response()->json(['message' => 'Document Created Successfully!', 'data' => $document], 201);
-
-        }catch(Throwable $th){
+        } catch (\Throwable $th) {
             return response()->json(['message' => $th->getMessage()], 500);
         }
     }
@@ -583,7 +581,7 @@ function viewUsers()
     {
         try {
             $documents =  SetDocuments::with(['teachingLoad', 'submittals', 'courses'])->get();
-    
+
             return response()->json(['status' => 200, 'data' => $documents], 200);
         } catch (\Throwable $th) {
             return response()->json([
@@ -602,24 +600,34 @@ function viewUsers()
 
     function assignSetDocuments(Request $request)
     {
-        try{
+        try {
 
             DB::beginTransaction();
-            
+
             $validator = Validator::make($request->all(), [
                 'user_id' => 'required|exists:users,id',
-                'teaching_loads_id' => 'nullable|unique:set_documents,teaching_loads_id',
+                'teaching_loads_id' => 'nullable',
                 'course' => 'nullable|string|max:255',
-                'document_name' => 'required|string|unique:set_documents,document_name|max:255',
+                'document_name' => 'required',
                 'document_description' => 'nullable|string',
                 'file_format' => 'required|string|max:50',
                 'due_date' => 'required|date_format:Y-m-d H:i:s',
-                'assigned_by' => 'required|string', 
+                'assigned_by' => 'required|string',
                 'assigned_date' => 'required|date',
             ]);
 
             if ($validator->fails()) {
                 return response()->json(['message' => $validator->errors()], 422);
+            }
+
+            $isExist = SetDocuments::select('user_id', 'course', 'document_name')
+                ->where('user_id', $request->user_id)
+                ->where('course', $request->course)
+                ->where('document_name', $request->document_name)
+                ->exists();
+
+            if ($isExist) {
+                return response()->json(['error' => $isExist], 400);
             }
 
             DB::commit();
@@ -634,15 +642,14 @@ function viewUsers()
                 'message' => 'Document created successfully!',
                 'data' => $document
             ], 201);
-            
-        }catch(\Throwable $th){
+        } catch (\Throwable $th) {
             DB::rollback();
             return response()->json(['error' => $th->getMessage()], 500);
         }
     }
 
     function updateSetDocuments(Request $request, $id)
-    { 
+    {
         $validator = Validator::make($request->all(), [
             'teaching_loads_id' => 'required|exists:teaching_loads,id',
             'course' => 'required|string|max:255',
@@ -676,7 +683,7 @@ function viewUsers()
     }
 
     function deleteSetDocuments($id)
-    { 
+    {
         $document = SetDocuments::find($id);
 
         if (!$document) {
@@ -691,8 +698,8 @@ function viewUsers()
     }
 
     function viewSubmittals()
-    { 
-        $submittals = Submittals::with(['user', 'setDocumentData'])->get(); 
+    {
+        $submittals = Submittals::with(['user', 'setDocumentData'])->get();
 
         return response()->json(['status' => 200, 'data' => $submittals]);
     }
@@ -725,7 +732,7 @@ function viewUsers()
 
             $findId = Submittals::find($id);
 
-            if ($findId) {        
+            if ($findId) {
 
                 $findId->resubmission_message = $request->resubmission_message;
                 $findId->resubmission_date = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
@@ -780,12 +787,12 @@ function viewUsers()
     public function Notifications()
     {
 
-            $SubmittedNotification = Submittals::with('user', 'setDocumentData')
+        $SubmittedNotification = Submittals::with('user', 'setDocumentData')
             ->select('id', 'document_id', 'user_id', 'status', 'submitted_date', 'document_name', 'document_path')
             ->where('status', 'submitted')
             ->where('flag', 'new')
             ->get();
-        
+
 
         $notifications = [
             'notifications' => [
@@ -800,9 +807,9 @@ function viewUsers()
     {
         try {
             $SubmittedReminder = Submittals::with('user')
-                    ->select('user_id', 'status', 'submitted_date', 'document_name', 'document_path')
-                    ->where('status', 'submitted')
-                    ->get();
+                ->select('user_id', 'status', 'submitted_date', 'document_name', 'document_path')
+                ->where('status', 'submitted')
+                ->get();
 
             $reminder = [
                 'reminder' => [
@@ -811,7 +818,6 @@ function viewUsers()
             ];
 
             return response()->json($reminder, 200);
-
         } catch (\Throwable $th) {
             return response()->json(['errors' => $th->getMessage()], 500);
         }
