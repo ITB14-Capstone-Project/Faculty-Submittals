@@ -623,7 +623,7 @@ class AdminController
 
     function assignedDocuments(Request $request)
     {
-        $data = SetDocuments::with(['teachingLoad', 'submittals'])->select('teaching_loads_id', 'course', 'id', 'document_name', 'document_description', 'file_format', 'due_date', 'assigned_by', 'assigned_date')->where('course', $request->course)->get();
+        $data = SetDocuments::with(['teachingLoad', 'submittals'])->select('teaching_loads_id', 'course', 'id', 'document_name', 'document_description', 'file_format', 'due_date', 'assigned_by', 'assigned_date', 'is_submitted')->where('course', $request->course)->get();
 
         return response()->json(['status' => 200, 'data' => $data], 200);
     }

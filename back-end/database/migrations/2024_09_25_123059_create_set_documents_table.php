@@ -23,6 +23,7 @@ return new class extends Migration
             $table->string('assigned_by');
             $table->datetime('assigned_date');
             $table->enum('flag',['new', 'old'])->default('new')->nullable();
+            $table->enum('is_submitted', [ 'true' , 'false' ])->default('false');
             $table->timestamps();
 
             $table->foreign('teaching_loads_id')

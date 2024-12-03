@@ -75,6 +75,7 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
       file 
     };
 
+    console.log(dataToBePost)
     const formData = new FormData();
     Object.entries(dataToBePost).forEach(([key, value]) => {
       formData.append(key, value);
