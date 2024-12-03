@@ -10,54 +10,8 @@ import {
 import styles from "../styles/ManageDocumentTemplate.module.css";
 import UseLoading from "../hooks/useLoading";
 import { useToastMessage } from "../hooks/useToastMessage";
-import { useOpenDocument } from "../hooks/usePreviewDocument";
 
 function ManageDocumentTemplate() {
-  // const [templates, setTemplates] = useState([
-  //   {
-  //     id: 1,
-  //     code: "PNC AF-FO-59",
-  //     description: "Individual Performance Commitment Review (IPCR) Form",
-  //     fileFormat: "xlsx",
-  //   },
-  //   {
-  //     id: 2,
-  //     code: "PNC AA-FO-17",
-  //     description: "Academic Consultation and Class Year Advising Form",
-  //     fileFormat: "xls",
-  //   },
-  //   {
-  //     id: 3,
-  //     code: "PNC AA-FO-16",
-  //     description: "Test Item Analysis Matrix",
-  //     fileFormat: "xls",
-  //   },
-  //   {
-  //     id: 4,
-  //     code: "PNC AF-FO-96",
-  //     description: "Declaration of Work Schedule",
-  //     fileFormat: "doc",
-  //   },
-  //   {
-  //     id: 5,
-  //     code: "PNC AA-FO-15",
-  //     description: "Table of Specification (TOS)",
-  //     fileFormat: "xls",
-  //   },
-  //   {
-  //     id: 6,
-  //     code: "PNC AA-FO-06",
-  //     description: "Outcomes Based Teaching and Learning Plan (OBTLP)",
-  //     fileFormat: "docx",
-  //   },
-  //   {
-  //     id: 7,
-  //     code: "PNC AA-FO-11",
-  //     description: "Teaching Personnel Load",
-  //     fileFormat: "doc",
-  //   },
-  // ]);
-
   const [file, setFile] = useState(null);
   const [templateCode, setTemplateCode] = useState(null);
   const [templateDescription, setTemplateDescription] = useState(null);
@@ -87,7 +41,6 @@ function ManageDocumentTemplate() {
   };
 
   const { notify } = useToastMessage();
-  const { setdocumentPath } = useOpenDocument();
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -118,9 +71,9 @@ function ManageDocumentTemplate() {
     };
 
     fetchTemplates();
-  }, []);
+  }, [templates]);
 
-  if (loading2) return <p>Loading...</p>;
+  if (loading2) return <UseLoading />;
   if (error2) return <p>Error: {error2}</p>;
 
   const createDocumentTemplate = async () => {
@@ -170,36 +123,44 @@ function ManageDocumentTemplate() {
       <button className={styles.createButton} onClick={openModal}>
         <FiFilePlus className={styles.icon} /> Create New Template
       </button>
-      <div className={styles.templateGrid}>
-        {templates.map((template) => (
-          <div key={template.id} className={styles.template}>
-            <div className={styles.iconWrapper}>
-              {getFileIcon(template.mime_type)}
+      {templates.length === 0 ? (
+        <p style={{textAlign: 'center', color: 'gray'}}>You have not yet added a document template.</p>
+      ) : (
+        <div className={styles.templateGrid}>
+          {templates.map((template) => (
+            <div key={template.id} className={styles.template}>
+              <div className={styles.iconWrapper}>
+                {getFileIcon(template.mime_type)}
+              </div>
+              <div className={styles.info}>
+                <h3 className={styles.code}>{template.template_code}</h3>
+                <p className={styles.description}>
+                  {template.template_description}
+                </p>
+                <p className={styles.fileFormat}>
+                  File Format: {template.mime_type}
+                </p>
+              </div>
+              <div className={styles.actions}>
+                <a
+                  className={styles.previewButton}
+                  href={`http://127.0.0.1:8000${template.file_url}`}
+                  target="_blank"
+                >
+                  <FiEye className={styles.icon} /> Preview
+                </a>
+                <a
+                  className={styles.downloadButton}
+                  href={`http://127.0.0.1:8000${template.file_url}`}
+                  rel="noopener noreferrer"
+                >
+                  <FiDownload className={styles.icon} /> Download File
+                </a>
+              </div>
             </div>
-            <div className={styles.info}>
-              <h3 className={styles.code}>{template.template_code}</h3>
-              <p className={styles.description}>
-                {template.template_description}
-              </p>
-              <p className={styles.fileFormat}>
-                File Format: {template.mime_type}
-              </p>
-            </div>
-            <div className={styles.actions}>
-              <a className={styles.previewButton} href={`http://127.0.0.1:8000${template.file_url}`} target="_blank">
-                <FiEye className={styles.icon} /> Preview
-              </a>
-              <a
-                className={styles.downloadButton}
-                href={`http://127.0.0.1:8000${template.file_url}`}
-                rel="noopener noreferrer"
-              >
-                <FiDownload className={styles.icon} /> Download File
-              </a>
-            </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
 
       {showModal && (
         <div className={styles.modal}>

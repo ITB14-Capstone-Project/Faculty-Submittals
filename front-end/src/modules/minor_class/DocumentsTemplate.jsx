@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
 import { FiDownload, FiEye } from "react-icons/fi";
 import {
   AiFillFileExcel,
@@ -7,53 +8,9 @@ import {
 } from "react-icons/ai";
 
 import styles from "../styles/ManageDocumentTemplate.module.css";
+import UseLoading from "../hooks/useLoading";
 
-const DocumentsTemplate = () => {
-  const [templates, setTemplates] = useState([
-    {
-      id: 1,
-      code: "PNC AF-FO-59",
-      description: "Individual Performance Commitment Review (IPCR) Form",
-      fileFormat: "xlsx",
-    },
-    {
-      id: 2,
-      code: "PNC AA-FO-17",
-      description: "Academic Consultation and Class Year Advising Form",
-      fileFormat: "xls",
-    },
-    {
-      id: 3,
-      code: "PNC AA-FO-16",
-      description: "Test Item Analysis Matrix",
-      fileFormat: "xls",
-    },
-    {
-      id: 4,
-      code: "PNC AF-FO-96",
-      description: "Declaration of Work Schedule",
-      fileFormat: "doc",
-    },
-    {
-      id: 5,
-      code: "PNC AA-FO-15",
-      description: "Table of Specification (TOS)",
-      fileFormat: "xls",
-    },
-    {
-      id: 6,
-      code: "PNC AA-FO-06",
-      description: "Outcomes Based Teaching and Learning Plan (OBTLP)",
-      fileFormat: "docx",
-    },
-    {
-      id: 7,
-      code: "PNC AA-FO-11",
-      description: "Teaching Personnel Load",
-      fileFormat: "doc",
-    },
-  ]);
-
+function DocumentsTemplate() {
   const getFileIcon = (format) => {
     switch (format) {
       case "xls":
@@ -68,35 +25,67 @@ const DocumentsTemplate = () => {
     }
   };
 
+  const [templates, setTemplates] = useState([]);
+  const [loading2, setLoading2] = useState(true);
+  const [error2, setError2] = useState(null);
+
+  useEffect(() => {
+    const fetchTemplates = async () => {
+      try {
+        const response = await axios.get(
+          "http://127.0.0.1:8000/api/admin/document-templates",
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem("token")}`,
+            },
+          }
+        );
+        setTemplates(response.data.templates);
+      } catch (error) {
+        setError2(error.message);
+      } finally {
+        setLoading2(false);
+      }
+    };
+
+    fetchTemplates();
+  }, [templates]);
+
+  if (loading2) return <UseLoading />;
+  if (error2) return <p>Error: {error2}</p>;
+
   return (
-    <div>
+    <div className={styles.container}>
       <h1 className={styles.heading}>Document Templates</h1>
       <div className={styles.templateGrid}>
         {templates.map((template) => (
           <div key={template.id} className={styles.template}>
             <div className={styles.iconWrapper}>
-              {getFileIcon(template.fileFormat)}
+              {getFileIcon(template.mime_type)}
             </div>
             <div className={styles.info}>
-              <h3 className={styles.code}>{template.code}</h3>
-              <p className={styles.description}>{template.description}</p>
+              <h3 className={styles.code}>{template.template_code}</h3>
+              <p className={styles.description}>
+                {template.template_description}
+              </p>
               <p className={styles.fileFormat}>
-                File Format: {template.fileFormat}
+                File Format: {template.mime_type}
               </p>
             </div>
             <div className={styles.actions}>
-              <button className={styles.previewButton}>
-                <FiEye className={styles.icon} /> Preview
-              </button>
-              <button className={styles.downloadButton}>
-                <FiDownload className={styles.icon} /> Download
-              </button>
+              <a
+                className={styles.downloadButton}
+                href={`http://127.0.0.1:8000${template.file_url}`}
+                rel="noopener noreferrer"
+              >
+                <FiDownload className={styles.icon} /> Download File
+              </a>
             </div>
           </div>
         ))}
       </div>
     </div>
   );
-};
+}
 
 export default DocumentsTemplate;
