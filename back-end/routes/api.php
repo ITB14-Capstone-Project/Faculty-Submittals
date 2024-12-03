@@ -34,6 +34,9 @@ Route::middleware("auth:sanctum")->group(function(){
 
         Route::prefix('admin/')->group(function () {
 
+            Route::post('document-template', [AdminController::class, 'createDocumentTemplate']);
+            Route::get('document-templates', [AdminController::class, 'getDocumentTemplates']);
+
             Route::get('teaching-load', [AdminController::class, 'viewTeachingLoad']);
             Route::post('teaching-load', [AdminController::class, 'assignTeachingLoad']);
             Route::get('assigned-teaching-load', [AdminController::class, 'assignedTeachingLoad']);

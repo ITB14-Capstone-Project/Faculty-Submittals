@@ -121,8 +121,7 @@ class FacultyController
             return response()->json(['error' => $th->getMessage()], 500);
         }
     }
-    
-
+  
     public function setDocumentsNotified($id = 0) {
         try{
             $model = SetDocuments::find($id);
@@ -157,7 +156,6 @@ class FacultyController
         }
     }
 
-
     public function resubmitCommentsNotified($id = 0) {
         try{
             $model = Submittals::find($id);
@@ -174,7 +172,6 @@ class FacultyController
             return response()->json([ 'error' => $th->getMessage() ],500);
         }
     }
-
 
     public function Notifications(Request $request){
         
@@ -232,8 +229,6 @@ class FacultyController
         }
 
     }
-
-
 
     public function Reminder(Request $request){
 

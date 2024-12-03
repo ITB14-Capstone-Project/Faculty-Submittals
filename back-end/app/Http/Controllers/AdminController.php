@@ -15,7 +15,9 @@ use App\Models\Submittals;
 use App\Models\TeachingLoad;
 use App\Models\User;
 use App\Models\UserCredentials;
+use App\Models\DocumentTemplate;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Storage;
 
 use Barryvdh\DomPDF\Facade\Pdf;
 
@@ -308,46 +310,45 @@ class AdminController
 
     function assignTeachingLoad(Request $request)
     {
-        try{
+        try {
 
-        DB::beginTransaction();
+            DB::beginTransaction();
 
-        // Validate the incoming request data
-        $validator = Validator::make($request->all(), [
-            'user_id' => 'required|exists:users,id',
-            'email' => 'required|email',
-            'course' => 'required|string|max:255',
-            'course_description' => 'required|string',
-            'assigned_by' => 'required|string', 
-            'assigned_date' => 'required|date',
-        ]);
+            // Validate the incoming request data
+            $validator = Validator::make($request->all(), [
+                'user_id' => 'required|exists:users,id',
+                'email' => 'required|email',
+                'course' => 'required|string|max:255',
+                'course_description' => 'required|string',
+                'assigned_by' => 'required|string',
+                'assigned_date' => 'required|date',
+            ]);
 
-        // Handle validation errors
-        if ($validator->fails()) {
-            return response()->json($validator->errors(), 422);
-        }
+            // Handle validation errors
+            if ($validator->fails()) {
+                return response()->json($validator->errors(), 422);
+            }
 
-        $validatedData = $validator->validated();
+            $validatedData = $validator->validated();
 
-        $validatedData['assigned_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
+            $validatedData['assigned_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
 
-        $boolCourseAndEmailExist = TeachingLoad::where('email', $request->email)
-            ->where('course', $request->course)
-            ->exists();
+            $boolCourseAndEmailExist = TeachingLoad::where('email', $request->email)
+                ->where('course', $request->course)
+                ->exists();
 
-        if ($boolCourseAndEmailExist) {
-            return response()->json(['message' => 'Teaching Load exist to faculty already!'], 400);
-        }
+            if ($boolCourseAndEmailExist) {
+                return response()->json(['message' => 'Teaching Load exist to faculty already!'], 400);
+            }
 
-        DB::commit();
+            DB::commit();
 
-        $teachingLoad = TeachingLoad::create($validatedData);
+            $teachingLoad = TeachingLoad::create($validatedData);
 
-        return response()->json(['status' => 201, 'message' => 'Teaching Load Created', 'data' => $teachingLoad], 201);
-
-        }catch(\Throwable $th){
+            return response()->json(['status' => 201, 'message' => 'Teaching Load Created', 'data' => $teachingLoad], 201);
+        } catch (\Throwable $th) {
             DB::rollback();
-            return response()->json(['error' => $th->getMessage() ], 500);
+            return response()->json(['error' => $th->getMessage()], 500);
         }
     }
 
@@ -603,12 +604,13 @@ class AdminController
         }
     }
 
-    function viewOtherSubmittals(Request $request){
+    function viewOtherSubmittals(Request $request)
+    {
         try {
             $documents =  SetDocuments::with(['teachingLoad', 'submittals', 'courses'])
-                                      ->where('user_id', $request->user_id)
-                                      ->where('course', null)
-                                      ->get();
+                ->where('user_id', $request->user_id)
+                ->where('course', null)
+                ->get();
 
             return response()->json(['status' => 200, 'data' => $documents], 200);
         } catch (\Throwable $th) {
@@ -814,7 +816,6 @@ class AdminController
 
     public function Notifications()
     {
-
         $SubmittedNotification = Submittals::with('user', 'setDocumentData')
             ->select('id', 'document_id', 'user_id', 'status', 'submitted_date', 'document_name', 'document_path')
             ->where('status', 'submitted')
@@ -851,14 +852,12 @@ class AdminController
         }
     }
 
-
     function viewPrivileges()
     {
 
         $privileges = Privileges::with(['user'])->get();
         return response()->json(['data' => $privileges], 200);
     }
-
 
     public function updatePrivilegesBatch(Request $request)
     {
@@ -899,6 +898,84 @@ class AdminController
                 'message' => 'Internal Server Error',
                 'error' => $th->getMessage()
             ], 500);
+        }
+    }
+
+    public function createDocumentTemplate(Request $request)
+    {
+        // DB::beginTransaction();
+
+        try {
+            // $get_user_id = $request->input('id');
+            // $get_document_id = $request->input('document_id');
+            // $get_course_code = $request->input('course');
+            // $get_formatted_submitted_date = Carbon::now('Asia/Manila');
+
+            // $file = $request->file('file');
+
+            // $getRequiredExtension = SetDocuments::where('id', $request->document_id)
+            //     ->value("file_format");
+
+
+            // $validator = Validator::make($request->all(), [
+            //     'file' => 'required|max:51200|mimes:' . $getRequiredExtension,
+            // ]);
+
+
+            // if ($validator->fails()) {
+            //     return response()->json(['error' => $validator->messages()], 422);
+            // }
+
+            // Create a new submission record
+            // Submittals::create([
+            //     'user_id' =>  $get_user_id,
+            //     'submitted_by' => 'faculty_member',
+            //     'course_code' =>  $get_course_code,
+            //     'document_id' =>  $get_document_id,
+            //     'document_name' => $file->getClientOriginalName(),
+            //     'mime_type' => $file->getClientOriginalExtension(),
+            //     'size' => filesize($file),
+            //     'submitted_date' => $get_formatted_submitted_date->Format('Y-m-d H:i:s'),
+            //     'document_path' => $request->file('file')->store($get_user_id . '/' . $get_course_code, 'public'),
+            //     'status' => 'submitted',
+            // ]);
+
+            $request->validate([
+                'template_code' => 'required|string',
+                'template_description' => 'required|string',
+                'file' => 'required|max:51200',
+            ]);
+
+            DocumentTemplate::create([
+                'template_code' => $request->input('template_code'),
+                'template_description' => $request->input('template_description'),
+                'template_path' => $request->file('file')->store('document_template', 'public'),
+                'mime_type' => $request->file('file')->getClientOriginalExtension(),
+                'size' => $request->file('file')->getSize(),
+            ]);
+
+            // DB::commit();
+
+            return response()->json(['message' => 'Document Template has been successfully created!'], 201);
+        } catch (\Throwable $th) {
+            // DB::rollback();
+            return response()->json(['error' => $th->getMessage()], 500);
+        }
+    }
+
+    public function getDocumentTemplates()
+    {
+        try {
+            $templates = DocumentTemplate::all(); // Assuming DocumentTemplate is your model
+
+            $templates = $templates->map(function ($template) {
+                $template->file_url = Storage::url($template->template_path); // Generate a public URL for the file
+                return $template;
+            });
+
+            return response()->json(['templates' => $templates], 200);
+        } catch (\Throwable $th) {
+            return response()->json(['error' => $th->getMessage()], 500);
         }
     }
 }
