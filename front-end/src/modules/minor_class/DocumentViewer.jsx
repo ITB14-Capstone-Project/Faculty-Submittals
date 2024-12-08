@@ -75,12 +75,10 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
       file 
     };
 
-    console.log(dataToBePost)
     const formData = new FormData();
     Object.entries(dataToBePost).forEach(([key, value]) => {
       formData.append(key, value);
     });
-
     const dialog = await showSubmitDocument()  
 
     if(dialog){
@@ -139,7 +137,7 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
         Object.entries(dataToBePost).forEach(([key, value]) => {
           formData.append(key, value);
         });
-  
+
         const response = await fetch(`http://127.0.0.1:8000/api/faculty/documentViewer/${submittalsIndex}`, {
           method: 'POST', 
             headers: {
@@ -150,24 +148,26 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
   
         const data = await response.json();
   
+        if(!response.ok){
+          notify('error', data.message);
+        }
+
         switch (response.status) {
           case 200:
             await refetchAssignedDocuments();
            
             break;
           case 422:
-            const unprocessed = JSON.stringify( data.error.file );
-            notify('error', unprocessed.substring(1, unprocessed.length - 1));
+            notify('error', data.error);
             break;
           case 500:
-            const internal_error = JSON.stringify(data.error);
-            notify("error",internal_error.substring(1, internal_error.length - 1));
+            notify('error', data.error);
             break;
           default:
             break;
         }
       } catch (error) {
-        console.error("Error uploading file", error);
+        // console.error("Error uploading file", error);
       } finally {
         setLoadingDocumentId(null); 
       }

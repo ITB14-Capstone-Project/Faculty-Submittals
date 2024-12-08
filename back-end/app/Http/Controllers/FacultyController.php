@@ -70,8 +70,6 @@ class FacultyController
                     'status' => 'submitted',
                 ]);
     
-                // Update the SetDocuments model to mark the document as submitted
-                // $submittals->update(['is_submitted' => true]);
             }
     
             // Commit the transaction if everything is successful
@@ -95,6 +93,7 @@ class FacultyController
             $get_document_id = $request->input('document_id');
             $get_course_code = $request->input('course');
             $get_formatted_submitted_date = Carbon::now('Asia/Manila');
+            $file = $request->file('file');
 
             $getRequiredExtension = SetDocuments::where('id', $request->document_id)
                 ->value("file_format");
@@ -106,7 +105,7 @@ class FacultyController
             ]);
 
             if ($validator->fails()) {
-                return response()->json(['message' => $validator->messages()], 422);
+                return response()->json(['error' => $validator->messages()], 422);
             }
 
             // Find the existing submittal entry
@@ -118,43 +117,35 @@ class FacultyController
                     Storage::disk('public')->delete($get_existing_document_path->document_path);
                 }
 
-                $file = $request->file('file');
+                $document_name = SetDocuments::select('document_name')
+                ->where('id', $get_document_id)
+                ->first();
 
-                // Update the existing submittal with the new file and status
-                $get_existing_document_path->update([
-                    'user_id' =>  $get_user_id,
-                    'submitted_by' => 'faculty_member',
-                    'course_code' =>  $get_course_code,
-                    'document_id' =>  $get_document_id,
-                    'document_name' => $file->getClientOriginalName(),
-                    'mime_type' => $file->getClientOriginalExtension(),
-                    'size' => filesize($file),
-                    'submitted_date' => $get_formatted_submitted_date->Format('Y-m-d H:i:s'),
-                    'document_path' => $request->file('file')->store($get_user_id . '/' . $get_course_code, 'public'),
-                    'status' => 'submitted',
-                ]);
+    
+                $multiple_submittals = SetDocuments::select('id', 'user_id')
+                    ->where('document_name', $document_name->document_name)
+                    ->where('course', $get_course_code)
+                    ->get();
 
+                foreach ($multiple_submittals as $submittals) {
+                    $get_existing_document_path->user_id  =  $submittals->user_id;
+                    $get_existing_document_path->submitted_by = 'faculty_member';
+                    $get_existing_document_path->course_code =  $get_course_code;
+                    $get_existing_document_path->document_id =  $submittals->id;
+                    $get_existing_document_path->document_name = $file->getClientOriginalName();
+                    $get_existing_document_path->mime_type = $file->getClientOriginalExtension();
+                    $get_existing_document_path->size = filesize($file);
+                    $get_existing_document_path->submitted_date = $get_formatted_submitted_date->format('Y-m-d H:i:s');
+                    $get_existing_document_path->document_path = $request->file('file')->store($submittals->user_id . '/' . $get_course_code, 'public');
+                    $get_existing_document_path->status = 'submitted';
+                    $get_existing_document_path->save();
 
-                $models = SetDocuments::all();
-
-                if ($models->isEmpty()) {
-                    return 'No documents found';
-                }
-
-                foreach ($models as $model) {
-                    if ((string)$get_course_code === (string)$model->course) {
-                        $model->is_submitted = "true";
-                        $model->save();
                     }
                 }
-
-
-                DB::commit();
+        
+                DB::commit();  
+            
                 return response()->json(['message' => 'Successfully Resubmitted!'], 200);
-            } else {
-                DB::rollback();
-                return response()->json(['error' => 'Submission not found.'], 404);
-            }
         } catch (\Throwable $th) {
             DB::rollback();
             return response()->json(['error' => $th->getMessage()], 500);
