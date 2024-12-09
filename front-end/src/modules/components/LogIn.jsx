@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import LoginCSS from "../styles/Login.module.css";
 import LogInImage from "../images/ccs-logo.png";
 import { useAuth } from "../hooks/AuthProvider";
+import ForgotPasswordModal from "./ForgotPasswordModal";
 
 const LogIn = (props) => {
   const [email, setEmail] = useState("");
@@ -12,16 +13,35 @@ const LogIn = (props) => {
   const navigate = useNavigate();
   const [isClick, setIsClick] = useState(false);
 
+  const [isModalOpen, setModalOpen] = useState(false);
+
+  const adminEmails = [
+    "pelagiolander68@gmail.com",
+    "ferreralastair30@gmail.com",
+  ];
+
+  const handleForgotPasswordClick = () => {
+    setModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setModalOpen(false);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const { success, correctRole } = await login(email, password, props.userType); 
+    const { success, correctRole } = await login(
+      email,
+      password,
+      props.userType
+    );
 
     if (success && correctRole) navigate(props.path);
 
     setIsClick(true);
   };
-  
+
   return (
     <div className={LoginCSS["login-page"]}>
       <div className={LoginCSS["login-form"]}>
@@ -32,9 +52,15 @@ const LogIn = (props) => {
         </div>
 
         <form id={LoginCSS["login-form"]} onSubmit={handleSubmit}>
-          {error && <div className={LoginCSS["error-message"]}>{error.email ? error.email : error}</div>}
+          {error && (
+            <div className={LoginCSS["error-message"]}>
+              {error.email ? error.email : error}
+            </div>
+          )}
           <label htmlFor="email">Enter your email</label>
-          <span className={LoginCSS["format"]}>Email format: lastname[last 2 digits of your id]@gmail.com</span>
+          <span className={LoginCSS["format"]}>
+            Email format: lastname[last 2 digits of your id]@gmail.com
+          </span>
           <input
             type="text"
             placeholder="(e.g. doe21@gmail.com)"
@@ -60,12 +86,18 @@ const LogIn = (props) => {
           </button>
         </form>
 
-        <Link
-          to="/forgot-password"
+        <button
           className={LoginCSS["forgot-password-link"]}
+          onClick={handleForgotPasswordClick}
         >
           Forgot Password?
-        </Link>
+        </button>
+
+        <ForgotPasswordModal
+          isOpen={isModalOpen}
+          onClose={handleCloseModal}
+          adminEmails={adminEmails}
+        />
 
         <div className={LoginCSS["signup-section"]}>
           <p>Don't have an account?</p>
