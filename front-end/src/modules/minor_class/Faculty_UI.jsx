@@ -1,22 +1,38 @@
-import React, { createContext, useEffect } from "react";
-import Header from "../components/Header";
-import MainContent from "../components/MainContent";
-import Footer from "../components/Footer";
-import SideBar from "../components/SideBar";
+import React, { Suspense, createContext } from "react";
 import { useCurrentUser } from "../hooks/users/useCurrentUser";
 import UseLoading from "../hooks/useLoading";
 import { useFetchPrivileges } from "../hooks/privileges/useFetchPrivileges";
-
 import { useFetchAcademicYear } from "../hooks/academic-year/useFetchAcademicYear";
 
-// Create a context
-export const AuthContext = createContext();
 
-const Faculty_UI = () => { 
-  const { currentUser, loading, error } = useCurrentUser();
-  const { currentAcademicYear, fetchAcademicYearLoading} = useFetchAcademicYear()
-  const { fetch_privileges } = useFetchPrivileges()
-  
+const Header = React.lazy(() => import("../components/Header"));
+const MainContent = React.lazy(() => import("../components/MainContent"));
+const Footer = React.lazy(() => import("../components/Footer"));
+const SideBar = React.lazy(() => import("../components/SideBar"));
+
+
+export const AuthContext = React.createContext();
+
+const Faculty_UI = () => {
+  const { currentUser, loading } = useCurrentUser();
+  const { currentAcademicYear, fetchAcademicYearLoading } = useFetchAcademicYear();
+  const { fetch_privileges } = useFetchPrivileges();
+
+
+  if (loading || fetchAcademicYearLoading) return <UseLoading />;
+
+  const getPrivilegesByRole = (role) => {
+    return fetch_privileges
+      .filter(val => val.role === role)
+      .map(val => ({
+        privilege: val.privilege,
+        privilege_status: val.privilege_status,
+      }));
+  };
+
+  const privilegesFaculty = getPrivilegesByRole('faculty_member');
+
+
   const sideBarOptions = {
     myDashboard: "my dashboard",
     myCourses: "submittals per course",
@@ -25,45 +41,32 @@ const Faculty_UI = () => {
     manageMyMastery: "manage my mastery",
   };
 
-
-  if (loading || fetchAcademicYearLoading) return <UseLoading />;
-
-  if (error) return <div>Error: {error}</div>;
-
-  const privilegesFaculty = fetch_privileges
-  .filter(val => val.role === 'faculty_member')
-  .map(val => ({
-    privilege: val.privilege,
-    privilege_status: val.privilege_status
-  }));
-
   return (
     <AuthContext.Provider
-      value={{ role: currentUser.data.role, 
-               id: currentUser.data.id, 
-               fullname: `${currentUser.data.lastname}, ${currentUser.data.firstname}`.toUpperCase(),
-               email: currentUser.data.email,
-               privilegesFaculty: privilegesFaculty,
-               currentAcademicYear: currentAcademicYear
-              }}
+      value={{
+        role: currentUser.data.role,
+        id: currentUser.data.id,
+        fullname: `${currentUser.data.lastname}, ${currentUser.data.firstname}`.toUpperCase(),
+        email: currentUser.data.email,
+        privilegesFaculty,
+        currentAcademicYear,
+      }}
     >
       <div className="App">
-        <Header
-          currentUsername={`${currentUser.data.lastname}, ${currentUser.data.firstname}`.toUpperCase()}
-          userId={currentUser.data.id}
-          type="faculty"
-          logoutPath="/faculty/login/"
-        />
-        <MainContent />
-        <Footer />
-        <SideBar 
-          sideBarOptions={sideBarOptions} 
-          type="faculty"
-        />
+        <Suspense fallback={<div>Loading...</div>}>
+          <Header
+            currentUsername={`${currentUser.data.lastname}, ${currentUser.data.firstname}`.toUpperCase()}
+            userId={currentUser.data.id}
+            type="faculty"
+            logoutPath="/faculty/login/"
+          />
+          <MainContent />
+          <Footer />
+          <SideBar sideBarOptions={sideBarOptions} type="faculty" />
+        </Suspense>
       </div>
     </AuthContext.Provider>
   );
 };
 
 export default Faculty_UI;
-
