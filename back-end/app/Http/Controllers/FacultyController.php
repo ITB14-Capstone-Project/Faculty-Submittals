@@ -20,7 +20,7 @@ class FacultyController
     {
         // Start a transaction to ensure atomic operations
         DB::beginTransaction();
-    
+
         try {
             // Fetch input data from the request
             $get_user_id = $request->input('id');
@@ -28,32 +28,32 @@ class FacultyController
             $get_course_code = $request->input('course');
             $get_formatted_submitted_date = Carbon::now('Asia/Manila');
             $file = $request->file('file');
-    
+
             // Get the required file extension format for the document
             $getRequiredExtension = SetDocuments::where('id', $get_document_id)
                 ->value("file_format");
-    
+
             // Validate the file input
             $validator = Validator::make($request->all(), [
                 'file' => 'required|max:51200|mimes:' . $getRequiredExtension,
             ]);
-    
+
             if ($validator->fails()) {
                 // Return validation errors if they fail
                 return response()->json(['error' => $validator->messages()], 422);
             }
-    
+
             // Retrieve the document name from the database
             $document_name = SetDocuments::select('document_name')
                 ->where('id', $get_document_id)
                 ->first();
-    
+
             // Fetch all submittals related to the document and course code
             $multiple_submittals = SetDocuments::select('id', 'user_id')
                 ->where('document_name', $document_name->document_name)
                 ->where('course', $get_course_code)
                 ->get();
-    
+
             // Loop through the submittals and create a submission record for each
             foreach ($multiple_submittals as $submittals) {
                 // Create a new submission record in the Submittals table
@@ -69,17 +69,16 @@ class FacultyController
                     'document_path' => $request->file('file')->store($submittals->user_id . '/' . $get_course_code, 'public'),
                     'status' => 'submitted',
                 ]);
-    
             }
-    
+
             // Commit the transaction if everything is successful
             DB::commit();
-    
+
             return response()->json(['message' => 'Successfully Submitted!'], 201);
         } catch (\Throwable $th) {
             // Rollback the transaction in case of an error
             DB::rollback();
-    
+
             return response()->json(['error' => $th->getMessage()], 500);
         }
     }
@@ -118,10 +117,10 @@ class FacultyController
                 }
 
                 $document_name = SetDocuments::select('document_name')
-                ->where('id', $get_document_id)
-                ->first();
+                    ->where('id', $get_document_id)
+                    ->first();
 
-    
+
                 $multiple_submittals = SetDocuments::select('id', 'user_id')
                     ->where('document_name', $document_name->document_name)
                     ->where('course', $get_course_code)
@@ -139,13 +138,12 @@ class FacultyController
                     $get_existing_document_path->document_path = $request->file('file')->store($submittals->user_id . '/' . $get_course_code, 'public');
                     $get_existing_document_path->status = 'submitted';
                     $get_existing_document_path->save();
-
-                    }
                 }
-        
-                DB::commit();  
-            
-                return response()->json(['message' => 'Successfully Resubmitted!'], 200);
+            }
+
+            DB::commit();
+
+            return response()->json(['message' => 'Successfully Resubmitted!'], 200);
         } catch (\Throwable $th) {
             DB::rollback();
             return response()->json(['error' => $th->getMessage()], 500);
@@ -206,58 +204,39 @@ class FacultyController
     public function Notifications(Request $request)
     {
 
-        $IfUserExists = TeachingLoad::selectRaw('user_id')
-            ->where('user_id', $request->user_id)->first();
+        $TeachingLoadNotification = TeachingLoad::select('id', 'course', 'assigned_by', 'course_description', 'assigned_date')
+            ->where('user_id',  $request->user_id)
+            ->where('flag', 'new')
+            ->orderBy('assigned_date', 'desc')
+            ->get();
 
-        if ($IfUserExists) {
+        $DocumentsNotification = SetDocuments::select('id', 'course', 'teaching_loads_id', 'assigned_by', 'document_name', 'document_description', 'due_date', 'assigned_date')
+            ->where('user_id',  $request->user_id)
+            ->where('flag', 'new')
+            ->orderBy('due_date', 'desc')
+            ->distinct()
+            ->get();
 
-            $TeachingLoadNotification = TeachingLoad::select('id', 'user_id', 'course', 'assigned_by', 'course_description', 'assigned_date')
-                ->where('flag', 'new')
-                ->where('user_id',  $IfUserExists->user_id)
-                ->get();
+        $resubmissionNotification = Submittals::with(['setDocumentData' => function($query){
+            $query->select('id','assigned_by')->get();
+        }])
 
-            $DocumentsNotification = SetDocuments::with('teachingLoad')
-                ->select('id', 'teaching_loads_id', 'assigned_by', 'document_name', 'document_description', 'assigned_date')
-                ->where('flag', 'new')
-                ->whereHas('teachingLoad', function ($query) use ($IfUserExists) {
-                    $query->where('user_id',  $IfUserExists->user_id);
-                })
-                ->distinct()
-                ->get();
+            ->select('id', 'course_code', 'document_id', 'document_name', 'resubmission_message', 'resubmission_date')
+            ->where('user_id',  $request->user_id)
+            ->where('status', 'resubmission')
+            ->where('flag', 'new')
+            ->orderBy('resubmission_date', 'desc')
+            ->get();
 
-            $resubmissionNotification = Submittals::with('setDocumentData')
-                ->select('id', 'course_code', 'document_id', 'document_name', 'resubmission_message', 'resubmission_date')
-                ->where('status', 'resubmission')
-                ->where('flag', 'new')
-                ->where('user_id', $IfUserExists->user_id)
-                ->get();
+        $notifications = [
+            'notifications' => [
+                'teaching_load' => $TeachingLoadNotification,
+                'set_documents' => $DocumentsNotification,
+                'submittals_resubmission' => $resubmissionNotification
+            ]
+        ];
 
-            $notifications = [
-                'user_id' => $IfUserExists->user_id,
-                'notifications' => [
-                    'teaching_load' => $TeachingLoadNotification,
-                    'set_documents' => $DocumentsNotification,
-                    'submittals_resubmission' => $resubmissionNotification
-                ]
-            ];
-
-
-            return response()->json($notifications, 200);
-        } else {
-
-            $notifications = [
-                'user_id' => [],
-                'notifications' =>
-                [
-                    'teaching_load' => [],
-                    'set_documents' => [],
-                    'remind_to_submit' => [],
-                    'document_comment' => []
-                ]
-            ];
-
-            return response()->json($notifications, 200);
-        }
+        return response()->json($notifications, 200);
     }
 
     public function Reminder(Request $request)

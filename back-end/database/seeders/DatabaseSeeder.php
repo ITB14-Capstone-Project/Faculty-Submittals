@@ -434,14 +434,14 @@ class DatabaseSeeder extends Seeder
 
         $IT = [
             // First Year - First Semester
-            ['course_code' => 'CCS101', 'course_description' => 'Mathematics in the Modern World', 'year_level' => 1, 'semester' => 'first_semester'],
-            ['course_code' => 'CCS102', 'course_description' => 'Understanding the Self', 'year_level' => 1, 'semester' => 'first_semester'],
-            ['course_code' => 'MATH101', 'course_description' => 'Science and Development of Reading', 'year_level' => 1, 'semester' => 'first_semester'],
-            ['course_code' => 'PSY101', 'course_description' => 'Introduction to Computing', 'year_level' => 1, 'semester' => 'first_semester'],
-            ['course_code' => 'READ101', 'course_description' => 'Computer Programming 1', 'year_level' => 1, 'semester' => 'first_semester'],
+            ['course_code' => 'MATH101', 'course_description' => 'Mathematics in the Modern World', 'year_level' => 1, 'semester' => 'first_semester'],
+            ['course_code' => 'PSY101', 'course_description' => 'Understanding the Self', 'year_level' => 1, 'semester' => 'first_semester'],
+            ['course_code' => 'READ101', 'course_description' => 'Science and Development of Reading', 'year_level' => 1, 'semester' => 'first_semester'],
+            ['course_code' => 'CCS101', 'course_description' => 'Introduction to Computing', 'year_level' => 1, 'semester' => 'first_semester'],
+            ['course_code' => 'CCS102', 'course_description' => 'Computer Programming 1', 'year_level' => 1, 'semester' => 'first_semester'],
             ['course_code' => 'PHD101', 'course_description' => 'PnCians Holistic Development', 'year_level' => 1, 'semester' => 'first_semester'],
             ['course_code' => 'NSTP1', 'course_description' => 'National Service Training Program 1', 'year_level' => 1, 'semester' => 'first_semester'],
-            ['course_code' => 'PED101', 'course_description' => 'Physical Activities Toward Health and Fitness', 'year_level' => 1, 'semester' => 'first_semester'],
+            ['course_code' => 'PED101', 'course_description' => 'Physical Activities Toward Health and Fitness 1', 'year_level' => 1, 'semester' => 'first_semester'],
 
             // First Year - Second Semester
             ['course_code' => 'CCS103', 'course_description' => 'Computer Programming 2', 'year_level' => 1, 'semester' => 'second_semester'],

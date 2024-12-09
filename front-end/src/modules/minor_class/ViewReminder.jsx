@@ -83,6 +83,10 @@ const ViewReminder = () => {
     <div className={ViewReminderCSS["reminder-list"]}>
       <h2>All Reminders</h2>
 
+      <button onClick={handleBackClick} style={{ marginBottom: '10px' }} className={`${DashboardCSS.button} ${DashboardCSS.back}`}>
+        Back
+      </button>
+
       {role === 'admin_dean' || role === 'admin_department_chair' || role === 'admin_secretary' ? (
         <>
           <table id={ViewReminderCSS["ManageReminder-table"]}>
@@ -154,10 +158,6 @@ const ViewReminder = () => {
           </table>
         </>
       ) : null}
-
-      <button onClick={handleBackClick} style={{ marginTop: '10px' }} className={`${DashboardCSS.button} ${DashboardCSS.back}`}>
-        Back
-      </button>
     </div>
   );
 };

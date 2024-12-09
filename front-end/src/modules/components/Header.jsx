@@ -38,12 +38,10 @@ const Header = (props) => {
 
   useEffect(() => {
     const allNotifications = [];
-    const currentId = props.userId;
-
+  
     if (props.type === 'faculty') {
       if (notifications?.teaching_load) {
         const facultyNotifications = notifications.teaching_load
-          .filter(val => val.user_id === currentId)
           .map((notif) => ({
             type: 'teaching_load',
             teaching_loads_id: notif.id,
@@ -51,61 +49,74 @@ const Header = (props) => {
             course_description: notif.course_description,
             assigned_date: notif.assigned_date,
             link: '/faculty/courses',
-            state: { course_code: notif.course } 
+            state: { course_code: notif.course }
           }));
         allNotifications.push(...facultyNotifications);
       }
-
+  
       if (notifications?.set_documents) {
         const documentNotifications = notifications.set_documents
-          .filter(notif => notif.teaching_load.user_id === currentId)
           .map((notif) => ({
             type: 'set_documents',
             set_documents_id: notif.id,
             assigned_by: notif.assigned_by,
             document_name: notif.document_name,
             assigned_date: notif.assigned_date,
-            course_code: notif.teaching_load.course || '--',
+            due_date: notif.due_date,
+            course_code: notif.course || '--',
             link: '/faculty/courses',
-            state: { document: notif.document_name, course_code: notif.teaching_load?.course }
+            state: { document: notif.document_name, course_code: notif.course }
           }));
         allNotifications.push(...documentNotifications);
       }
-
+  
       if (notifications?.submittals_resubmission) {
-        const adminNotifications = notifications.submittals_resubmission.map((notif) => ({
-          type: 'submittals_resubmission',
-          submittals_id: notif.id,
-          assigned_by: notif.set_document_data?.assigned_by,
-          document_name: notif.document_name,
-          resubmission_message: notif.resubmission_message,
-          link: '/faculty/courses',
-          state: { document: notif.set_document_data?.document_name, course_code: notif.course_code } 
-        }));
+        const adminNotifications = notifications.submittals_resubmission
+          .map((notif) => ({
+            type: 'submittals_resubmission',
+            submittals_id: notif.id,
+            assigned_by: notif.set_document_data?.assigned_by,
+            document_name: notif.document_name,
+            resubmission_message: notif.resubmission_message,
+            resubmission_date: notif.resubmission_date,
+            link: '/faculty/courses',
+            state: { document: notif.document_name, course_code: notif.course_code }
+          }));
         allNotifications.push(...adminNotifications);
       }
-
     }
-
+  
     if (props.type === 'admin') {
       if (notifications?.submitted) {
-        const adminNotifications = notifications.submitted.map((notif) => ({
-          type: 'submitted',
-          submittals_id: notif.id,
-          username: `${notif.user.lastname}, ${notif.user.firstname}`,
-          document_name: notif.document_name,
-          document_path: notif.document_path,
-          status: notif.status,
-          submitted_date: notif.submitted_date,
-          course_code: notif.set_document_data.course,
-          link: `/admin/submitted-requirements`,
-          state: { email:notif.user?.email , document: notif.document_name, course_code: notif.set_document_data?.course } 
-        }));
+        const adminNotifications = notifications.submitted
+          .map((notif) => ({
+            type: 'submitted',
+            submittals_id: notif.id,
+            username: `${notif.user.lastname}, ${notif.user.firstname}`,
+            document_name: notif.document_name,
+            document_path: notif.document_path,
+            status: notif.status,
+            submitted_date: notif.submitted_date,
+            course_code: notif.set_document_data.course,
+            link: `/admin/submitted-requirements`,
+            state: { email: notif.user?.email, document: notif.document_name, course_code: notif.set_document_data?.course }
+          }));
         allNotifications.push(...adminNotifications);
       }
     }
+  
+    allNotifications.sort((a, b) => {
+      const dateA = new Date(a.assigned_date || a.submitted_date || a.resubmission_date);
+      const dateB = new Date(b.assigned_date || b.submitted_date || b.resubmission_date);
+  
+      return dateB - dateA;  
+    });
+  
+  
     setFormattedNotifications(allNotifications);
+  
   }, [notifications, props.userId, props.type]);
+  
 
   const toggleDropdown = () => {
     setIsDropdownOpen((prev) => !prev);
@@ -193,7 +204,7 @@ const Header = (props) => {
                             onClick={()=>handleNotified( { teaching_loads_id: notification.teaching_loads_id } )}
                           >
                             <b className={HeaderCSS['text-capitalize']}>{notification.assigned_by}</b>
-                            <span> created </span>
+                            <span> assigned to you the </span>
                             <b>{notification.course_description}</b>
                             {notification.assigned_date && <span> at {formatDate(notification.assigned_date)}</span>}
                             <span>.</span>
@@ -203,10 +214,10 @@ const Header = (props) => {
                             onClick={()=>handleNotified( { set_documents_id:notification.set_documents_id } )}
                           >
                             <b className={HeaderCSS['text-capitalize']}>{notification.assigned_by}</b>
-                            <span> created </span>
+                            <span> reminded you to submit </span>
                             <b>{notification.course_code}</b>  <span> - </span>
                             <b>{notification.document_name}</b>
-                            {notification.assigned_date && <span> at {formatDate(notification.assigned_date)}</span>}
+                            {notification.due_date && <span> due date on {formatDate(notification.due_date)}</span>}
                             <span>.</span>
                           </div>
                         ) : notification.type === 'submittals_resubmission' ? (
@@ -214,8 +225,9 @@ const Header = (props) => {
                             <b className={HeaderCSS['text-capitalize']}>{notification.assigned_by}</b>
                             's message:<i> "{notification.resubmission_message}" </i>
                               <span> on document </span>
+                            <span> reminded you to resubmit the document </span>
                             <b>{notification.document_name}</b>
-                            <span>.</span>
+                            {notification.resubmission_date && <span> due date on {formatDate(notification.resubmission_date)}</span>}
                           </div>
                         
                         ) : null}

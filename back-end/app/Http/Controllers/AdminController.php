@@ -819,6 +819,7 @@ class AdminController
         $SubmittedNotification = Submittals::with('user', 'setDocumentData')
             ->select('id', 'document_id', 'user_id', 'status', 'submitted_date', 'document_name', 'document_path')
             ->where('status', 'submitted')
+            ->orderBy('submitted_date', 'desc')
             ->where('flag', 'new')
             ->get();
 

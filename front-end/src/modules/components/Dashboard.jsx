@@ -37,7 +37,7 @@ const Dashboard = ({ type }) => {
   const [filteredAdminRecords, setFilteredAdminRecords] = useState([]);
   const [filteredFacultyRecords, setFilteredFacultyRecords] = useState([]);
   useEffect(() => {
-    if (users && submittals.length > 0) {
+    if (users) {
       const usersData = users
         .filter(({ role }) => role === 'faculty_member')
         .map(({ id, firstname, lastname }) => ({
@@ -51,6 +51,7 @@ const Dashboard = ({ type }) => {
     }
     
   }, [users, submittals]);
+
 
   useEffect(() => {
     if (isAdmin) {
@@ -224,7 +225,7 @@ const Dashboard = ({ type }) => {
       }
 
       if (selectedFaculty) {
-        const courses = filteredAdminRecords.filter(record => record.user_id > 0 ? Number(record.user_id) === Number(selectedFaculty) :  record);
+        const courses = filteredAdminRecords.filter(record => record.user_id > 0 ? Number(record.user_id) === Number(selectedFaculty) : record  );
         return courses.map((course, index) => (
           <tr key={index}>
             <td>{course.submittals_id > 0 ? course.submittals_id  : "--"}</td>
@@ -233,6 +234,17 @@ const Dashboard = ({ type }) => {
             <td>{formatDate(course.AssignedDate)}</td>
             <td>{course.Remarks}</td>
             <td>
+
+              { course.Status.toString() === 'resubmission' &&
+                <button
+                  style={{ marginRight: '10px'}} 
+                  className={`${DashboardCSS.button} ${DashboardCSS["submit-now"]}`}
+                  onClick ={()=> remindToSubmit(course.document_id)}
+                >
+                  Remind to Submit
+               </button>
+              }
+
               { course.submittals_id > 0 ?
                 <button 
                   onClick={() => handleSelectedDocumentId(course.submittals_id)}
