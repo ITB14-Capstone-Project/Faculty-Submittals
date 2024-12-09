@@ -78,13 +78,7 @@ Route::middleware("auth:sanctum")->group(function(){
             Route::post('submittals-notified/{id?}', [AdminController::class, 'submittalsNotified']);    
 
             Route::get('reminder', [AdminController::class, 'Reminder']);
-            /*
-            -- naka group sa prefix (faculty) ang crud --
-            Route::post('submittals', [AdminController::class, 'assignSubmittals']);
-            Route::put('submittals/{id}', [AdminController::class, 'updateSubmittals']);
-            Route::delete('submittals/{id}', [AdminController::class, 'deleteSubmittals']);
-
-            */
+          
 
             Route::get('submittals-summary', [AdminController::class, 'submittalsSummary']);
             Route::get('overall-submittals-summary', [AdminController::class, 'overallSubmittalsSummary']);
@@ -92,6 +86,13 @@ Route::middleware("auth:sanctum")->group(function(){
             Route::get('report-per-semester', [AdminController::class, 'reportsPerSemester']);
             Route::get('report-per-document', [AdminController::class, 'reportsPerDocument']);
             Route::get('report-per-not-completed', [AdminController::class, 'reportsPerNotCompleted']);
+
+            Route::get('current-academic-year', [AdminController::class, 'viewCurrentAcademicYear']);
+            Route::get('academic-year', [AdminController::class, 'viewAcademicYear']);
+            Route::post('academic-year', [AdminController::class, 'addNewAcademicYear']);
+            Route::put('change-academic-year/{id?}', [AdminController::class, 'changeAcademicYear']);
+          
+          
         });
 
 

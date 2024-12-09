@@ -23,6 +23,10 @@ return new class extends Migration
             $table->string('assigned_by');
             $table->datetime('assigned_date');
             $table->enum('flag',['new', 'old'])->default('new')->nullable();
+
+            $table->enum('current_semester', ["first_semester", "second_semester"]);
+            $table->string('current_school_year');
+            
             $table->timestamps();
 
             $table->foreign('teaching_loads_id')

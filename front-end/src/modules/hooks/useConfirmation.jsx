@@ -38,6 +38,34 @@ export const useConfirmation = () => {
     return false;
   };
 
+
+  const showSubmittalsDialog = async ({
+    title,
+    text,
+    icon = 'info',
+    confirmButtonText = 'Yes',
+    cancelButtonText = 'Cancel',
+    confirmButtonColor = '#3085d6',
+    cancelButtonColor = '#d33',
+  }) => {
+    const result = await Swal.fire({
+      title,
+      text,
+      icon,
+      showCancelButton: true,
+      confirmButtonColor,
+      cancelButtonColor,
+      confirmButtonText,
+      cancelButtonText,
+    });
+
+    if (result.isConfirmed) {      
+      return true;
+    }
+    
+    return false;
+  };
+
   const showApproveConfirmation = async () => {
     return await showConfirmationDialog({
       title: "Are you sure?",
@@ -148,24 +176,32 @@ export const useConfirmation = () => {
 
 
   const showSubmitDocument = async () => {
-    return await showConfirmationDialog({
+    return await showSubmittalsDialog({
       title: "Are you sure you want to submit?",
       text: "Your document will be visible to admin.",
       confirmButtonText: "Yes, Submit!",
-      successTitle: "Successfully Submitted!",
-      successText: "Your document has been submitted.",
     });
   };
 
   const showResubmitDocument = async () => {
-    return await showConfirmationDialog({
+    return await showSubmittalsDialog({
       title: "Are you sure you want to resubmit?",
       text: "Your document will be visible to admin.",
       confirmButtonText: "Yes, Resubmit!",
-      successTitle: "Resubmit has been processed!",
-      successText: "Your document is processing to resubmit.",
     });
   };
+
+  const showPromptAcademicYear = async () =>{
+    return await showSubmittalsDialog({
+      title: "Are you sure you want to change?",
+      text: "The academic year will be updated, and all data from the previous semester will be refreshed.",
+      confirmButtonText: "Yes, Change!",
+
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#3085d6', 
+
+    })
+  }
 
   return {
     showApproveConfirmation,
@@ -178,6 +214,8 @@ export const useConfirmation = () => {
     showDeleteDocument,
 
     showAssignToAllCourses,
-    showAssignToAllFaculty
+    showAssignToAllFaculty,
+
+    showPromptAcademicYear
   };
 };

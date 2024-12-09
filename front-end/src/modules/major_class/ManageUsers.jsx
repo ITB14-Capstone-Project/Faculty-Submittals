@@ -343,8 +343,8 @@ const ManageUsers = () => {
             </span>
             <h2>
               {modalMode === "add"
-                ? "Add New Faculty Member"
-                : "Edit Faculty Member"}
+                ? "Create a New Account"
+                : "Edit Account"}
             </h2>
             <form onSubmit={modalMode === "add" ? handleSubmit : handleUpdate}>
               <div>

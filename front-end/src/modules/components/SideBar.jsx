@@ -16,7 +16,7 @@ import {
   FaFileAlt,
   FaRegEdit,
   FaCog,
-  FaBrain,
+  FaGraduationCap
 } from "react-icons/fa";
 import { FaFileCirclePlus } from "react-icons/fa6";
 import { FiLayout } from "react-icons/fi";
@@ -29,14 +29,20 @@ const SideBar = (props) => {
   const adminContext = useContext(AdminContext);
 
   const context = adminContext || facultyContext;
-  const { privilegesFaculty, privilegeDeptChair, privilegeSecretary, role } =
+  const { privilegesFaculty, privilegeDeptChair, privilegeSecretary, role, currentAcademicYear } =
     context || {};
 
-  const semesters = [
-    { sem: "First Semester", schoolYear: " A.Y. 2023-2024" },
-    { sem: "Second Semester", schoolYear: "A.Y. 2024-2025" },
-    { sem: "First Semester", schoolYear: " A.Y. 2024-2025" },
-  ];
+
+    const [ semesters, setSemester] = useState([{
+        sem: '',
+        schoolYear: ''
+      }]);
+
+  // const semesters = [
+  //   { sem: "First Semester", schoolYear: " A.Y. 2023-2024" },
+  //   { sem: "Second Semester", schoolYear: "A.Y. 2024-2025" },
+  //   { sem: "First Semester", schoolYear: " A.Y. 2024-2025" },
+  // ];
 
   const [rotated, setRotated] = useState(false);
   const [selectedItem, setSelectedItem] = useState("");
@@ -44,7 +50,15 @@ const SideBar = (props) => {
 
   useEffect(() => {
     setSelectedItem("");
-  }, [props.type, props.listMember]);
+
+    if (currentAcademicYear) {
+      setSemester({
+        sem: currentAcademicYear.semester === 'first_semester' ? 'First Semester' : currentAcademicYear.semester === 'second_semester' && 'Second Semester',
+        schoolYear: `A.Y. ${currentAcademicYear.start_year} - ${currentAcademicYear.end_year}`
+      });
+    }
+    
+  }, [props.type, props.listMember, currentAcademicYear]);
 
   const handleClick = () => {
     setRotated(!rotated);
@@ -68,8 +82,8 @@ const SideBar = (props) => {
         <h5>Document Submittals Monitoring System</h5>
       </div>
       <div className={SideBarCSS["semestral-info"]}>
-        <h4>{semesters[0].sem}</h4>
-        <span>{semesters[0].schoolYear}</span>
+        <h4>{semesters.sem}</h4>
+        <span>{semesters.schoolYear}</span>
       </div>
       <nav>
         {props.type === "faculty" ? (
@@ -199,7 +213,7 @@ const SideBar = (props) => {
                 });
               }}
             >
-              <FaBrain className={SideBarCSS["icons"]} />
+              < FaGraduationCap className={SideBarCSS["icons"]} />
               <Link to="/faculty/manage-my-mastery">
                 <span>
                   <p className={SideBarCSS["hide"]}>
@@ -482,7 +496,7 @@ const SideBar = (props) => {
                   )
                 }
               >
-                <FaBrain className={SideBarCSS["icons"]} />
+                <FaGraduationCap className={SideBarCSS["icons"]} />
                 <Link to={props.sideBarOptions.manageMastery.path}>
                   <span>
                     <p className={SideBarCSS["hide"]}>

@@ -36,4 +36,8 @@ class SetDocuments extends Model
     public function courses(){
         return $this->belongsTo(Courses::class, 'course', 'course_code');
     }
+
+    public function academicYear(){
+        return $this->belongsTo(AcademicYear::class, 'user_id','user_id');
+    }
 }

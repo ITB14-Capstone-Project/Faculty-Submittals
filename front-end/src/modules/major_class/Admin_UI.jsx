@@ -6,12 +6,13 @@ import SideBar from "../components/SideBar";
 import { useCurrentUser } from "../hooks/users/useCurrentUser";
 import UseLoading from "../hooks/useLoading";
 import { useFetchPrivileges } from "../hooks/privileges/useFetchPrivileges";
-
+import { useFetchAcademicYear } from "../hooks/academic-year/useFetchAcademicYear";
 // Create a context
 export const AuthContext = createContext();
 
 const Admin_UI = () => {
   const { currentUser, loading, error } = useCurrentUser();
+  const { currentAcademicYear, fetchAcademicYearLoading} = useFetchAcademicYear()
   const { fetch_privileges } = useFetchPrivileges()
 
   const sideBarOptions = {
@@ -38,7 +39,7 @@ const Admin_UI = () => {
     manageMastery: { title: "manage mastery", path: "manage-mastery"},
   };
 
-  if (loading) return <UseLoading />;
+  if (loading || fetchAcademicYearLoading) return <UseLoading />;
 
   if (error) return <div>Error: {error}</div>;
 
@@ -67,18 +68,14 @@ const Admin_UI = () => {
       department: currentUser.data.department,
       privilegeDeptChair: privilegeDeptChair,
       privilegeSecretary: privilegeSecretary,
+      currentAcademicYear: currentAcademicYear,
+      fetchAcademicYearLoading
     }}
   
   
     >
       <div className="App">
         <Header
-          // currentUsername={currentUser.data.role
-          //   .replace("admin_", "")
-          //   .replace(/_/g, " ")
-          //   .split(" ")
-          //   .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-          //   .join(" ")}
           currentUsername={`${currentUser.data.lastname}, ${currentUser.data.firstname}`.toUpperCase()}
           userId={currentUser.data.id}
           type="admin"

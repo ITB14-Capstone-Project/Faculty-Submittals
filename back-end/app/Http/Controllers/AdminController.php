@@ -14,7 +14,7 @@ use App\Models\SetDocuments;
 use App\Models\Submittals;
 use App\Models\TeachingLoad;
 use App\Models\User;
-use App\Models\UserCredentials;
+use App\Models\AcademicYear;
 use App\Models\DocumentTemplate;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Storage;
@@ -668,6 +668,13 @@ class AdminController
 
             $document = SetDocuments::create($validatedData);
 
+            AcademicYear::create([
+                'user_id' => $validatedData['user_id'],
+                'start_year' => $request->start_year,
+                'end_year' => $request->end_year,
+                'semester' => $request->semester
+            ]);
+
             return response()->json([
                 'message' => 'Document created successfully!',
                 'data' => $document
@@ -936,6 +943,83 @@ class AdminController
 
             return response()->json(['templates' => $templates], 200);
         } catch (\Throwable $th) {
+            return response()->json(['error' => $th->getMessage()], 500);
+        }
+    }
+
+    public function viewAcademicYear(){
+        $academicYear = AcademicYear::select('id','start_year', 'end_year', 'semester')->get();
+
+        return response()->json(['data' => $academicYear], 200);
+    }
+    public function viewCurrentAcademicYear(){
+        $academicYear = AcademicYear::where('isCurrentYear', 'true')->select('start_year', 'end_year', 'semester')->first();
+
+        return response()->json(['data' => $academicYear], 200);
+    }
+
+    public function addNewAcademicYear(Request $request){
+
+        try{
+            
+            $validator = Validator::make($request->all(),[
+                'user_id' => 'required|exists:users,id',
+                'start_year' => 'required|string',
+                'end_year' => 'required|string',
+            ]);
+
+            if($validator->fails()){
+                return response()->json(['error' => $validator->messages()], 422);
+            }
+
+            $validatedData = $validator->validated();
+
+            $isAcademicExist = AcademicYear::where('start_year', $validatedData['start_year'] )
+                                            ->where('end_year', $validatedData['end_year'] )->exists();
+                                            
+            $isYearMatch = $validatedData['end_year'] <= $validatedData['start_year'];   
+            
+            if($isAcademicExist){
+                return response()->json(['error' => 'Academic Year Exist already!'], 400);
+            }else if($isYearMatch){
+                return response()->json(['error' => 'Year must be 1 year apart only!'], 400);
+            }
+
+            $value_semester = ['first_semester', 'second_semester'];
+
+            foreach($value_semester as $semester){
+                AcademicYear::create([
+                    'user_id' => $validatedData['user_id'],
+                    'start_year' => $validatedData['start_year'],
+                    'end_year' => $validatedData['end_year'],
+                    'semester' => $semester
+                ]);
+            }
+        
+            return response()->json(['message' => 'Academic Year Successfully Created!'], 201);
+
+        
+        }catch(\Throwable $th){
+            return response()->json(['error' => $th->getMessage()], 500);
+        }
+
+    }
+
+    public function changeAcademicYear( $id = 0 ){
+
+        try{
+
+            $academicYear = AcademicYear::where('id', $id);
+
+            $academicYear->update([
+                'isCurrentYear' => 'true'
+            ]);
+
+            AcademicYear::where('id', '!=', $id)->update(['isCurrentYear' => 'false']);  
+
+            return response()->json(['message' => 'Academic Year Successfully changed!'], 200);
+
+        }catch(\Throwable $th){
             return response()->json(['error' => $th->getMessage()], 500);
         }
     }
