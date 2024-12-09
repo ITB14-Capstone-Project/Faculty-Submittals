@@ -15,6 +15,8 @@ import {
   FaUsers,
   FaFileAlt,
   FaRegEdit,
+  FaCog,
+  FaBrain,
 } from "react-icons/fa";
 import { FaFileCirclePlus } from "react-icons/fa6";
 import { FiLayout } from "react-icons/fi";
@@ -178,6 +180,30 @@ const SideBar = (props) => {
                 <span>
                   <p className={SideBarCSS["hide"]}>
                     {props.sideBarOptions.documentsTemplate}
+                  </p>
+                </span>
+              </Link>
+            </div>
+
+            <div
+              className={`${SideBarCSS["nav-item"]} ${
+                selectedItem === props.sideBarOptions.manageMyMastery
+                  ? SideBarCSS["selected"]
+                  : ""
+              }`}
+              onClick={() => {
+                handleClick();
+                handleNavItemClick({
+                  title: props.sideBarOptions.manageMyMastery,
+                  path: "/faculty/manage-my-mastery",
+                });
+              }}
+            >
+              <FaBrain className={SideBarCSS["icons"]} />
+              <Link to="/faculty/manage-my-mastery">
+                <span>
+                  <p className={SideBarCSS["hide"]}>
+                    {props.sideBarOptions.manageMyMastery}
                   </p>
                 </span>
               </Link>
@@ -415,6 +441,52 @@ const SideBar = (props) => {
                   <span>
                     <p className={SideBarCSS["hide"]}>
                       {props.sideBarOptions.manageDocumentTemplate.title}
+                    </p>
+                  </span>
+                </Link>
+              </div>
+
+              <div
+                className={`${SideBarCSS["nav-item"]} ${
+                  selectedItem ===
+                  props.sideBarOptions.manageUnits.title
+                    ? SideBarCSS["selected"]
+                    : ""
+                }`}
+                onClick={() =>
+                  handleNavItemClick(
+                    props.sideBarOptions.manageUnits
+                  )
+                }
+              >
+                <FaCog className={SideBarCSS["icons"]} />
+                <Link to={props.sideBarOptions.manageUnits.path}>
+                  <span>
+                    <p className={SideBarCSS["hide"]}>
+                      {props.sideBarOptions.manageUnits.title}
+                    </p>
+                  </span>
+                </Link>
+              </div>
+
+              <div
+                className={`${SideBarCSS["nav-item"]} ${
+                  selectedItem ===
+                  props.sideBarOptions.manageMastery.title
+                    ? SideBarCSS["selected"]
+                    : ""
+                }`}
+                onClick={() =>
+                  handleNavItemClick(
+                    props.sideBarOptions.manageMastery
+                  )
+                }
+              >
+                <FaBrain className={SideBarCSS["icons"]} />
+                <Link to={props.sideBarOptions.manageMastery.path}>
+                  <span>
+                    <p className={SideBarCSS["hide"]}>
+                      {props.sideBarOptions.manageMastery.title}
                     </p>
                   </span>
                 </Link>

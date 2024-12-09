@@ -34,6 +34,8 @@ const Admin_UI = () => {
     managePrivileges: { title: "manage privileges", path: "manage-privileges" },
     generateReport: { title: "generate report", path: "generate-report"},
     manageDocumentTemplate: { title: "manage document template", path: "manage-document-template"},
+    manageUnits: { title: "manage units", path: "manage-units"},
+    manageMastery: { title: "manage mastery", path: "manage-mastery"},
   };
 
   if (loading) return <UseLoading />;

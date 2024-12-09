@@ -603,5 +603,13 @@ class DatabaseSeeder extends Seeder
                 "updated_at" => Carbon::now()->format('Y-m-d H:i:s'),
             ]);
         }
+
+        // $default_documents_template = [
+        //     [
+        //         'template_code'=>'PNC AA-FO-15', 
+        //         'template_description'=>'Table of Specifications (TOS)',
+        //         'template_path'=>'document_template/',
+        //     ],
+        // ];
     }
 }

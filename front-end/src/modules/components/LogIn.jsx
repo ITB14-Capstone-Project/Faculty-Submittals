@@ -33,20 +33,23 @@ const LogIn = (props) => {
 
         <form id={LoginCSS["login-form"]} onSubmit={handleSubmit}>
           {error && <div className={LoginCSS["error-message"]}>{error.email ? error.email : error}</div>}
-
+          <label htmlFor="email">Enter your email</label>
+          <span className={LoginCSS["format"]}>Email format: lastname[last 2 digits of your id]@gmail.com</span>
           <input
             type="text"
-            placeholder="Enter your email"
+            placeholder="(e.g. doe21@gmail.com)"
+            name="emal"
             id={LoginCSS["input-username"]}
             onChange={(event) =>
               setEmail(event.target.value.trim().toLowerCase())
             }
             required
           />
-
+          <label htmlFor="password">Enter your password</label>
           <input
             type="password"
             placeholder="Enter your password"
+            name="password"
             id={LoginCSS["input-password"]}
             onChange={(event) => setPassword(event.target.value.trim())}
             required

@@ -27,6 +27,9 @@ import ProtectedAdminRoute from "./ProtectedAdminRoute";
 import OtherSubmittals from '../minor_class/OtherSubmittals';
 import ManageDocumentTemplate from '../major_class/ManageDocumentTemplate';
 import DocumentsTemplate from '../minor_class/DocumentsTemplate';
+import ManageUnits from '../major_class/ManageUnits';
+import ManageMastery from '../major_class/ManageMastery';
+import ManageMyMastery from '../minor_class/ManageMyMastery';
 
 const PageRouter = () => {
   return (
@@ -58,6 +61,7 @@ const PageRouter = () => {
             <Route path="courses" element={<MyCourses />} />
             <Route path="other-submittals" element={<OtherSubmittals />} />
             <Route path="documents-template" element={<DocumentsTemplate />} />
+            <Route path="manage-my-mastery" element={<ManageMyMastery />} />
 
             <Route path="view-reminder" element={<ViewReminder />} />
           </Route>
@@ -92,6 +96,8 @@ const PageRouter = () => {
             <Route path="manage-users" element={<ManageUsers />} />
             <Route path="manage-repository" element={<ManageRepository />} />
             <Route path="manage-document-template" element={<ManageDocumentTemplate />} />
+            <Route path="manage-units" element={<ManageUnits />} />
+            <Route path="manage-mastery" element={<ManageMastery />} />
             <Route path="manage-privileges" element={<ManagePrivileges />} />
             <Route path="view-reminder" element={<ViewReminder />} />
             <Route path='generate-report'   element={<GenerateReports/>}/> 

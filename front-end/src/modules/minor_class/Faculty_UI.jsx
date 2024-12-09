@@ -10,7 +10,7 @@ import { useFetchPrivileges } from "../hooks/privileges/useFetchPrivileges";
 // Create a context
 export const AuthContext = createContext();
 
-const Faculty_UI = () => {
+const Faculty_UI = () => { 
   const { currentUser, loading, error } = useCurrentUser();
   const { fetch_privileges } = useFetchPrivileges()
   
@@ -19,6 +19,7 @@ const Faculty_UI = () => {
     myCourses: "submittals per course",
     otherSubmittals: "submittals per faculty",
     documentsTemplate: "documents template",
+    manageMyMastery: "manage my mastery",
   };
 
 

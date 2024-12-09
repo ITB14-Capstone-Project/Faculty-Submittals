@@ -904,43 +904,7 @@ class AdminController
 
     public function createDocumentTemplate(Request $request)
     {
-        // DB::beginTransaction();
-
         try {
-            // $get_user_id = $request->input('id');
-            // $get_document_id = $request->input('document_id');
-            // $get_course_code = $request->input('course');
-            // $get_formatted_submitted_date = Carbon::now('Asia/Manila');
-
-            // $file = $request->file('file');
-
-            // $getRequiredExtension = SetDocuments::where('id', $request->document_id)
-            //     ->value("file_format");
-
-
-            // $validator = Validator::make($request->all(), [
-            //     'file' => 'required|max:51200|mimes:' . $getRequiredExtension,
-            // ]);
-
-
-            // if ($validator->fails()) {
-            //     return response()->json(['error' => $validator->messages()], 422);
-            // }
-
-            // Create a new submission record
-            // Submittals::create([
-            //     'user_id' =>  $get_user_id,
-            //     'submitted_by' => 'faculty_member',
-            //     'course_code' =>  $get_course_code,
-            //     'document_id' =>  $get_document_id,
-            //     'document_name' => $file->getClientOriginalName(),
-            //     'mime_type' => $file->getClientOriginalExtension(),
-            //     'size' => filesize($file),
-            //     'submitted_date' => $get_formatted_submitted_date->Format('Y-m-d H:i:s'),
-            //     'document_path' => $request->file('file')->store($get_user_id . '/' . $get_course_code, 'public'),
-            //     'status' => 'submitted',
-            // ]);
-
             $request->validate([
                 'template_code' => 'required|string',
                 'template_description' => 'required|string',
@@ -954,12 +918,8 @@ class AdminController
                 'mime_type' => $request->file('file')->getClientOriginalExtension(),
                 'size' => $request->file('file')->getSize(),
             ]);
-
-            // DB::commit();
-
             return response()->json(['message' => 'Document Template has been successfully created!'], 201);
         } catch (\Throwable $th) {
-            // DB::rollback();
             return response()->json(['error' => $th->getMessage()], 500);
         }
     }

@@ -1,3 +1,7 @@
+* {
+  margin: 0;
+  padding: 0;
+}
 
 .login-page {
     position: fixed;
@@ -30,6 +34,7 @@
     padding: 2rem;
     border-radius: 1rem;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    max-height: 35rem;
     width: 25rem;
     display: flex;
     flex-direction: column;
@@ -41,7 +46,7 @@
     text-transform: capitalize;
     text-align: center;
     width: 100%;
-    margin-bottom: 2rem;
+    margin-bottom: 1rem;
 }
 
 .login-header h2 {
@@ -61,11 +66,14 @@
     text-align: center;
 }
 
+#login-form {
+  width: 100%;
+}
+
 #login-form button {
     display: flex;
     justify-content: center;
     padding: 10px 15px;
-    margin-top: 10px;
     border: none;
     border-radius: 4px;
     cursor: pointer;
@@ -121,7 +129,7 @@
 }
 
 .forgot-password-link {
-    margin-top: 1rem;
+    margin-top: .5rem;
     color: #f4793a;
     text-decoration: none;
     font-size: 0.9rem;
@@ -163,16 +171,15 @@
 
 .signup-section {
   width: 100%;
-  padding: 10px;
   font-size: 16px;
-  margin-top: 10px;
+  margin-top: 5px;
 }
 
 #input-username, #input-password{
   cursor: pointer;
   width: 100%;
-  padding: 0.75rem;
-  margin-bottom: 1rem;
+  padding: 0.7rem;
+  margin-bottom: .5rem;
   border-radius: 0.5rem;
   border: 1px solid #ccc;
   font-size: 1rem; 
@@ -182,6 +189,16 @@
   transition: 0.3s ease;
   border-color: #f4793a;
   outline: none;
+}
+
+#input-username::placeholder, #input-password::placeholder {
+  font-size: 1rem;
+}
+
+.format {
+  font-size: .6rem;
+  color: #f4793a;
+  font-weight: bold;
 }
 
 .admin-role-card{
