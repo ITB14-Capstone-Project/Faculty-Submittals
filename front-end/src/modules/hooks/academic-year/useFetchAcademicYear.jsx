@@ -23,7 +23,7 @@ export const useFetchAcademicYear = () => {
           }
         );
       
-        setacademicYear(response.data.data.map(val=>val)) 
+        setacademicYear(response.data.data) 
 
         const response2 = await axios.get(
           "http://127.0.0.1:8000/api/admin/current-academic-year",

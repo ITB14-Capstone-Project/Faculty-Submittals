@@ -1,36 +1,26 @@
 <?php
 
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+
 use App\Http\Controllers\UserController;
-use App\Http\Controllers\ChangePasswordController;
-use App\Http\Controllers\ForgotPasswordController;
-use App\Http\Controllers\ManageTeacherLoadController;
-use App\Http\Controllers\ManageAssignedLoadsController;
-use App\Http\Controllers\FacultySubmittalsController;
-use App\Http\Controllers\FacultyMemberListController;
-use App\Http\Controllers\SystemDataController;
-
 use App\Http\Controllers\AdminController;
-use App\Http\Controllers\FacultyController;  /*alas 10-1-2024*/
+use App\Http\Controllers\FacultyController; 
 
+Route::post('login', [UserController::class, 'login']);
+Route::post('register', [UserController::class, 'register']);
 
-// Route::post('register', [UserController::class, 'register']);
-// Route::post('login', [UserController::class, 'login']);
-// Route::put('forgotPassword/{id??}', [ForgotPasswordController::class, 'forgotPassword']);
-// Route::post('trylogin', [SystemDataController::class, 'trylogin']);
-
-Route::post('login', [AdminController::class, 'login']);
 
 Route::middleware("auth:sanctum")->group(function(){
+    
+            Route::post('change-password', [UserController::class, 'changePassword']);
 
-        Route::get('faculty-members', [AdminController::class, 'fetchFacultyUsers']);
-        Route::get('current-user', [AdminController::class, 'fetchCurrentUser']);
+            Route::get('faculty-members', [AdminController::class, 'fetchFacultyUsers']);
+            Route::get('current-user', [AdminController::class, 'fetchCurrentUser']);
 
-        Route::get('users', [AdminController::class, 'viewUsers']);
-        Route::post('users', [AdminController::class, 'assignUsers']);
-        Route::put('users/{id}', [AdminController::class, 'updateUsers']);
-        Route::delete('users/{id}', [AdminController::class, 'deleteUsers']);
+            Route::get('users', [AdminController::class, 'viewUsers']);
+            Route::post('users', [AdminController::class, 'assignUsers']);
+            Route::put('users/{id}', [AdminController::class, 'updateUsers']);
+            Route::delete('users/{id}', [AdminController::class, 'deleteUsers']);
 
         Route::prefix('admin/')->group(function () {
 
@@ -97,6 +87,7 @@ Route::middleware("auth:sanctum")->group(function(){
 
 
         Route::prefix('/faculty/')->group(function () {
+
                 Route::post('documentViewer', [FacultyController::class, 'submitFaculty']);
                 Route::post('documentViewer/{id?}', [FacultyController::class, 'resubmitFaculty']);
                 

@@ -1,4 +1,5 @@
 import { useState } from "react";
+
 import axios from "axios";
 
 export const useAuth = () => {
@@ -7,6 +8,7 @@ export const useAuth = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [userData, setUserData] = useState(null); 
   const [role, setRole] = useState("");
+
 
   const login = async (email, password, role) => {
     setIsLoading(true);
@@ -27,8 +29,10 @@ export const useAuth = () => {
       const userRole = responseData.data.role.split("_")[0] ?? null;
 
       if (localStorage.getItem('token')) {
+         window.location.href = responseData.data.role === 'faculty_member' ? '/faculty/dashboard' : '/admin/dashboard'
         return { success: false, correctRole: false };
       } else {
+
         if (role === userRole) {
           setIsAuthenticated(true);
           setRole(userRole);
@@ -42,7 +46,10 @@ export const useAuth = () => {
           setError(`This account does not exist in ${role} role.`);
           return { success: true, correctRole: false };
         }
+
       }
+
+     
   
     } catch (err) {
       if (err.response) {
@@ -51,7 +58,7 @@ export const useAuth = () => {
             setError(err.response.data.message);
             break;
           case 500:
-            setError("Internal Server Error. Please try again later.");
+            setError(`Internal Server Error. Please try again later. ${err.response.data.error}`);
             break;
           default:
             setError("An unexpected error occurred.");

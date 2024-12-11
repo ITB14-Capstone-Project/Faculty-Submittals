@@ -53,7 +53,7 @@ const Faculty_UI = () => {
       }}
     >
       <div className="App">
-        <Suspense fallback={<div>Loading...</div>}>
+        <Suspense fallback={<UseLoading/>}>
           <Header
             currentUsername={`${currentUser.data.lastname}, ${currentUser.data.firstname}`.toUpperCase()}
             userId={currentUser.data.id}

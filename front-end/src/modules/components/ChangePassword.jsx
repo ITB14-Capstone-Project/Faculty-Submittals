@@ -1,35 +1,74 @@
-import React from 'react' //!! DO NOT REMOVE !!
+import React, { useContext, useEffect, useState } from 'react' //!! DO NOT REMOVE !!
 import ChangePasswordCSS from "../styles/ChangePassword.module.css";
+import { useNavigate } from 'react-router-dom';
+
+import { useChangePassword } from '../hooks/change-password/useChangePassword';
+import { ToastContainer } from 'react-toastify';
+import { useToastMessage } from "../hooks/useToastMessage";
+
+import { AuthContext as FacultyContext } from '../minor_class/Faculty_UI';
+import { AuthContext as AdminContext } from '../major_class/Admin_UI';
 
 const ChangePassword = () => {
-  const handleBackButton = () => {
-    window.location.href = "dashboard";
-  };
+  const { notify } = useToastMessage()
 
-  const handleId = (event) => {
-    // setId(event.target.value);
+  const { id } = useContext(FacultyContext || AdminContext) || {}
+
+  const { changePassword, changePasswordError,
+  changePasswordSuccess } = useChangePassword()
+
+  const navigate = useNavigate()
+  const [ old_password, setOldPasword ] = useState('')
+  const [ password, setNewPassword ] = useState('')
+  const [ typed, setTypedNewPassword ] = useState('')
+
+  const handleBackButton = () => {
+    navigate(-1)
   };
 
   const handleCurrentPassword = (event) => {
-    // setCurrentPassword(event.target.value);
+    setOldPasword(event.target.value);
   };
 
   const handleNewPassword = (event) => {
-    // setNewPassword(event.target.value);
+    setNewPassword(event.target.value);
   };
 
   const handleTypedPassword = (event) => {
-    // setTypedNewPassword(event.target.value);
+    setTypedNewPassword(event.target.value);
   };
 
-  const handleSubmitChangePassword = async () => {
-    // await handleChangePassword();
+  const handleSubmitChangePassword = async (e) => {
+    e.preventDefault()
+
+    if(typed !== password){
+      notify('error', 'Password does not match, try it again!')
+    }
+
+    const data = { id, old_password, password }
+
+    await changePassword(data);
   };
+
+  useEffect(()=>{
+    if(changePasswordError){
+      notify('error', changePasswordError)
+    } else if(changePasswordSuccess){
+      notify('success', changePasswordSuccess)
+    }
+
+  },[ changePasswordError,
+    changePasswordSuccess ])
+
   return (
     <>
       <div className={ChangePasswordCSS["change-password"]}>
         <div className={ChangePasswordCSS["change-password-form"]}>
-          <input type="text" onChange={handleId} placeholder="Type your Id" />
+            <div class={ChangePasswordCSS["danger-zone"]}>
+              <h3>Danger Zone</h3>
+              <p>These actions are irreversible. Please proceed with caution.</p>
+            </div>
+
           <input
             type="password"
             onChange={handleCurrentPassword}
@@ -60,6 +99,7 @@ const ChangePassword = () => {
             Back
           </button>
         </div>
+        <ToastContainer />
       </div>
     </>
   );

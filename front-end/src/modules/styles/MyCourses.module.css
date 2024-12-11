@@ -157,6 +157,28 @@
   transition: color 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
 }
 
+.academic-year-empty{
+  font-weight: bold;
+  font-size: 10px;
+  margin-right: 10px;
+  color: rgb(244, 121, 58);
+  display: flex;
+  align-items: center;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+  background-color: rgba(232, 108, 31, 0.15);
+  padding: 8px 15px;
+  border-radius: 8px;
+  border: 2px solid rgb(244, 121, 58);
+  transition: color 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+
+}
+
+.academic-year-empty:hover{
+  color: #c67314;
+  background-color: rgba(239, 126, 6, 0.25);
+  transform: scale(1.05);
+}
+
 .approval-text:hover {
   color: #2b642d;
   background-color: rgba(76, 175, 80, 0.25);
@@ -278,6 +300,7 @@
 
 /* Responsive Styles */
 @media (max-width: 768px) {
+  
   .search-course-list {
     flex-direction: column;
     align-items: flex-start;
@@ -332,6 +355,7 @@
 }
 
 @media screen and (max-width: 868px) {
+  
   .document-card{
     padding: 20px;
   }
@@ -339,5 +363,11 @@
     display: flex;
     flex-direction: column;
     overflow-x: auto;
+  }
+}
+
+@media (max-width:900px){
+  .academic-year-empty{
+    display: none;
   }
 }

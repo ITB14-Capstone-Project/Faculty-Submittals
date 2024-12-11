@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from "react";
-import { FaUserGraduate } from "react-icons/fa";
+import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import LoginCSS from "../styles/Login.module.css";
 import LogInImage from "../images/ccs-logo.png";
@@ -9,7 +8,7 @@ import ForgotPasswordModal from "./ForgotPasswordModal";
 const LogIn = (props) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const { login, isAuthenticated, error, isLoading } = useAuth();
+  const { login, error, isLoading } = useAuth();
   const navigate = useNavigate();
   const [isClick, setIsClick] = useState(false);
 
@@ -57,34 +56,37 @@ const LogIn = (props) => {
               {error.email ? error.email : error}
             </div>
           )}
-          <label htmlFor="email">Enter your email</label>
-          <span className={LoginCSS["format"]}>
-            Email format: lastname[last 2 digits of your id]@gmail.com
-          </span>
-          <input
-            type="text"
-            placeholder="(e.g. doe21@gmail.com)"
-            name="emal"
-            id={LoginCSS["input-username"]}
-            onChange={(event) =>
-              setEmail(event.target.value.trim().toLowerCase())
-            }
-            required
-          />
-          <label htmlFor="password">Enter your password</label>
-          <input
-            type="password"
-            placeholder="Enter your password"
-            name="password"
-            id={LoginCSS["input-password"]}
-            onChange={(event) => setPassword(event.target.value.trim())}
-            required
-          />
+              <input
+                type="text"
+                placeholder="Enter your email"
+                name="email"
+                id={LoginCSS["input-username"]}
+                onChange={(event) =>
+                  setEmail(event.target.value.trim().toLowerCase())
+                }
+                required
+              />
+          
+            <input
+              type="password"
+              placeholder="Enter your password"
+              name="password"
+              id={LoginCSS["input-password"]}
+              onChange={(event) => setPassword(event.target.value.trim())}
+              required
+            />
+            <span className={LoginCSS["format"]}>
+              <b> Note: </b> 
+              Email format: delacruz<small>(last 2 digits of your id)</small>@gmail.com
+            </span>
 
+      
+          <br/> 
           <button type="submit" disabled={isLoading}>
             {isLoading ? <div className={LoginCSS["spinner"]} /> : "Login"}
           </button>
         </form>
+        
 
         <button
           className={LoginCSS["forgot-password-link"]}

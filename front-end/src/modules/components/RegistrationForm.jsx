@@ -1,25 +1,31 @@
-import React,{ useState } from "react";
+import React,{ useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import RegistrationCSS from "../styles/RegistrationForm.module.css";
 
+import { ToastContainer } from 'react-toastify';
+import { useToastMessage } from "../hooks/useToastMessage";
+import { useRegisterAccount } from "../hooks/register/useRegisterAccount";
+
 const RegistrationForm = () => {
+  const { notify } = useToastMessage()
+
+  const { registerAccount, registerError, registerSuccess } = useRegisterAccount()
+  const navigate = useNavigate()
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
+    middlename: "",
     gender: "",
+    role:"",
+    program:"",
     email: "",
     password: "",
     confirmPassword: "",
   });
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-  };
 
   const handleBack = () => {
-    const role = localStorage.getItem("Role");
-    const url = role === "faculty" ? "/faculty/login" : "/admin/login";
-
-    window.location.href = url;
+    navigate(-1)
   };
 
   const handleChange = (e) => {
@@ -30,13 +36,39 @@ const RegistrationForm = () => {
     });
   };
 
+  const handleRegisterAccount = async (e) => {
+    e.preventDefault()
+
+    const data = {
+      firstname: formData.firstName,
+      lastname: formData.lastName,
+      middlename: formData.middlename,
+      email: formData.email,
+      gender: formData.gender,
+      role: formData.role,
+      program: formData.program,
+      password: formData.password,
+
+    }
+    await registerAccount(data)
+  }
+
+  useEffect(()=>{
+    if(registerError){
+      notify('error', registerError);
+    } else if(registerSuccess){
+      notify('success', registerSuccess);
+    }
+
+  },[ registerError, registerSuccess ])
+
   return (
     <div id={RegistrationCSS["registration"]}>
       <div id={RegistrationCSS["registration-form-container"]}>
         <h2 id={RegistrationCSS["registration-form-title"]}>
           Create an Account
         </h2>
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={(e)=>handleRegisterAccount(e)}>
           <div className={RegistrationCSS["form-group"]}>
             <div className={RegistrationCSS["section-1"]}>
               <input
@@ -48,6 +80,7 @@ const RegistrationForm = () => {
                 value={formData.firstName}
                 required
               />
+
               <input
                 type="text"
                 id={RegistrationCSS["lastName"]}
@@ -58,6 +91,17 @@ const RegistrationForm = () => {
                 required
               />
             </div>
+                    
+            <input
+                  type="text"
+                  id={RegistrationCSS["middlename"]}
+                  name="middlename"
+                  placeholder="Input your Middle Initial/Name..."
+                  onChange={handleChange}
+                  value={formData.middlename}
+                  required
+                />
+                
             <select
               id={RegistrationCSS["gender"]}
               name="gender"
@@ -70,6 +114,33 @@ const RegistrationForm = () => {
               <option value="male">Male</option>
               <option value="female">Female</option>
             </select>
+
+            <select
+              id={RegistrationCSS["role"]}
+              name="role"
+              onChange={handleChange}
+              value={formData.role}
+              required
+            >
+              <option value="">Select your role</option>
+              <option value="faculty_member">Faculty Member</option>
+              <option value="admin_dean">Dean</option>
+              <option value="admin_department_chair">Department Chair</option>
+              <option value="admin_secretary">Secretary</option>
+            </select>
+
+            <select
+              id={RegistrationCSS["program"]}
+              name="program"
+              onChange={handleChange}
+              value={formData.program}
+              required
+            >
+              <option value="">Select your program</option>
+              <option value="computer_science">Computer Science</option>
+              <option value="information_technology">Information Technology</option>
+            </select>
+
             <input
               type="email"
               id={RegistrationCSS["email"]}
@@ -106,6 +177,7 @@ const RegistrationForm = () => {
           </button>
         </form>
       </div>
+      <ToastContainer />
     </div>
   );
 };

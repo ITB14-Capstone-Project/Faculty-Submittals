@@ -1,4 +1,4 @@
-import React, { Suspense, createContext } from "react";
+import React, { Suspense } from "react";
 import { useCurrentUser } from "../hooks/users/useCurrentUser";
 import UseLoading from "../hooks/useLoading";
 import { useFetchPrivileges } from "../hooks/privileges/useFetchPrivileges";
@@ -58,7 +58,7 @@ const Admin_UI = () => {
       }}
     >
       <div className="App">
-        <Suspense fallback={<div>Loading...</div>}>
+        <Suspense fallback={<UseLoading/>}>
           <Header
             currentUsername={`${currentUser.data.lastname}, ${currentUser.data.firstname}`.toUpperCase()}
             userId={currentUser.data.id}

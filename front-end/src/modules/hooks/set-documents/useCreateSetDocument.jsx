@@ -38,7 +38,7 @@ export const useCreateSetDocument = () => {
             errorMessage = 'Some documents are already assigned!'
             break;
           case 500:
-            errorMessage = `Internal Server Error. ${err.response.data.message || ""}`;
+            errorMessage = `Internal Server Error. ${err.response.data.error || ""}`;
             break;
           default:
             errorMessage = "An unexpected error occurred.";

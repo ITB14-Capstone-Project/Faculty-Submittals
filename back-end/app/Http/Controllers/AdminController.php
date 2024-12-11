@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
 use App\Models\Courses;
@@ -126,35 +125,6 @@ class AdminController
         ]);
     }
 
-    function login(Request $request)
-    {
-        $rule = ['email' => 'required|email', "password" => 'required'];
-        $validator = Validator::make($request->all(), $rule);
-
-        $currentUser = User::where('email', $request->email)->first();
-
-        if ($validator->fails()) {
-            return response()->json(
-                [
-                    'status' => 422,
-                    'message' => $validator->messages()
-                ],
-                422
-            );
-        }
-
-        if (!$currentUser) {
-            return response()->json(['status' => 401, 'message' => 'Wrong Email!'], 401);
-        } else if (!Hash::check($request->password, $currentUser->password)) {
-            return response()->json(['status' => 401, 'message' => 'Wrong Password!'], 401);
-        } else {
-            return response()->json([
-                'status' => 200,
-                'data' => $currentUser,
-                'token' => $currentUser->createToken('token')->plainTextToken
-            ], 200);
-        }
-    }
 
     function fetchFacultyUsers()
     {
@@ -187,7 +157,7 @@ class AdminController
     {
         try {
 
-            $data = User::with('user_credentials')->select(
+            $data = User::select(
                 'id',
                 'firstname',
                 'lastname',
@@ -230,7 +200,7 @@ class AdminController
 
             // Hash the password
             $validatedData = $validator->validated();
-            $validatedData['password'] = Hash::make($validatedData['password']);
+            $validatedData['password'] = encrypt($validatedData['password']);
 
             $user = User::create($validatedData);
 
@@ -269,7 +239,7 @@ class AdminController
             $validatedData = $validator->validated();
 
             if (isset($validatedData['password'])) {
-                $validatedData['password'] = Hash::make($validatedData['password']);
+                $validatedData['password'] = encrypt($validatedData['password']);
             }
 
             $user->update($validatedData);
@@ -644,6 +614,10 @@ class AdminController
                 'due_date' => 'required|date_format:Y-m-d H:i:s',
                 'assigned_by' => 'required|string',
                 'assigned_date' => 'required|date',
+
+                // 'semester' => 'required|in:first_semester,second_semester',
+                // 'start_year' => 'required|exists:academic_years,start_year',
+                // 'end_year' => 'required|exists:academic_years,end_year'
             ]);
 
             if ($validator->fails()) {
@@ -667,13 +641,6 @@ class AdminController
             $validatedData['assigned_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
 
             $document = SetDocuments::create($validatedData);
-
-            AcademicYear::create([
-                'user_id' => $validatedData['user_id'],
-                'start_year' => $request->start_year,
-                'end_year' => $request->end_year,
-                'semester' => $request->semester
-            ]);
 
             return response()->json([
                 'message' => 'Document created successfully!',

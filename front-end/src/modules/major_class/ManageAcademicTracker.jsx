@@ -22,7 +22,7 @@ const ManageAcademicTracker = () => {
 
   const { showPromptAcademicYear } = useConfirmation()
   const { notify } = useToastMessage();
-  const { id } = useContext(AuthContext) || {};
+  const { id } = useContext(AuthContext ) || {} ;
 
   const { facultyMembers } = useFetchFacultyMembers();
   const { setDocuments, documentsLoading } = useFetchSetDocuments();
@@ -85,7 +85,7 @@ const ManageAcademicTracker = () => {
       setFirstTableDataAdmin(formattedDocuments);
     }
 
-    if (academicYear.length > 0) {
+    if (academicYear) {
       setAcademicYears(academicYear.map(ay => ({
         id: ay.id,
         startYear: ay.start_year,
@@ -114,7 +114,7 @@ const ManageAcademicTracker = () => {
       notify('error', createAcademicYearError);
     } else if(changeAcademicYearSuccess){
       notify('success', changeAcademicYearSuccess);
-      refetchAcademicYear()
+      window.location.reload()
     }
   },[createAcademicYearSuccess, createAcademicYearError, changeAcademicYearError, changeAcademicYearSuccess])
 

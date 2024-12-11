@@ -34,7 +34,7 @@
     padding: 2rem;
     border-radius: 1rem;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
-    max-height: 35rem;
+    max-height: 40rem;
     width: 25rem;
     display: flex;
     flex-direction: column;
@@ -200,7 +200,6 @@
 .format {
   font-size: .6rem;
   color: #f4793a;
-  font-weight: bold;
 }
 
 .admin-role-card{

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import SideBarCSS from "../styles/SideBar.module.css";
+import MyCoursesCSS from "../styles/MyCourses.module.css";
 import DeptLogo from "../images/ccs-logo.png";
 import {
   FaChromecast,
@@ -24,7 +25,9 @@ import { AiOutlineFileDone } from "react-icons/ai";
 import { AuthContext as AdminContext } from "../major_class/Admin_UI";
 import { AuthContext as FacultyContext } from "../minor_class/Faculty_UI";
 
+
 const SideBar = (props) => {
+  
   const facultyContext = useContext(FacultyContext);
   const adminContext = useContext(AdminContext);
 
@@ -50,11 +53,17 @@ const SideBar = (props) => {
 
   useEffect(() => {
     setSelectedItem("");
-
     if (currentAcademicYear) {
-      setSemester({
-        sem: currentAcademicYear.semester === 'first_semester' ? 'First Semester' : currentAcademicYear.semester === 'second_semester' && 'Second Semester',
+
+      const data = {
+        semester: currentAcademicYear.semester ==='first_semester' ? 'First Semester' :
+          currentAcademicYear.semester === 'second_semester' ? 'Second Semester' : '' ,
+
         schoolYear: `A.Y. ${currentAcademicYear.start_year} - ${currentAcademicYear.end_year}`
+      }
+      setSemester({
+        semester: data.semester,
+        schoolYear: data.schoolYear
       });
     }
     
@@ -81,10 +90,20 @@ const SideBar = (props) => {
       <div className={SideBarCSS["system-name"]}>
         <h5>Document Submittals Monitoring System</h5>
       </div>
-      <div className={SideBarCSS["semestral-info"]}>
-        <h4>{semesters.sem}</h4>
-        <span>{semesters.schoolYear}</span>
-      </div>
+      {currentAcademicYear.semester  ? 
+      (
+        <div className={SideBarCSS["semestral-info"]}>
+          <h4>{semesters.semester}</h4>
+          <span>{semesters.schoolYear}</span>
+        </div>
+      )
+      :
+      ( 
+          <span className={MyCoursesCSS['academic-year-empty']}>
+          "No Academic Yet, Create New!"
+          </span>
+      )}
+      
       <nav>
         {props.type === "faculty" ? (
           <>

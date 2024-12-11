@@ -6,7 +6,6 @@
     width: 100%;
     height: 100%;
     display: flex;
-    align-items: center;
     justify-content: center;
     background-color: rgba(70, 67, 66, 0.8);
 }
@@ -23,10 +22,12 @@
 }
 
 #registration-form-container {
+  margin: 50px;
   background-color: #fff;
   padding: 2rem;
   border-radius: 1rem;
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+  height: 59rem;
   width: 35rem;
   display: flex;
   flex-direction: column;
@@ -106,7 +107,7 @@
   cursor: pointer;
   font-size: 15px;
   width: 100%;
-  padding: 20px ; 
+  padding: 20px; 
   border: 1px solid #cccccc;
   border-radius: 8px;
   box-sizing: border-box;
@@ -140,4 +141,14 @@
   color: #dc3545;
   margin-top: 15px;
   font-size: 16px;
+}
+
+#middlename, #password, #confirmPassword{
+  margin-top: 10px;
+}
+
+@media (max-height: 1000px){
+  #registration{
+    overflow-x: auto;
+  }
 }

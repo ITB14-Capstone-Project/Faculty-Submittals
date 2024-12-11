@@ -24,8 +24,9 @@ return new class extends Migration
             $table->datetime('assigned_date');
             $table->enum('flag',['new', 'old'])->default('new')->nullable();
 
-            $table->enum('current_semester', ["first_semester", "second_semester"]);
-            $table->string('current_school_year');
+            // $table->enum('semester', ["first_semester", "second_semester"]);
+            // $table->string('start_year');
+            // $table->string('end_year');
             
             $table->timestamps();
 
