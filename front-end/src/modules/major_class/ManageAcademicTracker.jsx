@@ -5,32 +5,26 @@ import styles_Submitted_Requirements from "../styles/SubmittedRequirements.modul
 import { useSearchBar } from "../hooks/useSearchBar";
 import UseLoading from "../hooks/useLoading";
 import useToggleRecords from "../hooks/useToggleRecords";
+
 import { useFetchSetDocuments } from "../hooks/set-documents/useFetchSetDocuments";
 import { useFormatDate } from "../hooks/useFormatDate";
 import { useFetchFacultyMembers } from "../hooks/users/useFetchFacultyMembers";
-import { useCreateAcademicYear } from "../hooks/academic-year/useCreateAcademicYear";
-import { AuthContext } from '../major_class/Admin_UI';
 
 import { useFetchAcademicYear } from "../hooks/academic-year/useFetchAcademicYear";
-import { ToastContainer } from "react-toastify";
-import { useToastMessage } from "../hooks/useToastMessage";
-
-import { useConfirmation } from "../hooks/useConfirmation"
-import { useChangeAcademicYear } from "../hooks/academic-year/useChangeAcademicYear";
 
 const ManageAcademicTracker = () => {
-
-  const { showPromptAcademicYear } = useConfirmation()
-  const { notify } = useToastMessage();
-  const { id } = useContext(AuthContext ) || {} ;
-
   const { facultyMembers } = useFetchFacultyMembers();
   const { setDocuments, documentsLoading } = useFetchSetDocuments();
-  const { createAcademicYear, createAcademicYearError, createAcademicYearSuccess } = useCreateAcademicYear(); 
-  const { changeAcademicYear, changeAcademicYearError, changeAcademicYearSuccess }= useChangeAcademicYear()
-  const { academicYear, refetchAcademicYear } = useFetchAcademicYear(); 
+  const { academicYear } = useFetchAcademicYear()
 
   const { formatDate } = useFormatDate();
+ 
+  const [searchTerm, setSearchTerm] = useState("");
+  const [firstTableDataAdmin, setFirstTableDataAdmin] = useState([]);
+  const [secondTableDataAdmin, setSecondTableDataAdmin] = useState([]);
+
+  const [selectedYearSemester, setSelectedYearSemester] = useState("");
+
   const [academicYears, setAcademicYears] = useState([
     {
       id: '',
@@ -38,21 +32,10 @@ const ManageAcademicTracker = () => {
       endYear: '',
       semester: ''
     }]);
-  
-  const [selectedYearSemester, setSelectedYearSemester] = useState("");
-  const [YearSemestertoChange, setYearSemestertoChange] = useState("");
-  const [newStartYear, setNewStartYear] = useState("");
-  const [newEndYear, setNewEndYear] = useState("");
-  const [newSemesters, setNewSemesters] = useState([]);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [firstTableDataAdmin, setFirstTableDataAdmin] = useState([]);
-  const [secondTableDataAdmin, setSecondTableDataAdmin] = useState([]);
-  
+
   const { getFilteredData } = useSearchBar();
   const { visibleRecords, handleToggleRecords, showAllRecords } = useToggleRecords();
 
-  const [isAddAcademicYear, setisAddAcademicYear] = useState(false)
-  const [isChangeAcademicYear, setisChangeAcademicYear] = useState(false)
   const [showSecondTable, setShowSecondTable] = useState(false);
   const [selectedDocumentId, setSelectedDocumentId] = useState(null);
 
@@ -93,30 +76,9 @@ const ManageAcademicTracker = () => {
         semester: ay.semester
       })));
     }
+
   }, [setDocuments, facultyMembers, academicYear]);
 
-  
-  useEffect(()=>{
-    if(createAcademicYearSuccess){
-      setisAddAcademicYear(false)
-
-      setNewStartYear("");
-      setNewEndYear("");
-      setNewSemesters([])
-
-      notify('success', createAcademicYearSuccess);
-
-      refetchAcademicYear()
-
-    } else if(createAcademicYearError){
-      notify('error', createAcademicYearError);
-    } else if(changeAcademicYearError){
-      notify('error', createAcademicYearError);
-    } else if(changeAcademicYearSuccess){
-      notify('success', changeAcademicYearSuccess);
-      window.location.reload()
-    }
-  },[createAcademicYearSuccess, createAcademicYearError, changeAcademicYearError, changeAcademicYearSuccess])
 
   const handleSearchAndFilter = () => {
     const [startYear, endYear] = selectedYearSemester.split(" - ")[0].split("-").map(Number);
@@ -154,33 +116,11 @@ const ManageAcademicTracker = () => {
     setSelectedYearSemester(event.target.value);
   };
 
-  const handleaChangingYearSemesterChange = (event) => {
-    setYearSemestertoChange(event.target.value);
-  };
+  
 
   const handleSearchChange = (event) => {
     setSearchTerm(event.target.value);
   };
-
-  const addNewAcademicYear = async () => {
-
-          await createAcademicYear({
-            user_id: id,
-            start_year: newStartYear,
-            end_year: newEndYear,
-            semester: newSemesters, 
-          })
-  };
-
-  const handlechangeAcademicYear = async (id) => {
-       
-    const confirmDialog = await showPromptAcademicYear()
-  
-    if(confirmDialog){
-      await changeAcademicYear(id)
-    }
-};
-
 
   if (documentsLoading) return <UseLoading />;
 
@@ -188,17 +128,7 @@ const ManageAcademicTracker = () => {
     <div className={styles["main-content"]}>
       <div className={styles.container}>
         <h1 className={styles.title}>Manage Academic Tracker</h1>
-
-      <div className={ManageUserCSS['align']} style={{ gap: '10px', justifyContent:'space-between' }}>
-          <button onClick={()=>setisAddAcademicYear(true)} className={`${styles.button} ${styles.addButton}`}>
-              Add New Academic Year
-          </button>
-
-          <button onClick={()=>setisChangeAcademicYear(true)} className={`${styles.button} ${styles.changeButton}`}>
-              Change Academic Year
-          </button>
-      </div>  
-      
+ 
         {/* Search Bar */}
         <label htmlFor="filterResult" className={styles.searchLabel}>
           Filter Results
@@ -335,100 +265,7 @@ const ManageAcademicTracker = () => {
           )}
         </div>
 
-        {isAddAcademicYear && (
-
-          <div className={ManageUserCSS['modal']}>
-              <div className={ManageUserCSS['modalContent']}>
-              <span 
-                className={ManageUserCSS['close']} 
-                style={{marginTop: '-10px'}}
-                onClick={()=>setisAddAcademicYear(false)}
-              >
-                &times;
-              </span>
-
-              <h2 className={styles.dropdownLabel}>Add New Academic Year</h2>
-                <br/>
-                <label htmlFor="newStartYear" className={styles.dropdownLabel}>
-                  New Start Year
-                </label>
-                <input
-                  type="number"
-                  id="newStartYear"
-                  value={newStartYear}
-                  onChange={(e) => setNewStartYear(e.target.value)}
-                  className={styles.dropdown}
-                  placeholder="Enter start year (e.g., 2024)"
-                />
-
-                <label htmlFor="newEndYear" className={styles.dropdownLabel}>
-                  New End Year
-                </label>
-                <input
-                  type="number"
-                  id="newEndYear"
-                  value={newEndYear}
-                  onChange={(e) => setNewEndYear(e.target.value)}
-                  className={styles.dropdown}
-                  placeholder="Enter end year (e.g., 2025)"
-                />
-
-                <button onClick={addNewAcademicYear} className={`${styles.button} ${styles.addButton}`}>
-                  Add 
-                </button>
-            </div>
-          </div>
-        )}
-
-
-      {isChangeAcademicYear && (
-        <div className={ManageUserCSS['modal']}>
-          <div className={ManageUserCSS['modalContent']}>
-            <span 
-              className={ManageUserCSS['close']} 
-              style={{ marginTop: '-10px' }}
-              onClick={() => setisChangeAcademicYear(false)}
-            >
-              &times;
-            </span>
-
-            <h2 className={styles.dropdownLabel}>Change a new Academic Year</h2>
-            <br />
-            <label htmlFor="year-semester" className={styles.dropdownLabel}>
-              Select Year & Semester
-            </label>
-
-            <select
-              id="year-semester"
-              value={YearSemestertoChange}
-              onChange={handleaChangingYearSemesterChange}
-              className={styles.dropdown}
-            >
-              <option value=''>Select Here...</option>
-              
-              {academicYears.map((data) => (
-                <option
-                  key={data.id} 
-                  value={data.id}
-                >
-                  {data.startYear}-{data.endYear} - {data.semester === 'first_semester' ? 'First Semester' : data.semester === 'second_semester' && 'Second Semester'}
-                </option>
-              ))}
-            </select>
-
-            <button 
-              onClick={() => handlechangeAcademicYear(YearSemestertoChange)} 
-              className={`${styles.button} ${styles.addButton}`}
-            >
-              Change 
-            </button>
-          </div>
-        </div>
-      )}
-
       </div>
-
-      <ToastContainer />
     </div>
   );
 };

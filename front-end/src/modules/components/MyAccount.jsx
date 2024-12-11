@@ -13,7 +13,7 @@ const MyAccount = () => {
   const facultyContext = useContext(FacultyAuthContext);
   
   const context = adminContext || facultyContext;
-  const { id, role } = context || {};
+  const { id, role, fullname } = context || {};
 
   const [loading, setLoading] = useState(true);
   const [currentUser, setCurrentUser] = useState(null);
@@ -37,7 +37,7 @@ const MyAccount = () => {
 
   if (loading) return <UseLoading />;
 
-  const { firstname, lastname, middlename, gender, department } = currentUser || {};
+  const { firstname, lastname, middlename, department } = currentUser || {};
 
   return (
     <div className={MyAccountCSS["profile-container"]}>
@@ -51,7 +51,7 @@ const MyAccount = () => {
             />
           </div>
 
-          <h2>{`${firstname} ${middlename} ${lastname}` || "Please Contact Admin for Support"}</h2>
+          <h2>{ fullname || "Please Contact Admin for Support"}</h2>
           <p className={MyAccountCSS["profile-role"]}>
             {role === 'admin_dean' ? 'Dean' : 
               role === 'admin_department_chair' ? 'Department Chair' : 
@@ -68,11 +68,7 @@ const MyAccount = () => {
             <span className={MyAccountCSS["profile-value"]}>{id || "--"}</span>
           </div>
           <div className={MyAccountCSS["profile-row"]}>
-            <span className={MyAccountCSS["profile-label"]}>Sex:</span>
-            <span className={MyAccountCSS["profile-value"]}>{gender || "--"}</span>
-          </div>
-          <div className={MyAccountCSS["profile-row"]}>
-            <span className={MyAccountCSS["profile-label"]}>Department:</span>
+            <span className={MyAccountCSS["profile-label"]}>Program:</span>
             <span className={MyAccountCSS["profile-value"]}>{department?.replace(/_/g, " ") || "--"}</span>
           </div>
         </div>

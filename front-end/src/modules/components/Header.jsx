@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useContext } from 'react';
-import { FaRegBell, FaBell } from 'react-icons/fa';
+import { FaRegBell, FaBell, FaCalendarAlt, FaCalendarPlus} from 'react-icons/fa';
 import { BsFilePerson } from 'react-icons/bs';
 import { FiUser, FiUnlock } from 'react-icons/fi';
 import { MdLogout } from 'react-icons/md';
 import HeaderCSS from '../styles/Header.module.css';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useFormatDate } from '../hooks/useFormatDate';
 import { useFetchNotifications } from '../hooks/notifications/useFetchNotifications';
 import { AuthContext as FacultyContext } from '../minor_class/Faculty_UI';
@@ -13,6 +13,9 @@ import { useSubmittalsNotified } from '../hooks/notifications/useSubmittalsNotif
 import { useTeachingLoadsNotified } from '../hooks/notifications/useTeachingLoadsNotified';
 import { useSetDocumentsNotified } from '../hooks/notifications/useSetDocumentsNotified';
 import { useResubmitCommentsNotified } from '../hooks/notifications/useResubmitCommentsNotified';
+
+import AddAcademicYearModal from "../major_class/AddAcademicYearModal";
+import ChangeAcademicYearModal  from "../major_class/ChangeAcademicYearModal";
 
 const Header = (props) => {
   const { formatDate } = useFormatDate();
@@ -23,14 +26,19 @@ const Header = (props) => {
   const { teachingLoadsNotified } = useTeachingLoadsNotified()
   const { setDocumentsNotified } = useSetDocumentsNotified()
 
+
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
+  const [isAddAcademicYear, setisAddAcademicYear] = useState(false)
+  const [isChangeAcademicYear, setisChangeAcademicYear] = useState(false)
+
   const [formattedNotifications, setFormattedNotifications] = useState([]);
   const facultyContext = useContext(FacultyContext);
   const adminContext = useContext(AdminContext);
 
   const context = adminContext || facultyContext;
   const { privilegesFaculty, role } = context || {};
+
 
   const logout = () => {
     localStorage.removeItem('token');
@@ -154,13 +162,46 @@ const Header = (props) => {
             role === 'admin_secretary' ? 'Secretary' : 
             role === 'faculty_member' ? 'Faculty Member' : 
           '--'}
-            { /* role.replace(/_/g, ' ').toUpperCase() */ }
+
           </li>
         </ul>
       </div>
 
       <div className={HeaderCSS['header-right-container']}>
         <ul className={HeaderCSS['header-right-info']}>
+          <li className={HeaderCSS['dropdown']}>
+            <button
+              className={HeaderCSS['dropdown-button']}
+              onClick={() => setisAddAcademicYear(true)}
+              style={{ background: 'none', border: 'none' }}
+            >
+              <FaCalendarPlus style={{ color: 'white' }} />
+            </button>
+            {isAddAcademicYear && (
+              <AddAcademicYearModal 
+                isAddAcademicOpen={isAddAcademicYear} 
+                isAddAcademicClose={() => setisAddAcademicYear(false)}
+              />
+            )}
+          </li>
+
+
+          <li className={HeaderCSS['dropdown']}>
+            <button
+              className={HeaderCSS['dropdown-button']}
+              onClick={() => setisChangeAcademicYear(true)}
+              style={{ background: 'none', border: 'none' }}
+            >
+              <FaCalendarAlt style={{ color: 'white' }} />
+            </button>
+            {isChangeAcademicYear && (
+              <ChangeAcademicYearModal 
+                isChangeAcademicOpen={isChangeAcademicYear} 
+                isChangeAcademicClose={() => setisChangeAcademicYear(false)}
+              />
+            )}
+          </li>
+
           <li className={HeaderCSS['dropdown']} onClick={toggleNotification}>
             {isNotificationOpen ? <FaBell style={{ fontSize: '1.2rem' }} /> : <FaRegBell style={{ fontSize: '1.2rem' }} />}
             <span className={formattedNotifications.length <= 0 ? HeaderCSS['hide'] : HeaderCSS['dropdown-notification-count']}>
@@ -261,7 +302,8 @@ const Header = (props) => {
               </a>
             </div>
           </li>
-        </ul>
+        </ul>  
+  
       </div>
     </header>
   );

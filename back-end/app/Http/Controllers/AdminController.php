@@ -984,7 +984,7 @@ class AdminController
 
             AcademicYear::where('id', '!=', $id)->update(['isCurrentYear' => 'false']);  
 
-            return response()->json(['message' => 'Academic Year Successfully changed!'], 200);
+            return response()->json(['message' => 'Academic Year Changed!'], 200);
 
         }catch(\Throwable $th){
             return response()->json(['error' => $th->getMessage()], 500);

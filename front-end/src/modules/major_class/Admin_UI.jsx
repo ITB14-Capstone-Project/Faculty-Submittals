@@ -50,7 +50,7 @@ const Admin_UI = () => {
       value={{
         role: currentUser.data.role,
         id: currentUser.data.id,
-        fullname: `${currentUser.data.lastname}, ${currentUser.data.firstname}`.toUpperCase(),
+        fullname: `${currentUser.data.lastname}, ${currentUser.data.firstname} ${currentUser.data.middlename} `.toUpperCase(),
         department: currentUser.data.department,
         privilegeDeptChair,
         privilegeSecretary,

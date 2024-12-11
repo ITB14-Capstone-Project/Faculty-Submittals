@@ -258,7 +258,7 @@ const ManageUsers = () => {
             <th>Gender</th>
             <th>Role</th>
             <th>Email</th>
-            <th>Department</th>
+            <th>Program</th>
             <th>Action</th>
           </tr>
         </thead>
@@ -467,7 +467,7 @@ const ManageUsers = () => {
 
               {role === "admin_department_chair" && (
                 <div>
-                  <label htmlFor="department">Department:</label>
+                  <label htmlFor="department">Program:</label>
                   <select
                     className={styles.inputField}
                     id="department"
@@ -476,7 +476,7 @@ const ManageUsers = () => {
                     onChange={handleInputChange}
                     required
                   >
-                    <option value="">Please Select Department</option>
+                    <option value="">Please Select Program</option>
                     <option value="information_technology">IT</option>
                     <option value="computer_science">CS</option>
                   </select>
@@ -546,7 +546,7 @@ const ManageUsers = () => {
                 : "--"}
             </p>
             <p>
-              <b>Department:</b> {UserInfoData.department ?? "--"}
+              <b>Program:</b> {UserInfoData.department ?? "--"}
             </p>
           </div>
         </div>

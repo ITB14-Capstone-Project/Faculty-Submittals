@@ -12,7 +12,11 @@ import { AuthContext as AdminContext } from '../major_class/Admin_UI';
 const ChangePassword = () => {
   const { notify } = useToastMessage()
 
-  const { id } = useContext(FacultyContext || AdminContext) || {}
+  const facultyContext = useContext(FacultyContext);
+  const adminContext = useContext(AdminContext);
+
+  const context = adminContext || facultyContext;
+  const { id } = context || {};
 
   const { changePassword, changePasswordError,
   changePasswordSuccess } = useChangePassword()

@@ -46,7 +46,7 @@ const Faculty_UI = () => {
       value={{
         role: currentUser.data.role,
         id: currentUser.data.id,
-        fullname: `${currentUser.data.lastname}, ${currentUser.data.firstname}`.toUpperCase(),
+        fullname: `${currentUser.data.lastname}, ${currentUser.data.firstname} ${currentUser.data.middlename}`.toUpperCase(),
         email: currentUser.data.email,
         privilegesFaculty,
         currentAcademicYear,

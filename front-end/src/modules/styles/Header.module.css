@@ -51,7 +51,10 @@ header {
   font-size: 11px;
   margin-left: 1rem;
 }
-
+.dropdown-button{
+  display: flex;
+  align-items: center;
+}
 .hide{
  display: none;
 }
@@ -65,7 +68,7 @@ header {
 }
 
 .header-right-info li {
-  margin: 0 1rem;
+  margin: 0 10px;
   line-height: .5rem;
 }
 
@@ -203,7 +206,7 @@ header {
     width: 10px;  
   }
 }
-@media (max-width: 44rem){
+@media (max-width: 34rem){
   .dropdown-notification{
     max-width: 11rem;
   }
@@ -222,7 +225,7 @@ header {
     }
     .header-right-container ul{
       display: grid;
-      grid-template-columns: 30px 1fr; 
+      grid-template-columns: 20px 30px 20px 30px;
     }
 
 }

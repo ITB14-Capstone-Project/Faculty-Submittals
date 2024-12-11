@@ -90,7 +90,7 @@ const SideBar = (props) => {
       <div className={SideBarCSS["system-name"]}>
         <h5>Document Submittals Monitoring System</h5>
       </div>
-      {currentAcademicYear.semester  ? 
+      {currentAcademicYear?.semester  ? 
       (
         <div className={SideBarCSS["semestral-info"]}>
           <h4>{semesters.semester}</h4>
@@ -100,7 +100,7 @@ const SideBar = (props) => {
       :
       ( 
           <span className={MyCoursesCSS['academic-year-empty']}>
-          "No Academic Yet, Create New!"
+          "No Academic Year Assigned!"
           </span>
       )}
       

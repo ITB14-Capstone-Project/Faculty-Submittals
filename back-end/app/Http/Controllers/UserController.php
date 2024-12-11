@@ -98,7 +98,7 @@ class UserController
 
             if($validatedData['old_password'] !== decrypt($existsUser->password)){
                
-                return response()->json(['error' => decrypt($existsUser->password)], 400); 
+                return response()->json(['error' => 'Password does not match in our record!'], 400); 
             } 
    
                 $validatedData['password'] = encrypt($validatedData['password']);    
