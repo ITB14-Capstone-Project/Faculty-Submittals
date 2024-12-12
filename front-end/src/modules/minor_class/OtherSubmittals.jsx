@@ -27,7 +27,7 @@ import { useFetchSetDocuments } from "../hooks/set-documents/useFetchSetDocument
 
 function OtherSubmittals() {
   const location = useLocation();
-  const { document, selectedCourses = [] } = location.state || {};
+  let { document = [] } = location.state || {};
 
   const { id } = useContext(AuthContext) || {};
   const { otherDocuments, refetchSetDocuments, documentsLoading } = useFetchSetDocuments(id)
@@ -78,7 +78,6 @@ function OtherSubmittals() {
 
     const dataToBePost = { 
       id, 
-      course: selectedCourses,
       document_id: idx,
       file 
     };
@@ -137,7 +136,6 @@ function OtherSubmittals() {
         setLoadingDocumentId(idx);
         const dataToBePost = { 
           id, 
-          course: selectedCourses,
           document_id: idx,
           file 
         };
@@ -187,14 +185,21 @@ function OtherSubmittals() {
     setisModalViewComment(true)
   }
 
-  if(documentsLoading) return <UseLoading/>
+  // 10 - seconds, reminder for other documents will automatically cleared
+  setInterval(()=>{
+    if(document.length > 0){
+      document = [] 
+    }
+  }, 10000)
 
+  if(documentsLoading) return <UseLoading/>
+ 
   return (
     <div className={MyCoursesCSS["course-list"]}> 
   
       <div className={MyCoursesCSS["course-document-cards"]}>
         {filteredDocumentsData.length <= 0 ? <NoRecordsFound /> : 
-          ( document ? 
+          ( document.length > 0 ? 
             filteredDocumentsData.filter(val => val.document_name === document) : 
             filteredDocumentsData
           ).map((document, index) => (

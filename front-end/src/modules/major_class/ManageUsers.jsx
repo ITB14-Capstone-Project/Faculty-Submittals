@@ -28,15 +28,17 @@ const ManageUsers = () => {
   const { showDeleteUser } = useConfirmation();
   const { notify } = useToastMessage();
 
+  /*-- reserve -- 
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+
+   const togglePasswordVisibility = () => {
+       setIsPasswordVisible((prevState) => !prevState);
+     };
+  */
 
   const { visibleRecords, handleToggleRecords, showAllRecords } =
     useToggleRecords();
   const [searchTerm, setSearchTerm] = useState("");
-
-  const togglePasswordVisibility = () => {
-    setIsPasswordVisible((prevState) => !prevState);
-  };
 
   const [UserInfo, setUserInfo] = useState(false);
   const [UserInfoData, setUserInfoData] = useState({});

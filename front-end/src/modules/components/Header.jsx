@@ -56,7 +56,7 @@ const Header = (props) => {
             assigned_by: notif.assigned_by,
             course_description: notif.course_description,
             assigned_date: notif.assigned_date,
-            link: '/faculty/courses',
+            link: notif.course ? '/faculty/courses' : '/faculty/other-submittals',
             state: { course_code: notif.course }
           }));
         allNotifications.push(...facultyNotifications);
@@ -72,7 +72,7 @@ const Header = (props) => {
             assigned_date: notif.assigned_date,
             due_date: notif.due_date,
             course_code: notif.course || '--',
-            link: '/faculty/courses',
+            link: notif.course ? '/faculty/courses' : '/faculty/other-submittals',
             state: { document: notif.document_name, course_code: notif.course }
           }));
         allNotifications.push(...documentNotifications);
@@ -87,7 +87,7 @@ const Header = (props) => {
             document_name: notif.document_name,
             resubmission_message: notif.resubmission_message,
             resubmission_date: notif.resubmission_date,
-            link: '/faculty/courses',
+            link: notif.course_code ? '/faculty/courses' : '/faculty/other-submittals',
             state: { document: notif.document_name, course_code: notif.course_code }
           }));
         allNotifications.push(...adminNotifications);

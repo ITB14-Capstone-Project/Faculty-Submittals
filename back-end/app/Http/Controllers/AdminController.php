@@ -741,6 +741,7 @@ class AdminController
                 $findId->resubmission_message = $request->resubmission_message;
                 $findId->resubmission_date = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
                 $findId->status = 'resubmission';
+                $findId->flag = 'new';
                 $findId->save();
 
                 return response()->json(['message' => 'Resubmitted Successfully!', 'data' => $findId], 200);

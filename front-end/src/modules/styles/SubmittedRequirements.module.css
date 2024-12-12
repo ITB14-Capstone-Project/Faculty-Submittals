@@ -204,7 +204,7 @@
 
 @keyframes bounce {
   40% {
-    box-shadow: 10px 1px 10px 10px rgb(250, 91, 11);
+    border: 5px solid rgb(250, 91, 11);
   }
 }
 

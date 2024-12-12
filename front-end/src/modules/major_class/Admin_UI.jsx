@@ -58,7 +58,6 @@ const Admin_UI = () => {
       }}
     >
       <div className="App">
-        <Suspense fallback={<UseLoading/>}>
           <Header
             currentUsername={`${currentUser.data.lastname}, ${currentUser.data.firstname}`.toUpperCase()}
             userId={currentUser.data.id}
@@ -68,7 +67,6 @@ const Admin_UI = () => {
           <MainContent />
           <Footer />
           <SideBar sideBarOptions={sideBarOptions} type="admin" />
-        </Suspense>
       </div>
     </AuthContext.Provider>
   );

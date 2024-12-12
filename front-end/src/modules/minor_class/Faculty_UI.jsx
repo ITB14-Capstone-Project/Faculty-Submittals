@@ -53,7 +53,6 @@ const Faculty_UI = () => {
       }}
     >
       <div className="App">
-        <Suspense fallback={<UseLoading/>}>
           <Header
             currentUsername={`${currentUser.data.lastname}, ${currentUser.data.firstname}`.toUpperCase()}
             userId={currentUser.data.id}
@@ -63,7 +62,6 @@ const Faculty_UI = () => {
           <MainContent />
           <Footer />
           <SideBar sideBarOptions={sideBarOptions} type="faculty" />
-        </Suspense>
       </div>
     </AuthContext.Provider>
   );

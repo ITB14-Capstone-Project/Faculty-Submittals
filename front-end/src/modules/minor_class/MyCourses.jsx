@@ -8,7 +8,6 @@ import { AuthContext } from "./Faculty_UI";
 import { useAssignedDocuments } from "../hooks/set-documents/useAssignedDocuments";
 import TeachingLoads from "./TeachingLoads";
 import DocumentViewer from "./DocumentViewer";
-import OtherSubmittals from "./OtherSubmittals";
 
 
 const MyCourses = () => {
@@ -55,7 +54,7 @@ const MyCourses = () => {
   const handleBack = () => {
     setShowDocuments(false);
     setSelectedCourse("");
-    navigate("/faculty/courses", { state: { selectedCourses: [] } });
+    navigate("/faculty/courses", { state: { selectedCourses: [], document: [] } });
   };
 
   const handleSearchChange = (e) => {

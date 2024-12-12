@@ -6,6 +6,8 @@ import UseLoading from "../hooks/useLoading";
 import NoRecordsFound from "../hooks/useNoRecordsFound";
 import { useFetchSetDocuments } from "../hooks/set-documents/useFetchSetDocuments";
 import { useFormatDate } from "../hooks/useFormatDate";
+import { useSearchBar } from "../hooks/useSearchBar";
+
 import ProgressBar from '../hooks/ProgressBar';
 import { useFetchUsers } from "../hooks/users/useFetchUsers";
 import { AuthContext } from '../minor_class/Faculty_UI';
@@ -21,6 +23,7 @@ const Dashboard = ({ type }) => {
 
   const navigate = useNavigate()
   const { id } = useContext(AuthContext) || { id: null };
+  const { getFilteredData } = useSearchBar();
 
   const { users, fetchUsersLoading} = useFetchUsers();
   const { setDocuments, documentsLoading } = useFetchSetDocuments();
@@ -39,7 +42,7 @@ const Dashboard = ({ type }) => {
   useEffect(() => {
     if (users) {
       const usersData = users
-        .filter(({ role, user_id }) => role === 'faculty_member')
+        .filter(({ role }) => role === 'faculty_member')
         .map(({ id, firstname, lastname }) => ({
           user_id: id,
           Status: submittals.some(sub => sub.user_id === id && sub.status.includes('approved')) 
