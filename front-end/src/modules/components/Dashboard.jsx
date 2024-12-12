@@ -39,7 +39,7 @@ const Dashboard = ({ type }) => {
   useEffect(() => {
     if (users) {
       const usersData = users
-        .filter(({ role }) => role === 'faculty_member')
+        .filter(({ role, user_id }) => role === 'faculty_member')
         .map(({ id, firstname, lastname }) => ({
           user_id: id,
           Status: submittals.some(sub => sub.user_id === id && sub.status.includes('approved')) 
@@ -55,11 +55,11 @@ const Dashboard = ({ type }) => {
 
   useEffect(() => {
     if (isAdmin) {
-      if (setDocuments && submittals) {
+      if (setDocuments) {
         const adminDocumentsData = setDocuments.map(docs => ({
           document_id: docs.id,
           submittals_id: docs.submittals.map(submittals_Id => submittals_Id.id),
-          user_id: docs.submittals.map(userId => userId.user_id) ?? '--',
+          user_id: docs.user_id,
           Course: docs.course,
           AssignedDate: docs.assigned_date,
           Status: docs.submittals.length > 0 ? docs.submittals.map(status => status.status) : 'not yet submitted' ,
@@ -225,7 +225,7 @@ const Dashboard = ({ type }) => {
       }
 
       if (selectedFaculty) {
-        const courses = filteredAdminRecords.filter(record => record.user_id > 0 ? Number(record.user_id) === Number(selectedFaculty) : record  );
+        const courses = filteredAdminRecords.filter(record => Number(record.user_id) === Number(selectedFaculty)  );
         return courses.map((course, index) => (
           <tr key={index}>
             <td>{course.submittals_id > 0 ? course.submittals_id  : "--"}</td>
@@ -446,11 +446,9 @@ const Dashboard = ({ type }) => {
         id="video-tutorial"
         src="https://drive.google.com/file/d/1P5IDcKwoT3L2YT05xDa3xk-JodTAeedg/preview?fbclid=IwY2xjawGrhGFleHRuA2FlbQIxMAABHezg1Bn9moKCmIMtvZ6CTbK_Ut-n1g37TBJUXC-r22hQyd0N2chwgLVFXw_aem_F24I0hCPn06q0iwRKVB-BA&pli=1"
         height="500px"        
-        allowFullScreen=""      
-        loading="lazy" 
-        referrerPolicy="no-referrer-when-downgrade"
-        title="Google Drive Video Tutorial"
       />
+
+
 
     </div>
     <ToastContainer/>

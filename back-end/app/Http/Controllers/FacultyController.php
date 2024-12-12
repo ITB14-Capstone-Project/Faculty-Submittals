@@ -253,10 +253,8 @@ class FacultyController
                     ->get();
 
                 $DocumentsReminder = SetDocuments::with('teachingLoad')
-                    ->select('teaching_loads_id', 'assigned_by', 'document_description', 'assigned_date')
-                    ->whereHas('teachingLoad', function ($query) use ($IfUserExists) {
-                        $query->where('user_id',  $IfUserExists->user_id);
-                    })
+                    ->select('user_id','teaching_loads_id', 'assigned_by', 'document_description', 'assigned_date')
+                    ->where('user_id', $IfUserExists->user_id)
                     ->distinct()
                     ->get();
 

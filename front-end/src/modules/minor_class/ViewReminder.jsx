@@ -44,7 +44,6 @@ const ViewReminder = () => {
 
       if (reminder?.set_documents) {
         const documentReminder = reminder.set_documents
-          .filter(remind => remind.teaching_load?.user_id === currentId)
           .map((remind) => ({
             type: 'set_documents',
             assigned_by: remind.assigned_by,

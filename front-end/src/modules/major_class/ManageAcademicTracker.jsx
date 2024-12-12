@@ -166,7 +166,6 @@ const ManageAcademicTracker = () => {
             {/* Table Headers */}
             <thead>
               <tr>
-                <th>#</th>
                 {!showSecondTable ? (
                   <>
                     <th>Courses</th>
@@ -192,7 +191,6 @@ const ManageAcademicTracker = () => {
               {filteredRecords.length > 0 ? (
                 filteredRecords.slice(0, visibleRecords).map((record) => (
                   <tr key={record.id}>
-                    <td>{record.id}</td>
                     {!showSecondTable ? (
                       <>
                         <td>{record.course}</td>

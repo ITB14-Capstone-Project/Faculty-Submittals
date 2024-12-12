@@ -197,23 +197,14 @@
 }
 
 
-.selectedCard {
-  border-radius: 8px; 
-  animation: bounce 3s infinite; 
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+.selectedRow { 
+  animation: bounce 2s infinite; 
   transition: box-shadow 0.3s ease, transform 0.2s ease;
 }
 
 @keyframes bounce {
-  0%, 20%, 50%, 80%, 100% {
-    transform: scale(1);
-  }
   40% {
-    transform: scale(1); 
-  }
-  50% {
-    transform: scale(1.05); 
-    outline: 3px solid rgb(241, 87, 10);
+    box-shadow: 10px 1px 10px 10px rgb(250, 91, 11);
   }
 }
 

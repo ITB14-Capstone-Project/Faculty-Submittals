@@ -153,7 +153,8 @@ const SubmittedRequirements = () => {
                                   : `0`}
                               </b>{" "}
                               out of
-                              <b>
+
+                              {" "}<b>
                                 {submittalsSummary?.assigned_documents_summary?.[course.course] ?? 0
                                   ? submittalsSummary?.assigned_documents_summary[`${course.course}`]
                                   : 0}
@@ -189,7 +190,9 @@ const SubmittedRequirements = () => {
                     {filteredData.map((faculty, index) => {
                       const isSelected = email.length <= 0 || faculty.email !== email ? "" : email;
                       return (
-                        <tr key={index} className={isSelected ? styles.selectedRow : ""}>
+                        <tr
+                          className={isSelected ? styles.selectedRow : ""} 
+                          key={index}>
                           <td>{`${faculty.lastname?.toUpperCase()}, ${faculty.firstname.toUpperCase()}`}</td>
                           <td>{faculty?.email}</td>
                           <td>Faculty Member</td>

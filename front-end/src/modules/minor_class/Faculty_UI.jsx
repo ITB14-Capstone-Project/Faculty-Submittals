@@ -5,13 +5,13 @@ import { useFetchPrivileges } from "../hooks/privileges/useFetchPrivileges";
 import { useFetchAcademicYear } from "../hooks/academic-year/useFetchAcademicYear";
 
 
-const Header = React.lazy(() => import("../components/Header"));
-const MainContent = React.lazy(() => import("../components/MainContent"));
-const Footer = React.lazy(() => import("../components/Footer"));
-const SideBar = React.lazy(() => import("../components/SideBar"));
+import Header  from "../components/Header";
+import MainContent from "../components/MainContent";
+import Footer from "../components/Footer";
+import SideBar from "../components/SideBar";
 
 
-export const AuthContext = React.createContext();
+export const AuthContext = createContext();
 
 const Faculty_UI = () => {
   const { currentUser, loading } = useCurrentUser();
