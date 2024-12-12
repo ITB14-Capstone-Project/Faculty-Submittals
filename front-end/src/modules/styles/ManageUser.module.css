@@ -128,8 +128,6 @@
 }
 
 .button {
-  display: flex;
-  flex-direction: row;
   margin: 5px;
   cursor: pointer;
   border: none;
@@ -159,16 +157,6 @@
 .button:nth-child(3):hover{
   background-color: #af3027;;
 }
-
-.align {
-  display:flex;
-  cursor: pointer;
-  padding: 1rem;
-  text-transform: capitalize;
-  font-size: 1rem;
-  font-weight: bold;
-}
-
 
 .modal {
   position: fixed;

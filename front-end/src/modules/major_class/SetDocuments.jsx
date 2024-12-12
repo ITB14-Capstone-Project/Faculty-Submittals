@@ -28,7 +28,8 @@ const SetDocuments = () => {
 const { showDeleteDocument, showAssignToAllCourses, showAssignToAllFaculty } = useConfirmation();
 const { notify } = useToastMessage();
 
-const { id, fullname } = useContext(AuthContext) || {};
+const { id, fullname, currentAcademicYear } = useContext(AuthContext) || {};
+
 const { createDocument, documentLoading, documentSuccess, documentError, setdocumentSuccess, setDocumentError } = useCreateDocument();
 const { documents, fetchDocumentsLoading, refetchDocuments } = useFetchDocuments();
 const { visibleRecords, handleToggleRecords, showAllRecords } = useToggleRecords();
@@ -125,8 +126,7 @@ useEffect(() => {
 }, [
   searchTerm, documents, documentSuccess, documentError, UpdateDocumentSuccess,
   setUpdateDocumentSuccess, UpdateDocumentError, setUpdateDocumentError,
-  deleteDocumentSuccess, setdeleteDocumentSuccess, 
-
+  deleteDocumentSuccess, setdeleteDocumentSuccess,
   multipleAllFaculty, multipleAllCourses,
   selectedDocs
 ]);
@@ -187,6 +187,10 @@ const handleAssignSpecificCourse = async () => {
             due_date: doc.due_date,
             assigned_by: fullname,
             assigned_date: formattedDate,
+
+            start_year: currentAcademicYear.start_year,
+            end_year: currentAcademicYear.end_year,
+            semester: currentAcademicYear.semester,
           };
 
           await createSetDocument(data);
@@ -216,6 +220,10 @@ const handleAssignSpecificFaculty = async () => {
             due_date: doc.due_date,
             assigned_by: fullname,
             assigned_date: formattedDate,
+
+            semester: currentAcademicYear.semester,
+            start_year: currentAcademicYear.start_year,
+            end_year: currentAcademicYear.end_year,
           };
 
           await createSetDocument(data);
@@ -280,6 +288,10 @@ const handleAssignToAllFaculty = async () => {
               due_date: doc.due_date,
               assigned_by: fullname,
               assigned_date: formattedDate,
+
+              semester: currentAcademicYear.semester,
+              start_year: currentAcademicYear.start_year,
+              end_year: currentAcademicYear.end_year,
             };
 
             await createSetDocument(data);
@@ -301,7 +313,6 @@ const handleAssignToAllFaculty = async () => {
 
 const handleAssignToAllCourses = async () => {
   setIsClicked(true);
-
   try {
     await Promise.all(
       selectedDocs.map(async (doc) => {
@@ -317,8 +328,12 @@ const handleAssignToAllCourses = async () => {
               due_date: doc.due_date,
               assigned_by: fullname,
               assigned_date: formattedDate,
-            };
 
+              semester: currentAcademicYear.semester,
+              start_year: currentAcademicYear.start_year,
+              end_year: currentAcademicYear.end_year,
+            };
+            console.log(data)
              await createSetDocument(data);
 
           })
@@ -449,7 +464,6 @@ const handleAssigningSpecificFaculty = async () => {
                 />
               </div>
             </th>
-            <th>ID</th>
             <th>Document Name</th>
             <th>Document Description</th>
             <th>File Format</th>
@@ -472,14 +486,13 @@ const handleAssigningSpecificFaculty = async () => {
                       onChange={(e) => handleCheckboxChange(e, teachingLoad.id)}
                     />
                   </td>
-                  <td>{teachingLoad.id}</td>
                   <td>{teachingLoad.document_name}</td>
                   <td>{teachingLoad.document_description}</td>
                   <td>{teachingLoad.file_format}</td>
                   <td>{formatDate(teachingLoad.due_date)}</td>
                   <td>{teachingLoad.created_by}</td>
                   <td>{formatDate(teachingLoad.created_date)}</td>
-                  <td className={manageUserCSS.align}>
+                  <td style={{ display: 'flex', margin: '0', borderBottom: 'none'}}>
                     <button 
                       className={manageUserCSS.button} 
                       onClick={()=>handleModalDocument(teachingLoad)}

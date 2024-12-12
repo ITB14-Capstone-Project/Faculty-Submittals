@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext } from "react";
+import React, { useState, useEffect } from "react";
 import ManageUserCSS from "../styles/ManageUser.module.css";
 import styles from "../styles/ManageAcademicYear.module.css";
 import styles_Submitted_Requirements from "../styles/SubmittedRequirements.module.css";
@@ -15,29 +15,19 @@ import { useFetchAcademicYear } from "../hooks/academic-year/useFetchAcademicYea
 const ManageAcademicTracker = () => {
   const { facultyMembers } = useFetchFacultyMembers();
   const { setDocuments, documentsLoading } = useFetchSetDocuments();
-  const { academicYear } = useFetchAcademicYear()
-
+  const { academicYear } = useFetchAcademicYear();
   const { formatDate } = useFormatDate();
- 
+
   const [searchTerm, setSearchTerm] = useState("");
-  const [firstTableDataAdmin, setFirstTableDataAdmin] = useState([]);
-  const [secondTableDataAdmin, setSecondTableDataAdmin] = useState([]);
+  const [TableDataAdmin, setFirstTableDataAdmin] = useState([]);
 
   const [selectedYearSemester, setSelectedYearSemester] = useState("");
-
-  const [academicYears, setAcademicYears] = useState([
-    {
-      id: '',
-      startYear:'', 
-      endYear: '',
-      semester: ''
-    }]);
+  const [academicYears, setAcademicYears] = useState([]);
 
   const { getFilteredData } = useSearchBar();
   const { visibleRecords, handleToggleRecords, showAllRecords } = useToggleRecords();
 
   const [showSecondTable, setShowSecondTable] = useState(false);
-  const [selectedDocumentId, setSelectedDocumentId] = useState(null);
 
   useEffect(() => {
     if (setDocuments?.length > 0) {
@@ -56,8 +46,9 @@ const ManageAcademicTracker = () => {
             course: item.course,
             assignedBy: item.assigned_by,
             completedOn: submittal.submitted_date,
-            term: "--",
-            semester: item.semester || "Unknown Semester", 
+            term: `${item.start_year}-${item.end_year}`,
+            semester: item.semester === 'first_semester' ? 'First Semester' : 
+                      item.semester === 'second_semester' && 'Second Semester' || "Unknown Semester",
             documentName: submittal.document_name,
             submittedDate: submittal.submitted_date,
             documentPath: submittal.document_path,
@@ -69,26 +60,27 @@ const ManageAcademicTracker = () => {
     }
 
     if (academicYear) {
-      setAcademicYears(academicYear.map(ay => ({
-        id: ay.id,
-        startYear: ay.start_year,
-        endYear: ay.end_year,
-        semester: ay.semester
-      })));
+      setAcademicYears(
+        academicYear.map((ay) => ({
+          id: ay.id,
+          startYear: ay.start_year,
+          endYear: ay.end_year,
+          semester: ay.semester,
+        }))
+      );
     }
-
   }, [setDocuments, facultyMembers, academicYear]);
 
-
   const handleSearchAndFilter = () => {
-    const [startYear, endYear] = selectedYearSemester.split(" - ")[0].split("-").map(Number);
-    const selectedSemester = selectedYearSemester.split(" - ")[1];
-    const activeData = showSecondTable
-      ? secondTableDataAdmin
-      : firstTableDataAdmin.filter((record) => {
+    if (!selectedYearSemester) return getFilteredData(searchTerm, TableDataAdmin);
+
+    const [years, semesterLabel] = selectedYearSemester.split(" ");
+    const [startYear, endYear] = years.split("-").map(Number);
+
+    const activeData = TableDataAdmin.filter((record) => {
           const completedDate = new Date(record.completedOn);
           const semesterMatches =
-            selectedSemester === "All" || record.semester === selectedSemester;
+            semesterLabel === "All" || record.semester.includes(semesterLabel);
 
           return (
             completedDate.getFullYear() >= startYear &&
@@ -103,20 +95,16 @@ const ManageAcademicTracker = () => {
   const filteredRecords = handleSearchAndFilter();
 
   const handleViewDocuments = (id) => {
-    setSelectedDocumentId(id);
     setShowSecondTable(true);
   };
 
   const handleBack = () => {
     setShowSecondTable(false);
-    setSelectedDocumentId(null);
   };
 
   const handleYearSemesterChange = (event) => {
     setSelectedYearSemester(event.target.value);
   };
-
-  
 
   const handleSearchChange = (event) => {
     setSearchTerm(event.target.value);
@@ -128,7 +116,7 @@ const ManageAcademicTracker = () => {
     <div className={styles["main-content"]}>
       <div className={styles.container}>
         <h1 className={styles.title}>Manage Academic Tracker</h1>
- 
+
         {/* Search Bar */}
         <label htmlFor="filterResult" className={styles.searchLabel}>
           Filter Results
@@ -142,29 +130,40 @@ const ManageAcademicTracker = () => {
           id="filterResult"
         />
 
+        <label htmlFor="year-semester" className={styles.dropdownLabel}>
+          Select Year & Semester
+        </label>
+        <select
+          id="year-semester"
+          value={selectedYearSemester}
+          onChange={handleYearSemesterChange}
+          className={styles.dropdown}
+        >
+          <option value="" disabled>
+            Select an option
+          </option>
+          {academicYears.map((data, index) => {
+            const semesterLabel =
+              data.semester === "first_semester"
+                ? "First Semester"
+                : data.semester === "second_semester"
+                ? "Second Semester"
+                : "";
+            const concatenatedValue = `${data.startYear}-${data.endYear} ${semesterLabel}`;
 
-      <label htmlFor="year-semester" className={styles.dropdownLabel}>
-                Select Year & Semester
-              </label>
-              <select
-                id="year-semester"
-                value={selectedYearSemester}
-                onChange={handleYearSemesterChange}
-                className={styles.dropdown}
-              >
-                <option value=''>Select Here...</option>
-                {academicYears.map((data, index) =>
-                    <option key={index} value={`${data.startYear}-${data.endYear} - ${data.semester === 'first_semester' ? 'First Semester' : data.semester === 'second_semester' && 'Second Semester' }`}>
-                      {data.startYear}-{data.endYear} - {data.semester === 'first_semester' ? 'First Semester' : data.semester === 'second_semester' && 'Second Semester' }
-                    </option>
-                )}
-
-              </select>
+            return (
+              <option key={index} value={concatenatedValue}>
+                {data.startYear}-{data.endYear} - {semesterLabel}
+              </option>
+            );
+          })}
+        </select>
 
         {/* Table */}
         <div className={styles.recordList}>
-          <h2>Records for {selectedYearSemester.split(" - ")[0]}</h2>
+          <h2>Records for {selectedYearSemester}</h2>
           <table className={styles_Submitted_Requirements.table}>
+            {/* Table Headers */}
             <thead>
               <tr>
                 <th>#</th>
@@ -188,6 +187,7 @@ const ManageAcademicTracker = () => {
                 <th>Action</th>
               </tr>
             </thead>
+            {/* Table Body */}
             <tbody>
               {filteredRecords.length > 0 ? (
                 filteredRecords.slice(0, visibleRecords).map((record) => (
@@ -220,6 +220,7 @@ const ManageAcademicTracker = () => {
                         </button>
                       ) : (
                         <a
+                          style={{ textDecoration: 'none' }}
                           className={`${styles["view-documents"]} ${styles.button}`}
                           href={`http://127.0.0.1:8000/storage/${record.documentPath}`}
                           target="_blank"
@@ -264,7 +265,6 @@ const ManageAcademicTracker = () => {
             </button>
           )}
         </div>
-
       </div>
     </div>
   );

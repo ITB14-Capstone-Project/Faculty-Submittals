@@ -255,7 +255,6 @@ const ManageUsers = () => {
             <th>Lastname</th>
             <th>Firstname</th>
             <th>Middlename</th>
-            <th>Gender</th>
             <th>Role</th>
             <th>Email</th>
             <th>Program</th>
@@ -272,7 +271,6 @@ const ManageUsers = () => {
                 <td>
                   {member.middlename ? member.middlename.toUpperCase() : "N/A"}
                 </td>
-                <td>{member.gender ? member.gender.toUpperCase() : "N/A"}</td>
 
                 <td>
                   {member.role === "admin_dean"

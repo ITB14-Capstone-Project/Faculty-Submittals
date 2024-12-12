@@ -34,7 +34,6 @@
     padding: 2rem;
     border-radius: 1rem;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
-    max-height: 40rem;
     width: 25rem;
     display: flex;
     flex-direction: column;
@@ -227,35 +226,68 @@
   transition: 0.3s ease-in-out;
 
 }
-.admin-role-cards button:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-}
 
-.admin-role-card h3 {
-  margin-top: 0;
-  font-size: 1.5rem;
-}
-
-.admin-role-card p {
-  margin-bottom: 10px;
-}
-
-@media (max-width:400rem){
-
-  .admin-role-cards{
-
-    gap: 100px;
+@media (max-width: 40rem) {
+  .login-form {
+    overflow: auto;
+    width: 90%;
+    padding: 1rem;
+    font-size: 0.875rem;
   }
 
-  .admin-role-cards button{
-    font-size: 35px;
-    padding: 20px;
+  .login-header h2 {
+    font-size: 1.2rem;
+    padding: 0.5rem;
+  }
+
+  #login-form button {
+    font-size: 1rem;
+    padding: 0.5rem;
+  }
+
+  #input-username, #input-password {
+    font-size: 0.875rem;
+    padding: 0.5rem;
+  }
+
+  .signup-section {
+    flex-direction: column;
+    font-size: 0.9rem;
+  }
+
+  .signup-section a {
+    margin-left: 0;
+    margin-top: 5px;
+  }
+
+  .admin-role-cards {
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+  }
+
+  .admin-role-cards button {
+    width: 90%;
+    padding: 1.5rem;
+    font-size: 1rem;
+  }
+
+  .modal-content {
+    width: 90%;
+    padding: 1rem;
+  }
+
+  .modal-content h2 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
   }
 }
 
   @media (max-width: 60rem)
   {
+    .login-page{
+      overflow-y: auto;
+    }
     .modal-content h2{
       margin-bottom: 10px;
     }
@@ -263,30 +295,19 @@
     .modal-content{
       display: block;
       width:100%;
-      }
+    }
       
     .login-form{
       font-size: 10px;
-      max-height: 100%;
-      overflow-y: auto;
-    }
-
-    .admin-role-cards{
-      width:100%;
-      gap: 10px;
-    }
-
-    .admin-role-cards button{
-      display: flex;  
-      justify-content: space-between;
-      font-size: 20px;
-      padding: 40px;
     }
   }
 
   @media (max-width: 50rem)
   {
 
+    .login-form div{
+     overflow-y: auto;
+    }
     .modal-content{
     display: block;
     width:90%;
@@ -294,16 +315,6 @@
 
     .modal-content h2{
       margin-bottom: 10px;
-    }
-
-    .admin-role-card button{
-      display: flex;  
-      align-items: center;
-    }
-
-    .admin-role-cards button{
-      font-size: 10px;  
-      padding: 10px;
     }
   }
 

@@ -1,14 +1,11 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
-import { useToastMessage } from "../useToastMessage";
 
 export const useAssignedDocuments = (course) => {
   const [assignedDocuments, setAssignedDocuments] = useState([]);
   const [assignedDocumentsLoading, setAssignedDocumentsLoading] =
     useState(false);
   const [assignedDocumentsError, setAssignedDocumentsError] = useState(null);
-
-  const { notify } = useToastMessage()
 
     const fetchAssignedDocuments = async () => {
       setAssignedDocumentsLoading(true);
@@ -22,7 +19,7 @@ export const useAssignedDocuments = (course) => {
           }
         );
         
-        setAssignedDocuments(response.data.data); // Adjust based on API response structure
+        setAssignedDocuments(response.data.data);
       } catch (err) {
         if (err.response) {
           switch (err.response.status) {

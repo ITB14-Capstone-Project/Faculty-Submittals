@@ -42,7 +42,7 @@ header {
 .dropdown-notification-count{
   position: absolute;
   top: 10px;
-  left:10px;
+  left:71.5px;
   padding: 4px 7px 2px;
   border-radius: 10px;
   background-color: red;
@@ -128,7 +128,7 @@ header {
 
 .dropdown-notification.show-notification {
   max-height: 15rem;
-  overflow-y: scroll;
+
 }
 
 .dropdown-notification h4 {
@@ -206,7 +206,10 @@ header {
     width: 10px;  
   }
 }
-@media (max-width: 34rem){
+@media (max-width: 40rem){
+  .dropdown-notification-count{
+    left:55px;
+  }
   .dropdown-notification{
     max-width: 11rem;
   }
@@ -225,15 +228,17 @@ header {
     }
     .header-right-container ul{
       display: grid;
-      grid-template-columns: 20px 30px 20px 30px;
+      grid-template-columns: 20px 30px 30px 30px;
     }
 
 }
 
 @media screen and (max-width: 668px) {
+  .dropdown-notification.show-notification{
+    overflow-y: scroll;
+  }
   .dropdown-notification {
     gap: 10px;
     margin-right: -20px;
-    overflow-x: auto;
   }
 }

@@ -34,11 +34,14 @@ export const useCreateSetDocument = () => {
       if (err.response) {
         switch (err.response.status) {
           case 400:
-          case 422:
             errorMessage = 'Some documents are already assigned!'
             break;
+          case 422:
+            console.log(err.response.data.error)
+            errorMessage = String(Object.values(err.response.data.error))
+            break;
           case 500:
-            errorMessage = `Internal Server Error. ${err.response.data.error || ""}`;
+            errorMessage = `Internal Server Error. ${String(err.response.data.error) || ""}`;
             break;
           default:
             errorMessage = "An unexpected error occurred.";
@@ -54,7 +57,8 @@ export const useCreateSetDocument = () => {
   };
 
   useEffect(() => {
-    createSetDocumentError && notify("error", createSetDocumentError);
+    createSetDocumentError &&
+     notify("error", createSetDocumentError);
 
     createSetDocumentSuccess &&
       notify("success", createSetDocumentSuccess); 

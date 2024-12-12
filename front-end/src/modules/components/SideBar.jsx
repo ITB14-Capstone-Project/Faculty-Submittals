@@ -99,7 +99,10 @@ const SideBar = (props) => {
       )
       :
       ( 
-          <span className={MyCoursesCSS['academic-year-empty']}>
+          <span 
+            style={{  marginBottom: '10px' }}
+            className={MyCoursesCSS['academic-year-empty']}
+          >
           "No Academic Year Assigned!"
           </span>
       )}

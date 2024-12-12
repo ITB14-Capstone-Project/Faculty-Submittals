@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from "react";
-import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import styles from "../styles/SubmittedRequirements.module.css";
+import SetDocumentCSS from "../styles/SetDocuments.module.css";
 import mayCSS from "../styles/ManageAcademicYear.module.css";
 import { useSearchBar } from "../hooks/useSearchBar";
 import UseLoading from "../hooks/useLoading";
 import { useFetchFacultyMembers } from "../hooks/users/useFetchFacultyMembers";
-import { useFetchTeachingLoads } from "../hooks/teaching-loads/useFetchTeachingLoads";
 import { useAssignedTeachingLoads } from "../hooks/teaching-loads/useAssignedTeachingLoads";
+import { useFetchTeachingLoads } from "../hooks/teaching-loads/useFetchTeachingLoads";
 import NoRecordsFound from "../hooks/useNoRecordsFound";
 
 const SubmittedRequirements = () => {
@@ -67,10 +68,8 @@ const SubmittedRequirements = () => {
     setSelectedId(faculty.id);
     setSubmittedEmail(faculty.email);
     setShowCourses(true);
-    setSearchTerm("")
-    setSelectedFaculty(
-      ` ( ${faculty.lastname}, ${faculty.firstname} )`.toUpperCase()
-    );
+    setSearchTerm("");
+    setSelectedFaculty(` ( ${faculty.lastname}, ${faculty.firstname} )`.toUpperCase());
   };
 
   const handleBack = () => {
@@ -90,20 +89,14 @@ const SubmittedRequirements = () => {
     }
 
     return "View Submitted Documents";
-    
   };
 
   if (fetchFacultyMembersError) {
-    return (
-      <div>Error fetching faculty members: {fetchFacultyMembersError}</div>
-    );
+    return <div>Error fetching faculty members: {fetchFacultyMembersError}</div>;
   }
+
   if (assignedTeachingLoadError && showCourses) {
-    return (
-      <div>
-        Error fetching assigned teaching loads: {assignedTeachingLoadError}
-      </div>
-    );
+    return <div>Error fetching assigned teaching loads: {assignedTeachingLoadError}</div>;
   }
 
   if (fetchFacultyMembersLoading || submittalsSummaryLoading || assignedTeachingLoadLoading) return <UseLoading />;
@@ -126,10 +119,7 @@ const SubmittedRequirements = () => {
             />
           </div>
           {showCourses && (
-            <button
-              onClick={handleBack}
-              className={`${mayCSS.button} ${mayCSS.back}`}
-            >
+            <button onClick={handleBack} className={`${mayCSS.button} ${mayCSS.back}`}>
               Back
             </button>
           )}
@@ -139,98 +129,83 @@ const SubmittedRequirements = () => {
               {filteredData.length <= 0 ? (
                 <NoRecordsFound />
               ) : (
-                filteredData?.map((course, index) => {
-                  const isSelected =
-                    selectedCourses.length <= 0 ||
-                    selectedCourses !== course?.course
-                      ? ""
-                      : selectedCourses;
-                  return (
-                    <div
-                      key={index}
-                      className={`${styles.card} ${
-                        isSelected ? styles.selectedCard : ""
-                      }`}
-                    >
-                      <h3 className={styles.name}>{`${course?.course}`}</h3>
-                      <p className={styles.description}>
-                        {course?.course_description}
-                      </p>
-                      <Link
-                        to="/admin/faculty-member-list"
-                        state={{ course, id: selectedId, document }}
-                      >
-                          <button 
-                          className={`${styles.detailsButton}`}
-                        >
-                          View Documents
-                        </button>
-
-                      </Link>
-
-                      <div style={{ marginTop: "10px" }}>
-                        <small>
-                          <b>
-                            {" "}
-                            {submittalsSummary?.submittals_summary[`${course.course}`]
-                              ? `${
-                                  submittalsSummary?.submittals_summary[
-                                    `${course.course}`
-                                  ]
-                                }`
-                              : ` ${0}`}
-                          </b>{" "}
-                          out of
-                          <b>
-                            {" "}
-                            {`${
-                                submittalsSummary?.assigned_documents_summary?.[course.course] ?? 0
-                                ? submittalsSummary?.assigned_documents_summary[
-                                `${course.course}` 
-                              ]: 0
-                            }`}
-                          </b>{" "}
-                          documents has been submitted in this course.
-                        </small>
-                      </div>
-                      
-                    </div>
-                       
-                  );
-                })
+                <table id={SetDocumentCSS["tabular-design"]}>
+                  <thead>
+                    <tr>
+                      <th>Course</th>
+                      <th>Description</th>
+                      <th>Documents Submitted</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredData.map((course, index) => {
+                      const isSelected = selectedCourses.length <= 0 || selectedCourses !== course?.course ? "" : selectedCourses;
+                      return (
+                        <tr key={index} className={isSelected ? styles.selectedRow : ""}>
+                          <td>{course?.course}</td>
+                          <td>{course?.course_description}</td>
+                          <td>
+                            <small>
+                              <b>
+                                {submittalsSummary?.submittals_summary[`${course.course}`]
+                                  ? `${submittalsSummary?.submittals_summary[`${course.course}`]}`
+                                  : `0`}
+                              </b>{" "}
+                              out of
+                              <b>
+                                {submittalsSummary?.assigned_documents_summary?.[course.course] ?? 0
+                                  ? submittalsSummary?.assigned_documents_summary[`${course.course}`]
+                                  : 0}
+                              </b>{" "}
+                              documents have been submitted for this course.
+                            </small>
+                          </td>
+                          <td>
+                            <Link to="/admin/faculty-member-list" state={{ course, id: selectedId, document }}>
+                              <button className={styles.detailsButton}>View Documents</button>
+                            </Link>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
               )}
             </div>
           ) : (
             <div className={styles.container}>
               {filteredData.length > 0 ? (
-                filteredData?.map((faculty, index) => {
-                  const isSelected =
-                    email.length <= 0 || faculty.email !== email ? "" : email;
-                  return (
-                    <div
-                      key={index}
-                      className={`${styles.card} ${
-                        isSelected ? styles.selectedCard : ""
-                      }`}
-                    >
-                      <h3
-                        className={styles?.name}
-                      >{`${faculty.lastname?.toUpperCase()}, ${faculty.firstname.toUpperCase()}`}</h3>
-                      <p className={styles.description}>
-                        <b>Email:</b> {faculty?.email}
-                      </p>
-                      <p className={styles.description}>
-                        <b>Position:</b> Faculty Member
-                      </p>
-                      <button
-                        className={styles.detailsButton}
-                        onClick={() => handleViewDocuments(faculty)}
-                      >
-                        {getButtonLabel(faculty)}
-                      </button>
-                    </div>
-                  );
-                })
+                <table id={SetDocumentCSS["tabular-design"]}>
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Position</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredData.map((faculty, index) => {
+                      const isSelected = email.length <= 0 || faculty.email !== email ? "" : email;
+                      return (
+                        <tr key={index} className={isSelected ? styles.selectedRow : ""}>
+                          <td>{`${faculty.lastname?.toUpperCase()}, ${faculty.firstname.toUpperCase()}`}</td>
+                          <td>{faculty?.email}</td>
+                          <td>Faculty Member</td>
+                          <td>
+                            <button
+                              className={styles.detailsButton}
+                              onClick={() => handleViewDocuments(faculty)}
+                            >
+                              {getButtonLabel(faculty)}
+                            </button>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
               ) : (
                 <>No Records Found.</>
               )}

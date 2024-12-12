@@ -593,7 +593,7 @@ class AdminController
 
     function assignedDocuments(Request $request)
     {
-        $data = SetDocuments::with(['teachingLoad', 'submittals'])->select('teaching_loads_id', 'course', 'id', 'document_name', 'document_description', 'file_format', 'due_date', 'assigned_by', 'assigned_date', 'is_submitted')->where('course', $request->course)->get();
+        $data = SetDocuments::with(['teachingLoad', 'submittals'])->select('teaching_loads_id', 'course', 'id', 'document_name', 'document_description', 'file_format', 'due_date', 'assigned_by', 'assigned_date')->where('course', $request->course)->get();
 
         return response()->json(['status' => 200, 'data' => $data], 200);
     }
@@ -615,13 +615,13 @@ class AdminController
                 'assigned_by' => 'required|string',
                 'assigned_date' => 'required|date',
 
-                // 'semester' => 'required|in:first_semester,second_semester',
-                // 'start_year' => 'required|exists:academic_years,start_year',
-                // 'end_year' => 'required|exists:academic_years,end_year'
+                'semester' => 'required|in:first_semester,second_semester',
+                'start_year' => 'required|exists:academic_years,start_year',
+                'end_year' => 'required|exists:academic_years,end_year'
             ]);
 
             if ($validator->fails()) {
-                return response()->json(['message' => $validator->errors()], 422);
+                return response()->json(['error' => $validator->messages()], 422);
             }
 
             $isExist = SetDocuments::select('user_id', 'course', 'document_name')

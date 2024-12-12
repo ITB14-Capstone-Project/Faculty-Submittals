@@ -93,7 +93,7 @@
 }
 
 .detailsButton {
-  background-color: rgb(244, 121, 58);
+  background-color: #18379c;
   color: white;
   padding: 10px 20px;
   border: none;
@@ -103,7 +103,7 @@
 }
 
 .detailsButton:hover {
-  background-color: rgb(230, 121, 50);
+  background-color: #112871;
 }
 
 .tableContainer {

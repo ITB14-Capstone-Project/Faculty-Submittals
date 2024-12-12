@@ -361,7 +361,7 @@ const Managecourse = () => {
         <thead>
           <tr>
             <th>
-              <div style={{ display: 'flex', justifyContent: 'center' }}>
+              <div>
                 <span>{`Select ${selectedIds.length === 0 ? "" : `(${selectedIds.length})`}`}</span>
                 <input
                   type="checkbox"
@@ -375,7 +375,6 @@ const Managecourse = () => {
                 />
               </div>
             </th>
-            <th>Id</th>
             <th>Course Code</th>
             <th>Course Description</th>
             <th>Created Date</th>
@@ -395,12 +394,11 @@ const Managecourse = () => {
                     onChange={(e) => handleCheckboxChange(e, course.id)}
                   />
                 </td>
-                <td>{course.id}</td>
                 <td>{course.course_code}</td>
                 <td>{course.course_description}</td>
                 <td>{formatDate(course.created_date)}</td>
                 <td>{course.created_by}</td>
-                <td className={manageUserCSS.align}> 
+                <td style={{ display: 'flex', margin: '0', border: 'none'}}> 
                   <button 
                     className={manageUserCSS.button} 
                     onClick={()=>handleModalUpdateCourse(course)}

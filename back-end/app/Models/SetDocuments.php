@@ -19,6 +19,10 @@ class SetDocuments extends Model
         'due_date',
         'assigned_by',
         'assigned_date',
+
+        'semester',
+        'start_year',
+        'end_year'
     ];
 
     // Relationship with User (faculty member)

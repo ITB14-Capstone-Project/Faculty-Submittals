@@ -114,6 +114,7 @@
   letter-spacing: 1px;
 }
 
+
 #tabular-design td {
   text-align: left;
   color: #555;
@@ -123,16 +124,16 @@
   line-height: 1.5;
 }
 
-#tabular-design tbody tr:hover td {
+#tabular-design tbody tr:hover {
   background-color: #e1dddd;
 }
 
 #tabular-design [name="Assign"], #tabular-design [name="Delete"] {
-  margin: 5px;
+  /* margin: 5px; */
   cursor: pointer;
   border: none;
   border-radius: 12px;
-  padding: 10px 15px;
+  /* padding: 10px 15px; */
   text-transform: capitalize;
   font-size: 1rem;
   font-weight: bold;
@@ -353,14 +354,5 @@
     gap: 10px;
     flex-direction: column;
     align-items: center;
-  }
-}
-
-@media (max-width: 700px){
-  .align-dropdown{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-evenly;
   }
 }
