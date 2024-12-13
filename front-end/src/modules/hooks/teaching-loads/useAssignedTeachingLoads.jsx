@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 
 export const useAssignedTeachingLoads = (email) => {
+  const [assignedPerFaculty, setAssignedPerFaculty] = useState([])
   const [assignedTeachingLoad, setAssignedTeachingLoad] = useState([]);
   const [assignedTeachingLoadLoading, setAssignedTeachingLoadLoading] =
     useState(false);
@@ -22,6 +23,17 @@ export const useAssignedTeachingLoads = (email) => {
           }
         );
         setAssignedTeachingLoad(response.data.data); // Adjust based on API response structure
+
+        const secondResponse = await axios.get(
+          `http://127.0.0.1:8000/api/admin/assigned-per-faculty?email=${email}`,
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem('token')}`
+            }
+          }
+        );
+        setAssignedPerFaculty(secondResponse.data.data); 
+       
       } catch (err) {
         setAssignedTeachingLoadError(err.message);
       } finally {
@@ -35,6 +47,7 @@ export const useAssignedTeachingLoads = (email) => {
   }, [email]);
 
   return {
+    assignedPerFaculty,
     assignedTeachingLoad,
     assignedTeachingLoadLoading,
     assignedTeachingLoadError,

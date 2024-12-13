@@ -322,10 +322,21 @@ class AdminController
         }
     }
 
+    function assignedPerFaculty(Request $request)
+    {
+        $data = SetDocuments::with(['users' => function($query) use ($request) {
+                                $query->select('id','email')->where('email', $request->email);
+                            }])
+                            ->where('course', null)
+                            ->get();
+
+
+        return response()->json(['status' => 200, 'data' => $data]);
+    }
+
     function assignedTeachingLoad(Request $request)
     {
         $data = TeachingLoad::select('user_id', 'course', 'course_description', 'assigned_by', 'assigned_date')->where('email', $request->email)->get();
-        // $other_submittals = SetDocuments::select('document_name', 'document_description', 'file_format', 'assigned_by', 'assigned_date')->where('user_id', $data->user_id)->get();
 
         return response()->json(['status' => 200, 'data' => $data]);
     }
@@ -563,7 +574,10 @@ class AdminController
     function viewSetDocuments()
     {
         try {
-            $documents =  SetDocuments::with(['teachingLoad', 'submittals', 'courses'])->get();
+            $documents = SetDocuments::with(['teachingLoad', 'submittals', 'courses', 'users' => function($query) {
+                $query->select('id', 'lastname', 'firstname', 'middlename');
+            }])->get();
+            
 
             return response()->json(['status' => 200, 'data' => $documents], 200);
         } catch (\Throwable $th) {

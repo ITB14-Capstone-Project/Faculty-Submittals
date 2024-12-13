@@ -25,6 +25,9 @@ class SetDocuments extends Model
         'end_year'
     ];
 
+    public function users(){
+        return $this->belongsTo(User::class, 'user_id','id');
+    }
     // Relationship with User (faculty member)
     public function teachingLoad()
     {

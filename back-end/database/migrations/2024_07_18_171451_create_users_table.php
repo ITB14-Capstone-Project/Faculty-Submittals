@@ -23,6 +23,8 @@ return new class extends Migration
             $table->string('password', 255);  // Explicit password length
             $table->enum('role', ['admin_dean', 'admin_department_chair', 'admin_secretary', 'faculty_member']); // Enum for roles
             $table->enum('department', ['information_technology', 'computer_science'])->nullable();
+            
+
             $table->timestamp('role_updated_at')->nullable(); // Track role updates
             $table->timestamp('email_verified_at')->nullable();
             $table->rememberToken();

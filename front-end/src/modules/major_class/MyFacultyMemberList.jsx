@@ -1,6 +1,6 @@
 import React, { useContext, useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { FaArrowLeft, FaCheckCircle } from "react-icons/fa";
+import { FaArrowLeft, FaCheckCircle, FaGraduationCap, FaChalkboardTeacher } from "react-icons/fa";
 import MyFacultyMemberListCSS from "../styles/MyFacultyMemberList.module.css";
 import HeaderCSS from "../styles/Header.module.css";
 import { useFetchSubmittals } from "../hooks/submittals/useFetchSubmittals";
@@ -19,7 +19,7 @@ const MyFacultyMemberList = () => {
   const { showApproveConfirmation, showResubmitConfirmation }= useConfirmation()
   const { notify } = useToastMessage()
 
-  const { role, fullname } = useContext(AuthContext) || {};
+  const { fullname } = useContext(AuthContext) || {};
   const [showFile, setShowFile] = useState(false);
   const [imageToShow, setImageToShow] = useState(null);
   const [showModal, setShowModal] = useState(false);
@@ -30,15 +30,20 @@ const MyFacultyMemberList = () => {
   const { getFilteredData } = useSearchBar();
 
   const location = useLocation();
-  const { course, id, document = [] } = location.state || {};
+  const { course, id, document = []} = location.state || {};
 
   const { submittals, submittalsLoading, submittalsError, refetchSubmittals } = useFetchSubmittals();
-  const { approveSubmittals, approve_error, approved_message } = useApproveSubmittals();
+  const { approveSubmittals, approve_error } = useApproveSubmittals();
   const { resubmitSubmittals, resubmit_error } = useResubmitSubmittals();
 
   const handleFilteredDocument = submittals?.filter((document) =>
     document.course_code?.includes(course?.course) && document.user_id === id
   );
+
+  // const handleFilteredDocumentPerFaculty = submittals?.filter((document) =>
+  //   document.course_code === null && document.user_id === id
+  // );
+
 
   const filteredDocuments = getFilteredData(searchTerm, handleFilteredDocument);
 
@@ -88,9 +93,9 @@ const MyFacultyMemberList = () => {
     <div className={MyFacultyMemberListCSS["faculty-member-list"]}>
       <div className={MyFacultyMemberListCSS["searchHeader"]}>
       <h1>Faculty Submitted 
-        {handleFilteredDocument.some(val => val.user_id === id) 
-          ? <i className={HeaderCSS['text-capitalize']}> ({`${handleFilteredDocument.find(val => val.user_id === id)?.user.lastname }, ${handleFilteredDocument.find(val => val.user_id === id)?.user.firstname} - ${handleFilteredDocument.find(val => val.user_id === id)?.course_code}`})</i>
-          : <i> ( Emtpy - {course?.course || 'Unknown Course'})</i>}
+        { handleFilteredDocument.some(val => val.user_id === id) 
+          && <i className={HeaderCSS['text-capitalize']}> ({`${handleFilteredDocument.find(val => val.user_id === id)?.user.lastname }, ${handleFilteredDocument.find(val => val.user_id === id)?.user.firstname} - ${handleFilteredDocument.find(val => val.user_id === id)?.course_code}`})</i>
+        }
       </h1>
 
 
@@ -111,7 +116,6 @@ const MyFacultyMemberList = () => {
         <table id={MyFacultyMemberListCSS["MyFacultyMemberlist-table"]}>
           <thead>
             <tr>
-              <th>ID</th>
               <th>File Name</th>
               <th>Preview File</th>
               <th>Status</th>
@@ -121,9 +125,10 @@ const MyFacultyMemberList = () => {
           <tbody>
             {( document.length > 0 ? 
               filteredDocuments.filter(val => val.document_name === document) : 
-              filteredDocuments).map((document, index) => (
+              filteredDocuments )
+              
+              .map((document, index) => (
               <tr key={index}>
-                <td>{document.id}</td>
                 <td>{document.document_name}</td>
                 <td>
                   <span className={document.document_name ? MyFacultyMemberListCSS["has-attach"] : MyFacultyMemberListCSS["no-attach"]}>
@@ -164,6 +169,7 @@ const MyFacultyMemberList = () => {
                 </td>
               </tr>
             ))}
+
           </tbody>
         </table>
 

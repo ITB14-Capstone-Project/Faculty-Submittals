@@ -14,7 +14,7 @@ const SubmittedRequirements = () => {
   const [selectedId, setSelectedId] = useState(null);
   const location = useLocation();
   const {
-    email = [],
+    email = [], 
     document = [],
     selectedCourses = [],
   } = location.state || {};
@@ -28,6 +28,7 @@ const SubmittedRequirements = () => {
     fetchFacultyMembersError,
   } = useFetchFacultyMembers();
   const {
+    assignedPerFaculty,
     assignedTeachingLoad,
     assignedTeachingLoadLoading,
     assignedTeachingLoadError,
@@ -43,6 +44,8 @@ const SubmittedRequirements = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [filteredData, setFilteredData] = useState([]);
 
+  const [ filteredOtherSubmittals , setfilteredOtherSubmittals ] = useState([])
+
   const navigate = useNavigate();
 
   const handleSearchChange = (e) => {
@@ -55,9 +58,14 @@ const SubmittedRequirements = () => {
       const filtered = getFilteredData(searchTerm, activeData);
       setFilteredData(filtered);
     }
+
+    if(assignedPerFaculty && submittedEmail ){
+      setfilteredOtherSubmittals(assignedPerFaculty)
+    }
   }, [
     searchTerm,
     facultyMembers,
+    assignedPerFaculty,
     assignedTeachingLoad,
     fetchFacultyMembersLoading,
     assignedTeachingLoadLoading,
@@ -68,7 +76,7 @@ const SubmittedRequirements = () => {
     setSelectedId(faculty.id);
     setSubmittedEmail(faculty.email);
     setShowCourses(true);
-    setSearchTerm("");
+    setSearchTerm(""); 
     setSelectedFaculty(` ( ${faculty.lastname}, ${faculty.firstname} )`.toUpperCase());
   };
 
@@ -87,10 +95,19 @@ const SubmittedRequirements = () => {
         ? "Fetching..."
         : "View Submitted Documents";
     }
-
     return "View Submitted Documents";
   };
 
+  const getButtonLabelForFaculty = (faculty) => {
+    if (submittedEmail === faculty.email) {
+      return assignedTeachingLoadLoading
+        ? "Fetching..."
+        : "View By Faculty";
+    }
+    return "View By Faculty";
+  };
+
+  // Handle errors if any
   if (fetchFacultyMembersError) {
     return <div>Error fetching faculty members: {fetchFacultyMembersError}</div>;
   }
@@ -99,7 +116,18 @@ const SubmittedRequirements = () => {
     return <div>Error fetching assigned teaching loads: {assignedTeachingLoadError}</div>;
   }
 
-  if (fetchFacultyMembersLoading || submittalsSummaryLoading || assignedTeachingLoadLoading) return <UseLoading />;
+  if (fetchFacultyMembersLoading || submittalsSummaryLoading || assignedTeachingLoadLoading)
+    return <UseLoading />;
+
+  const handleViewByFaculty = (faculty) => {
+    navigate("/admin/faculty-member-list", {
+      state: {
+        facultyId: faculty.id,
+        facultyEmail: faculty.email,
+        document: console.log(filteredOtherSubmittals)
+      },
+    });
+  };
 
   return (
     <>
@@ -140,7 +168,7 @@ const SubmittedRequirements = () => {
                   </thead>
                   <tbody>
                     {filteredData.map((course, index) => {
-                      const isSelected = selectedCourses.length <= 0 || selectedCourses !== course?.course ? "" : selectedCourses;
+                      const isSelected = selectedCourses.length === 0 ? selectedCourses.includes(course?.course) : '';
                       return (
                         <tr key={index} className={isSelected ? styles.selectedRow : ""}>
                           <td>{course?.course}</td>
@@ -152,12 +180,9 @@ const SubmittedRequirements = () => {
                                   ? `${submittalsSummary?.submittals_summary[`${course.course}`]}`
                                   : `0`}
                               </b>{" "}
-                              out of
-
-                              {" "}<b>
-                                {submittalsSummary?.assigned_documents_summary?.[course.course] ?? 0
-                                  ? submittalsSummary?.assigned_documents_summary[`${course.course}`]
-                                  : 0}
+                              out of{" "}
+                              <b>
+                                {submittalsSummary?.assigned_documents_summary?.[course.course] ?? 0}
                               </b>{" "}
                               documents have been submitted for this course.
                             </small>
@@ -190,9 +215,7 @@ const SubmittedRequirements = () => {
                     {filteredData.map((faculty, index) => {
                       const isSelected = email.length <= 0 || faculty.email !== email ? "" : email;
                       return (
-                        <tr
-                          className={isSelected ? styles.selectedRow : ""} 
-                          key={index}>
+                        <tr className={isSelected ? styles.selectedRow : ""} key={index}>
                           <td>{`${faculty.lastname?.toUpperCase()}, ${faculty.firstname.toUpperCase()}`}</td>
                           <td>{faculty?.email}</td>
                           <td>Faculty Member</td>
@@ -202,6 +225,13 @@ const SubmittedRequirements = () => {
                               onClick={() => handleViewDocuments(faculty)}
                             >
                               {getButtonLabel(faculty)}
+                            </button>
+                            <button
+                              style={{ marginLeft: '10px', backgroundColor: "#ffa500", color: 'black'}}
+                              className={styles.detailsButton}
+                              onClick={() => handleViewByFaculty(faculty)} 
+                            >
+                              {getButtonLabelForFaculty(faculty)}
                             </button>
                           </td>
                         </tr>

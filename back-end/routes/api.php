@@ -30,6 +30,8 @@ Route::middleware("auth:sanctum")->group(function(){
             Route::get('teaching-load', [AdminController::class, 'viewTeachingLoad']);
             Route::post('teaching-load', [AdminController::class, 'assignTeachingLoad']);
             Route::get('assigned-teaching-load', [AdminController::class, 'assignedTeachingLoad']);
+            Route::get('assigned-per-faculty', [AdminController::class, 'assignedPerFaculty']);
+            
             Route::put('teaching-load/{id}', [AdminController::class, 'updateTeachingLoad']);
             Route::delete('teaching-load/{id}', [AdminController::class, 'deleteTeachingLoad']);
 

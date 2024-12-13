@@ -58,18 +58,24 @@
 }
 
 #MyFacultyMemberlist-table th {
-  text-align: center;
-  background-color: rgba(244, 121, 58, 0.7); 
+  background-color: #eb7b26 ; 
   color: #fff;
-  padding: 12px;
   text-transform: uppercase;
   border: 1px solid rgba(130, 81, 57, 0.4); 
+
+  padding: 15px 20px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-align: left;
+  letter-spacing: 1px;
 }
 
 #MyFacultyMemberlist-table td {
   text-align: center;
-  padding: 12px;
-  border: 1px solid rgba(176, 119, 90, 0.4); 
+  color: #555;
+  padding: 15px 20px;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 .approve-document, .request-resubmission, .reject-document {
