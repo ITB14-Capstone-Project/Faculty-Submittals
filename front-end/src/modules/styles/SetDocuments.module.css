@@ -308,7 +308,7 @@
   background-color: #45a049;
 }
 
-.dropdown-department {
+.dropdown-program {
   margin: 30px 0 60px 0;
   background-color: #f4f7fb;
   padding: 20px;
@@ -316,7 +316,7 @@
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-.dropdown-department-2 select{
+.dropdown-program-2 select{
   padding: 12px;
   border-radius: 5px;
   border: 1px solid #ccc;
@@ -325,7 +325,7 @@
   background-color: #fff;
   transition: border-color 0.3s ease;
 }
-.dropdown-department select {
+.dropdown-program select {
   width: 100%;
   padding: 12px;
   border-radius: 5px;

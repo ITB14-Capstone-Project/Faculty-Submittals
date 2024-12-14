@@ -68,6 +68,7 @@ class FacultyController
                     'submitted_date' => $get_formatted_submitted_date->format('Y-m-d H:i:s'),
                     'document_path' => $request->file('file')->store($submittals->user_id . '/' . $get_course_code, 'public'),
                     'status' => 'submitted',
+                    'flag' => 'new'
                 ]);
             }
 
@@ -137,6 +138,7 @@ class FacultyController
                     $get_existing_document_path->submitted_date = $get_formatted_submitted_date->format('Y-m-d H:i:s');
                     $get_existing_document_path->document_path = $request->file('file')->store($submittals->user_id . '/' . $get_course_code, 'public');
                     $get_existing_document_path->status = 'submitted';
+                    $get_existing_document_path->flag = 'new';
                     $get_existing_document_path->save();
                 }
             }

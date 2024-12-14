@@ -21,7 +21,10 @@ return new class extends Migration
 
             $table->enum('year_level', [1, 2, 3, 4]);
             $table->enum('semester', ["first_semester", "second_semester"]);
-            $table->enum('department', ["information_technology", "computer_science"]);
+            $table->enum('program', ["information_technology", "computer_science"]);
+
+            $table->integer('units_lecture')->default(0)->nullable();
+            $table->integer('units_laboratory')->default(0)->nullable();
 
             $table->timestamps();   
 

@@ -16,42 +16,40 @@ h2 {
   margin-bottom: 20px;
 }
 
+.buttonGroup{
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+  justify-content: space-between;
+}
+
 .input {
   padding: 10px;
   border-radius: 4px;
   border: 1px solid #ccc;
   font-size: 16px;
-  width: 75%;
+  width: 100%;
 }
 
 .button {
-  padding: 10px;
+  padding: 12px;
   background-color: #4caf50;
   color: white;
   border: none;
   border-radius: 4px;
+  font-size: 1.2em;
   cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-bottom: 20px;
+  font-weight: bold;
+  font-size: 1rem;  
 }
+
 
 .button:hover {
   background-color: #45a049;
-}
-
-.table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 20px;
-}
-
-th,
-td {
-  padding: 10px;
-  text-align: left;
-  border: 1px solid #ddd;
-}
-
-th {
-  background-color: #f1f1f1;
 }
 
 .editButton,
@@ -60,10 +58,11 @@ th {
   font-size: 14px;
   border: none;
   cursor: pointer;
+  font-weight: bold;
 }
 
 .editButton {
-  background-color: #ffa500;
+  background-color: #2555f3;
   color: white;
 }
 
@@ -73,13 +72,31 @@ th {
 }
 
 .editButton:hover {
-  background-color: #ff8c00;
+  background-color: #1d43be;
 }
 
 .deleteButton:hover {
   background-color: #d32f2f;
 }
 
+.cancelButton{
+  padding: 12px;
+  font-weight: bold;
+  background-color: #2555f3;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 1.2em;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-bottom: 20px;
+  font-weight: bold;
+  font-size: 1rem;  
+}
+
+.cancelButton:hover{
+  background-color: #173493;
+}
 .addButton {
   padding: 10px;
   background-color: #2196f3;
@@ -89,6 +106,8 @@ th {
   cursor: pointer;
   display: block;
   margin: 20px auto;
+  font-weight: bold;
+  font-size: 1rem;
 }
 
 .addButton:hover {
@@ -105,9 +124,9 @@ th {
   position: fixed;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%); /* Centers the modal */
+  transform: translate(-50%, -50%); 
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  z-index: 1000; /* Ensures modal appears on top */
+  z-index: 3;
 }
 
 .overlay {
@@ -117,5 +136,6 @@ th {
   left: 0;
   width: 100%;
   height: 100%;
-  z-index: 999; /* Ensures the overlay appears behind the modal */
+  z-index: 3;
 }
+

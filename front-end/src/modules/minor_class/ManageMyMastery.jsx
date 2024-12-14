@@ -1,57 +1,117 @@
-import React, { useState } from 'react';
-import { FaBrain } from 'react-icons/fa';
+import React, { useState, useEffect, useContext } from 'react';
 import Modal from 'react-modal';
 import styles from '../styles/ManageMyMastery.module.css';
+import ManageUnitsCSS from '../styles/ManageUnits.module.css';
+import UseLoading from '../hooks/useLoading';
 
-// Sample faculty name (this would come from authentication)
-const facultyName = 'Prof. John Doe';
+import { useFetchMastery } from "../hooks/mastery/useFetchMastery";
+import { useCreateMastery } from "../hooks/mastery/useCreateMastery";
+import { useUpdateMastery } from "../hooks/mastery/useUpdateMastery";
+import { useDeleteMastery } from "../hooks/mastery/useDeleteMastery";
+import { useToastMessage } from '../hooks/useToastMessage';
+import { ToastContainer } from 'react-toastify';
+
+import { AuthContext } from "./Faculty_UI";
 
 const ManageMyMastery = () => {
-  const [masteries, setMasteries] = useState([]);
+
+  const { id } = useContext(AuthContext);
+  const { notify } = useToastMessage();
   const [newMastery, setNewMastery] = useState('');
   const [editMastery, setEditMastery] = useState('');
   const [editIndex, setEditIndex] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const handleAddMastery = () => {
+  const { masteryData, masteryFetchLoading, refetchMasteryData } = useFetchMastery();
+
+  const { createMastery, masteryError, masterySuccess, setMasterySuccess, setMasteryError } = useCreateMastery();
+  const { updateMastery, masteryUpdateError, masteryUpdateSuccess, setMasteryUpdateSuccess, setMasteryUpdateError } = useUpdateMastery();
+  const { deleteMastery, masteryDeleteError, masteryDeleteSuccess, setDeleteMasterySuccess, setDeleteMasteryError } = useDeleteMastery();
+
+  useEffect(() => {
+    const handleNotificationAndRefetch = (message, type) => {
+      if (message) {
+        notify(type, message);
+        setTimeout(() => {
+          refetchMasteryData();
+        }, 2000);
+      }
+    };
+
+    handleNotificationAndRefetch(masteryError, 'error');
+    handleNotificationAndRefetch(masteryUpdateError, 'error');
+    handleNotificationAndRefetch(masteryDeleteError, 'error');
+    handleNotificationAndRefetch(masterySuccess, 'success');
+    handleNotificationAndRefetch(masteryUpdateSuccess, 'success');
+    handleNotificationAndRefetch(masteryDeleteSuccess, 'success');
+
+    setMasterySuccess(null);
+    setMasteryError(null);
+    setMasteryUpdateSuccess(null);
+    setMasteryUpdateError(null);
+    setDeleteMasteryError(null);
+    setDeleteMasterySuccess(null);
+  }, [masteryError, masterySuccess, masteryUpdateError, masteryUpdateSuccess, masteryDeleteError, masteryDeleteSuccess]);
+
+  const filteredMasteries = masteryData.filter(mastery =>
+    mastery.user_id === id && 
+    mastery.mastery.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  const handleAddMastery = async () => {
     if (newMastery) {
-      setMasteries([...masteries, { mastery: newMastery, faculty: facultyName }]);
+      const masteryData = { mastery: newMastery, user_id: String(id) };
+      const result = await createMastery(masteryData);
+      if (result) {
+        setTimeout(() => {
+          refetchMasteryData();
+        }, 2000);
+      }
       setNewMastery('');
-      closeModal();
+      setIsModalOpen(false);
     }
   };
 
+
   const handleEditMastery = (index) => {
     setEditIndex(index);
-    setEditMastery(masteries[index].mastery);
+    setEditMastery(filteredMasteries[index].mastery);
   };
 
-  const handleSaveEditMastery = () => {
-    const updatedMasteries = [...masteries];
-    updatedMasteries[editIndex].mastery = editMastery;
-    setMasteries(updatedMasteries);
+  const handleSaveEditMastery = async () => {
+    const updatedMasteryData = { mastery: editMastery };
+    const id = filteredMasteries[editIndex].id;
+    const result = await updateMastery(updatedMasteryData, id);
+    if (result) {
+      setEditIndex(null);
+      setEditMastery('');
+      setTimeout(() => {
+        refetchMasteryData();
+      }, 2000);
+    }
+  };
+
+  const handleCancelEditMastery = () => {
     setEditIndex(null);
     setEditMastery('');
   };
 
-  const handleDeleteMastery = (index) => {
-    const updatedMasteries = masteries.filter((_, i) => i !== index);
-    setMasteries(updatedMasteries);
+
+  const handleDeleteMastery = async (id) => {
+    await deleteMastery(id);
   };
 
-  const filteredMasteries = masteries.filter((mastery) =>
-    mastery.mastery.toLowerCase().includes(searchTerm.toLowerCase())
-  );
-
-  const openModal = () => setIsModalOpen(true);
-  const closeModal = () => setIsModalOpen(false);
+  if (masteryFetchLoading) return <UseLoading />;
 
   return (
     <div className={styles.container}>
-      <h2><FaBrain /> Manage My Mastery</h2>
-      
-      {/* Search Section */}
+      <h2>Manage My Mastery</h2>
+
+      <div className={ManageUnitsCSS.buttonGroup}>
+        <button onClick={() => setIsModalOpen(true)} className={styles.addButton}>Add New Mastery</button>
+      </div>
+
       <div className={styles.searchSection}>
         <input
           type="text"
@@ -62,54 +122,59 @@ const ManageMyMastery = () => {
         />
       </div>
 
-      {/* Mastery List Table */}
-      <table className={styles.table}>
-        <thead>
-          <tr>
-            <th>Mastery</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {filteredMasteries.map((mastery, index) => (
-            <tr key={index}>
-              <td>
-                {editIndex === index ? (
-                  <input
-                    type="text"
-                    value={editMastery}
-                    onChange={(e) => setEditMastery(e.target.value)}
-                    className={styles.input}
-                  />
-                ) : (
-                  mastery.mastery
-                )}
-              </td>
-              <td>
-                {editIndex === index ? (
-                  <button onClick={handleSaveEditMastery} className={styles.button}>Save</button>
-                ) : (
-                  <>
-                    <button onClick={() => handleEditMastery(index)} className={styles.editButton}>Edit</button>
-                    <button onClick={() => handleDeleteMastery(index)} className={styles.deleteButton}>Delete</button>
-                  </>
-                )}
-              </td>
+      <div id={ManageUnitsCSS.tableWrapper}>
+        <table id={ManageUnitsCSS.Table}>
+          <thead>
+            <tr>
+              <th>Mastery</th>
+              <th style={{ textAlign: 'center' }}>Actions</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {filteredMasteries.length === 0 ? (
+              <tr><td colSpan={2}>No Records Found!</td></tr>
+            ) : (
+              filteredMasteries.map((mastery, index) => (
+                <tr key={mastery.id}>
+                  <td>
+                    {editIndex === index ? (
+                      <input
+                        type="text"
+                        value={editMastery}
+                        onChange={(e) => setEditMastery(e.target.value)}
+                        className={styles.input}
+                      />
+                    ) : (
+                      mastery.mastery
+                    )}
+                  </td>
+                  <td className={ManageUnitsCSS.alignButtons}>
+                    {editIndex === index ? (
+                      <>
+                        <button onClick={handleSaveEditMastery} className={styles.button}>Save</button>
+                        <button onClick={handleCancelEditMastery} className={styles.cancelButton}>Cancel</button>
+                      </>
+                    ) : (
+                      <>
+                        <button onClick={() => handleEditMastery(index)} className={styles.editButton}>Edit</button>
+                        <button onClick={() => handleDeleteMastery(mastery.id)} className={styles.deleteButton}>Delete</button>
+                      </>
+                    )}
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
 
-      {/* Add Mastery Button */}
-      <button onClick={openModal} className={styles.addButton}>Add Mastery</button>
-
-      {/* Modal for Adding Mastery */}
       <Modal
         isOpen={isModalOpen}
-        onRequestClose={closeModal}
+        onRequestClose={() => setIsModalOpen(false)}
         contentLabel="Add Mastery Modal"
         className={styles.modal}
         overlayClassName={styles.overlay}
+        ariaHideApp={false}
       >
         <h3>Add New Mastery</h3>
         <input
@@ -119,9 +184,13 @@ const ManageMyMastery = () => {
           onChange={(e) => setNewMastery(e.target.value)}
           className={styles.input}
         />
-        <button onClick={handleAddMastery} className={styles.button}>Add</button>
-        <button onClick={closeModal} className={styles.button}>Cancel</button>
+        <div className={styles.buttonGroup}>
+          <button onClick={handleAddMastery} className={styles.button}>Add</button>
+          <button onClick={() => setIsModalOpen(false)} className={`${styles.button} ${styles.cancelButton}`}>Cancel</button>
+        </div>
       </Modal>
+
+      <ToastContainer />
     </div>
   );
 };

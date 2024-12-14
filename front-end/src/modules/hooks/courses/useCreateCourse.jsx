@@ -1,10 +1,8 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import axios from "axios";
 
-import { useToastMessage } from "../useToastMessage";
 
 export const useCreateCourse = () => {
-  const { notify } = useToastMessage()
   const [createCourseLoading, setCreateCourseLoading] = useState(false);
   const [createCourseError, setCreateCourseError] = useState(null);
   const [createCourseSuccess, setCreateCourseSuccess] = useState(null);
@@ -31,6 +29,8 @@ export const useCreateCourse = () => {
       if (err.response) {
         switch (err.response.status) {
           case 400:
+          setCreateCourseError(err.response.data.message)
+            break;
           case 422:
             setCreateCourseError(Object.values(err.response.data.message).join(' And, '));
             break;

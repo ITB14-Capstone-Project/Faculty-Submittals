@@ -43,7 +43,7 @@ const MyFacultyMemberList = () => {
   // const handleFilteredDocumentPerFaculty = submittals?.filter((document) =>
   //   document.course_code === null && document.user_id === id
   // );
-
+console.log(document)
 
   const filteredDocuments = getFilteredData(searchTerm, handleFilteredDocument);
 

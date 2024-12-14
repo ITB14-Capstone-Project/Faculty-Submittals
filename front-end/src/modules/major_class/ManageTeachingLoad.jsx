@@ -37,6 +37,9 @@ const Managecourse = () => {
     course_description: "",
     year_level: "",
     semester: "",
+    units_lecture: "",
+    units_laboratory: "",
+
     searchTerm: "",
     course: "",
   });
@@ -49,11 +52,13 @@ const Managecourse = () => {
     year_level: "",
     semester: "",
     created_by: "",
-    created_date: ""
+    created_date: "",
+    units_lecture: "",
+    units_laboratory: "",
   })
   
   const [ isEditCourses, setisEditCourses ] = useState(false)
-  const [ selectedDepartment, setselectedDepartment ] = useState("")
+  const [ selectedProgram, setselectedProgram ] = useState("")
   const [ selectedYearLevel, setselectedYearLevel ] = useState(null)
   const [ selectedSemester, setselectedSemester ] = useState("")
   const { visibleRecords, handleToggleRecords, showAllRecords } = useToggleRecords();
@@ -71,7 +76,7 @@ const Managecourse = () => {
   const { deleteCourse, deleteCourseSuccess, setDeleteCourseSuccess } = useDeleteCourse()
 
   const { facultyMembers, fetchFacultyMembersLoading } = useFetchFacultyMembers();
-  const { id, fullname, role, department } = useContext(AuthContext) || {};
+  const { id, fullname, role, program } = useContext(AuthContext) || {};
   const [selectedIds, setSelectedIds] = useState([]);
   const [selectedCourses, setSelectedCourses] = useState([]);
   const { getFilteredData } = useSearchBar();
@@ -82,6 +87,7 @@ const Managecourse = () => {
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
+      console.log({[name]: value})
     setTeachingLoad((prev) => ({ ...prev, [name]: value }));
   };
 
@@ -112,18 +118,18 @@ const Managecourse = () => {
     if (!fetchCoursesLoading) {
       const filtered = getFilteredData(teachingLoad.searchTerm, courses.data);
   
-      const filteredByDefaults = role === 'admin_department_chair' ?
-        filtered.filter(dept => dept.department.includes(department)) 
+      const filteredByDefaults = role === 'admin_program_chair' ?
+        filtered.filter(dept => dept.program.includes(program)) 
           .filter((course) => {
             return (
-              (selectedDepartment ? course.department === selectedDepartment : true) &&
+              (selectedProgram ? course.program === selectedProgram : true) &&
               (selectedYearLevel ? course.year_level === selectedYearLevel : true) &&
               (selectedSemester ? course.semester === selectedSemester : true)
             );
           })  :
         filtered.filter((course) => {
           return (
-            (selectedDepartment ? course.department === selectedDepartment : true) &&
+            (selectedProgram ? course.program === selectedProgram : true) &&
             (selectedYearLevel ? course.year_level === selectedYearLevel : true) &&
             (selectedSemester ? course.semester === selectedSemester : true)
           );
@@ -138,12 +144,12 @@ const Managecourse = () => {
   }, [
     teachingLoad.searchTerm,
     courses.data,
-    selectedDepartment,
+    selectedProgram,
     selectedYearLevel,
     selectedSemester,
     fetchCoursesLoading,
     role,  
-    department 
+    program 
   ]);
   
   
@@ -155,6 +161,8 @@ const Managecourse = () => {
       course_description: teachingLoad.course_description,
       year_level: teachingLoad.year_level,
       semester: teachingLoad.semester,
+      units_lecture: teachingLoad.units_lecture,
+      units_laboratory: teachingLoad.units_laboratory,
       created_by: fullname,
       created_date: formattedDate,
     };
@@ -219,6 +227,8 @@ const Managecourse = () => {
       course_description: editCourseContainer.course_description,
       year_level: editCourseContainer.year_level,
       semester: editCourseContainer.semester,
+      units_lecture: editCourseContainer.units_lecture,
+      units_laboratory: editCourseContainer.units_laboratory,
       created_by: fullname,
       created_date: formattedDate,
     };
@@ -245,10 +255,10 @@ const Managecourse = () => {
 
       setTimeout(async () => {
        await refetchCourses();
-      }, 5000); 
+      }, 2000); 
     } else if (createTeachingLoadSuccess) {
       notify('success', createTeachingLoadSuccess);
- 
+      
       setTeachingLoad({
         course_code: "",
         course_description: "",
@@ -315,11 +325,11 @@ const Managecourse = () => {
 
     <div className={styles["align-dropdown"]}>
     {role === "admin_dean" && (
-       <div className={styles["dropdown-department"]}>
-        <label htmlFor="department">
-            Select Department:
+       <div className={styles["dropdown-program"]}>
+        <label htmlFor="program">
+            Select Program:
         </label>
-          <select id="department" onChange={(e)=>setselectedDepartment(e.target.value)}>
+          <select id="program" onChange={(e)=>setselectedProgram(e.target.value)}>
               <option value="">Select Here</option>
               <option value="information_technology">Information Technology</option>
               <option value="computer_science">Computer Science</option>
@@ -327,11 +337,11 @@ const Managecourse = () => {
         </div>
     )}
      
-      <div className={styles["dropdown-department"]}>
+      <div className={styles["dropdown-program"]}>
         <label htmlFor="year_level">
             Select Year Level:
         </label>
-          <select id="department" onChange={(e)=>setselectedYearLevel(e.target.value)}>
+          <select id="program" onChange={(e)=>setselectedYearLevel(e.target.value)}>
               <option value="">Select Here</option>
               <option value="1">1st Year</option>
               <option value="2">2nd Year</option>
@@ -340,7 +350,7 @@ const Managecourse = () => {
           </select>
         </div>
 
-        <div className={styles["dropdown-department"]}>
+        <div className={styles["dropdown-program"]}>
         <label htmlFor="semester">
             Select Semester:
         </label>
@@ -349,6 +359,7 @@ const Managecourse = () => {
             <option value="first_semester">First Semester</option>
             <option value="second_semester">Second Semester</option>
           </select>
+          
         </div>
     </div>
 
@@ -376,6 +387,8 @@ const Managecourse = () => {
               </div>
             </th>
             <th>Course Code</th>
+            <th>Units <small>(Lecture)</small></th>
+            <th>Units <small>(Laboratory)</small></th>
             <th>Course Description</th>
             <th>Created Date</th>
             <th>Created By</th>
@@ -395,6 +408,8 @@ const Managecourse = () => {
                   />
                 </td>
                 <td>{course.course_code}</td>
+                <td style={{ textAlign: 'center' }}>{course.units_lecture}</td>
+                <td style={{ textAlign: 'center' }}>{course.units_laboratory}</td>
                 <td>{course.course_description}</td>
                 <td>{formatDate(course.created_date)}</td>
                 <td>{course.created_by}</td>
@@ -417,7 +432,7 @@ const Managecourse = () => {
             ))
         ) : (
           <tr>
-            <td colSpan="7" style={{ textAlign: "center" }}>
+            <td colSpan="8" style={{ textAlign: "center" }}>
               No records found.
             </td>
           </tr>
@@ -446,13 +461,13 @@ const Managecourse = () => {
             ? "See Less" 
             : filteredRecords
                 .filter(val => 
-                  val.department === selectedDepartment 
+                  val.program === selectedProgram 
                   && val.year_level === selectedYearLevel 
                   && val.semester === selectedSemester
                 ).length > 10 
                 ? `See More (${filteredRecords
                     .filter(val => 
-                      val.department === selectedDepartment 
+                      val.program === selectedProgram 
                       && val.year_level === selectedYearLevel 
                       && val.semester === selectedSemester
                     ).length - 10})`
@@ -516,6 +531,29 @@ const Managecourse = () => {
                 <option value="first_semester">First Semester</option>
                 <option value="second_semester">Second Semester</option>
             </select>
+
+            Units <small>(Lecture)</small>:
+            <input
+              type="number"
+              min='0'
+              name="units_lecture"
+              onChange={handleInputChange}
+              placeholder="e.g. 3"
+              className={styles.inputField}
+              required
+            />
+
+            Units <small>(Laboratory)</small>:
+            <input
+              type="number"
+              min='0'
+              name="units_laboratory"
+              onChange={handleInputChange}
+              placeholder="e.g. 1"
+              className={styles.inputField}
+              required
+            />
+            
 
             <button
               className={styles.submitButton}
@@ -637,6 +675,31 @@ const Managecourse = () => {
                 <option value="first_semester">First Semester</option>
                 <option value="second_semester">Second Semester</option>
             </select>
+
+            Units <small>(Lecture)</small>:
+            <input
+              type="number"
+              min='0'
+              name="units_lecture"
+              value={editCourseContainer.units_lecture}
+              onChange={handleUpdateInputChange}
+              placeholder="e.g. 3"
+              className={styles.inputField}
+              required
+            />
+
+            Units <small>(Laboratory)</small>:
+            <input
+              type="number"
+              min='0'
+              name="units_laboratory"
+              value={editCourseContainer.units_laboratory}
+              onChange={handleUpdateInputChange}
+              placeholder="e.g. 1"
+              className={styles.inputField}
+              required
+            />
+            
             <button
               className={styles.submitButton}
               onClick={handleUpdateCourse}

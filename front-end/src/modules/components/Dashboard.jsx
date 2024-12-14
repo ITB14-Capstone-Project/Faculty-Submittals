@@ -450,18 +450,6 @@
             </div>
           )}
 
-          <label htmlFor="filterResult" className={ManageAcademicYearCSS.searchLabel}>
-              Filter Results
-            </label>
-            <input
-              type="text"
-              placeholder="Search..."
-              value={searchTerm}
-              onChange={handleSearchChange}
-              className={ManageAcademicYearCSS.searchInput}
-              id="filterResult"
-            />
-
           {!isAdmin && (
             <div className="mb-4">
               <ProgressBar percentage={progressPercentage} />
@@ -472,6 +460,19 @@
             <p className={DashboardCSS["matrics-title"]}>
               {`Table Matrices for ${isAdmin ? "Faculty" : "Your"} Submittal Details`}
             </p>
+
+            <label htmlFor="filterResult" className={ManageAcademicYearCSS.searchLabel}>
+              Filter Results
+            </label>
+            <input
+              type="text"
+              placeholder="Search..."
+              value={searchTerm}
+              onChange={handleSearchChange}
+              className={ManageAcademicYearCSS.searchInput}
+              id="filterResult"
+            />
+            
             <table className={DashboardCSS.table}>
               <thead>
                 {renderTableHeader()}

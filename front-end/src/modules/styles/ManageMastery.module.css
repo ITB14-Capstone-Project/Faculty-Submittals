@@ -19,24 +19,32 @@ h2 {
 
 .input,
 .select {
+  margin-bottom: 10px;
   padding: 10px;
   border-radius: 4px;
   border: 1px solid #ccc;
   font-size: 16px;
-  width: 75%;
+  width: 100%;
 }
+
+.close{
+  cursor: pointer;
+  float: right;
+  font-size: 24px;
+}
+
 
 .button {
   padding: 10px;
-  background-color: #4caf50;
   color: white;
+  background-color: #45a049;
   border: none;
   border-radius: 4px;
   cursor: pointer;
 }
 
 .button:hover {
-  background-color: #45a049;
+  background-color: #285d2a;
 }
 
 .table {
@@ -57,15 +65,26 @@ th {
 }
 
 .editButton,
-.deleteButton {
+.deleteButton,
+.cancelButton,
+.saveButton
+ {
+  border-radius: 5px;
+  margin-left: 5px;
   padding: 5px 10px;
   font-size: 14px;
   border: none;
   cursor: pointer;
+  font-weight: 1rem;
+}
+
+.saveButton{
+  background-color: #45a049;
+  color: white;
 }
 
 .editButton {
-  background-color: #ffa500;
+  background-color: #2555f3;
   color: white;
 }
 
@@ -74,10 +93,29 @@ th {
   color: white;
 }
 
+.cancelButton{
+  font-weight: bold;
+  color: white; 
+  background-color: #2555f3;
+}
+
+.saveButton:hover {
+  background-color: #285d2a;
+}
 .editButton:hover {
-  background-color: #ff8c00;
+  background-color: #1d43be;
 }
 
 .deleteButton:hover {
   background-color: #d32f2f;
+}
+
+.cancelButton:hover{
+  background-color: #173493;
+}
+
+@media (max-width: 200rem){
+  .tableWrapper {
+    overflow-y: auto;
+  }
 }

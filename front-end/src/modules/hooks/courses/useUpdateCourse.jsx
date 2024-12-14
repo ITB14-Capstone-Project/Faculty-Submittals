@@ -28,6 +28,7 @@ export const useUpdateCourse = () => {
     } catch (err) {
       if (err.response) {
         switch (err.response.status) {
+          case 400:
           case 404:
           case 422:
             setUpdateCourseError(err.response.data.message);

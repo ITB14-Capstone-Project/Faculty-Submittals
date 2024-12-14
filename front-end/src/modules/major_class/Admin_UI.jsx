@@ -4,10 +4,10 @@ import UseLoading from "../hooks/useLoading";
 import { useFetchPrivileges } from "../hooks/privileges/useFetchPrivileges";
 import { useFetchAcademicYear } from "../hooks/academic-year/useFetchAcademicYear";
 
-import Header from "../components/Header";
-import MainContent from "../components/MainContent";
-import Footer  from "../components/Footer";
-import SideBar from "../components/SideBar";
+const Header = React.lazy(()=>import("../components/Header"))
+const MainContent = React.lazy(()=> import("../components/MainContent"))
+const Footer  = React.lazy(()=> import("../components/Footer"))
+const SideBar = React.lazy(()=> import("../components/SideBar"))
 
 export const AuthContext = React.createContext();
 
@@ -46,29 +46,31 @@ const Admin_UI = () => {
   };
 
   return (
-    <AuthContext.Provider
-      value={{
-        role: currentUser.data.role,
-        id: currentUser.data.id,
-        fullname: `${currentUser.data.lastname}, ${currentUser.data.firstname} ${currentUser.data.middlename} `.toUpperCase(),
-        department: currentUser.data.department,
-        privilegeDeptChair,
-        privilegeSecretary,
-        currentAcademicYear,
-      }}
-    >
-      <div className="App">
-          <Header
-            currentUsername={`${currentUser.data.lastname}, ${currentUser.data.firstname}`.toUpperCase()}
-            userId={currentUser.data.id}
-            type="admin"
-            logoutPath="/admin/login/"
-          />
-          <MainContent />
-          <Footer />
-          <SideBar sideBarOptions={sideBarOptions} type="admin" />
-      </div>
-    </AuthContext.Provider>
+    <Suspense fallback={ <UseLoading />}> 
+      <AuthContext.Provider
+        value={{
+          role: currentUser.data.role,
+          id: currentUser.data.id,
+          fullname: `${currentUser.data.lastname}, ${currentUser.data.firstname} ${currentUser.data.middlename} `.toUpperCase(),
+          program: currentUser.data.program,
+          privilegeDeptChair,
+          privilegeSecretary,
+          currentAcademicYear,
+        }}
+      >
+        <div className="App">
+            <Header
+              currentUsername={`${currentUser.data.lastname}, ${currentUser.data.firstname}`.toUpperCase()}
+              userId={currentUser.data.id}
+              type="admin"
+              logoutPath="/admin/login/"
+            />
+            <MainContent />
+            <Footer />
+            <SideBar sideBarOptions={sideBarOptions} type="admin" />
+        </div>
+      </AuthContext.Provider>
+    </Suspense>
   );
 };
 

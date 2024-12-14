@@ -22,16 +22,16 @@ return new class extends Migration
             $table->string('email')->unique();  // Ensure email is unique
             $table->string('password', 255);  // Explicit password length
             $table->enum('role', ['admin_dean', 'admin_department_chair', 'admin_secretary', 'faculty_member']); // Enum for roles
-            $table->enum('department', ['information_technology', 'computer_science'])->nullable();
+            $table->enum('program', ['information_technology', 'computer_science'])->nullable();
             
+            $table->enum('employment_status', ['full_time','part_time', 'permanent'])->nullable();
+            $table->integer('units')->default(0)->nullable();
 
-            $table->timestamp('role_updated_at')->nullable(); // Track role updates
-            $table->timestamp('email_verified_at')->nullable();
-            $table->rememberToken();
+            // $table->timestamp('role_updated_at')->nullable();
+            // $table->timestamp('email_verified_at')->nullable();
+            // $table->index('email_verified_at');
+            // $table->rememberToken();
             $table->timestamps();
-
-            $table->index('email'); // Index for email
-            $table->index('email_verified_at'); // Index for email verification status
         });
     }
 

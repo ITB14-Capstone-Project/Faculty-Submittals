@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 
 export const useAssignedTeachingLoads = (email) => {
-  const [assignedPerFaculty, setAssignedPerFaculty] = useState([])
+  const [assignedPerFaculty, setAssignedPerFaculty] = useState([]);
   const [assignedTeachingLoad, setAssignedTeachingLoad] = useState([]);
   const [assignedTeachingLoadLoading, setAssignedTeachingLoadLoading] =
     useState(false);
@@ -13,7 +13,6 @@ export const useAssignedTeachingLoads = (email) => {
     const fetchAssignedTeachingLoad = async () => {
       setAssignedTeachingLoadLoading(true);
       try {
-        // Use query parameters to pass email
         const response = await axios.get(
           `http://127.0.0.1:8000/api/admin/assigned-teaching-load?email=${email}`,
           {
@@ -22,8 +21,16 @@ export const useAssignedTeachingLoads = (email) => {
             }
           }
         );
-        setAssignedTeachingLoad(response.data.data); // Adjust based on API response structure
+        setAssignedTeachingLoad(response.data.data); 
+      } catch (err) {
+        setAssignedTeachingLoadError(err.message);
+      } finally {
+        setAssignedTeachingLoadLoading(false);
+      }
+    };
 
+    const fetchAssignedTeachingLoadPerFaculty = async () => {
+      try {
         const secondResponse = await axios.get(
           `http://127.0.0.1:8000/api/admin/assigned-per-faculty?email=${email}`,
           {
@@ -32,17 +39,15 @@ export const useAssignedTeachingLoads = (email) => {
             }
           }
         );
-        setAssignedPerFaculty(secondResponse.data.data); 
-       
+        setAssignedPerFaculty(secondResponse.data.data); // Set assignedPerFaculty
       } catch (err) {
         setAssignedTeachingLoadError(err.message);
-      } finally {
-        setAssignedTeachingLoadLoading(false);
       }
     };
 
     if (email) {
-      fetchAssignedTeachingLoad(); // Only call API if email is provided
+      fetchAssignedTeachingLoad(); 
+      fetchAssignedTeachingLoadPerFaculty(); 
     }
   }, [email]);
 

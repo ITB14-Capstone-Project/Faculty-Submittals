@@ -7,7 +7,6 @@ import UseLoading from "../hooks/useLoading";
 
 const TeachingLoads = ({ teachingLoads, onViewDocuments, selectedCourses }) => {
 
-
   const {
     submittalsSummary,
     submittalsSummaryLoading,

@@ -20,6 +20,8 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+        'program',
+        'employment_status'
     ];
 
   

@@ -106,7 +106,7 @@
   color: white;
 }
 
-@media screen and (max-width: 1668px) {
+@media screen and (max-width: 1768px) {
   #tabular-design {
     display: block;
     overflow-x: auto;

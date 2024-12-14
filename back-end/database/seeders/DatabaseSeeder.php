@@ -31,7 +31,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'aquino@gmail.com',
                 'password' => encrypt('aquino123'),
                 'role' => 'faculty_member',
-                'department' => 'computer_science',
+                'program' => 'computer_science',
             ],
             [
                 'id' => 1002,
@@ -42,7 +42,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'bana@gmail.com',
                 'password' => encrypt('bana123'),
                 'role' => 'faculty_member',
-                'department' => 'computer_science',
+                'program' => 'computer_science',
             ],
             [
                 'id' => 1003,
@@ -53,7 +53,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'cartagenas@gmail.com',
                 'password' => encrypt('cartagenas123'),
                 'role' => 'faculty_member',
-                'department' => 'computer_science',
+                'program' => 'computer_science',
             ],
             [
                 'id' => 1004,
@@ -64,7 +64,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'delacruz@gmail.com',
                 'password' => encrypt('delacruz123'),
                 'role' => 'faculty_member',
-                'department' => 'information_technology',
+                'program' => 'information_technology',
             ],
             [
                 'id' => 1005,
@@ -75,7 +75,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'dimaculangan@gmail.com',
                 'password' => encrypt('dimaculangan123'),
                 'role' => 'faculty_member',
-                'department' => 'computer_science',
+                'program' => 'computer_science',
             ],
             [
                 'id' => 1006,
@@ -86,7 +86,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'eusebio@gmail.com',
                 'password' => encrypt('eusebio123'),
                 'role' => 'faculty_member',
-                'department' => 'information_technology',
+                'program' => 'information_technology',
             ],
             [
                 'id' => 1007,
@@ -97,7 +97,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'hablanida@gmail.com',
                 'password' => encrypt('hablanida123'),
                 'role' => 'faculty_member',
-                'department' => 'computer_science',
+                'program' => 'computer_science',
             ],
             [
                 'id' => 1008,
@@ -108,7 +108,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'magaling@gmail.com',
                 'password' => encrypt('magaling123'),
                 'role' => 'admin_department_chair',
-                'department' => 'computer_science',
+                'program' => 'computer_science',
             ],
             [
                 'id' => 1009,
@@ -119,7 +119,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'montecillo@gmail.com',
                 'password' => encrypt('montecillo123'),
                 'role' => 'admin_dean',
-                'department' => 'information_technology',
+                'program' => 'information_technology',
             ],
             [
                 'id' => 1010,
@@ -130,7 +130,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'ogalesco@gmail.com',
                 'password' => encrypt('ogalesco123'),
                 'role' => 'faculty_member',
-                'department' => 'computer_science',
+                'program' => 'computer_science',
             ],
             [
                 'id' => 1011,
@@ -141,7 +141,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'quiatchon@gmail.com',
                 'password' => encrypt('quiatchon123'),
                 'role' => 'admin_department_chair',
-                'department' => 'information_technology',
+                'program' => 'information_technology',
             ],
             [
                 'id' => 1012,
@@ -152,7 +152,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'tan@gmail.com',
                 'password' => encrypt('tan123'),
                 'role' => 'faculty_member',
-                'department' => 'computer_science',
+                'program' => 'computer_science',
             ],
             // FT-COS
             [
@@ -164,7 +164,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'bicua@gmail.com',
                 'password' => encrypt('bicua123'),
                 'role' => 'faculty_member',
-                'department' => 'information_technology',
+                'program' => 'information_technology',
             ],
             [
                 'id' => 1014,
@@ -175,7 +175,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'ocampo@gmail.com',
                 'password' => encrypt('ocampo123'),
                 'role' => 'faculty_member',
-                'department' => 'information_technology',
+                'program' => 'information_technology',
             ],
             [
                 'id' => 1015,
@@ -186,7 +186,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'pregonero@gmail.com',
                 'password' => encrypt('pregonero123'),
                 'role' => 'faculty_member',
-                'department' => 'information_technology',
+                'program' => 'information_technology',
             ],
             [
                 'id' => 1016,
@@ -197,7 +197,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'rebana@gmail.com',
                 'password' => encrypt('rebana123'),
                 'role' => 'faculty_member',
-                'department' => 'information_technology',
+                'program' => 'information_technology',
             ],
             // PART-TIME
             [
@@ -209,7 +209,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'alcabasa@gmail.com',
                 'password' => encrypt('alcabasa123'),
                 'role' => 'faculty_member',
-                'department' => 'computer_science',
+                'program' => 'computer_science',
             ],
             [
                 'id' => 1018,
@@ -220,7 +220,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'bengco@gmail.com',
                 'password' => encrypt('bengco123'),
                 'role' => 'faculty_member',
-                'department' => 'information_technology',
+                'program' => 'information_technology',
             ],
             [
                 'id' => 1019,
@@ -231,7 +231,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'bunao@gmail.com',
                 'password' => encrypt('bunao123'),
                 'role' => 'faculty_member',
-                'department' => 'information_technology',
+                'program' => 'information_technology',
             ],
             [
                 'id' => 1020,
@@ -242,7 +242,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'capito@gmail.com',
                 'password' => encrypt('capito123'),
                 'role' => 'faculty_member',
-                'department' => 'computer_science',
+                'program' => 'computer_science',
             ],
             [
                 'id' => 1021,
@@ -253,7 +253,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'evangelista@gmail.com',
                 'password' => encrypt('evangelista123'),
                 'role' => 'faculty_member',
-                'department' => 'computer_science',
+                'program' => 'computer_science',
             ],
             [
                 'id' => 1022,
@@ -264,7 +264,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'flora@gmail.com',
                 'password' => encrypt('flora123'),
                 'role' => 'faculty_member',
-                'department' => 'information_technology',
+                'program' => 'information_technology',
             ],
             [
                 'id' => 1023,
@@ -275,7 +275,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'panollera@gmail.com',
                 'password' => encrypt('panollera123'),
                 'role' => 'faculty_member',
-                'department' => 'information_technology',
+                'program' => 'information_technology',
             ],
             [
                 'id' => 1024,
@@ -286,7 +286,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'redondo@gmail.com',
                 'password' => encrypt('redondo123'),
                 'role' => 'faculty_member',
-                'department' => 'information_technology',
+                'program' => 'information_technology',
             ],
             [
                 'id' => 1025,
@@ -297,7 +297,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'salamat@gmail.com',
                 'password' => encrypt('salamat123'),
                 'role' => 'faculty_member',
-                'department' => 'information_technology',
+                'program' => 'information_technology',
             ],
             [
                 'id' => 1026,
@@ -308,7 +308,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'torres@gmail.com',
                 'password' => encrypt('torres123'),
                 'role' => 'faculty_member',
-                'department' => 'computer_science',
+                'program' => 'computer_science',
             ],
             [
                 'id' => 1027,
@@ -319,7 +319,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'gaviola@gmail.com',
                 'password' => encrypt('gaviola123'),
                 'role' => 'admin_secretary',
-                'department' => null,
+                'program' => null,
             ],
         ];
 
@@ -423,152 +423,154 @@ class DatabaseSeeder extends Seeder
                 'document_description' => $default['document_description'],
                 'file_format' => $default['file_format'],
                 'due_date' => Carbon::createFromFormat('Y-m-d', '2025-12-21')->format('Y-m-d H:i:s'),
-                'created_by' => 'admin_dean',
+                'created_by' => 'Administrator',
                 'created_date' => Carbon::now()->format('Y-m-d H:i:s'),
                 'created_at' => Carbon::now()->format('Y-m-d H:i:s'),
                 'updated_at' => Carbon::now()->format('Y-m-d H:i:s'),
             ]);
         }
 
-        /* - - - - - -(default courses per IT/CS department)- - - - - - */
+        /* - - - - - -(default courses per IT/CS program)- - - - - - */
 
         $IT = [
             // First Year - First Semester
-            ['course_code' => 'MATH101', 'course_description' => 'Mathematics in the Modern World', 'year_level' => 1, 'semester' => 'first_semester'],
-            ['course_code' => 'PSY101', 'course_description' => 'Understanding the Self', 'year_level' => 1, 'semester' => 'first_semester'],
-            ['course_code' => 'READ101', 'course_description' => 'Science and Development of Reading', 'year_level' => 1, 'semester' => 'first_semester'],
-            ['course_code' => 'CCS101', 'course_description' => 'Introduction to Computing', 'year_level' => 1, 'semester' => 'first_semester'],
-            ['course_code' => 'CCS102', 'course_description' => 'Computer Programming 1', 'year_level' => 1, 'semester' => 'first_semester'],
-            ['course_code' => 'PHD101', 'course_description' => 'PnCians Holistic Development', 'year_level' => 1, 'semester' => 'first_semester'],
-            ['course_code' => 'NSTP1', 'course_description' => 'National Service Training Program 1', 'year_level' => 1, 'semester' => 'first_semester'],
-            ['course_code' => 'PED101', 'course_description' => 'Physical Activities Toward Health and Fitness 1', 'year_level' => 1, 'semester' => 'first_semester'],
+            ['course_code' => 'MATH101', 'course_description' => 'Mathematics in the Modern World', 'year_level' => 1, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'PSY101', 'course_description' => 'Understanding the Self', 'year_level' => 1, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'READ101', 'course_description' => 'Science and Development of Reading', 'year_level' => 1, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'CCS101', 'course_description' => 'Introduction to Computing', 'year_level' => 1, 'semester' => 'first_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'CCS102', 'course_description' => 'Computer Programming 1', 'year_level' => 1, 'semester' => 'first_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'PHD101', 'course_description' => 'PnCians Holistic Development', 'year_level' => 1, 'semester' => 'first_semester' , 'units_lecture' => 1 ,'units_laboratory' => 0],
+            ['course_code' => 'NSTP1', 'course_description' => 'National Service Training Program 1', 'year_level' => 1, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'PED101', 'course_description' => 'Physical Activities Toward Health and Fitness 1', 'year_level' => 1, 'semester' => 'first_semester', 'units_lecture' => 2 ,'units_laboratory' => 0],
 
             // First Year - Second Semester
-            ['course_code' => 'CCS103', 'course_description' => 'Computer Programming 2', 'year_level' => 1, 'semester' => 'second_semester'],
-            ['course_code' => 'CCS114', 'course_description' => 'Web Technologies', 'year_level' => 1, 'semester' => 'second_semester'],
-            ['course_code' => 'GAD101', 'course_description' => 'Gender and Development', 'year_level' => 1, 'semester' => 'second_semester'],
-            ['course_code' => 'HIS101', 'course_description' => 'Readings in Philippine History', 'year_level' => 1, 'semester' => 'second_semester'],
-            ['course_code' => 'HMN101', 'course_description' => 'Art Appreciation', 'year_level' => 1, 'semester' => 'second_semester'],
-            ['course_code' => 'COM101', 'course_description' => 'Purposive Communication', 'year_level' => 1, 'semester' => 'second_semester'],
-            ['course_code' => 'PHD102', 'course_description' => 'PnCians Holistic Development', 'year_level' => 1, 'semester' => 'second_semester'],
-            ['course_code' => 'NSTP2', 'course_description' => 'National Service Training Program 2', 'year_level' => 1, 'semester' => 'second_semester'],
-            ['course_code' => 'PED102', 'course_description' => 'Physical Activities Toward Health and Fitness 2', 'year_level' => 1, 'semester' => 'second_semester'],
+            ['course_code' => 'CCS103', 'course_description' => 'Computer Programming 2', 'year_level' => 1, 'semester' => 'second_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'CCS114', 'course_description' => 'Web Technologies', 'year_level' => 1, 'semester' => 'second_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'GAD101', 'course_description' => 'Gender and Development', 'year_level' => 1, 'semester' => 'second_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'HIS101', 'course_description' => 'Readings in Philippine History', 'year_level' => 1, 'semester' => 'second_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'HMN101', 'course_description' => 'Art Appreciation', 'year_level' => 1, 'semester' => 'second_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'COM101', 'course_description' => 'Purposive Communication', 'year_level' => 1, 'semester' => 'second_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'PHD102', 'course_description' => 'PnCians Holistic Development', 'year_level' => 1, 'semester' => 'second_semester', 'units_lecture' => 1 ,'units_laboratory' => 0],
+            ['course_code' => 'NSTP2', 'course_description' => 'National Service Training Program 2', 'year_level' => 1, 'semester' => 'second_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'PED102', 'course_description' => 'Physical Activities Toward Health and Fitness 2', 'year_level' => 1, 'semester' => 'second_semester', 'units_lecture' => 2 ,'units_laboratory' => 0],
 
             // Second Year - First Semester
-            ['course_code' => 'CCS105', 'course_description' => 'Human Computer Interaction 1', 'year_level' => 2, 'semester' => 'first_semester'],
-            ['course_code' => 'CCS107', 'course_description' => 'Data Structures and Algorithms', 'year_level' => 2, 'semester' => 'first_semester'],
-            ['course_code' => 'STS101', 'course_description' => 'Science, Technology and Society', 'year_level' => 2, 'semester' => 'first_semester'],
-            ['course_code' => 'SOC101', 'course_description' => 'The Contemporary World', 'year_level' => 2, 'semester' => 'first_semester'],
-            ['course_code' => 'RIZ101', 'course_description' => 'Life and Works of Rizal', 'year_level' => 2, 'semester' => 'first_semester'],
-            ['course_code' => 'ENT101', 'course_description' => 'The Entrepreneurial Mind', 'year_level' => 2, 'semester' => 'first_semester'],
-            ['course_code' => 'ETH101', 'course_description' => 'Ethics', 'year_level' => 2, 'semester' => 'first_semester'],
-            ['course_code' => 'IT', 'course_description' => 'IT Elective 1', 'year_level' => 2, 'semester' => 'first_semester'],
-            ['course_code' => 'PED103', 'course_description' => 'Physical Activities Toward Health and Fitness 3', 'year_level' => 2, 'semester' => 'first_semester'],
+            ['course_code' => 'CCS105', 'course_description' => 'Human Computer Interaction 1', 'year_level' => 2, 'semester' => 'first_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'CCS107', 'course_description' => 'Data Structures and Algorithms', 'year_level' => 2, 'semester' => 'first_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'STS101', 'course_description' => 'Science, Technology and Society', 'year_level' => 2, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'SOC101', 'course_description' => 'The Contemporary World', 'year_level' => 2, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'RIZ101', 'course_description' => 'Life and Works of Rizal', 'year_level' => 2, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'ENT101', 'course_description' => 'The Entrepreneurial Mind', 'year_level' => 2, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'ETH101', 'course_description' => 'Ethics', 'year_level' => 2, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'IT', 'course_description' => '*IT Elective 1', 'year_level' => 2, 'semester' => 'first_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'PED103', 'course_description' => 'Physical Activities Toward Health and Fitness 3', 'year_level' => 2, 'semester' => 'first_semester', 'units_lecture' => 2 ,'units_laboratory' => 0],
 
             // Second Year - Second Semester
-            ['course_code' => 'CCS104', 'course_description' => 'Discrete Structures', 'year_level' => 2, 'semester' => 'second_semester'],
-            ['course_code' => 'CCS106', 'course_description' => 'Social and Professional Issues', 'year_level' => 2, 'semester' => 'second_semester'],
-            ['course_code' => 'CCS108', 'course_description' => 'Object-Oriented Programming', 'year_level' => 2, 'semester' => 'second_semester'],
-            ['course_code' => 'CCS110', 'course_description' => 'Information Management 1', 'year_level' => 2, 'semester' => 'second_semester'],
-            ['course_code' => 'ITP102', 'course_description' => 'Integrative Programming & Technologies', 'year_level' => 2, 'semester' => 'second_semester'],
-            ['course_code' => 'ITP106', 'course_description' => 'Human Computer Interaction 2', 'year_level' => 2, 'semester' => 'second_semester'],
-            ['course_code' => 'IT', 'course_description' => 'IT Elective 2', 'year_level' => 2, 'semester' => 'second_semester'],
-            ['course_code' => 'PED104', 'course_description' => 'Physical Activities Toward Health and Fitness 4', 'year_level' => 2, 'semester' => 'second_semester'],
+            ['course_code' => 'CCS104', 'course_description' => 'Discrete Structures', 'year_level' => 2, 'semester' => 'second_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'CCS106', 'course_description' => 'Social and Professional Issues', 'year_level' => 2, 'semester' => 'second_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'CCS108', 'course_description' => 'Object-Oriented Programming', 'year_level' => 2, 'semester' => 'second_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'CCS110', 'course_description' => 'Information Management 1', 'year_level' => 2, 'semester' => 'second_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'ITP102', 'course_description' => 'Integrative Programming & Technologies', 'year_level' => 2, 'semester' => 'second_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'ITP106', 'course_description' => 'Human Computer Interaction 2', 'year_level' => 2, 'semester' => 'second_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'IT', 'course_description' => '*IT Elective 2', 'year_level' => 2, 'semester' => 'second_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'PED104', 'course_description' => 'Physical Activities Toward Health and Fitness 4', 'year_level' => 2, 'semester' => 'second_semester', 'units_lecture' => 2 ,'units_laboratory' => 0],
 
             // Third Year - First Semester
-            ['course_code' => 'CCS109', 'course_description' => 'System Analysis and Design', 'year_level' => 3, 'semester' => 'first_semester'],
-            ['course_code' => 'CCS111', 'course_description' => 'Networking and Communication 1', 'year_level' => 3, 'semester' => 'first_semester'],
-            ['course_code' => 'ITP103', 'course_description' => 'System Integration and Architecture', 'year_level' => 3, 'semester' => 'first_semester'],
-            ['course_code' => 'ITP104', 'course_description' => 'Information Management 2', 'year_level' => 3, 'semester' => 'first_semester'],
-            ['course_code' => 'ITP107', 'course_description' => 'Mobile Application Development', 'year_level' => 3, 'semester' => 'first_semester'],
-            ['course_code' => 'IT', 'course_description' => 'IT Elective 3', 'year_level' => 3, 'semester' => 'first_semester'],
+            ['course_code' => 'CCS109', 'course_description' => 'System Analysis and Design', 'year_level' => 3, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'CCS111', 'course_description' => 'Networking and Communication 1', 'year_level' => 3, 'semester' => 'first_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'ITP103', 'course_description' => 'System Integration and Architecture', 'year_level' => 3, 'semester' => 'first_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'ITP104', 'course_description' => 'Information Management 2', 'year_level' => 3, 'semester' => 'first_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'ITP107', 'course_description' => 'Mobile Application Development', 'year_level' => 3, 'semester' => 'first_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'IT', 'course_description' => '*IT Elective 3', 'year_level' => 3, 'semester' => 'first_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
 
             // Third Year - Second Semester
-            ['course_code' => 'CCS113', 'course_description' => 'Information Assurance and Security', 'year_level' => 3, 'semester' => 'second_semester'],
-            ['course_code' => 'ITP108', 'course_description' => 'Capstone Project 1', 'year_level' => 3, 'semester' => 'second_semester'],
-            ['course_code' => 'ITP109', 'course_description' => 'Platform Technologies', 'year_level' => 3, 'semester' => 'second_semester'],
-            ['course_code' => 'IT', 'course_description' => 'IT Elective 4', 'year_level' => 3, 'semester' => 'second_semester'],
-            ['course_code' => 'TEC101', 'course_description' => 'Technopreneurship', 'year_level' => 3, 'semester' => 'second_semester'],
-            ['course_code' => 'ENV101', 'course_description' => 'Environmental Science', 'year_level' => 3, 'semester' => 'second_semester'],
+            ['course_code' => 'CCS113', 'course_description' => 'Information Assurance and Security', 'year_level' => 3, 'semester' => 'second_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'ITP108', 'course_description' => 'Capstone Project 1', 'year_level' => 3, 'semester' => 'second_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'ITP109', 'course_description' => 'Platform Technologies', 'year_level' => 3, 'semester' => 'second_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'IT', 'course_description' => '*IT Elective 4', 'year_level' => 3, 'semester' => 'second_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'TEC101', 'course_description' => 'Technopreneurship', 'year_level' => 3, 'semester' => 'second_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'ENV101', 'course_description' => 'Environmental Science', 'year_level' => 3, 'semester' => 'second_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
 
             // Fourth Year - First Semester
-            ['course_code' => 'ITP111', 'course_description' => 'System Administration and Maintenance', 'year_level' => 4, 'semester' => 'first_semester'],
-            ['course_code' => 'ITP112', 'course_description' => 'Capstone Project 2', 'year_level' => 4, 'semester' => 'first_semester'],
+            ['course_code' => 'ITP111', 'course_description' => 'System Administration and Maintenance', 'year_level' => 4, 'semester' => 'first_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'ITP112', 'course_description' => 'Capstone Project 2', 'year_level' => 4, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
 
             // Fourth Year - Second Semester
-            ['course_code' => 'ITP113', 'course_description' => 'IT Practicum (500 hours)', 'year_level' => 4, 'semester' => 'second_semester'],
+            ['course_code' => 'ITP113', 'course_description' => 'IT Practicum (500 hours)', 'year_level' => 4, 'semester' => 'second_semester', 'units_lecture' => 6 ,'units_laboratory' => 0],
 
         ];
 
         $CS = [
             // First Year - First Semester
-            ['course_code' => 'MAT101', 'course_description' => 'Mathematics in the Modern World', 'year_level' => 1, 'semester' => 'first_semester'],
-            ['course_code' => 'PSY100', 'course_description' => 'Understanding the Self', 'year_level' => 1, 'semester' => 'first_semester'],
-            ['course_code' => 'READ100', 'course_description' => 'Science and Development of Reading', 'year_level' => 1, 'semester' => 'first_semester'],
-            ['course_code' => 'CCS101', 'course_description' => 'Introduction to Computing', 'year_level' => 1, 'semester' => 'first_semester'],
-            ['course_code' => 'CCS102', 'course_description' => 'Computer Programming 1', 'year_level' => 1, 'semester' => 'first_semester'],
-            ['course_code' => 'PHD101', 'course_description' => 'PnCians Holistic Development', 'year_level' => 1, 'semester' => 'first_semester'],
-            ['course_code' => 'NSTP1', 'course_description' => 'National Service Training Program 1', 'year_level' => 1, 'semester' => 'first_semester'],
-            ['course_code' => 'PED101', 'course_description' => 'Physical Activities Toward Health and Fitness', 'year_level' => 1, 'semester' => 'first_semester'],
-            ['course_code' => 'GAD101', 'course_description' => 'Gender and Development', 'year_level' => 1, 'semester' => 'first_semester'],
+            ['course_code' => 'MAT101', 'course_description' => 'Mathematics in the Modern World', 'year_level' => 1, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'PSY100', 'course_description' => 'Understanding the Self', 'year_level' => 1, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'READ100', 'course_description' => 'Science and Development of Reading', 'year_level' => 1, 'semester' => 'first_semester','units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'CCS101', 'course_description' => 'Introduction to Computing', 'year_level' => 1, 'semester' => 'first_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'CCS102', 'course_description' => 'Computer Programming 1', 'year_level' => 1, 'semester' => 'first_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'PHD101', 'course_description' => 'PnCians Holistic Development', 'year_level' => 1, 'semester' => 'first_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'NSTP1', 'course_description' => 'National Service Training Program 1', 'year_level' => 1, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'PED101', 'course_description' => 'Physical Activities Toward Health and Fitness', 'year_level' => 1, 'semester' => 'first_semester', 'units_lecture' => 2 ,'units_laboratory' => 0],
+            ['course_code' => 'GAD101', 'course_description' => 'Gender and Development', 'year_level' => 1, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
 
             // First Year - Second Semester
-            ['course_code' => 'HIS101', 'course_description' => 'Readings in Philippine History', 'year_level' => 1, 'semester' => 'second_semester'],
-            ['course_code' => 'HMN101', 'course_description' => 'Art Appreciation', 'year_level' => 1, 'semester' => 'second_semester'],
-            ['course_code' => 'CCS114', 'course_description' => 'Web Technologies', 'year_level' => 1, 'semester' => 'second_semester'],
-            ['course_code' => 'CCS103', 'course_description' => 'Computer Programming 2', 'year_level' => 1, 'semester' => 'second_semester'],
-            ['course_code' => 'CCS105', 'course_description' => 'Human-Computer Interaction 1', 'year_level' => 1, 'semester' => 'second_semester'],
-            ['course_code' => 'PHD102', 'course_description' => 'PnCians Holistic Development', 'year_level' => 1, 'semester' => 'second_semester'],
-            ['course_code' => 'NSTP2', 'course_description' => 'National Service Training Program 2', 'year_level' => 1, 'semester' => 'second_semester'],
-            ['course_code' => 'PED102', 'course_description' => 'Physical Activities Toward Health and Fitness 2', 'year_level' => 1, 'semester' => 'second_semester'],
-            ['course_code' => 'COM101', 'course_description' => 'Purposive Communication', 'year_level' => 1, 'semester' => 'second_semester'],
+            ['course_code' => 'HIS101', 'course_description' => 'Readings in Philippine History', 'year_level' => 1, 'semester' => 'second_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'HMN101', 'course_description' => 'Art Appreciation', 'year_level' => 1, 'semester' => 'second_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'CCS114', 'course_description' => 'Web Technologies', 'year_level' => 1, 'semester' => 'second_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'CCS103', 'course_description' => 'Computer Programming 2', 'year_level' => 1, 'semester' => 'second_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'CCS105', 'course_description' => 'Human-Computer Interaction 1', 'year_level' => 1, 'semester' => 'second_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'PHD102', 'course_description' => 'PnCians Holistic Development', 'year_level' => 1, 'semester' => 'second_semester', 'units_lecture' => 1 ,'units_laboratory' => 0],
+            ['course_code' => 'NSTP2', 'course_description' => 'National Service Training Program 2', 'year_level' => 1, 'semester' => 'second_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'PED102', 'course_description' => 'Physical Activities Toward Health and Fitness 2', 'year_level' => 1, 'semester' => 'second_semester', 'units_lecture' => 2 ,'units_laboratory' => 0],
+            ['course_code' => 'COM101', 'course_description' => 'Purposive Communication', 'year_level' => 1, 'semester' => 'second_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
 
             // Second Year - First Semester
-            ['course_code' => 'CCS104', 'course_description' => 'Discrete Structures 1', 'year_level' => 2, 'semester' => 'first_semester'],
-            ['course_code' => 'STS101', 'course_description' => 'Science, Technology and Society', 'year_level' => 2, 'semester' => 'first_semester'],
-            ['course_code' => 'SOC101', 'course_description' => 'The Contemporary World', 'year_level' => 2, 'semester' => 'first_semester'],
-            ['course_code' => 'ENT101', 'course_description' => 'The Entrepreneurial Mind', 'year_level' => 2, 'semester' => 'first_semester'],
-            ['course_code' => 'ETH101', 'course_description' => 'Ethics', 'year_level' => 2, 'semester' => 'first_semester'],
-            ['course_code' => 'CCS107', 'course_description' => 'Data Structures and Algorithms', 'year_level' => 2, 'semester' => 'first_semester'],
-            ['course_code' => 'CSP101', 'course_description' => 'Differential Calculus with Analytical Geometry', 'year_level' => 2, 'semester' => 'first_semester'],
-            ['course_code' => 'PED103', 'course_description' => 'Physical Activities Toward Health and Fitness 3', 'year_level' => 2, 'semester' => 'first_semester'],
+            ['course_code' => 'CCS104', 'course_description' => 'Discrete Structures 1', 'year_level' => 2, 'semester' => 'first_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'STS101', 'course_description' => 'Science, Technology and Society', 'year_level' => 2, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'SOC101', 'course_description' => 'The Contemporary World', 'year_level' => 2, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'ENT101', 'course_description' => 'The Entrepreneurial Mind', 'year_level' => 2, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'ETH101', 'course_description' => 'Ethics', 'year_level' => 2, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'CCS107', 'course_description' => 'Data Structures and Algorithms', 'year_level' => 2, 'semester' => 'first_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'PED103', 'course_description' => 'Physical Activities Toward Health and Fitness 3', 'year_level' => 2, 'semester' => 'first_semester', 'units_lecture' => 2 ,'units_laboratory' => 0],
+            ['course_code' => 'CSP101', 'course_description' => 'Differential Calculus with Analytical Geometry', 'year_level' => 2, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
 
             // Second Year - Second Semester
-            ['course_code' => 'CSP102', 'course_description' => 'Discrete Structures 2', 'year_level' => 2, 'semester' => 'second_semester'],
-            ['course_code' => 'CCS108', 'course_description' => 'Object-Oriented Programming', 'year_level' => 2, 'semester' => 'second_semester'],
-            ['course_code' => 'CNT101', 'course_description' => 'Number Theory', 'year_level' => 2, 'semester' => 'second_semester'],
-            ['course_code' => 'CCS110', 'course_description' => 'Information Management 1', 'year_level' => 2, 'semester' => 'second_semester'],
-            ['course_code' => 'CSP104', 'course_description' => 'Integral Calculus with Differential Equation', 'year_level' => 2, 'semester' => 'second_semester'],
-            ['course_code' => 'RIZ101', 'course_description' => 'Life and Works of Rizal', 'year_level' => 2, 'semester' => 'second_semester'],
-            ['course_code' => 'PED104', 'course_description' => 'Physical Activities Toward Health and Fitness 4', 'year_level' => 2, 'semester' => 'second_semester'],
-            ['course_code' => 'CSP107', 'course_description' => 'Computer Organization and Assembly Language Programming', 'year_level' => 2, 'semester' => 'second_semester'],
-            ['course_code' => 'CCS113', 'course_description' => 'Information Assurance', 'year_level' => 2, 'semester' => 'second_semester'],
+            ['course_code' => 'CSP102', 'course_description' => 'Discrete Structures 2', 'year_level' => 2, 'semester' => 'second_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'CCS108', 'course_description' => 'Object-Oriented Programming', 'year_level' => 2, 'semester' => 'second_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'CNT101', 'course_description' => 'Number Theory', 'year_level' => 2, 'semester' => 'second_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'CCS110', 'course_description' => 'Information Management 1', 'year_level' => 2, 'semester' => 'second_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'CSP104', 'course_description' => 'Integral Calculus with Differential Equation', 'year_level' => 2, 'semester' => 'second_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'RIZ101', 'course_description' => 'Life and Works of Rizal', 'year_level' => 2, 'semester' => 'second_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'PED104', 'course_description' => 'Physical Activities Toward Health and Fitness 4', 'year_level' => 2, 'semester' => 'second_semester', 'units_lecture' => 2 ,'units_laboratory' => 0],
+            ['course_code' => 'CSP107', 'course_description' => 'Computer Organization and Assembly Language Programming', 'year_level' => 2, 'semester' => 'second_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'CCS113', 'course_description' => 'Information Assurance', 'year_level' => 2, 'semester' => 'second_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
 
             // Third Year - First Semester
-            ['course_code' => 'CCS109', 'course_description' => 'System Analysis and Design', 'year_level' => 3, 'semester' => 'first_semester'],
-            ['course_code' => 'CCS112', 'course_description' => 'Applications Development and Emerging Technologies', 'year_level' => 3, 'semester' => 'first_semester'],
-            ['course_code' => 'CSP108', 'course_description' => 'Programming Languages', 'year_level' => 3, 'semester' => 'first_semester'],
-            ['course_code' => 'CCS106', 'course_description' => 'Social Issues and Professional Practice', 'year_level' => 3, 'semester' => 'first_semester'],
-            ['course_code' => 'CS', 'course_description' => '*CS Elective 1', 'year_level' => 3, 'semester' => 'first_semester'],
-            ['course_code' => 'ENV101', 'course_description' => 'Environmental Science', 'year_level' => 3, 'semester' => 'first_semester'],
-            ['course_code' => 'CSP105', 'course_description' => 'Algorithms and Complexity', 'year_level' => 3, 'semester' => 'first_semester'],
+            ['course_code' => 'CCS109', 'course_description' => 'System Analysis and Design', 'year_level' => 3, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'CCS112', 'course_description' => 'Applications Development and Emerging Technologies', 'year_level' => 3, 'semester' => 'first_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'CSP108', 'course_description' => 'Programming Languages', 'year_level' => 3, 'semester' => 'first_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'CCS106', 'course_description' => 'Social Issues and Professional Practice', 'year_level' => 3, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'CS', 'course_description' => '*CS Elective 1', 'year_level' => 3, 'semester' => 'first_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'ENV101', 'course_description' => 'Environmental Science', 'year_level' => 3, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'CSP105', 'course_description' => 'Algorithms and Complexity', 'year_level' => 3, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
 
             // Third Year - Second Semester
-            ['course_code' => 'CSP109', 'course_description' => 'Software Engineering 1', 'year_level' => 3, 'semester' => 'second_semester'],
-            ['course_code' => 'CSP111', 'course_description' => 'Thesis 1', 'year_level' => 3, 'semester' => 'second_semester'],
-            ['course_code' => 'TEC101', 'course_description' => 'Technopreneurship', 'year_level' => 3, 'semester' => 'second_semester'],
-            ['course_code' => 'CSP106', 'course_description' => 'Automata Theory and Formal Languages', 'year_level' => 3, 'semester' => 'second_semester'],
-            ['course_code' => 'CSP112', 'course_description' => 'Operating Systems', 'year_level' => 3, 'semester' => 'second_semester'],
+            ['course_code' => 'CSP109', 'course_description' => 'Software Engineering 1', 'year_level' => 3, 'semester' => 'second_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'CSP111', 'course_description' => 'Thesis 1', 'year_level' => 3, 'semester' => 'second_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'TEC101', 'course_description' => 'Technopreneurship', 'year_level' => 3, 'semester' => 'second_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'CSP106', 'course_description' => 'Automata Theory and Formal Languages', 'year_level' => 3, 'semester' => 'second_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'CS', 'course_description' => '*CS Elective 2', 'year_level' => 3, 'semester' => 'first_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'CSP112', 'course_description' => 'Operating Systems', 'year_level' => 3, 'semester' => 'second_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
 
             // Fourth Year - First Semester
-            ['course_code' => 'CSP110', 'course_description' => 'Numerical Analysis', 'year_level' => 4, 'semester' => 'first_semester'],
-            ['course_code' => 'CSP113', 'course_description' => 'Software Engineering 2', 'year_level' => 4, 'semester' => 'first_semester'],
-            ['course_code' => 'CSP114', 'course_description' => 'Thesis 2', 'year_level' => 4, 'semester' => 'first_semester'],
-            ['course_code' => 'CCS111', 'course_description' => 'Networking and Communication', 'year_level' => 4, 'semester' => 'first_semester'],
-            ['course_code' => 'CSPS101', 'course_description' => 'Probability and Statistics', 'year_level' => 4, 'semester' => 'first_semester'],
+            ['course_code' => 'CSP110', 'course_description' => 'Numerical Analysis', 'year_level' => 4, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'CSP113', 'course_description' => 'Software Engineering 2', 'year_level' => 4, 'semester' => 'first_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'CSP114', 'course_description' => 'Thesis 2', 'year_level' => 4, 'semester' => 'first_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
+            ['course_code' => 'CCS111', 'course_description' => 'Networking and Communication', 'year_level' => 4, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'CSPS101', 'course_description' => 'Probability and Statistics', 'year_level' => 4, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'CS', 'course_description' => '*CS Elective 3', 'year_level' => 4, 'semester' => 'first_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],
 
             // Fourth Year - Second Semester
-            ['course_code' => 'CSP115', 'course_description' => 'CS Practicum (200 hours)', 'year_level' => 4, 'semester' => 'second_semester'],
+            ['course_code' => 'CSP115', 'course_description' => 'CS Practicum (200 hours)', 'year_level' => 4, 'semester' => 'second_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
 
         ];
 
@@ -579,9 +581,11 @@ class DatabaseSeeder extends Seeder
                 "course_description" => $IT_courses['course_description'],
                 "year_level" =>  $IT_courses['year_level'],
                 "semester" => $IT_courses['semester'],
-                "department" => "information_technology",
+                "units_lecture" => $IT_courses['units_lecture'],
+                "units_laboratory" => $IT_courses['units_laboratory'],
+                "program" => "information_technology",
 
-                "created_by" => 'admin_dean',
+                "created_by" => 'Administrator',
                 "created_date" => Carbon::now()->format('Y-m-d H:i:s'),
                 "created_at" => Carbon::now()->format('Y-m-d H:i:s'),
                 "updated_at" => Carbon::now()->format('Y-m-d H:i:s'),
@@ -595,7 +599,9 @@ class DatabaseSeeder extends Seeder
                 "course_description" => $CS_courses['course_description'],
                 "year_level" =>  $CS_courses['year_level'],
                 "semester" => $CS_courses['semester'],
-                "department" => "computer_science",
+                "units_lecture" => $CS_courses['units_lecture'],
+                "units_laboratory" => $CS_courses['units_laboratory'],
+                "program" => "computer_science",
 
                 "created_by" => 'Administrator',
                 "created_date" => Carbon::now()->format('Y-m-d H:i:s'),

@@ -14,8 +14,8 @@ import { useTeachingLoadsNotified } from '../hooks/notifications/useTeachingLoad
 import { useSetDocumentsNotified } from '../hooks/notifications/useSetDocumentsNotified';
 import { useResubmitCommentsNotified } from '../hooks/notifications/useResubmitCommentsNotified';
 
-import AddAcademicYearModal from "../major_class/AddAcademicYearModal";
-import ChangeAcademicYearModal  from "../major_class/ChangeAcademicYearModal";
+const AddAcademicYearModal = React.lazy(()=> import("../major_class/AddAcademicYearModal")) 
+const ChangeAcademicYearModal = React.lazy(()=> import("../major_class/ChangeAcademicYearModal"))
 
 const Header = (props) => {
   const { formatDate } = useFormatDate();
@@ -37,7 +37,8 @@ const Header = (props) => {
   const adminContext = useContext(AdminContext);
 
   const context = adminContext || facultyContext;
-  const { privilegesFaculty, role } = context || {};
+  const { privilegesFaculty, privilegeDeptChair,
+          privilegeSecretary, role } = context || {};
 
 
   const logout = () => {
@@ -175,7 +176,7 @@ const Header = (props) => {
               onClick={() => setisAddAcademicYear(true)}
               style={{ background: 'none', border: 'none' }}
             >
-              <FaCalendarPlus style={{ color: 'white' }} />
+              <FaCalendarPlus style={{ color: 'white', fontSize: '1rem' }} />
             </button>
             {isAddAcademicYear && (
               <AddAcademicYearModal 
@@ -192,7 +193,7 @@ const Header = (props) => {
               onClick={() => setisChangeAcademicYear(true)}
               style={{ background: 'none', border: 'none' }}
             >
-              <FaCalendarAlt style={{ color: 'white' }} />
+              <FaCalendarAlt style={{ color: 'white', fontSize: '1rem' }} />
             </button>
             {isChangeAcademicYear && (
               <ChangeAcademicYearModal 

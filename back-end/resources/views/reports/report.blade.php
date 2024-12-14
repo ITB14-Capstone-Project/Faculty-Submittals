@@ -22,7 +22,6 @@
             <table class="report-table">
                 <thead>
                     <tr>
-                        <th>#</th>
                         <th>File Name</th>
                         <th>File Size</th>
                     </tr>
@@ -30,7 +29,6 @@
                 <tbody>
                     @foreach ($perSemester as $sem)
                         <tr>
-                            <td>{{ $sem->id }}</td>
                             <td>{{ $sem->document_name ?? '--' }}</td>
                             <td>{{ $sem->formatted_size }}</td>
                         </tr>
@@ -62,7 +60,6 @@
             <table class="report-table">
                 <thead>
                     <tr>
-                        <th>#</th>
                         <th>Faculty ID</th>
                         <th>Course</th>
                         <th>Full Name</th>
@@ -72,7 +69,6 @@
                 <tbody>
                     @foreach ($document as $doc)
                         <tr>
-                            <td>{{ $doc->id }}</td>
                             <td>{{ $doc->user_id }}</td>
                             <td>{{ $doc->course ?? '--' }}</td>
                             <td>{{ $doc->users->firstname ?? '--' }} {{ $doc->users->lastname ?? '--' }}</td>
@@ -106,7 +102,6 @@
             <table class="report-table">
                 <thead>
                     <tr>
-                        <th>#</th>
                         <th>Faculty ID</th>
                         <th>Course</th>
                         <th>Email</th>
@@ -116,7 +111,6 @@
                 <tbody>
                     @foreach ($notYetCompleted as $doc)
                         <tr>
-                            <td>{{ $doc->id }}</td>
                             <td>{{ $doc->teachingLoad->user_id ?? '--' }}</td>
                             <td>{{ $doc->course ?? '--' }}</td>
                             <td>{{ $doc->teachingLoad->email ?? '--' }}</td>

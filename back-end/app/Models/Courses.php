@@ -15,6 +15,9 @@ class Courses extends Model
         'course_description',
         'year_level',
         'semester',
+        'units_lecture',
+        'units_laboratory',
+        
         'created_by',
         'created_date',
     ];

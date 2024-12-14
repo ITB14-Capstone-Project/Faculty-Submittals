@@ -13,6 +13,7 @@ use App\Models\SetDocuments;
 use App\Models\Submittals;
 use App\Models\TeachingLoad;
 use App\Models\User;
+use App\Models\Mastery;
 use App\Models\AcademicYear;
 use App\Models\DocumentTemplate;
 use Carbon\Carbon;
@@ -165,7 +166,8 @@ class AdminController
                 'gender',
                 'email',
                 'role',
-                'department'
+                'program',
+                'employment_status'
             )->get();
 
             return response()->json(['status' => 200, 'data' => $data], 200);
@@ -186,11 +188,12 @@ class AdminController
                 'firstname' => 'required|string|max:255',
                 'lastname' => 'required|string|max:255',
                 'middlename' => 'nullable|string|max:255',
-                'gender' => 'required|in:male,female',
+                'gender' => 'nullable|in:male,female',
                 'email' => 'required|email|unique:users,email',
                 'password' => 'required|string',
                 'role' => 'required|in:admin_dean,admin_department_chair,admin_secretary,faculty_member',
-                'department' => 'nullable|in:information_technology,computer_science'
+                'program' => 'nullable|in:information_technology,computer_science',
+                'employment_status' => 'nullable|in:full_time,part_time,permanent'
             ]);
 
             // Handle validation errors
@@ -215,40 +218,43 @@ class AdminController
     {
         try {
             $user = User::find($id);
-
+        
             if (!$user) {
                 return response()->json(['status' => 404, 'message' => 'User not found'], 404);
             }
-
+        
             $validator = Validator::make($request->all(), [
                 'attached_image' => 'nullable|string',
                 'firstname' => 'required|string|max:255',
                 'lastname' => 'required|string|max:255',
                 'middlename' => 'nullable|string|max:255',
-                'gender' => 'required|in:male,female',
+                'gender' => 'nullable|in:male,female',
                 'email' => 'required|email|unique:users,email,' . $user->id,
                 'password' => 'nullable|string',
                 'role' => 'required|in:admin_dean,admin_department_chair,admin_secretary,faculty_member',
-                'department' => 'nullable|in:information_technology,computer_science'
+                'program' => 'nullable|in:information_technology,computer_science',
+                'employment_status' => 'required|in:full_time,part_time,permanent'
             ]);
-
+        
             if ($validator->fails()) {
                 return response()->json(['message' => $validator->errors()], 422);
             }
-
+        
             $validatedData = $validator->validated();
-
+        
             if (isset($validatedData['password'])) {
-                $validatedData['password'] = encrypt($validatedData['password']);
+                $validatedData['password'] = bcrypt($validatedData['password']);
+            } else {
+                unset($validatedData['password']);
             }
-
+    
             $user->update($validatedData);
-
-            return response()->json(['data' => $user,  "message" => "Successfully Updated!"], 200);
+        
+            return response()->json(['data' => $user, "message" => "Successfully Updated!"], 200);
         } catch (\Throwable $th) {
-
             return response()->json(['error' => $th->getMessage()], 500);
         }
+        
     }
 
 
@@ -398,7 +404,9 @@ class AdminController
             'created_date',
             "year_level",
             "semester",
-            'department'
+            "units_lecture",
+            "units_laboratory",
+            'program'
         )->get();
 
         return response()->json(['status' => 200, 'data' => $courses]);
@@ -413,6 +421,8 @@ class AdminController
                 'course_description' => 'required|string',
                 'year_level' => 'required|in:1,2,3,4',
                 'semester' => 'required|in:first_semester,second_semester',
+                'units_lecture' => 'required',
+                'units_laboratory' => 'required',
                 'created_by' => 'required|string',
                 'created_date' => 'required|date',
             ]);
@@ -422,6 +432,10 @@ class AdminController
             }
 
             $validatedData = $validator->validated();
+
+            if($validatedData['units_lecture'] < 0 || $validatedData['units_laboratory'] < 0 ){
+                return response()->json(['message' => 'Invalid Negative Inputs!'], 400);
+            }
 
             $validatedData['created_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
 
@@ -447,6 +461,8 @@ class AdminController
             'course_description' => 'required|string',
             'year_level' => 'required|in:1,2,3,4',
             'semester' => 'required|in:first_semester,second_semester',
+            'units_lecture' => 'nullable',
+            'units_laboratory' => 'nullable',
             'created_by' => 'required|string',
             'created_date' => 'required|date',
         ]);
@@ -456,6 +472,10 @@ class AdminController
         }
 
         $validatedData = $validator->validated();
+
+        if($validatedData['units_lecture'] < 0 || $validatedData['units_laboratory'] < 0 ){
+            return response()->json(['message' => 'Invalid Negative Inputs!'], 400);
+        }
 
         $validatedData['created_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
 
@@ -1005,4 +1025,164 @@ class AdminController
             return response()->json(['error' => $th->getMessage()], 500);
         }
     }
+
+    public function viewUnits(){
+        try{
+            $data = User::select('role', DB::raw('MAX(id) AS id'),
+                                         DB::raw('GROUP_CONCAT(units) AS units'))
+                        ->groupBy('role')
+                        ->get();
+
+            return response()->json(['data' => $data]);
+
+        }catch(\Throwable $th){
+            return response()->json(['error' => $th->getMessage() ], 500);
+        }
+    }
+
+    public function createUnits(Request $request){
+        try{
+            DB::beginTransaction();
+            
+            $validator = Validator::make($request->all(),[
+                '*.units' => 'required',
+                '*.role' => 'required|in:admin_dean,admin_department_chair,admin_secretary'
+            ]);
+
+            if($validator->fails()){
+                return response()->json(['error' => $validator->messages()], 422);
+            }
+
+            $validatedData = $validator->validated();
+            DB::commit();
+
+            User::create($validatedData);
+            
+            return response()->json(['message' => 'Units Added to Facuty!'], 201);
+
+        
+        }catch(\Throwable $th){
+            DB::rollback();
+            return response()->json(['error' => $th->getMessage()], 500);
+        }
+    }
+
+    public function editUnits(Request $request, $id){
+        try{
+            DB::beginTransaction();
+            
+            $finduser = User::where('id', $id)->first();
+
+            $validator = Validator::make($request->all(),[
+                '*.units' => 'required',
+                '*.role' => 'required|in:admin_dean,admin_department_chair,admin_secretary'
+            ]);
+
+            if($validator->fails()){
+                return response()->json(['error' => $validator->messages()], 422);
+            }else if($request->units <= 0 ){
+                return response()->json(['error' => 'Invalid Units value!'], 400);
+            }
+
+            $validatedData = $validator->validated();
+            DB::commit();
+
+            $finduser->update($validatedData);
+            
+            return response()->json(['message' => 'Units Updated to Facuty Successfully!'], 200);
+
+        
+        }catch(\Throwable $th){
+            DB::rollback();
+            return response()->json(['error' => $th->getMessage()], 500);
+        }
+    }
+
+    public function deleteUnits($id){
+        try{
+             User::find($id)->delete();
+            
+            return response()->json(['message' => 'Units Deleted to Facuty Successfully!'], 200);
+
+        
+        }catch(\Throwable $th){
+            return response()->json(['error' => $th->getMessage()], 500);
+        }
+    }
+
+    public function viewMastery(){
+        try{
+            $model = Mastery::with(['users'=> function($query){
+                $query->select('id', 'lastname', 'firstname', 'middlename');
+            }])->get();
+
+            return response()->json(['data' => $model], 200);
+        }catch(\Throwable $th){
+            return response()->json(['error' => $th->getMessage()], 500);
+        }
+    }
+    
+    public function createMastery(Request $request){
+        try{
+            
+            $validator = Validator::make($request->all(),[
+                'user_id' => 'required|string',
+                'mastery' => 'required|string',
+            ]);
+
+            if($validator->fails()){
+                return response()->json(['error' => $validator->messages()], 422);
+            }
+
+            $validatedData = $validator->validated();
+
+            Mastery::create($validatedData);
+            
+            return response()->json(['message' => 'Mastery Added to Facuty!'], 201);
+
+        
+        }catch(\Throwable $th){
+            return response()->json(['error' => $th->getMessage()], 500);
+        }
+    }
+
+    public function editMastery(Request $request, $id){
+        try{
+
+            $finduser = Mastery::where('id', $id)->first();
+
+            $validator = Validator::make($request->all(),[
+                'mastery' => 'required|string',
+            ]);
+
+            if($validator->fails()){
+                return response()->json(['error' => $validator->messages()], 422);
+            }
+
+            $validatedData = $validator->validated();
+
+            $finduser->mastery = $validatedData['mastery'];
+            $finduser->save();
+            
+            return response()->json(['message' => 'Mastery Updated to Facuty!'], 200);
+
+        
+        }catch(\Throwable $th){
+            return response()->json(['error' => $th->getMessage()], 500);
+        }
+    }
+
+    public function deleteMastery($id){
+        try{
+
+            $finduser = Mastery::find($id)->delete();
+            
+            return response()->json(['message' => 'Mastery Deleted to Facuty!'], 200);
+
+        
+        }catch(\Throwable $th){
+            return response()->json(['error' => $th->getMessage()], 500);
+        }
+    }
+
 }

@@ -28,14 +28,6 @@ const ManageUsers = () => {
   const { showDeleteUser } = useConfirmation();
   const { notify } = useToastMessage();
 
-  /*-- reserve -- 
-  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
-
-   const togglePasswordVisibility = () => {
-       setIsPasswordVisible((prevState) => !prevState);
-     };
-  */
-
   const { visibleRecords, handleToggleRecords, showAllRecords } =
     useToggleRecords();
   const [searchTerm, setSearchTerm] = useState("");
@@ -74,7 +66,8 @@ const ManageUsers = () => {
     email: "",
     password: "",
     role: "",
-    department: "",
+    program: "",
+    employment_status: "",
     searchTerm: "",
   });
 
@@ -94,7 +87,7 @@ const ManageUsers = () => {
       setCreateUserSuccess(null);
       setTimeout(() => {
         refetchUsers();
-      }, 5000);
+      }, 2000);
     }
     if (updateSuccessMessage) {
       notify("success", updateSuccessMessage);
@@ -123,7 +116,7 @@ const ManageUsers = () => {
       email: "",
       password: "",
       role: "",
-      department: "",
+      program: "",
       searchTerm: "",
     });
   };
@@ -148,7 +141,8 @@ const ManageUsers = () => {
       email: newFaculty.email,
       password: `${newFaculty.firstname}123`,
       role: newFaculty.role,
-      department: newFaculty.department,
+      program: newFaculty.program,
+      employment_status: newFaculty.employment_status,
     };
 
     try {
@@ -174,7 +168,8 @@ const ManageUsers = () => {
       gender: member.gender || "",
       password: member.password || "",
       role: member.role || "",
-      department: member.department || "",
+      program: member.program || "",
+      employment_status: member.employment_status || "",
       searchTerm: "",
     });
     setShowModal(true);
@@ -190,7 +185,8 @@ const ManageUsers = () => {
       gender: newFaculty.gender,
       password: newFaculty.password,
       role: newFaculty.role,
-      department: newFaculty.department,
+      program: newFaculty.program,
+      employment_status: newFaculty.employment_status,
     };
 
     const updatedUser = await updateUser(selectedFaculty.id, updatedMember);
@@ -253,7 +249,8 @@ const ManageUsers = () => {
       <table id={styles["tabular-design"]}>
         <thead>
           <tr>
-            <th>ID</th>
+            <th>#</th>
+            <th>Employment Status</th>
             <th>Lastname</th>
             <th>Firstname</th>
             <th>Middlename</th>
@@ -268,10 +265,17 @@ const ManageUsers = () => {
             filteredRecords.slice(0, visibleRecords).map((member) => (
               <tr key={member.id}>
                 <td>{member.id}</td>
+                <td style={{ textAlign: 'center'}}>
+                  <small>{member.employment_status === "part_time"
+                    ? "Part-Time"
+                    : member.employment_status === "full_time"
+                    ? "Full-Time"
+                    : member.employment_status === "permanent" && "Permanent"}</small>
+                </td>
                 <td>{member.lastname.toUpperCase()}</td>
                 <td>{member.firstname.toUpperCase()}</td>
                 <td>
-                  {member.middlename ? member.middlename.toUpperCase() : "N/A"}
+                  {member.middlename ? member.middlename.toUpperCase() : "--"}
                 </td>
 
                 <td>
@@ -288,9 +292,9 @@ const ManageUsers = () => {
 
                 <td>{member.email}</td>
                 <td>
-                  {member.department === null
+                  {member.program === null
                     ? "--"
-                    : member.department.replace(/_/g, " ").toUpperCase()}
+                    : member.program.replace(/_/g, " ").toUpperCase()}
                 </td>
                 <td className={styles.align}>
                   <button
@@ -392,13 +396,14 @@ const ManageUsers = () => {
                   name="gender"
                   value={newFaculty.gender || ""}
                   onChange={handleInputChange}
-                  required
                 >
                   <option value="">Select Your Gender</option>
                   <option value="male">Male</option>
                   <option value="female">Female</option>
                 </select>
               </div>
+
+              
 
               {modalMode === "edit" && (
                 <>
@@ -413,22 +418,13 @@ const ManageUsers = () => {
                     }}
                   >
                     <input
-                      // type={isPasswordVisible ? 'text' : 'password'}
                       type="password"
-                      // show="true"
                       className={styles.inputField}
                       id="password"
                       name="password"
                       onChange={handleInputChange}
-                      required
                     />
-                    {/* <button
-                    type="button"
-                    onClick={togglePasswordVisibility}
-                    className={styles.eyeButton}
-                  >
-                    {isPasswordVisible ? <FaEyeSlash size={20} /> : <FaEye size={20} />}
-                  </button> */}
+                
                   </div>
                 </>
               )}
@@ -465,14 +461,14 @@ const ManageUsers = () => {
                 </select>
               </div>
 
-              {role === "admin_department_chair" && (
+              {(newFaculty.role === "admin_department_chair" || role === "admin_department_chair") && (
                 <div>
-                  <label htmlFor="department">Program:</label>
+                  <label htmlFor="program">Program:</label>
                   <select
                     className={styles.inputField}
-                    id="department"
-                    name="department"
-                    value={newFaculty.department || ""}
+                    id="program"
+                    name="program"
+                    value={newFaculty.program || ""}
                     onChange={handleInputChange}
                     required
                   >
@@ -482,6 +478,22 @@ const ManageUsers = () => {
                   </select>
                 </div>
               )}
+
+                <div>
+                  <label htmlFor="employment_status">Employment Status:</label>
+                  <select
+                    className={styles.inputField}
+                    id="employment_status"
+                    name="employment_status"
+                    value={newFaculty.employment_status || ""}
+                    onChange={handleInputChange}
+                  >
+                    <option value="">Please Employment Status</option>
+                    <option value="full_time">Full-Time</option>
+                    <option value="part_time">Part-Time</option>
+                    <option value="permanent">Permanent</option>
+                  </select>
+                </div>
 
               <button type="submit" className={styles.doneButton}>
                 {createUserLoading
@@ -546,7 +558,10 @@ const ManageUsers = () => {
                 : "--"}
             </p>
             <p>
-              <b>Program:</b> {UserInfoData.department ?? "--"}
+              <b>Program:</b> {UserInfoData.program === "computer_science"
+                ? "Computer Science"
+                : UserInfoData.program === "information_technology"
+                && "Information Technology" || "--"}
             </p>
           </div>
         </div>

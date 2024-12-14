@@ -64,6 +64,16 @@ Route::middleware("auth:sanctum")->group(function(){
             Route::put('privileges/batch-update', [AdminController::class, 'updatePrivilegesBatch']);
             Route::delete('privileges/{id}', [AdminController::class, 'deletePrivileges']);
 
+            Route::get('units', [AdminController::class, 'viewUnits']);
+            Route::post('units', [AdminController::class, 'createUnits']);
+            Route::put('units/{id}', [AdminController::class, 'editUnits']);
+            Route::delete('units/{id}', [AdminController::class, 'deleteUnits']);
+
+            Route::get('mastery', [AdminController::class, 'viewMastery']);
+            Route::post('mastery', [AdminController::class, 'createMastery']);
+            Route::put('mastery/{id}', [AdminController::class, 'editMastery']);
+            Route::delete('mastery/{id}', [AdminController::class, 'deleteMastery']);
+            
             Route::get('notifications', [AdminController::class, 'Notifications']);
 
             Route::post('remind-to-submit/{id?}', [AdminController::class, 'remindtoSubmit']);    

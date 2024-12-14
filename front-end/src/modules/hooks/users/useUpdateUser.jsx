@@ -33,7 +33,8 @@ export const useUpdateUser = () => {
                 err.response.data.message.middlename || 
                 err.response.data.message.gender || 
                 err.response.data.message.email || 
-                err.response.data.message.password
+                err.response.data.message.password || 
+                err.response.data.message.employment_status 
             ));
             break;
           case 500:

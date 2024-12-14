@@ -58,7 +58,10 @@ function DocumentsTemplate() {
     <div className={styles.container}>
       <h1 className={styles.heading}>Document Templates</h1>
       <div className={styles.templateGrid}>
-        {templates.map((template) => (
+        {templates.length === 0 ? (
+        <p style={{textAlign: 'center', color: 'gray'}}>You have not yet added a document template.</p>
+      ) :  (
+        templates.map((template) => (
           <div key={template.id} className={styles.template}>
             <div className={styles.iconWrapper}>
               {getFileIcon(template.mime_type)}
@@ -82,7 +85,8 @@ function DocumentsTemplate() {
               </a>
             </div>
           </div>
-        ))}
+        )))}
+       
       </div>
     </div>
   );
