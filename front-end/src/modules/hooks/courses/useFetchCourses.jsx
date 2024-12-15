@@ -1,30 +1,3 @@
-// import { useState, useEffect } from "react";
-// import axios from "axios";
-
-// export const useFetchCourses = () => {
-//   const [courses, setCourses] = useState([]);
-//   const [fetchCoursesLoading, setFetchCoursesLoading] = useState(true);
-//   const [fetchCoursesError, setFetchCoursesError] = useState(null);
-
-//   useEffect(() => {
-//     const fetchCourses = async () => {
-//       try {
-//         const response = await axios.get(
-//           "http://127.0.0.1:8000/api/admin/courses"
-//         );
-//         setCourses(response.data);
-//       } catch (err) {
-//         setFetchCoursesError(err.message);
-//       } finally {
-//         setFetchCoursesLoading(false);
-//       }
-//     };
-
-//     fetchCourses();
-//   }, []);
-
-//   return { courses, fetchCoursesLoading, fetchCoursesError, refetchCourses: };
-// };
 
 import { useState, useEffect } from "react";
 import axios from "axios";
@@ -38,7 +11,7 @@ export const useFetchCourses = () => {
     setFetchCoursesLoading(true); // Set loading state before the request
     try {
       const response = await axios.get(
-        "http://127.0.0.1:8000/api/admin/courses", {
+        `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/courses`, {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`
           }

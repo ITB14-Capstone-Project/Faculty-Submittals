@@ -14,7 +14,7 @@ export const useCreateTeachingLoad = () => {
 
     try {
       const response = await axios.post(
-        "http://127.0.0.1:8000/api/admin/teaching-load",
+        `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/teaching-load`,
         teachingLoadData,
         {
           headers: {

@@ -11,7 +11,7 @@ export const useFetchSetDocuments = (id) => {
     try {
       setDocumentsLoading(true);
       const response = await axios.get(
-        "http://127.0.0.1:8000/api/admin/set-documents",
+        `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/set-documents`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`

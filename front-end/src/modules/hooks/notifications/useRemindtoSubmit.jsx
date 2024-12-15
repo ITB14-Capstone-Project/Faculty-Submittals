@@ -18,7 +18,7 @@ export const useRemindtoSubmit = () => {
             setremindSuccess(null)
             setremindError(null)
 
-            const response = await axios.post(`http://127.0.0.1:8000/api/admin/remind-to-submit/${remind_to_submit_id}`, {},
+            const response = await axios.post(`${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/remind-to-submit/${remind_to_submit_id}`, {},
               {
                 headers: {
                   Authorization: `Bearer ${localStorage.getItem('token')}`

@@ -11,7 +11,7 @@ export const useFetchDocuments = () => {
 
     try {
       const response = await axios.get(
-        "http://127.0.0.1:8000/api/admin/documents",
+        `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/documents`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`

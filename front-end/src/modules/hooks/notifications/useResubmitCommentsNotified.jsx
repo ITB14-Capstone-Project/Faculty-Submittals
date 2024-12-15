@@ -10,7 +10,7 @@ export const useResubmitCommentsNotified = () => {
     
         try{
             setnotificationLoading(true)
-            const response = await axios.post(`http://127.0.0.1:8000/api/faculty/resubmit-comments-notified/${resubmit_id}`, {},
+            const response = await axios.post(`${import.meta.env.VITE_APP_BACKEND_URL}/api/faculty/resubmit-comments-notified/${resubmit_id}`, {},
               {
                 headers: {
                   Authorization: `Bearer ${localStorage.getItem('token')}`

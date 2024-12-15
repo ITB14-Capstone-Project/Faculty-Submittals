@@ -23,7 +23,6 @@ const ManageAcademicTracker = () => {
 
   const [selectedYearSemester, setSelectedYearSemester] = useState("");
   const [academicYears, setAcademicYears] = useState([]);
-
   const { getFilteredData } = useSearchBar();
   const { visibleRecords, handleToggleRecords, showAllRecords } = useToggleRecords();
 
@@ -46,9 +45,10 @@ const ManageAcademicTracker = () => {
             course: item.course,
             assignedBy: item.assigned_by,
             completedOn: submittal.submitted_date,
-            term: `${item.start_year}-${item.end_year}`,
+            start_year: item.start_year,
+            end_year: item.end_year,
             semester: item.semester === 'first_semester' ? 'First Semester' : 
-                      item.semester === 'second_semester' && 'Second Semester' || "Unknown Semester",
+                      item.semester === 'second_semester' && 'Second Semester',
             documentName: submittal.document_name,
             submittedDate: submittal.submitted_date,
             documentPath: submittal.document_path,
@@ -73,24 +73,24 @@ const ManageAcademicTracker = () => {
 
   const handleSearchAndFilter = () => {
     if (!selectedYearSemester) return getFilteredData(searchTerm, TableDataAdmin);
-
+  
     const [years, semesterLabel] = selectedYearSemester.split(" ");
     const [startYear, endYear] = years.split("-").map(Number);
-
+  
     const activeData = TableDataAdmin.filter((record) => {
-          const completedDate = new Date(record.completedOn);
-          const semesterMatches =
-            semesterLabel === "All" || record.semester.includes(semesterLabel);
-
-          return (
-            completedDate.getFullYear() >= startYear &&
-            completedDate.getFullYear() <= endYear &&
-            semesterMatches
-          );
-        });
-
+      const semesterMatches =
+        semesterLabel === "All" || record.semester.includes(semesterLabel);
+  
+      return (
+        record.start_year >= startYear && 
+        record.end_year <= endYear &&
+        semesterMatches
+      );
+    });
+  
     return getFilteredData(searchTerm, activeData);
   };
+  
 
   const filteredRecords = handleSearchAndFilter();
 
@@ -197,7 +197,7 @@ const ManageAcademicTracker = () => {
                         <td>{record.handledBy}</td>
                         <td>{record.assignedBy}</td>
                         <td>{formatDate(record.completedOn)}</td>
-                        <td>{record.term}</td>
+                        <td>{`${record.start_year}-${record.end_year}`}</td>
                         <td>{record.semester}</td>
                       </>
                     ) : (

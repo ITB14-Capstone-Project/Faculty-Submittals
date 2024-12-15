@@ -15,7 +15,7 @@ export const useCreateSetDocument = () => {
 
     try {
       const response = await axios.post(
-        "http://127.0.0.1:8000/api/admin/set-documents",
+        `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/set-documents`,
         setDocumentData,
         {
           headers: {

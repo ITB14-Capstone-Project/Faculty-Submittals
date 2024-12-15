@@ -65,7 +65,7 @@ const ChangePassword = () => {
     changePasswordSuccess ])
 
   return (
-    <>
+
       <div className={ChangePasswordCSS["change-password"]}>
         <div className={ChangePasswordCSS["change-password-form"]}>
             <div class={ChangePasswordCSS["danger-zone"]}>
@@ -105,7 +105,6 @@ const ChangePassword = () => {
         </div>
         <ToastContainer />
       </div>
-    </>
   );
 };
 

@@ -13,7 +13,7 @@ export const useApproveSubmittals = () => {
 
     try {
       const response = await axios.post(
-        `http://127.0.0.1:8000/api/admin/approve-submittals/${id}`, 
+        `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/approve-submittals/${id}`, 
         { approved_by },
         {
           headers: {

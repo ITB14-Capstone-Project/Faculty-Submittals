@@ -37,6 +37,8 @@ const Managecourse = () => {
     course_description: "",
     year_level: "",
     semester: "",
+    program:"",
+
     units_lecture: "",
     units_laboratory: "",
 
@@ -50,6 +52,7 @@ const Managecourse = () => {
     course_code: "",
     course_description: "",
     year_level: "",
+    program: "",
     semester: "",
     created_by: "",
     created_date: "",
@@ -87,7 +90,6 @@ const Managecourse = () => {
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-      console.log({[name]: value})
     setTeachingLoad((prev) => ({ ...prev, [name]: value }));
   };
 
@@ -161,6 +163,7 @@ const Managecourse = () => {
       course_description: teachingLoad.course_description,
       year_level: teachingLoad.year_level,
       semester: teachingLoad.semester,
+      program: teachingLoad.program,
       units_lecture: teachingLoad.units_lecture,
       units_laboratory: teachingLoad.units_laboratory,
       created_by: fullname,
@@ -176,6 +179,7 @@ const Managecourse = () => {
         course_description: "",
         year_level: "",
         semester: "",
+        program: "",
         searchTerm: "",
         course: "",
       });
@@ -227,6 +231,7 @@ const Managecourse = () => {
       course_description: editCourseContainer.course_description,
       year_level: editCourseContainer.year_level,
       semester: editCourseContainer.semester,
+      program: editCourseContainer.program,
       units_lecture: editCourseContainer.units_lecture,
       units_laboratory: editCourseContainer.units_laboratory,
       created_by: fullname,
@@ -263,6 +268,12 @@ const Managecourse = () => {
         course_code: "",
         course_description: "",
         searchTerm: "",
+        year_level: "",
+        semester: "",
+        program:"",
+
+        units_lecture: "",
+        units_laboratory: "",
         course: "",
       }); 
       setCreateTeachingLoadSuccess(null)
@@ -511,6 +522,19 @@ const Managecourse = () => {
               required
             />
             <br/> <br/> <br/>
+            <label htmlFor="program">
+                Select Program:
+            </label>
+            <select 
+              id="program" 
+              name="program" 
+              className={styles.inputField} 
+              onChange={handleInputChange}
+              >
+                <option value="">Select Program</option>
+                <option value="information_technology">Information Technology</option>
+                <option value="computer_science">Computer Science</option>
+            </select>
 
             <label htmlFor="year_level">
                 Select Year Level:
@@ -531,6 +555,7 @@ const Managecourse = () => {
                 <option value="first_semester">First Semester</option>
                 <option value="second_semester">Second Semester</option>
             </select>
+            
 
             Units <small>(Lecture)</small>:
             <input
@@ -553,7 +578,7 @@ const Managecourse = () => {
               className={styles.inputField}
               required
             />
-            
+
 
             <button
               className={styles.submitButton}
@@ -674,6 +699,22 @@ const Managecourse = () => {
                 <option value="">Select Here</option>
                 <option value="first_semester">First Semester</option>
                 <option value="second_semester">Second Semester</option>
+            </select>
+
+
+            <label htmlFor="program">
+                Select Program:
+            </label>
+            <select 
+              id="program" 
+              name="program" 
+              className={styles.inputField} 
+              onChange={handleUpdateInputChange}
+              value={editCourseContainer.program}
+              >
+                <option value="">Select Program</option>
+                <option value="information_technology">Information Technology</option>
+                <option value="computer_science">Computer Science</option>
             </select>
 
             Units <small>(Lecture)</small>:

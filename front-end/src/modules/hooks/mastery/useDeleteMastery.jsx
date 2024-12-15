@@ -13,7 +13,7 @@ export const useDeleteMastery = () => {
 
     try {
       const response = await axios.delete(
-        `http://127.0.0.1:8000/api/admin/mastery/${masteryID}`,
+        `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/mastery/${masteryID}`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`

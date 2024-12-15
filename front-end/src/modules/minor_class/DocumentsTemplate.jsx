@@ -7,6 +7,7 @@ import {
   AiFillFileText,
 } from "react-icons/ai";
 
+import SetDocumentsCSS from "../styles/SetDocuments.module.css"
 import styles from "../styles/ManageDocumentTemplate.module.css";
 import UseLoading from "../hooks/useLoading";
 
@@ -55,7 +56,7 @@ function DocumentsTemplate() {
   if (error2) return <p>Error: {error2}</p>;
 
   return (
-    <div className={styles.container}>
+    <div className={`${styles.container} ${SetDocumentsCSS['main-content']}`}>
       <h1 className={styles.heading}>Document Templates</h1>
       <div className={styles.templateGrid}>
         {templates.length === 0 ? (

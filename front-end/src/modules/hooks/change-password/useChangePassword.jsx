@@ -13,7 +13,7 @@ export const useChangePassword = () => {
 
     try {
       const response = await axios.post(
-        "http://127.0.0.1:8000/api/change-password",
+        `${import.meta.env.VITE_APP_BACKEND_URL}/api/change-password`,
         changePasswordData,
         {
           headers: {

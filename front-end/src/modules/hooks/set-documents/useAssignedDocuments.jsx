@@ -11,7 +11,7 @@ export const useAssignedDocuments = (course) => {
       setAssignedDocumentsLoading(true);
       try {
         const response = await axios.get(
-          `http://127.0.0.1:8000/api/admin/assigned-documents?course=${course}`,
+          `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/assigned-documents?course=${course}`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem('token')}`

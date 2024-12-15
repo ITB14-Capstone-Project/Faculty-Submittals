@@ -12,9 +12,9 @@ export const useFetchNotifications = (type, id) => {
 
     let url;
     if ((type === 'admin') && id) {
-      url = 'http://127.0.0.1:8000/api/admin/notifications';
+      url = `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/notifications`;
     } else if ((type === 'faculty') && id) {
-      url = `http://127.0.0.1:8000/api/faculty/notifications?user_id=${id}`;
+      url = `${import.meta.env.VITE_APP_BACKEND_URL}/api/faculty/notifications?user_id=${id}`;
     } else {
       setError('Invalid parameters. Please provide a valid type and ID.');
       setLoading(false);

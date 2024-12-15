@@ -13,7 +13,7 @@ export const useUpdateMastery = () => {
 
     try {
       const response = await axios.put(
-        `http://127.0.0.1:8000/api/admin/mastery/${id}`,
+        `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/mastery/${id}`,
         masteryData,
         {
           headers: {

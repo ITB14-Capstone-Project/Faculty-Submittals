@@ -16,7 +16,7 @@ export const useResubmitSubmittals = () => {
 
     try {
       const response = await axios.post(
-        `http://127.0.0.1:8000/api/admin/resubmit-submittals/${id}`, 
+        `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/resubmit-submittals/${id}`, 
         { resubmission_message:comment },
         {
           headers: {

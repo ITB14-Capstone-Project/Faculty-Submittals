@@ -13,7 +13,7 @@ export const useRegisterAccount = () => {
 
     try {
       const response = await axios.post(
-        "http://127.0.0.1:8000/api/register",
+        `${import.meta.env.VITE_APP_BACKEND_URL}/api/register`,
         registerData,
         {
           headers: {

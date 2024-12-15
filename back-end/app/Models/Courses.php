@@ -17,6 +17,7 @@ class Courses extends Model
         'semester',
         'units_lecture',
         'units_laboratory',
+        'program',
         
         'created_by',
         'created_date',

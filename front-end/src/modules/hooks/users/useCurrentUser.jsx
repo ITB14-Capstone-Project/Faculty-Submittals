@@ -10,7 +10,7 @@ export const useCurrentUser = () => {
     try {
       setLoading(true);
       const response = await axios.get(
-        'http://127.0.0.1:8000/api/current-user', {
+        `${import.meta.env.VITE_APP_BACKEND_URL}/api/current-user`, {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`
           }

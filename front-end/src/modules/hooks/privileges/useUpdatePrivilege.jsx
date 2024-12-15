@@ -13,7 +13,7 @@ export const useUpdatePrivilege = () => {
       setCreateSuccess(null);
 
       const response = await axios.put(
-        "http://127.0.0.1:8000/api/admin/privileges/batch-update",
+        `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/privileges/batch-update`,
         privilegesToUpdate,
         {
           headers: {

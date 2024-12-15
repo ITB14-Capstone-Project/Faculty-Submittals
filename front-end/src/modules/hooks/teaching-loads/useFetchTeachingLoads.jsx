@@ -15,7 +15,7 @@ export const useFetchTeachingLoads = () => {
     const fetchTeachingLoads = async () => {
       try {
         const response = await axios.get(
-          "http://127.0.0.1:8000/api/admin/teaching-load",
+          `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/teaching-load`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem('token')}`

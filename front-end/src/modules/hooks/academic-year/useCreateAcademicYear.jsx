@@ -15,7 +15,7 @@ export const useCreateAcademicYear = () => {
   
       try {
         const response = await axios.post(
-          "http://127.0.0.1:8000/api/admin/academic-year",
+          `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/academic-year`,
           data, 
           {
             headers: {

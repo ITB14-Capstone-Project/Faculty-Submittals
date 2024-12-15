@@ -14,7 +14,7 @@ export const useAssignedTeachingLoads = (email) => {
       setAssignedTeachingLoadLoading(true);
       try {
         const response = await axios.get(
-          `http://127.0.0.1:8000/api/admin/assigned-teaching-load?email=${email}`,
+          `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/assigned-teaching-load?email=${email}`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem('token')}`

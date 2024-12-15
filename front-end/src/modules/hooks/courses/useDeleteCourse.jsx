@@ -13,7 +13,7 @@ export const useDeleteCourse = () => {
 
     try {
       const response = await axios.delete(
-        `http://127.0.0.1:8000/api/admin/courses/${id}`,
+        `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/courses/${id}`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`

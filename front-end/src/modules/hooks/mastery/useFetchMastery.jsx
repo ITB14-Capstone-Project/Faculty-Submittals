@@ -14,7 +14,7 @@ export const useFetchMastery = () => {
 
     try {
       const response = await axios.get(
-        "http://127.0.0.1:8000/api/admin/mastery",
+        `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/mastery`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`

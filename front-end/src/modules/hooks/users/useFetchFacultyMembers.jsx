@@ -9,7 +9,7 @@ export const useFetchFacultyMembers = () => {
   useEffect(() => {
     const fetchFacultyMembers = async () => {
       try {
-        const response = await axios.get("http://127.0.0.1:8000/api/faculty-members",
+        const response = await axios.get(`${import.meta.env.VITE_APP_BACKEND_URL}/api/faculty-members`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem('token')}`

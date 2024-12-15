@@ -13,7 +13,7 @@ export const useUpdateDocument = () => {
 
     try {
       const response = await axios.put(
-        `http://127.0.0.1:8000/api/admin/documents/${id}`,
+        `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/documents/${id}`,
         updatedData,
         {
           headers: {

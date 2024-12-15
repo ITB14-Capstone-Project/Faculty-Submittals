@@ -7,6 +7,7 @@ import {
   AiFillFileText,
 } from "react-icons/ai";
 
+import SetDocumentsCSS from "../styles/SetDocuments.module.css"
 import styles from "../styles/ManageDocumentTemplate.module.css";
 import UseLoading from "../hooks/useLoading";
 import { useToastMessage } from "../hooks/useToastMessage";
@@ -118,7 +119,7 @@ function ManageDocumentTemplate() {
   }
 
   return (
-    <div className={styles.container}>
+    <div className={`${styles.container} ${SetDocumentsCSS['main-content']}`}>
       <h1 className={styles.heading}>Manage Document Templates</h1>
       <button className={styles.createButton} onClick={openModal}>
         <FiFilePlus className={styles.icon} /> Create New Template

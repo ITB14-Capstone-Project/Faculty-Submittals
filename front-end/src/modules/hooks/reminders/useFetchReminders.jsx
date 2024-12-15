@@ -12,9 +12,9 @@ export const useFetchReminders = (type, id) => {
 
 
     let url = (type === 'admin_dean' || type === "admin_department_chair" || type === "admin_secretary" && id) ? 
-    'http://127.0.0.1:8000/api/admin/reminder'
+    `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/reminder`
     :
-    `http://127.0.0.1:8000/api/faculty/reminder?user_id=${id}`;
+    `${import.meta.env.VITE_APP_BACKEND_URL}/api/faculty/reminder?user_id=${id}`;
 
     try {
       const response = await axios.get(url,

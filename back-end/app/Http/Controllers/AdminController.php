@@ -422,6 +422,7 @@ class AdminController
                 'year_level' => 'required|in:1,2,3,4',
                 'semester' => 'required|in:first_semester,second_semester',
                 'units_lecture' => 'required',
+                'program' => 'required|in:information_technology,computer_science',
                 'units_laboratory' => 'required',
                 'created_by' => 'required|string',
                 'created_date' => 'required|date',
@@ -461,6 +462,7 @@ class AdminController
             'course_description' => 'required|string',
             'year_level' => 'required|in:1,2,3,4',
             'semester' => 'required|in:first_semester,second_semester',
+            'program' => 'required|in:information_technology,computer_science',
             'units_lecture' => 'nullable',
             'units_laboratory' => 'nullable',
             'created_by' => 'required|string',
@@ -998,7 +1000,7 @@ class AdminController
                 ]);
             }
         
-            return response()->json(['message' => 'Academic Year Successfully Created!'], 201);
+            return response()->json(['message' => 'Academic Year Created!'], 201);
 
         
         }catch(\Throwable $th){

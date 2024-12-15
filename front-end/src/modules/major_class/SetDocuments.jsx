@@ -188,9 +188,9 @@ const handleAssignSpecificCourse = async () => {
             assigned_by: fullname,
             assigned_date: formattedDate,
 
-            start_year: currentAcademicYear.start_year,
-            end_year: currentAcademicYear.end_year,
-            semester: currentAcademicYear.semester,
+            start_year: currentAcademicYear?.start_year,
+            end_year: currentAcademicYear?.end_year,
+            semester: currentAcademicYear?.semester,
           };
 
           await createSetDocument(data);
@@ -289,9 +289,9 @@ const handleAssignToAllFaculty = async () => {
               assigned_by: fullname,
               assigned_date: formattedDate,
 
-              semester: currentAcademicYear.semester,
-              start_year: currentAcademicYear.start_year,
-              end_year: currentAcademicYear.end_year,
+              semester: currentAcademicYear?.semester,
+              start_year: currentAcademicYear?.start_year,
+              end_year: currentAcademicYear?.end_year,
             };
 
             await createSetDocument(data);
@@ -329,11 +329,11 @@ const handleAssignToAllCourses = async () => {
               assigned_by: fullname,
               assigned_date: formattedDate,
 
-              semester: currentAcademicYear.semester,
-              start_year: currentAcademicYear.start_year,
-              end_year: currentAcademicYear.end_year,
+              semester: currentAcademicYear?.semester,
+              start_year: currentAcademicYear?.start_year,
+              end_year: currentAcademicYear?.end_year,
             };
-            console.log(data)
+
              await createSetDocument(data);
 
           })

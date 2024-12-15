@@ -12,7 +12,7 @@ export const useUpdateUser = () => {
     setupdateSuccessMessage(null)
 
     try {
-      const response = await axios.put(`http://127.0.0.1:8000/api/users/${id}`, updatedData,
+      const response = await axios.put(`${import.meta.env.VITE_APP_BACKEND_URL}/api/users/${id}`, updatedData,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`
