@@ -13,6 +13,7 @@ import { useConfirmation } from "../hooks/useConfirmation";
 
 import { ToastContainer } from "react-toastify";
 import { useToastMessage } from "../hooks/useToastMessage";
+import { useAssignedTeachingLoads } from "../hooks/teaching-loads/useAssignedTeachingLoads";
 
 const MyFacultyMemberList = () => {
 
@@ -30,20 +31,18 @@ const MyFacultyMemberList = () => {
   const { getFilteredData } = useSearchBar();
 
   const location = useLocation();
-  const { course, id, document = []} = location.state || {};
+  const { course, id, document, email = []} = location.state || {};
 
   const { submittals, submittalsLoading, submittalsError, refetchSubmittals } = useFetchSubmittals();
+  const { assignedPerFaculty, refetchAssignedTeachingLoadPerFaculty } = useAssignedTeachingLoads(email?.email)
   const { approveSubmittals, approve_error } = useApproveSubmittals();
   const { resubmitSubmittals, resubmit_error } = useResubmitSubmittals();
 
-  const handleFilteredDocument = submittals?.filter((document) =>
-    document.course_code?.includes(course?.course) && document.user_id === id
-  );
+  const handleFilteredDocument = document ? submittals?.filter((document) =>
+    document.course_code?.includes(course?.course) && document.user_id === id) 
+    : assignedPerFaculty.filter((id)=> id.user_id === email?.id)
 
-  // const handleFilteredDocumentPerFaculty = submittals?.filter((document) =>
-  //   document.course_code === null && document.user_id === id
-  // );
-console.log(document)
+console.log(handleFilteredDocument)
 
   const filteredDocuments = getFilteredData(searchTerm, handleFilteredDocument);
 
@@ -65,7 +64,9 @@ console.log(document)
     const confirmMessage = await showApproveConfirmation();
     if (confirmMessage) {
       await approveSubmittals(fullname, id);
+
       refetchSubmittals(); 
+      refetchAssignedTeachingLoadPerFaculty()
     }
   };
 
@@ -123,52 +124,65 @@ console.log(document)
             </tr>
           </thead>
           <tbody>
-            {( document.length > 0 ? 
-              filteredDocuments.filter(val => val.document_name === document) : 
-              filteredDocuments )
-              
-              .map((document, index) => (
-              <tr key={index}>
-                <td>{document.document_name}</td>
-                <td>
-                  <span className={document.document_name ? MyFacultyMemberListCSS["has-attach"] : MyFacultyMemberListCSS["no-attach"]}>
-                    {document.document_name ? (
-                      <div
-                        id={MyFacultyMemberListCSS["button-image"]}
-                        onClick={() => handleImageShow(document.document_path)}
-                      >
-                        View File
-                      </div>
-                    ) : (
-                      <i>No Attached File</i>
-                    )}
-                  </span>
-                </td>
-                <td><i>{document.status}</i></td>
-                <td>
-                  {["submitted"].includes(document.status) ? (
-                    <>
-                      <button
-                        className={MyFacultyMemberListCSS["approve-document"]}
-                        onClick={() => handleApproved(document.id)}
-                      >
-                        Approve Document
-                      </button>
-                      {document.status !== "resubmission" && (
-                        <button
-                          className={MyFacultyMemberListCSS["request-resubmission"]}
-                          onClick={() => handleOpenModal(document.id)}
+          {(document?.length > 0
+              ? filteredDocuments.filter(val => val.document_name === document)
+              : email?.length > 0
+              ? assignedPerFaculty
+              : filteredDocuments
+            )
+              .map((docx, index) => (
+                <tr key={index}>
+                  <td>{docx.document_name}</td>
+                  <td>
+                    <span
+                      className={
+                        docx.document_name
+                          ? MyFacultyMemberListCSS["has-attach"]
+                          : MyFacultyMemberListCSS["no-attach"]
+                      }
+                    >
+                      {docx.document_name ? (
+                        <div
+                          id={MyFacultyMemberListCSS["button-image"]}
+                          onClick={() => handleImageShow(document ? docx.document_path : docx.submittals.map(val=>val.document_path)[0])}
                         >
-                          Request Resubmission
-                        </button>
+                          View File
+                        </div>
+                      ) : (
+                        <i>No Attached File</i>
                       )}
-                    </>
-                  ) : (
-                    <FaCheckCircle style={{ color: "rgb(0, 147, 64)", fontSize: "1.6rem" }} />
-                  )}
-                </td>
-              </tr>
-            ))}
+                    </span>
+                  </td>
+                  <td>
+                    <i>{document ? docx.status : docx.submittals.map(val=>val.status)[0]}</i>
+                  </td>
+                  <td>
+                    {["submitted"].includes(document ? docx.status : docx.submittals.map(val=>val.status)[0]) ? (
+                      <>
+                        <button
+                          className={MyFacultyMemberListCSS["approve-document"]}
+                          onClick={() => handleApproved(docx.id)}
+                        >
+                          Approve Document
+                        </button>
+                        {docx.status !== "resubmission" && (
+                          <button
+                            className={MyFacultyMemberListCSS["request-resubmission"]}
+                            onClick={() => handleOpenModal(docx.id)}
+                          >
+                            Request Resubmission
+                          </button>
+                        )}
+                      </>
+                    ) : (
+                      <FaCheckCircle
+                        style={{ color: "rgb(0, 147, 64)", fontSize: "1.6rem" }}
+                      />
+                    )}
+                  </td>
+                </tr>
+              ))}
+
 
           </tbody>
         </table>

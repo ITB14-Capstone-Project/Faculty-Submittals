@@ -9,8 +9,8 @@ export const useAssignedTeachingLoads = (email) => {
   const [assignedTeachingLoadError, setAssignedTeachingLoadError] =
     useState(null);
 
-  useEffect(() => {
-    const fetchAssignedTeachingLoad = async () => {
+ 
+     const fetchAssignedTeachingLoad = async () => {
       setAssignedTeachingLoadLoading(true);
       try {
         const response = await axios.get(
@@ -45,6 +45,7 @@ export const useAssignedTeachingLoads = (email) => {
       }
     };
 
+useEffect(() => {
     if (email) {
       fetchAssignedTeachingLoad(); 
       fetchAssignedTeachingLoadPerFaculty(); 
@@ -52,6 +53,7 @@ export const useAssignedTeachingLoads = (email) => {
   }, [email]);
 
   return {
+    refetchAssignedTeachingLoadPerFaculty: fetchAssignedTeachingLoadPerFaculty,
     assignedPerFaculty,
     assignedTeachingLoad,
     assignedTeachingLoadLoading,

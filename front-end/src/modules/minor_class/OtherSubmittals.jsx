@@ -110,8 +110,7 @@ function OtherSubmittals() {
             
               break;
             case 422:
-              const unprocessed = JSON.stringify(data.error.user_id || data.error.document_name || data.error.file);
-              notify("error", unprocessed.substring(1, unprocessed.length - 1));
+              notify("error", String(Object.values(data.error.user_id || data.error.document_name || data.error.file)));
               break;
             case 500:
               const internal_error = JSON.stringify(data.error);
@@ -161,8 +160,7 @@ function OtherSubmittals() {
            
             break;
           case 422:
-            const unprocessed = JSON.stringify( data.error.file );
-            notify('error', unprocessed.substring(1, unprocessed.length - 1));
+            notify("error", String(Object.values(data.error.user_id || data.error.document_name || data.error.file)));
             break;
           case 500:
             const internal_error = JSON.stringify(data.error);
@@ -184,13 +182,6 @@ function OtherSubmittals() {
     setSubmittalsComment(document)
     setisModalViewComment(true)
   }
-
-  // 10 - seconds, reminder for other documents will automatically cleared
-  setInterval(()=>{
-    if(document.length > 0){
-      document = [] 
-    }
-  }, 10000)
 
   if(documentsLoading) return <UseLoading/>
  

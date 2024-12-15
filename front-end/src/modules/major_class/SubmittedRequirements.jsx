@@ -28,7 +28,6 @@ const SubmittedRequirements = () => {
     fetchFacultyMembersError,
   } = useFetchFacultyMembers();
   const {
-    assignedPerFaculty,
     assignedTeachingLoad,
     assignedTeachingLoadLoading,
     assignedTeachingLoadError,
@@ -44,8 +43,6 @@ const SubmittedRequirements = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [filteredData, setFilteredData] = useState([]);
 
-  const [ filteredOtherSubmittals , setfilteredOtherSubmittals ] = useState([])
-
   const navigate = useNavigate();
 
   const handleSearchChange = (e) => {
@@ -59,13 +56,9 @@ const SubmittedRequirements = () => {
       setFilteredData(filtered);
     }
 
-    if(assignedPerFaculty && submittedEmail ){
-      setfilteredOtherSubmittals(assignedPerFaculty)
-    }
   }, [
     searchTerm,
     facultyMembers,
-    assignedPerFaculty,
     assignedTeachingLoad,
     fetchFacultyMembersLoading,
     assignedTeachingLoadLoading,
@@ -120,11 +113,10 @@ const SubmittedRequirements = () => {
     return <UseLoading />;
 
   const handleViewByFaculty = (faculty) => {
+
     navigate("/admin/faculty-member-list", {
       state: {
-        facultyId: faculty.id,
-        facultyEmail: faculty.email,
-        document: console.log(filteredOtherSubmittals)
+        email: faculty
       },
     });
   };

@@ -23,7 +23,6 @@ class FacultyController
 
         try {
             // Fetch input data from the request
-            $get_user_id = $request->input('id');
             $get_document_id = $request->input('document_id');
             $get_course_code = $request->input('course');
             $get_formatted_submitted_date = Carbon::now('Asia/Manila');
@@ -66,7 +65,11 @@ class FacultyController
                     'mime_type' => $file->getClientOriginalExtension(),
                     'size' => filesize($file),
                     'submitted_date' => $get_formatted_submitted_date->format('Y-m-d H:i:s'),
-                    'document_path' => $request->file('file')->store($submittals->user_id . '/' . $get_course_code, 'public'),
+                    'document_path' => 
+                        $request->course ? 
+                            $request->file('file')->store($submittals->user_id . '/' . $get_course_code, 'public') :
+                            $request->file('file')->store($submittals->user_id . '/other_submittals/' . $get_course_code, 'public'),
+
                     'status' => 'submitted',
                     'flag' => 'new'
                 ]);
@@ -89,7 +92,6 @@ class FacultyController
         DB::beginTransaction();
 
         try {
-            $get_user_id = $request->input('id');
             $get_document_id = $request->input('document_id');
             $get_course_code = $request->input('course');
             $get_formatted_submitted_date = Carbon::now('Asia/Manila');
@@ -100,7 +102,7 @@ class FacultyController
 
             $validator = Validator::make($request->all(), [
                 'id' => 'required|exists:users',
-                'course' => 'required|exists:teaching_loads',
+                'course' => 'nullable|exists:teaching_loads',
                 'file' => 'required|max:51200|mimes:' . $getRequiredExtension,
             ]);
 
@@ -112,7 +114,6 @@ class FacultyController
             $get_existing_document_path = Submittals::find($id);
 
             if ($get_existing_document_path) {
-                // Delete the old file if it exists
                 if (Storage::disk('public')->exists($get_existing_document_path->document_path)) {
                     Storage::disk('public')->delete($get_existing_document_path->document_path);
                 }
@@ -136,7 +137,11 @@ class FacultyController
                     $get_existing_document_path->mime_type = $file->getClientOriginalExtension();
                     $get_existing_document_path->size = filesize($file);
                     $get_existing_document_path->submitted_date = $get_formatted_submitted_date->format('Y-m-d H:i:s');
-                    $get_existing_document_path->document_path = $request->file('file')->store($submittals->user_id . '/' . $get_course_code, 'public');
+                    $get_existing_document_path->document_path =
+                    $request->course ?
+                        $request->file('file')->store($submittals->user_id . '/' . $get_course_code, 'public') :
+                        $request->file('file')->store($submittals->user_id . '/other_submittals/' . $get_course_code, 'public');
+
                     $get_existing_document_path->status = 'submitted';
                     $get_existing_document_path->flag = 'new';
                     $get_existing_document_path->save();

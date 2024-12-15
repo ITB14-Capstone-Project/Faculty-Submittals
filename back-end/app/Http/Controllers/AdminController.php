@@ -243,7 +243,7 @@ class AdminController
             $validatedData = $validator->validated();
         
             if (isset($validatedData['password'])) {
-                $validatedData['password'] = bcrypt($validatedData['password']);
+                $validatedData['password'] = encrypt($validatedData['password']);
             } else {
                 unset($validatedData['password']);
             }
@@ -330,7 +330,7 @@ class AdminController
 
     function assignedPerFaculty(Request $request)
     {
-        $data = SetDocuments::with(['users' => function($query) use ($request) {
+        $data = SetDocuments::with(['submittals','users' => function($query) use ($request) {
                                 $query->select('id','email')->where('email', $request->email);
                             }])
                             ->where('course', null)
