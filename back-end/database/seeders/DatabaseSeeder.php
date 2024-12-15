@@ -336,14 +336,18 @@ class DatabaseSeeder extends Seeder
             'manageSubmittedRequirements',
             'manageUsers',
             'manageRepository',
+            'manageUnits',
+            'manageMastery',
             'generateReports',
         ];
 
         $adminSecretaryPrivileges = [
             'viewDashboard',
-            'manageAcademicYear',
+            'manageAcademicTracker',
             'manageSubmittedRequirements',
             'manageUsers',
+            'manageUnits',
+            'manageMastery',
             'manageRepository',
         ];
 

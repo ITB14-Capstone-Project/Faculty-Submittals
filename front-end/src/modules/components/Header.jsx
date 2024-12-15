@@ -170,20 +170,23 @@ const Header = (props) => {
 
       <div className={HeaderCSS['header-right-container']}>
         <ul className={HeaderCSS['header-right-info']}>
+
+      {( role === 'admin_dean' || role === 'admin_department_chair') && (
+        <>
           <li className={HeaderCSS['dropdown']}>
-            <button
-              className={HeaderCSS['dropdown-button']}
-              onClick={() => setisAddAcademicYear(true)}
-              style={{ background: 'none', border: 'none' }}
-            >
-              <FaCalendarPlus style={{ color: 'white', fontSize: '1rem' }} />
-            </button>
-            {isAddAcademicYear && (
-              <AddAcademicYearModal 
-                isAddAcademicOpen={isAddAcademicYear} 
-                isAddAcademicClose={() => setisAddAcademicYear(false)}
-              />
-            )}
+                    <button
+                    className={HeaderCSS['dropdown-button']}
+                    onClick={() => setisAddAcademicYear(true)}
+                    style={{ background: 'none', border: 'none' }}
+                  >
+                    <FaCalendarPlus style={{ color: 'white', fontSize: '1rem' }} />
+                  </button>
+                  {isAddAcademicYear && (
+                    <AddAcademicYearModal 
+                      isAddAcademicOpen={isAddAcademicYear} 
+                      isAddAcademicClose={() => setisAddAcademicYear(false)}
+                    />
+                  )}
           </li>
 
 
@@ -192,20 +195,25 @@ const Header = (props) => {
               className={HeaderCSS['dropdown-button']}
               onClick={() => setisChangeAcademicYear(true)}
               style={{ background: 'none', border: 'none' }}
-            >
+              >
               <FaCalendarAlt style={{ color: 'white', fontSize: '1rem' }} />
             </button>
             {isChangeAcademicYear && (
               <ChangeAcademicYearModal 
-                isChangeAcademicOpen={isChangeAcademicYear} 
-                isChangeAcademicClose={() => setisChangeAcademicYear(false)}
+              isChangeAcademicOpen={isChangeAcademicYear} 
+              isChangeAcademicClose={() => setisChangeAcademicYear(false)}
               />
             )}
           </li>
-
+        </>
+      )}
           <li className={HeaderCSS['dropdown']} onClick={toggleNotification}>
             {isNotificationOpen ? <FaBell style={{ fontSize: '1.2rem' }} /> : <FaRegBell style={{ fontSize: '1.2rem' }} />}
-            <span className={formattedNotifications.length <= 0 ? HeaderCSS['hide'] : HeaderCSS['dropdown-notification-count']}>
+            <span className={formattedNotifications.length <= 0 ? HeaderCSS['hide'] : 
+             role === 'faculty_member' || role === 'secretary' ? `${HeaderCSS['faculty-secretary']} ${HeaderCSS['dropdown-notification-count']}` 
+             : HeaderCSS['dropdown-notification-count']
+             }>
+
               {formattedNotifications.length}
             </span>
 

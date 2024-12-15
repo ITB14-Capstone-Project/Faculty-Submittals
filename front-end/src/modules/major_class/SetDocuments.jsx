@@ -28,7 +28,7 @@ const SetDocuments = () => {
 const { showDeleteDocument, showAssignToAllCourses, showAssignToAllFaculty } = useConfirmation();
 const { notify } = useToastMessage();
 
-const { id, fullname, currentAcademicYear } = useContext(AuthContext) || {};
+const { id, fullname, currentAcademicYear, role } = useContext(AuthContext) || {};
 
 const { createDocument, documentLoading, documentSuccess, documentError, setdocumentSuccess, setDocumentError } = useCreateDocument();
 const { documents, fetchDocumentsLoading, refetchDocuments } = useFetchDocuments();
@@ -435,10 +435,13 @@ const handleAssigningSpecificFaculty = async () => {
           </label>
         </div>
 
-        <button onClick={handleAddLoad}>
+      {(role !== 'admin_secretary') && (
+          <button onClick={handleAddLoad}>
           <FaPlus id={styles["plus-icon"]} />
           Add New Document
         </button>
+      )}
+      
       </div>
 
       {documentLoading || createSetDocumentLoading && (
@@ -470,7 +473,7 @@ const handleAssigningSpecificFaculty = async () => {
             <th>Due Date</th>
             <th>Created By</th>
             <th>Created Date</th>
-            <th>Action</th>
+            {(role !== 'admin_secretary') && ( <th>Action</th> )}
           </tr>
         </thead>
         <tbody>
@@ -492,20 +495,22 @@ const handleAssigningSpecificFaculty = async () => {
                   <td>{formatDate(teachingLoad.due_date)}</td>
                   <td>{teachingLoad.created_by}</td>
                   <td>{formatDate(teachingLoad.created_date)}</td>
-                  <td style={{ display: 'flex', margin: '0', borderBottom: 'none'}}>
-                    <button 
-                      className={manageUserCSS.button} 
-                      onClick={()=>handleModalDocument(teachingLoad)}
-                      >Edit
-                    </button>
+                  {(role !== 'admin_secretary') && (
+                      <td style={{ display: 'flex', margin: '0', borderBottom: 'none'}}>
+                        <button 
+                          className={manageUserCSS.button} 
+                          onClick={()=>handleModalDocument(teachingLoad)}
+                          >Edit
+                        </button>
 
-                    <button 
-                      className={manageUserCSS.button} 
-                      onClick={()=>handleDeleteDocument(teachingLoad.id)}
-                      style={{ backgroundColor: '#f44336'}}
-                      >Delete
-                    </button>
-                  </td>
+                        <button 
+                          className={manageUserCSS.button} 
+                          onClick={()=>handleDeleteDocument(teachingLoad.id)}
+                          style={{ backgroundColor: '#f44336'}}
+                          >Delete
+                        </button>
+                      </td>
+                  )}
                 </tr>
               ))
           ) : (

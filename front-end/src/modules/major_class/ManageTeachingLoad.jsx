@@ -90,6 +90,7 @@ const Managecourse = () => {
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
+
     setTeachingLoad((prev) => ({ ...prev, [name]: value }));
   };
 
@@ -326,16 +327,16 @@ const Managecourse = () => {
           </label>
 
         </div>
-
-        <button onClick={handleAddLoad}>
-          <FaPlus id={styles["plus-icon"]} />
-          Add New Course
-        </button>
-
+        {role !== "admin_secretary" && (
+          <button onClick={handleAddLoad}>
+            <FaPlus id={styles["plus-icon"]} />
+            Add New Course
+          </button>
+        )}
       </div>
 
     <div className={styles["align-dropdown"]}>
-    {role === "admin_dean" && (
+  
        <div className={styles["dropdown-program"]}>
         <label htmlFor="program">
             Select Program:
@@ -346,7 +347,7 @@ const Managecourse = () => {
               <option value="computer_science">Computer Science</option>
           </select>
         </div>
-    )}
+  
      
       <div className={styles["dropdown-program"]}>
         <label htmlFor="year_level">
@@ -403,7 +404,7 @@ const Managecourse = () => {
             <th>Course Description</th>
             <th>Created Date</th>
             <th>Created By</th>
-            <th>Action</th>
+            { role !== "admin_secretary" && ( <th>Action</th> )}
           </tr>
         </thead>
         <tbody>
@@ -424,21 +425,23 @@ const Managecourse = () => {
                 <td>{course.course_description}</td>
                 <td>{formatDate(course.created_date)}</td>
                 <td>{course.created_by}</td>
+                { role !== "admin_secretary" && (
                 <td style={{ display: 'flex', margin: '0', border: 'none'}}> 
-                  <button 
-                    className={manageUserCSS.button} 
-                    onClick={()=>handleModalUpdateCourse(course)}
-                    >Edit
-                  </button>
- 
-                  <button 
-                    className={manageUserCSS.button} 
-                    style={{ backgroundColor: '#f44336'}}
-                    onClick={()=>handleDeleteCourse(course.id)}
-                    >Delete
-                  </button>
- 
+                    <button 
+                      className={manageUserCSS.button} 
+                      onClick={()=>handleModalUpdateCourse(course)}
+                      >Edit
+                    </button>
+  
+                    <button 
+                      className={manageUserCSS.button} 
+                      style={{ backgroundColor: '#f44336'}}
+                      onClick={()=>handleDeleteCourse(course.id)}
+                      >Delete
+                    </button>
+                
                   </td>
+                )}
               </tr>
             ))
         ) : (

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import styles from "../styles/ManageMastery.module.css";
 import MyMasteryCSS from "../styles/ManageMyMastery.module.css";
 import ManageUnitsCSS from '../styles/ManageUnits.module.css';
@@ -11,8 +11,10 @@ import { useDeleteMastery } from "../hooks/mastery/useDeleteMastery";
 import { useFetchMastery } from "../hooks/mastery/useFetchMastery";
 import { useToastMessage } from '../hooks/useToastMessage';
 import { ToastContainer } from 'react-toastify';
+import { AuthContext } from "./Admin_UI";
 
 const ManageMastery = () => {
+  const { role } = useContext(AuthContext)
   const { notify } = useToastMessage();
   const [newMastery, setNewMastery] = useState("");
   const [selectedFaculty, setSelectedFaculty] = useState([]);
@@ -118,9 +120,11 @@ const ManageMastery = () => {
     <div className={styles.container}>
       <h2>Manage Masteries</h2>
       <div className={ManageUnitsCSS.buttonGroup}>
+      {(role !== 'admin_secretary') && (
         <button onClick={() => setIsModalOpen(true)} className={ManageUnitsCSS.button}>
           Add New Mastery
         </button>
+      )}
       </div>
 
       {isModalOpen && (
@@ -171,7 +175,7 @@ const ManageMastery = () => {
             <tr>
               <th>Mastery</th>
               <th>Faculty Member</th>
-              <th>Actions</th>
+              {(role !== 'admin_secretary') && ( <th>Actions</th> )}
             </tr>
           </thead>
           <tbody>
@@ -192,8 +196,11 @@ const ManageMastery = () => {
                   )}
                 </td>
                 <td>{`${mastery.users.firstname}, ${mastery.users.lastname} ${mastery.users.middlename}`}</td>
+
+                {(role !== 'admin_secretary') && (
                 <td>
                   {editIndex === index ? (
+                    
                     <>
                       <button onClick={handleSaveEditMastery} className={styles.saveButton}>
                         Save
@@ -219,6 +226,7 @@ const ManageMastery = () => {
                     </>
                   )}
                 </td>
+                )}
               </tr>
             )
             ))}

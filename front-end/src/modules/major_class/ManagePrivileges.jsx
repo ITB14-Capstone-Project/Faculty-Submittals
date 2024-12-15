@@ -192,19 +192,23 @@ const ManagePrivileges = () => {
       <div className={styles.rolesContainer}>
         {renderPrivilegesSection("admin_department_chair", [
           { label: "Can view dashboard", key: "viewDashboard" },
-          { label: "Can manage academic year", key: "manageAcademicYear" },
+          { label: "Can manage academic tracker", key: "manageAcademicTracker" },
           { label: "Can set documents", key: "setDocuments" },
           { label: "Can manage teaching load", key: "manageTeachingLoad" },
           { label: "Can manage submitted requirements", key: "manageSubmittedRequirements" },
           { label: "Can manage users", key: "manageUsers" },
           { label: "Can manage repository", key: "manageRepository" },
+          { label: "Can manage units", key: "manageUnits" },
+          { label: "Can manage mastery", key: "manageMastery" },
           { label: "Can generate reports", key: "generateReports" },
         ])}
         {renderPrivilegesSection("admin_secretary", [
           { label: "Can view dashboard", key: "viewDashboard" },
-          { label: "Can manage academic year", key: "manageAcademicYear" },
-          { label: "Can manage submitted requirements", key: "manageSubmittedRequirements" },
-          { label: "Can manage users", key: "manageUsers" },
+          { label: "Can manage academic tracker", key: "manageAcademicTracker" },
+          { label: "Can view submitted requirements", key: "manageSubmittedRequirements" },
+          { label: "Can view units", key: "manageUnits" },
+          { label: "Can view mastery", key: "manageMastery" },
+          { label: "Can view users", key: "manageUsers" },
           { label: "Can manage repository", key: "manageRepository" },
         ])}
         {renderPrivilegesSection("faculty_member", [

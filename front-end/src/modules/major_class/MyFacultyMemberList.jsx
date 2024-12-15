@@ -15,12 +15,13 @@ import { ToastContainer } from "react-toastify";
 import { useToastMessage } from "../hooks/useToastMessage";
 import { useAssignedTeachingLoads } from "../hooks/teaching-loads/useAssignedTeachingLoads";
 
+
 const MyFacultyMemberList = () => {
 
   const { showApproveConfirmation, showResubmitConfirmation }= useConfirmation()
   const { notify } = useToastMessage()
 
-  const { fullname } = useContext(AuthContext) || {};
+  const { fullname, role } = useContext(AuthContext) || {};
   const [showFile, setShowFile] = useState(false);
   const [imageToShow, setImageToShow] = useState(null);
   const [showModal, setShowModal] = useState(false);
@@ -42,7 +43,6 @@ const MyFacultyMemberList = () => {
     document.course_code?.includes(course?.course) && document.user_id === id) 
     : assignedPerFaculty.filter((id)=> id.user_id === email?.id)
 
-console.log(handleFilteredDocument)
 
   const filteredDocuments = getFilteredData(searchTerm, handleFilteredDocument);
 
@@ -120,9 +120,10 @@ console.log(handleFilteredDocument)
               <th>File Name</th>
               <th>Preview File</th>
               <th>Status</th>
-              <th>Action</th>
+              {(role !== 'admin_secretary') && ( <th>Action</th> )}
             </tr>
           </thead>
+          { filteredDocuments.length === 0 && <td colSpan={4}> No Records Found! </td> }
           <tbody>
           {(document?.length > 0
               ? filteredDocuments.filter(val => val.document_name === document)
@@ -156,6 +157,7 @@ console.log(handleFilteredDocument)
                   <td>
                     <i>{document ? docx.status : docx.submittals.map(val=>val.status)[0]}</i>
                   </td>
+                  {(role !== 'admin_secretary') && (
                   <td>
                     {["submitted"].includes(document ? docx.status : docx.submittals.map(val=>val.status)[0]) ? (
                       <>
@@ -180,6 +182,7 @@ console.log(handleFilteredDocument)
                       />
                     )}
                   </td>
+                  )}
                 </tr>
               ))}
 

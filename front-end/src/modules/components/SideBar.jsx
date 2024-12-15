@@ -28,13 +28,20 @@ import { AuthContext as FacultyContext } from "../minor_class/Faculty_UI";
 
 const SideBar = (props) => {
   
-  const facultyContext = useContext(FacultyContext);
-  const adminContext = useContext(AdminContext);
+  const facultyContext = useContext(FacultyContext) || {};
+  const adminContext = useContext(AdminContext) || {};
+  
+  const context = adminContext?.role ? adminContext : facultyContext;
 
-  const context = adminContext || facultyContext;
-  const { privilegesFaculty, privilegeDeptChair, privilegeSecretary, role, currentAcademicYear } =
-    context || {};
+  const {
+    privilegesFaculty = [],
+    privilegeDeptChair = [],
+    privilegeSecretary = [],
+    role = "",
+    currentAcademicYear = "",
+  } = context;
 
+  console.log(privilegesFaculty);
 
     const [ semesters, setSemester] = useState([{
         sem: '',
@@ -482,6 +489,12 @@ const SideBar = (props) => {
                 </Link>
               </div>
 
+              {(privilegeDeptChair?.some(
+                (val) =>
+                  val.privilege === "manageUnits" &&
+                  val.privilege_status === "true"
+              ) ||
+                role === "admin_dean") && (
               <div
                 className={`${SideBarCSS["nav-item"]} ${
                   selectedItem ===
@@ -504,7 +517,14 @@ const SideBar = (props) => {
                   </span>
                 </Link>
               </div>
+            )}
 
+            {(privilegeDeptChair?.some(
+                (val) =>
+                  val.privilege === "manageMastery" &&
+                  val.privilege_status === "true"
+              ) ||
+                role === "admin_dean") && (
               <div
                 className={`${SideBarCSS["nav-item"]} ${
                   selectedItem ===
@@ -527,6 +547,7 @@ const SideBar = (props) => {
                   </span>
                 </Link>
               </div>
+            )}
 
               {/* Manage privileges */}
               {role === "admin_dean" && (

@@ -1030,9 +1030,8 @@ class AdminController
 
     public function viewUnits(){
         try{
-            $data = User::select('role', DB::raw('MAX(id) AS id'),
-                                         DB::raw('GROUP_CONCAT(units) AS units'))
-                        ->groupBy('role')
+            $data = User::select('role', DB::raw('MAX(id) AS id'), 'units' )
+                        ->groupBy('role', 'units')
                         ->get();
 
             return response()->json(['data' => $data]);
@@ -1089,7 +1088,13 @@ class AdminController
             $validatedData = $validator->validated();
             DB::commit();
 
-            $finduser->update($validatedData);
+            $userData = User::select('role')->get();
+
+            if($validatedData['role'] === $userData->role){
+                foreach($userData as $data){
+                    $finduser->update($data);
+                }
+            }
             
             return response()->json(['message' => 'Units Updated to Facuty Successfully!'], 200);
 

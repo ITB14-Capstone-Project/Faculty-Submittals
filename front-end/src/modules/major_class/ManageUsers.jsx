@@ -24,7 +24,7 @@ import useToggleRecords from "../hooks/useToggleRecords";
 
 const ManageUsers = () => {
   const context = adminContext || facultyContext;
-  const { role } = context || {};
+  const { role } = useContext(context) || {};
   const { showDeleteUser } = useConfirmation();
   const { notify } = useToastMessage();
 
@@ -236,14 +236,16 @@ const ManageUsers = () => {
             />
           </label>
         </div>
+        { role !== "admin_secretary" && (
+          <button
+            onClick={handleAddNewFacultyMember}
+            className={styles["add-new-faculty"]}
+          >
+            <FaPlus id={styles["plus-icon"]} style={{ marginRight: "10px" }} />
+            Add Account
+          </button>
+        )}
 
-        <button
-          onClick={handleAddNewFacultyMember}
-          className={styles["add-new-faculty"]}
-        >
-          <FaPlus id={styles["plus-icon"]} style={{ marginRight: "10px" }} />
-          Add Account
-        </button>
       </div>
 
       <table id={styles["tabular-design"]}>
@@ -303,18 +305,22 @@ const ManageUsers = () => {
                   >
                     View
                   </button>
-                  <button
-                    className={styles.button}
-                    onClick={() => handleEdit(member)}
-                  >
-                    Edit
-                  </button>
-                  <button
-                    className={styles.button}
-                    onClick={() => handleDelete(member)}
-                  >
-                    Delete
-                  </button>
+                  { (role !== "admin_secretary") && (
+                    <>
+                      <button
+                        className={styles.button}
+                        onClick={() => handleEdit(member)}
+                      >
+                        Edit
+                      </button>
+                      <button
+                        className={styles.button}
+                        onClick={() => handleDelete(member)}
+                      >
+                        Delete
+                      </button>
+                    </>
+                  )}
                 </td>
               </tr>
             ))
