@@ -23,13 +23,14 @@ export const useUpdateUnits = () => {
       );
 
       if (response.status === 200) {
-        setUnitsUpdateSuccess(response.data.error);
+        setUnitsUpdateSuccess(response.data.message);
       }
 
       return response.data;
     } catch (err) {
       if (err.response) {
         switch (err.response.status) {
+          case 422:
           case 400:
             setUnitsUpdateError(Object.values(err.response.data.error).join(' And, '));
             break;
@@ -37,7 +38,6 @@ export const useUpdateUnits = () => {
             setUnitsUpdateError('Internal Server Error. Please try again later. ' + err.response.data.error);
             break;
           default:
-            setUnitsUpdateError('An unexpected error occurred.');
             break;
         }
       } else {
@@ -48,5 +48,8 @@ export const useUpdateUnits = () => {
     }
   };
 
-  return { updateUnits, unitsUpdateLoading, unitsUpdateError, unitsUpdateSuccess};
+  return { updateUnits, unitsUpdateLoading, unitsUpdateError, unitsUpdateSuccess,
+    setUnitsUpdateError,
+    setUnitsUpdateSuccess
+  };
 };

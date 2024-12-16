@@ -1041,42 +1041,13 @@ class AdminController
         }
     }
 
-    public function createUnits(Request $request){
+    public function editUnits(Request $request){
         try{
             DB::beginTransaction();
-            
-            $validator = Validator::make($request->all(),[
-                '*.units' => 'required',
-                '*.role' => 'required|in:admin_dean,admin_department_chair,admin_secretary'
-            ]);
-
-            if($validator->fails()){
-                return response()->json(['error' => $validator->messages()], 422);
-            }
-
-            $validatedData = $validator->validated();
-            DB::commit();
-
-            User::create($validatedData);
-            
-            return response()->json(['message' => 'Units Added to Facuty!'], 201);
-
-        
-        }catch(\Throwable $th){
-            DB::rollback();
-            return response()->json(['error' => $th->getMessage()], 500);
-        }
-    }
-
-    public function editUnits(Request $request, $id){
-        try{
-            DB::beginTransaction();
-            
-            $finduser = User::where('id', $id)->first();
 
             $validator = Validator::make($request->all(),[
-                '*.units' => 'required',
-                '*.role' => 'required|in:admin_dean,admin_department_chair,admin_secretary'
+                'units' => 'required',
+                'role' => 'required|in:faculty_member,admin_dean,admin_department_chair,admin_secretary'
             ]);
 
             if($validator->fails()){
@@ -1085,17 +1056,13 @@ class AdminController
                 return response()->json(['error' => 'Invalid Units value!'], 400);
             }
 
-            $validatedData = $validator->validated();
-            DB::commit();
+            $users = User::where('role', $request->role)->get();
 
-            $userData = User::select('role')->get();
-
-            if($validatedData['role'] === $userData->role){
-                foreach($userData as $data){
-                    $finduser->update($data);
-                }
+            foreach ($users as $user) {
+                $user->units = $request->units;
+                $user->save();
             }
-            
+            DB::commit();
             return response()->json(['message' => 'Units Updated to Facuty Successfully!'], 200);
 
         
@@ -1106,13 +1073,24 @@ class AdminController
     }
 
     public function deleteUnits($id){
+        DB::beginTransaction();
+
         try{
-             User::find($id)->delete();
-            
-            return response()->json(['message' => 'Units Deleted to Facuty Successfully!'], 200);
+            $users = User::where('role', $id)->get();
+
+            foreach ($users as $user) {
+                $user->units = '0';
+                $user->save();
+            }
+
+            DB::commit();
+
+            return response()->json(['message' => 'Units Reset to Facuty Successfully!'], 200);
 
         
         }catch(\Throwable $th){
+            DB::rollBack();
+            
             return response()->json(['error' => $th->getMessage()], 500);
         }
     }

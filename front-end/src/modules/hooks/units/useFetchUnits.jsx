@@ -54,5 +54,5 @@ export const useFetchUnits = () => {
     fetchUnits()
   },[])
 
-  return { units, unitsFetchLoading, unitsFetchError, unitsFetchSuccess};
+  return { refetchUnits: fetchUnits ,units, unitsFetchLoading, unitsFetchError, unitsFetchSuccess};
 };

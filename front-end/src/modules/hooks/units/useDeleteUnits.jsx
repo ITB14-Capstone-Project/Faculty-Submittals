@@ -6,7 +6,7 @@ export const useDeleteUnits = () => {
   const [unitsDeleteError, setUnitsDeleteError] = useState(null);
   const [unitsDeleteSuccess, setUnitsDeleteSuccess] = useState(null);
 
-  const deleteUnits = async (unitsData, id) => {
+  const deleteUnits = async (id) => {
     setUnitsDeleteLoading(true);
     setUnitsDeleteError(null);
     setUnitsDeleteSuccess(null);
@@ -14,7 +14,6 @@ export const useDeleteUnits = () => {
     try {
       const response = await axios.delete(
         `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/units/${id}`,
-        unitsData,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`

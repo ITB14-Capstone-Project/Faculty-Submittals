@@ -4,7 +4,6 @@ import ManageUserCSS from '../styles/ManageUser.module.css';
 import Multiselect from 'multiselect-react-dropdown';
 import { useFetchFacultyMembers } from "../hooks/users/useFetchFacultyMembers";
 import { useFetchUnits } from '../hooks/units/useFetchUnits';
-import { useCreateUnits } from "../hooks/units/useCreateUnits";
 import { useUpdateUnits } from "../hooks/units/useUpdateUnits";
 import { useDeleteUnits } from "../hooks/units/useDeleteUnits";
 import { useToastMessage } from '../hooks/useToastMessage';
@@ -16,17 +15,18 @@ import { AuthContext } from './Admin_UI';
 const ManageUnits = () => {
   const { role } = useContext(AuthContext);
   const { notify } = useToastMessage();
-  const { createUnits, unitsSuccess, unitsError } = useCreateUnits();
-  const { updateUnits, unitsUpdateSuccess, unitsUpdateError } = useUpdateUnits();
-  const { deleteUnits, unitsDeleteSuccess } = useDeleteUnits();
-  const { units, unitsFetchLoading, unitsFetchError } = useFetchUnits();
+
+  const { updateUnits, unitsUpdateSuccess, unitsUpdateError, setUnitsUpdateError, setUnitsUpdateSuccess } = useUpdateUnits();
+  const { deleteUnits, unitsDeleteSuccess, unitsDeleteError } = useDeleteUnits();
+  const { refetchUnits, units, unitsFetchLoading, unitsFetchError } = useFetchUnits();
   const { facultyMembers, fetchFacultyMembersLoading } = useFetchFacultyMembers();
 
   const [selectedRole, setSelectedRole] = useState([]);
   const [newUnit, setNewUnit] = useState({ id: 0, units: '', role: '' });
   const [editing, setEditing] = useState(false);
   const [editIndex, setEditIndex] = useState(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
   const getRoleName = (role) => {
     switch (role) {
@@ -49,86 +49,97 @@ const ManageUnits = () => {
     }));
   };
 
-  const handleAddUnit = () => {
-    if (newUnit.units <= 0) {
-      notify("error", "Invalid Units value!");
-      return;
-    }
-
-    selectedRole.forEach((role) => {
+  const handleAddUnit = async () => {
+    if (editing) {
       const data = {
         units: newUnit.units,
-        role: role.modifiedRole,
+        role: editIndex,
       };
-
-      if (editing) {
-        updateUnits(newUnit.id, data);
-      } else {
-        createUnits(data);
-      }
-    });
+      await updateUnits(data, editIndex); 
+    } else {
+      selectedRole.forEach((role) => {
+        const data = {
+          units: newUnit.units,
+          role: role.modifiedRole,
+        };
+      // createUnits(data);
+      });
+    }
 
     setNewUnit({ units: '', role: '' });
-    setIsModalOpen(false);
+    setIsCreateModalOpen(false);
+    setIsEditModalOpen(false);
+    setEditing(false);
+    setEditIndex(null); 
   };
 
-  const handleEditUnit = (unitId) => {
-    const unit = units.find((unit) => unit.id === unitId);
-    setNewUnit(unit);
-    setEditIndex(unitId);
+  const handleDeleteUnit = async (data) => {
+    await deleteUnits(data.role); 
+  };
+
+  const handleEditUnit = (data) => {
+    setNewUnit({ units: data.units, role: data.role})
+    setEditIndex(data.role);
     setEditing(true);
-    setIsModalOpen(true);
+    setIsEditModalOpen(true);
   };
 
-  const handleDeleteUnit = (unitId) => {
-    if (window.confirm("Are you sure you want to delete this unit?")) {
-      deleteUnits(unitId);
-    }
+  const openCreateModal = () => {
+    setIsCreateModalOpen(true);
   };
 
-  const openModal = () => {
-    setIsModalOpen(true);
+  const closeCreateModal = () => {
+    setIsCreateModalOpen(false);
+    setEditing(false);
+    setNewUnit({ units: '', role: '' });
   };
 
-  const closeModal = () => {
-    setIsModalOpen(false);
+  const openEditModal = () => {
+    setIsEditModalOpen(true);
+  };
+
+  const closeEditModal = () => {
+    setIsEditModalOpen(false);
     setEditing(false);
     setNewUnit({ units: '', role: '' });
   };
 
   useEffect(() => {
-    if (unitsSuccess) {
-      notify('success', unitsSuccess);
-    } else if (unitsError) {
-      notify('error', unitsError);
-    }
+    const checkAndNotify = (condition, type, message) => {
+      if (condition) notify(type, message);
+    };
 
-    if (unitsUpdateSuccess) {
-      notify('success', "Unit updated successfully!");
-    } else if (unitsUpdateError) {
-      notify('error', unitsUpdateError);
-    }
+    checkAndNotify(unitsUpdateSuccess, 'success', unitsUpdateSuccess);
+    checkAndNotify(unitsUpdateError, 'error', unitsUpdateError);
+    checkAndNotify(unitsDeleteSuccess, 'success', unitsDeleteSuccess);
+    checkAndNotify(unitsFetchError, 'error', unitsFetchError);
+    checkAndNotify(unitsDeleteError, 'error', unitsDeleteError);
 
-    if (unitsDeleteSuccess) {
-      notify('success', "Unit deleted successfully!");
-    }
+   setTimeout(async()=>{
+      await refetchUnits()
+   }, 2000)
 
-    if (unitsFetchError) {
-      notify('error', unitsFetchError);
-    }
-  }, [unitsSuccess, unitsError, unitsUpdateSuccess, unitsUpdateError, unitsDeleteSuccess, unitsFetchError]);
+    setUnitsUpdateError(null);
+    setUnitsUpdateSuccess(null);
+  }, [
+    unitsDeleteSuccess,
+    unitsUpdateSuccess,
+    unitsUpdateError,
+    unitsFetchError,
+    unitsDeleteError,
+  ]);
 
   if (unitsFetchLoading || fetchFacultyMembersLoading) return <UseLoading />;
 
   return (
     <div className={styles.mainContent}>
-      <div className={styles.buttonGroup}>
-        {role !== 'admin_secretary' && (
-          <button onClick={openModal} className={styles.button}>
+      {/* <div className={styles.buttonGroup}>
+        {(role !== 'admin_secretary') && (
+          <button onClick={openCreateModal} className={styles.button}>
             Add Unit
           </button>
         )}
-      </div>
+      </div> */}
 
       <div className={`${styles.container} ${ManageUserCSS['main-content']}`}>
         <h2 className={styles.heading}>Manage Units</h2>
@@ -146,28 +157,28 @@ const ManageUnits = () => {
             <tbody>
               {units.length === 0 ? (
                 <tr>
-                  <td colSpan="3" className={styles.noUnitsText}>No units available</td>
+                  <td colSpan='3' className={styles.noUnitsText}>No units available</td>
                 </tr>
               ) : (
-                units.map((unit) => (
-                  <tr key={unit.id}>
+                units.map((unit, key) => (
+                  <tr key={key}>
                     <td>{unit.units === null ? <small>No Units Yet</small> : unit.units}</td>
                     <td>{getRoleName(unit.role)}</td>
-                    {role !== 'admin_secretary' && (
-                      <td>
-                        <button
-                          onClick={() => handleEditUnit(unit.id)}
-                          className={styles.editButton}
-                        >
-                          Edit
-                        </button>
-                        <button
-                          onClick={() => handleDeleteUnit(unit.id)}
-                          className={styles.deleteButton}
-                        >
-                          Delete
-                        </button>
-                      </td>
+                    {(role !== 'admin_secretary') && (
+                    <td>
+                      <button
+                        onClick={() => handleEditUnit(unit)}
+                        className={styles.editButton}
+                      >
+                        Edit
+                      </button>
+                      <button
+                        onClick={() => handleDeleteUnit(unit)}
+                        className={styles.deleteButton}
+                      >
+                        Reset
+                      </button>
+                    </td>
                     )}
                   </tr>
                 ))
@@ -176,15 +187,16 @@ const ManageUnits = () => {
           </table>
         </div>
 
+        {/* Create Unit Modal */}
         <Modal
-          isOpen={isModalOpen}
-          onRequestClose={closeModal}
-          contentLabel="Manage Unit"
+          isOpen={isCreateModalOpen}
+          onRequestClose={closeCreateModal}
+          contentLabel="Create Unit"
           className={styles.modalContent}
           overlayClassName={styles.modalOverlay}
           ariaHideApp={false}
         >
-          <h2>{editing ? "Edit a Unit" : "Create a Unit"}</h2>
+          <h2>Create a Unit</h2>
           <div className={styles.inputGroup}>
             <label htmlFor="unitName" className={styles.inputLabel}>
               Unit Name
@@ -194,39 +206,65 @@ const ManageUnits = () => {
               type="number"
               min="0"
               name="units"
-              value={newUnit.units || ''}
               onChange={handleInputChange}
               placeholder="Enter Quantity of Units"
               className={styles.input}
             />
 
-            {!editing && (
-              <Multiselect
-                options={
-                  !fetchFacultyMembersLoading &&
-                  facultyMembers.map((faculty) => ({
-                    ...faculty,
-                    faculty_name: `${faculty.lastname.toUpperCase()}, ${faculty.firstname.toUpperCase()}`,
-                  }))
-                }
-                selectedValues={selectedRole}
-                onSelect={(selectedList) => {
-                  setSelectedRole(selectedList);
-                }}
-                onRemove={(selectedList) => {
-                  setSelectedRole(selectedList);
-                }}
-                displayValue="faculty_name"
-                className={styles.multiSelect}
-              />
-            )}
+            <Multiselect
+              options={!fetchFacultyMembersLoading && facultyMembers.map(faculty => ({
+                ...faculty,
+                faculty_name: `${faculty.lastname.toUpperCase()}, ${faculty.firstname.toUpperCase()}`
+              }))}
+              selectedValues={selectedRole}
+              onSelect={(selected)=>setSelectedRole(selected)}
+              onRemove={(selected)=>setSelectedRole(selected)}
+              displayValue="faculty_name"
+              className={styles.multiSelect}
+            />
           </div>
 
           <div className={styles.modalButtons}>
             <button onClick={handleAddUnit} className={styles.button}>
-              {editing ? "Update Unit" : "Add Unit"}
+              Add Unit
             </button>
-            <button onClick={closeModal} className={styles.cancelButton}>
+            <button onClick={closeCreateModal} className={styles.cancelButton}>
+              Cancel
+            </button>
+          </div>
+        </Modal>
+
+        {/* Edit Unit Modal */}
+        <Modal
+          isOpen={isEditModalOpen}
+          onRequestClose={closeEditModal}
+          contentLabel="Edit Unit"
+          className={styles.modalContent}
+          overlayClassName={styles.modalOverlay}
+          ariaHideApp={false}
+        >
+          <h2>Edit a Unit</h2>
+          <div className={styles.inputGroup}>
+            <label htmlFor="unitName" className={styles.inputLabel}>
+              Unit Name
+            </label>
+            <input
+              id="unitName"
+              type="number"
+              min="0"
+              name="units"
+              value={newUnit.units || ''}  
+              onChange={handleInputChange}
+              placeholder="Enter Quantity of Units"
+              className={styles.input}
+            />
+          </div>
+
+          <div className={styles.modalButtons}>
+            <button onClick={handleAddUnit} className={styles.button}>
+              Update Unit
+            </button>
+            <button onClick={closeEditModal} className={styles.cancelButton}>
               Cancel
             </button>
           </div>
