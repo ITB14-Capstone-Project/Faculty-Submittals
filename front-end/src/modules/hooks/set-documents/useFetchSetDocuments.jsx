@@ -20,7 +20,7 @@ export const useFetchSetDocuments = (id) => {
       );
 
       const response2 = await axios.get(
-        `http://127.0.0.1:8000/api/admin/other-submittals?user_id=${id}`,
+        `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/other-submittals?user_id=${id}`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`

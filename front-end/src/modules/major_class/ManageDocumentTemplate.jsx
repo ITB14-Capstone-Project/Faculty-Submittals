@@ -56,7 +56,7 @@ function ManageDocumentTemplate() {
     const fetchTemplates = async () => {
       try {
         const response = await axios.get(
-          "http://127.0.0.1:8000/api/admin/document-templates",
+          `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/document-templates`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -93,7 +93,7 @@ function ManageDocumentTemplate() {
 
     try {
       const response = await axios.post(
-        "http://127.0.0.1:8000/api/admin/document-template",
+        `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/document-template`,
         formData,
         {
           headers: {
@@ -145,14 +145,14 @@ function ManageDocumentTemplate() {
               <div className={styles.actions}>
                 <a
                   className={styles.previewButton}
-                  href={`http://127.0.0.1:8000${template.file_url}`}
+                  href={`${import.meta.env.VITE_APP_BACKEND_URL}${template.file_url}`}
                   target="_blank"
                 >
                   <FiEye className={styles.icon} /> Preview
                 </a>
                 <a
                   className={styles.downloadButton}
-                  href={`http://127.0.0.1:8000${template.file_url}`}
+                  href={`${import.meta.env.VITE_APP_BACKEND_URL}${template.file_url}`}
                   rel="noopener noreferrer"
                 >
                   <FiDownload className={styles.icon} /> Download File

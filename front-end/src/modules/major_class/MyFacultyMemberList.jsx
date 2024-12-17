@@ -228,7 +228,7 @@ const MyFacultyMemberList = () => {
               <iframe
                 title="pdf-show"
                 className={MyFacultyMemberListCSS["pdf-show"]}
-                src={`http://127.0.0.1:8000/storage/${imageToShow}`}
+                src={`${import.meta.env.VITE_APP_BACKEND_URL}/storage/${imageToShow}`}
               />
             </div>
           </div>
