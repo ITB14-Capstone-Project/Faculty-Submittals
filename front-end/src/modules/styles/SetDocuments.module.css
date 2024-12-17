@@ -356,3 +356,10 @@
     align-items: center;
   }
 }
+
+@media (max-width: 800px){
+  .align-dropdown{
+    display: flex;
+    flex-direction: column;
+  }
+}

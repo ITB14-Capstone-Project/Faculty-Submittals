@@ -287,7 +287,6 @@ class AdminController
     function assignTeachingLoad(Request $request)
     {
         try {
-
             DB::beginTransaction();
 
             // Validate the incoming request data
@@ -298,6 +297,9 @@ class AdminController
                 'course_description' => 'required|string',
                 'assigned_by' => 'required|string',
                 'assigned_date' => 'required|date',
+
+                'units_laboratory' => 'required',
+                'units_lecture' => 'required'
             ]);
 
             // Handle validation errors
@@ -314,14 +316,67 @@ class AdminController
                 ->exists();
 
             if ($boolCourseAndEmailExist) {
-                return response()->json(['message' => 'Teaching Load exist to faculty already!'], 400);
+                return response()->json(['error' => 'Teaching Load exist to faculty already!'], 400);
             }
+            
 
+            $filterUser = User::select('id','firstname', 'lastname', 'role')
+                               ->where('id', $validatedData['user_id'])
+                               ->first();
+                             
+
+            $recordCount = User::select('role', 'units')
+            ->where('firstname', $filterUser->firstname)
+            ->where('lastname', $filterUser->lastname)
+            ->count(); 
+
+
+            if ($recordCount === 2 ) {
+                    $filterName = User::select('role', 'units')
+                    ->where('firstname', $filterUser->firstname)
+                    ->where('lastname', $filterUser->lastname)
+                    ->where('role', '!=', $filterUser->role)
+                    ->first(); 
+            
+                $filterRole = User::select('id','role','units')
+                                    ->where('role', $filterName->role )
+                                    ->get();
+                    
+                foreach($filterRole as $unitsData){
+                        if ($request->units_laboratory > $unitsData->units || 
+                            $request->units_lecture > $unitsData->units) {
+                                return response()->json(['error' => 'Units Exceeds!'], 400);
+                        }
+                        
+                        $unitsData->update([
+                            'units' => $unitsData->units -= 1
+                        ]);
+                } 
+            }
+          
+
+            $filterRole = User::select('id','role','units')
+                                    ->where('role', $filterUser ->role )
+                                    ->get();
+                    
+                foreach($filterRole as $unitsData){
+                        if ($request->units_laboratory > $unitsData->units || 
+                            $request->units_lecture > $unitsData->units) {
+                                return response()->json(['error' => 'Units Exceeds!'], 400);
+                        }
+                        
+                        $unitsData->update([
+                            'units' => $unitsData->units -= 1
+                        ]);
+                } 
             DB::commit();
-
+           
             $teachingLoad = TeachingLoad::create($validatedData);
 
-            return response()->json(['status' => 201, 'message' => 'Teaching Load Created', 'data' => $teachingLoad], 201);
+
+            return response()->json(['status' => 201, 'message' => 'Teaching Load Created',
+             'data' => $teachingLoad
+            ], 201);
         } catch (\Throwable $th) {
             DB::rollback();
             return response()->json(['error' => $th->getMessage()], 500);
@@ -827,21 +882,27 @@ class AdminController
 
     public function Notifications()
     {
-        $SubmittedNotification = Submittals::with('user', 'setDocumentData')
-            ->select('id', 'document_id', 'user_id', 'status', 'submitted_date', 'document_name', 'document_path')
-            ->where('status', 'submitted')
-            ->orderBy('submitted_date', 'desc')
-            ->where('flag', 'new')
-            ->get();
+        try{
+
+            $SubmittedNotification = Submittals::with('user', 'setDocumentData')
+                ->select('id', 'document_id', 'user_id', 'status', 'submitted_date', 'document_name', 'document_path')
+                ->where('status', 'submitted')
+                ->orderBy('submitted_date', 'desc')
+                ->where('flag', 'new')
+                ->get();
 
 
-        $notifications = [
-            'notifications' => [
-                'submitted' =>  $SubmittedNotification
-            ]
-        ];
+            $notifications = [
+                'notifications' => [
+                    'submitted' =>  $SubmittedNotification
+                ]
+            ];
 
-        return response()->json($notifications, 200);
+            return response()->json($notifications, 200);
+            
+        } catch (\Throwable $th) {
+            return response()->json(['error' => $th->getMessage()], 500);
+        }
     }
 
     public function Reminder()

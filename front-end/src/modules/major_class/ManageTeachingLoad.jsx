@@ -192,7 +192,7 @@ const Managecourse = () => {
   };
 
   const handleCreateTeachingLoad = async () => {
-    try {
+    try { 
       const promises = selectedCourses.flatMap(async (course) => {
         return multipleFaculty.map(async (faculty) => {
           const data = {
@@ -202,6 +202,9 @@ const Managecourse = () => {
             course_description: course.course_description,
             assigned_by: fullname,
             assigned_date: formattedDate,
+
+            units_laboratory: course.units_laboratory,
+            units_lecture: course.units_lecture
           };
           await createTeachingLoad(data);
         });

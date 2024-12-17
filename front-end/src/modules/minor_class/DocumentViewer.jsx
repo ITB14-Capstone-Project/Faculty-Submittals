@@ -37,7 +37,7 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
 
   const [isModalViewComment, setisModalViewComment ] = useState(false)
 
-  const filteredDocumentsData = documents;
+  const filteredDocumentsData = documents.filter(val=>val.teaching_load?.user_id === id);
 
   const getStatusIcon = (status) => {
     switch (status) {
@@ -188,11 +188,11 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
 
       <div className={MyCoursesCSS["course-document-cards"]}>
         {filteredDocumentsData.length <= 0 ? <NoRecordsFound /> : 
-          // (selectedDocument.length > 0 ? 
-          //   filteredDocumentsData.filter(val => val?.document_name === selectedDocument) : 
-          //   filteredDocumentsData
-          // )
-          filteredDocumentsData.map((document, index) => (
+          (selectedDocument.length > 0 ? 
+            filteredDocumentsData.filter(val => val?.document_name === selectedDocument) : 
+            filteredDocumentsData
+          )
+          .map((document, index) => (
             <div key={index} className={MyCoursesCSS["document-card"]}>
               <div className={MyCoursesCSS["top-card"]}>
                 <div className={MyCoursesCSS["top-left-card"]}>

@@ -34,11 +34,13 @@ export const useCreateTeachingLoad = () => {
       if (err.response) {
         switch (err.response.status) {
           case 400:
+            errorMessage = String(err.response.data.error)
+            break;
           case 422:
-            errorMessage = 'Some of Courses already assigned!'
+            errorMessage = String(err.response.data.error)
             break;
           case 500:
-            errorMessage = `Internal Server Error. ${err.response.data.message || ""}`;
+            errorMessage = `Internal Server Error. ${err.response.data.error || ""}`;
             break;
           default:
             errorMessage = "An unexpected error occurred.";

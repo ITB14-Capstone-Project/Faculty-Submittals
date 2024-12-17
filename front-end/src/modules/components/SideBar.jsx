@@ -41,8 +41,6 @@ const SideBar = (props) => {
     currentAcademicYear = "",
   } = context;
 
-  console.log(privilegesFaculty);
-
     const [ semesters, setSemester] = useState([{
         sem: '',
         schoolYear: ''

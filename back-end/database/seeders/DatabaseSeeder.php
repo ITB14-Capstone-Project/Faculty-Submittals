@@ -321,6 +321,42 @@ class DatabaseSeeder extends Seeder
                 'role' => 'admin_secretary',
                 'program' => null,
             ],
+
+            [
+                'id' => 1028,
+                'firstName' => 'Arcelito',
+                'lastName' => 'Quiatchon',
+                'middleName' => 'C',
+                'gender' => null,
+                'email' => 'quiatchon11@gmail.com',
+                'password' => encrypt('quiatchon123'),
+                'role' => 'faculty_member',
+                'program' => 'information_technology',
+            ],
+
+            [
+                'id' => 1029,
+                'firstName' => 'Evangelina',
+                'lastName' => 'Magaling',
+                'middleName' => 'A',
+                'gender' => null,
+                'email' => 'magaling08@gmail.com',
+                'password' => encrypt('magaling123'),
+                'role' => 'faculty_member',
+                'program' => 'computer_science',
+            ],
+            
+            [
+                'id' => 1030,
+                'firstName' => 'Gima',
+                'lastName' => 'Montecillo',
+                'middleName' => 'B',
+                'gender' => null,
+                'email' => 'montecillo09@gmail.com',
+                'password' => encrypt('montecillo123'),
+                'role' => 'faculty_member',
+                'program' => 'information_technology',
+            ],
         ];
 
         // Insert the faculty members into the database

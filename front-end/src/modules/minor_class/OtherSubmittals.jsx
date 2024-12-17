@@ -93,7 +93,7 @@ function OtherSubmittals() {
 
         try {
           setLoadingDocumentId(idx); 
-          const response = await fetch('http://127.0.0.1:8000/api/faculty/documentViewer', {
+          const response = await fetch(`${import.meta.env.VITE_APP_BACKEND_URL}/api/faculty/documentViewer`, {
             method: 'POST',
             headers: {
               Authorization: `Bearer ${localStorage.getItem('token')}`
@@ -144,7 +144,7 @@ function OtherSubmittals() {
           formData.append(key, value);
         });
   
-        const response = await fetch(`http://127.0.0.1:8000/api/faculty/documentViewer/${submittalsIndex}`, {
+        const response = await fetch(`${import.meta.env.VITE_APP_BACKEND_URL}/api/faculty/documentViewer/${submittalsIndex}`, {
           method: 'POST', 
             headers: {
               Authorization: `Bearer ${localStorage.getItem('token')}`
