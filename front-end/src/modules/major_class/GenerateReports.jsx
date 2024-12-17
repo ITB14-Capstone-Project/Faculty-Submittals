@@ -91,7 +91,7 @@ const GenerateReports = () => {
 
   const generateReportBySemester = () => {
     generateReport(
-      "http://127.0.0.1:8000/api/admin/report-per-semester",
+      `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/report-per-semester`,
       "semester-report.pdf",
       setIsGeneratingBySemester
     );
@@ -99,7 +99,7 @@ const GenerateReports = () => {
 
   const generateReportByDocument = () => {
     generateReport(
-      "http://127.0.0.1:8000/api/admin/report-per-document",
+      `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/report-per-document`,
       "document-report.pdf",
       setIsGeneratingByDocument
     );
@@ -107,7 +107,7 @@ const GenerateReports = () => {
 
   const generateReportByNotYetCompleted = () => {
     generateReport(
-      "http://127.0.0.1:8000/api/admin/report-per-not-completed",
+      `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/report-per-not-completed`,
       "not-yet-completed-report.pdf",
       setisGeneratingByNotYetCompleted
     );
