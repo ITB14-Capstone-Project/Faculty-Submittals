@@ -22,7 +22,7 @@ export const useFetchSubmittals = () => {
         );
         setSubmittals(response.data.data);
 
-        const response2 = await axios.get("http://127.0.0.1:8000/api/admin/submittals-incomplete",
+        const response2 = await axios.get(`${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/submittals-incomplete`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem('token')}`
