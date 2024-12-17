@@ -32,7 +32,7 @@ export const useAssignedTeachingLoads = (email) => {
     const fetchAssignedTeachingLoadPerFaculty = async () => {
       try {
         const secondResponse = await axios.get(
-          `http://127.0.0.1:8000/api/admin/assigned-per-faculty?email=${email}`,
+          `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/assigned-per-faculty?email=${email}`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem('token')}`
