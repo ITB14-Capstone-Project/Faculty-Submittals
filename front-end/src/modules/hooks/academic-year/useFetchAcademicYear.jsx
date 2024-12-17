@@ -26,7 +26,7 @@ export const useFetchAcademicYear = () => {
         setacademicYear(response.data.data) 
 
         const response2 = await axios.get(
-          "http://127.0.0.1:8000/api/admin/current-academic-year",
+          `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/current-academic-year`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem('token')}`
