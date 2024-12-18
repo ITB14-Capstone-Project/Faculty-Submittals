@@ -228,7 +228,9 @@ const MyFacultyMemberList = () => {
               <iframe
                 title="pdf-show"
                 className={MyFacultyMemberListCSS["pdf-show"]}
-                src={`${import.meta.env.VITE_APP_BACKEND_URL}/storage/${imageToShow}`}
+                src={`https://docs.google.com/gview?url=${encodeURIComponent(
+                  `${import.meta.env.VITE_APP_BACKEND_URL}/storage/${imageToShow}`
+                )}&embedded=true`}
               />
             </div>
           </div>

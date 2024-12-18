@@ -4,7 +4,9 @@ export const useOpenDocument = () => {
   const [documentPath , setdocumentPath ] = useState('')
 
     if (documentPath) { 
-      const previewLink = `${import.meta.env.VITE_APP_BACKEND_URL}/storage/${documentPath}`;
+      const previewLink = `https://docs.google.com/gview?url=${encodeURIComponent(
+    `${import.meta.env.VITE_APP_BACKEND_URL}/storage/${imageToShow}`
+  )}&embedded=true`;
       window.open(previewLink)
       setdocumentPath('')
     }
@@ -12,3 +14,4 @@ export const useOpenDocument = () => {
   return { setdocumentPath }
 };
 
+//draft -- `${import.meta.env.VITE_APP_BACKEND_URL}/storage/${documentPath}`
