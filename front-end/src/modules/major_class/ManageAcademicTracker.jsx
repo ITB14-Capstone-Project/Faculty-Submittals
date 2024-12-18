@@ -220,7 +220,7 @@ const ManageAcademicTracker = () => {
                         <a
                           style={{ textDecoration: 'none' }}
                           className={`${styles["view-documents"]} ${styles.button}`}
-                          href={`http://127.0.0.1:8000/storage/${record.documentPath}`}
+                          href={`${import.meta.env.VITE_APP_BACKEND_URL}/storage/${record.documentPath}`}
                           target="_blank"
                           rel="noopener noreferrer"
                         >
