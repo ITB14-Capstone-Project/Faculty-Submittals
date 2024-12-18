@@ -1,42 +1,47 @@
-/* Main container for the report generation section */
-.generate-reports-container {
+/* .generate-reports-container {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-evenly;
   margin: 0 auto;
   padding: 40px;
-  background-color: #ffffff;
   border-radius: 20px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1), 0 6px 24px rgba(0, 0, 0, 0.08);
   text-align: center;
   transition: all 0.3s ease-in-out;
-  border: 1px solid #e4e4e4; 
-}
-
-.generate-reports-container:hover {
-  transform: translateY(-1px);
-}
+  border: 1px solid #e4e4e4;
+} */
 
 .generate-reports-container h1,
 .generate-reports-container h2 {
   display: flex;
   justify-content: center;
   padding: 20px;
-  background-color: #f2f2f2;
-  border-bottom: 2px solid #e0e0e0;
+  /* border-bottom: 2px solid #e0e0e0; */
   margin-bottom: 20px;
 }
 
-.reports-section div:first-child {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: row;
-  margin-bottom: 30px;
-  gap: 30px;
+.generate-reports-container table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
 }
 
+.generate-reports-container th,
+.generate-reports-container td {
+  padding: 12px;
+  text-align: left;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+
+.generate-reports-container th {
+  background-color: #f4f4f4;
+}
+
+.generate-reports-container td {
+  background-color: #fafafa;
+}
 
 .generate-reports-container button {
   border-bottom: 0.1px solid #488772;
@@ -44,7 +49,6 @@
   margin: 1rem;
   transition: all 0.2s ease-in-out;
 }
-
 
 .generate-button {
   background-color: #66c2a4;
@@ -57,7 +61,6 @@
   font-weight: 600;
   letter-spacing: 0.5px;
   transition: all 0.2s ease-in-out;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
   width: auto;
 }
 
@@ -68,116 +71,4 @@
 .generate-button:active {
   background-color: #48a073;
   transform: translateY(0);
-}
-
-
-.reports-table th, .reports-table td {
-  padding: 18px 25px;
-  text-align: left;
-  border-bottom: 1px solid #e0e0e0;
-  font-size: 16px;
-  color: #333;
-}
-.cards-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  margin-top: 10px;
-  gap: 20px;
-  overflow-x:auto;
-}
-
-.report-card {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid #ddd;
-
-  word-break: break-word;
-  text-align: start;
-
-  padding: 20px;
-  border-radius: 8px;
-  background-color: #f9f9f9;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.report-card h3 {
-  margin-top: 0;
-  font-size: 18px;
-}
-
-.report-card p {
-  margin: 8px 0;
-}
-
-@media screen and (max-width: 768px) {
-  .generate-reports-container {
-    max-width: 90%;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: none;
-  }
-  
-  .generate-button {
-    width: 100%;
-    padding: 15px 20px;
-    font-size: 16px;
-  }
-
-  .reports-table th, .reports-table td {
-    padding: 12px;
-    font-size: 14px;
-  }
-
-  .generate-reports-container h1 {
-    font-size: 24px;
-    padding: 18px;
-  }
-
-  .semester-select select {
-    width: 100%;
-    padding: 14px;
-    margin-top: 10px;
-    border-radius: 8px;
-    border: 1px solid #ddd;
-    font-size: 16px;
-  }
-
-  .course-list-header h1 {
-    font-size: 18px;
-  }
-
-  .course-list-header h3 {
-    font-size: 14px;
-  }
-}
-
-input:focus, select:focus, textarea:focus {
-  outline: none;
-  border: 2px solid #4A90E2;
-  box-shadow: 0 0 5px rgba(74, 144, 226, 0.5);
-}
-
-.semester-select select {
-  padding: 15px;
-  border-radius: 10px;
-  border: 1px solid #ddd;
-  font-size: 16px;
-  background-color: #fafafa;
-  transition: all 0.2s ease-in-out;
-}
-
-.semester-select select:hover {
-  background-color: #f4f4f4;
-}
-
-.semester-select select:focus {
-  border-color: #66c2a4;
-  background-color: #fff;
-}
-
-@media (max-width: 1368px) {
-  .report-card {
-    margin: 30px;
-    font-size: small;
-  }
 }

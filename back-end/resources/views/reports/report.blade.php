@@ -114,16 +114,16 @@
                 <tbody>
                     @foreach ($perSemester as $sem)
                         <tr>
-                            <td>{{ $sem->setDocuments->semester }}</td>
-                            <td>{{ $sem->setDocuments->start_year . '-' . $sem->setDocuments->end_year }}</td>
+                            <td>{{ $sem->setDocumentData->semester }}</td>
+                            <td>{{ $sem->setDocumentData->start_year . '-' . $sem->setDocumentData->end_year }}</td>
                             <td>{{ $sem->user->lastname }}, {{ $sem->user->firstname }} {{ $sem->user->middlename }}
                             </td>
-                            <td>{{ $sem->setDocuments->course }}</td>
-                            <td>{{ $sem->setDocuments->document_name }}</td>
-                            <td>{{ $sem->setDocuments->document_description }}</td>
-                            <td>{{ $sem->setDocuments->file_format }}</td>
-                            <td>{{ $sem->setDocuments->due_date }}</td>
-                            <td>{{ $sem->setDocuments->assigned_by }}</td>
+                            <td>{{ $sem->setDocumentData->course }}</td>
+                            <td>{{ $sem->setDocumentData->document_name }}</td>
+                            <td>{{ $sem->setDocumentData->document_description }}</td>
+                            <td>{{ $sem->setDocumentData->file_format }}</td>
+                            <td>{{ $sem->setDocumentData->due_date }}</td>
+                            <td>{{ $sem->setDocumentData->assigned_by }}</td>
                             <td>{{ $sem->approved_by }}</td>
                             <td>{{ $sem->approved_date }}</td>
                             <td>{{ $sem->status }}</td>

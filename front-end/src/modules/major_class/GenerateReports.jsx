@@ -120,7 +120,7 @@ const GenerateReports = () => {
   if (submittalsLoading || teachingLoadsLoading) return <UseLoading />;
 
   return (
-    <div className={SubmittedRequirementsCSS.container}>
+    <>
       <div className={GenerateReportsCSS["generate-reports-container"]}>
         <h1>Reports by Semester</h1>
         <div className={GenerateReportsCSS["course-list-controls"]}>
@@ -135,30 +135,28 @@ const GenerateReports = () => {
               <option value="2022-2023">2022-2023</option>
             </select>
           </div>
-          <div className="year-select">
-          <br/> 
-            <label>Select Semester</label>
-            <select
-              id="year-select"
-              value={selectedYear}
-              onChange={handleYearChange}
-            >
-              <option value="first_semester">First Semester</option>
-              <option value="second_semester">Second Semester</option>
-            </select>
-          </div>
         </div>
 
-        {/* <div className={GenerateReportsCSS["cards-container"]}>
-          {semesterReportData.map((field, index) => (
-            <div key={index} className={GenerateReportsCSS["report-card"]}>
-              <h3 style={{ textAlign: "center" }}>{field.set_document_data.document_name}</h3>
-              <p><strong>Description:</strong> {field.set_document_data.document_description}</p>
-              <p><strong>File Name:</strong> {field.document_name}</p>
-              <p><strong>File Size:</strong> <span>{formatSize(field.size)}</span></p>
-            </div>
-          ))}
-        </div> */}
+        <table className={GenerateReportsCSS["reports-table"]}>
+          <thead>
+            <tr>
+              <th>Document Name</th>
+              <th>Description</th>
+              <th>File Name</th>
+              <th>File Size</th>
+            </tr>
+          </thead>
+          <tbody>
+            {semesterReportData.map((field, index) => (
+              <tr key={index}>
+                <td>{field.set_document_data.document_name}</td>
+                <td>{field.set_document_data.document_description}</td>
+                <td>{field.document_name}</td>
+                <td>{formatSize(field.size)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
 
         <button
           onClick={generateReportBySemester}
@@ -172,16 +170,26 @@ const GenerateReports = () => {
       <div className={GenerateReportsCSS["generate-reports-container"]}>
         <h2>Reports by Document</h2>
 
-        {/* <div className={GenerateReportsCSS["cards-container"]}>
-          {documentReportData.map((field, index) => (
-            <div key={index} className={GenerateReportsCSS["report-card"]}>
-              <h3>{field.course}</h3>
-              <p><strong>Faculty ID:</strong> {field.user_id}</p>
-              <p><strong>Full Name:</strong> {`${field.users?.firstname} ${field.users?.lastname}`}</p>
-              <p><strong>Email:</strong> {field.users?.email}</p>
-            </div>
-          ))}
-        </div> */}
+        <table className={GenerateReportsCSS["reports-table"]}>
+          <thead>
+            <tr>
+              <th>Course</th>
+              <th>Faculty ID</th>
+              <th>Full Name</th>
+              <th>Email</th>
+            </tr>
+          </thead>
+          <tbody>
+            {documentReportData.map((field, index) => (
+              <tr key={index}>
+                <td>{field.course}</td>
+                <td>{field.user_id}</td>
+                <td>{`${field.users?.firstname} ${field.users?.lastname}`}</td>
+                <td>{field.users?.email}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
 
         <button
           onClick={generateReportByDocument}
@@ -195,16 +203,26 @@ const GenerateReports = () => {
       <div className={GenerateReportsCSS["generate-reports-container"]}>
         <h2>Reports by Not Yet Completed</h2>
 
-        {/* <div className={GenerateReportsCSS["cards-container"]}>
-          {notYetCompletedData?.map((field, index) => (
-            <div key={index} className={GenerateReportsCSS["report-card"]}>
-              <h3>{field.course}</h3>
-              <p><strong>Faculty ID:</strong> {field.teaching_load?.user_id}</p>
-              <p><strong>Email:</strong> {field.teaching_load?.email}</p>
-              <p><strong>Remarks:</strong> {field.submittals.length > 0 ? field.submittals.map(val => val.status).join(", ") : "Not Yet Submitted"}</p>
-            </div>
-          ))}
-        </div> */}
+        <table className={GenerateReportsCSS["reports-table"]}>
+          <thead>
+            <tr>
+              <th>Course</th>
+              <th>Faculty ID</th>
+              <th>Email</th>
+              <th>Remarks</th>
+            </tr>
+          </thead>
+          <tbody>
+            {notYetCompletedData.map((field, index) => (
+              <tr key={index}>
+                <td>{field.course}</td>
+                <td>{field.teaching_load?.user_id}</td>
+                <td>{field.teaching_load?.email}</td>
+                <td>{field.submittals.length > 0 ? field.submittals.map(val => val.status).join(", ") : "Not Yet Submitted"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
 
         <button
           onClick={generateReportByNotYetCompleted}
@@ -214,7 +232,8 @@ const GenerateReports = () => {
           {isGeneratingByNotYetCompleted ? "Generating Report..." : "Download PDF Report"}
         </button>
       </div>
-    </div>
+      </>
+
   );
 };
 

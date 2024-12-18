@@ -187,8 +187,8 @@ const DocumentViewer = ({ documents, onBack, selectedDocument, selectedCourse, r
       </button>
 
       <div className={MyCoursesCSS["course-document-cards"]}>
-        {filteredDocumentsData.length <= 0 ? <NoRecordsFound /> : 
-          (selectedDocument.length > 0 ? 
+        {filteredDocumentsData?.length <= 0 ? <NoRecordsFound /> : 
+          (selectedDocument?.length > 0 ? 
             filteredDocumentsData.filter(val => val?.document_name === selectedDocument) : 
             filteredDocumentsData
           )

@@ -34,7 +34,7 @@ class AdminController
                         'lastname',
                         'middlename'
                     );
-                }, 'setDocuments' => function ($query) {
+                }, 'setDocumentData' => function ($query) {
                     $query->select(
                         'id',
                         'course',
@@ -874,7 +874,7 @@ class AdminController
 
     function viewSubmittals()
     {
-        $submittals = Submittals::with(['user', 'setDocuments'])->get();
+        $submittals = Submittals::with(['user', 'setDocumentData'])->get();
 
         return response()->json(['status' => 200, 'data' => $submittals]);
     }

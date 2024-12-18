@@ -48,7 +48,7 @@ export const useFetchNotifications = (type, id) => {
             );
             break;
           case 500:
-            setError('Internal Server Error. Please try again later.' + err.response.data.errors);
+            setError('Internal Server Error. Please try again later.' + err.response.data);
             break;
           default:
             setError('An unexpected error occurred.');
