@@ -284,11 +284,11 @@ class AdminController
         return response()->json(['status' => 200, 'data' => $data]);
     }
 
-    function assignTeachingLoad(Request $request)
+    public function assignTeachingLoad(Request $request)
     {
         try {
             DB::beginTransaction();
-
+    
             // Validate the incoming request data
             $validator = Validator::make($request->all(), [
                 'user_id' => 'required|exists:users,id',
@@ -297,91 +297,126 @@ class AdminController
                 'course_description' => 'required|string',
                 'assigned_by' => 'required|string',
                 'assigned_date' => 'required|date',
-
                 'units_laboratory' => 'required',
                 'units_lecture' => 'required'
             ]);
-
+    
             // Handle validation errors
             if ($validator->fails()) {
                 return response()->json($validator->errors(), 422);
             }
-
+    
             $validatedData = $validator->validated();
-
             $validatedData['assigned_date'] = Carbon::now('Asia/Manila')->format('Y-m-d H:i:s');
-
+    
+            // Check if a teaching load for this email and course already exists
             $boolCourseAndEmailExist = TeachingLoad::where('email', $request->email)
                 ->where('course', $request->course)
                 ->exists();
-
+    
             if ($boolCourseAndEmailExist) {
-                return response()->json(['error' => 'Teaching Load exist to faculty already!'], 400);
+                return response()->json(['error' => 'Teaching Load exists for this faculty already!'], 400);
+            }
+    
+            // Fetch user details
+            $filterUser = User::select('id', 'firstname', 'lastname', 'role')
+                ->where('id', $validatedData['user_id'])
+                ->first();
+    
+            // Count users with the same first and last name
+            $countExistName = User::select('role', 'units')
+                ->where('firstname', $filterUser->firstname)
+                ->where('lastname', $filterUser->lastname)
+                ->count();
+    
+            $getExistName = User::where('firstname', $filterUser->firstname)
+                ->where('lastname', $filterUser->lastname)
+                ->where('role', '!=', $filterUser->role)
+                ->get();
+                
+    
+            // Case where there's not exactly 2 users with the same first and last name
+            if ($countExistName !== 2) {
+                foreach ($getExistName as $names) {
+                    $filterRole = User::select('id', 'role', 'units')
+                        ->where('role', $names->role)
+                        ->get();
+                }
+    
+                $filterRole = User::select('id', 'role', 'units')
+                    ->where('role', $filterUser->role)
+                    ->get();
+    
+                foreach ($filterRole as $unitsData) {
+                    // Check if requested laboratory units exceed available units
+                    if ($request->units_laboratory > $unitsData->units) {
+                        return response()->json(['error' => 'Laboratory units exceed available units!'], 400);
+                    }
+    
+                    // Check if requested lecture units exceed available units
+                    if ($request->units_lecture > $unitsData->units) {
+                        return response()->json(['error' => 'Lecture units exceed available units!'], 400);
+                    }
+    
+                    // Update the units for laboratory and lecture
+
+                    // $unitsData->update([
+                    //     'units_laboratory' => $unitsData->units_laboratory - $request->units_laboratory,
+                    //     'units_lecture' => $unitsData->units_lecture - $request->units_lecture
+                    // ]);
+                }
+    
+                // Commit the transaction only after all updates are done
+                DB::commit();
+    
+                // Create the teaching load
+                $teachingLoad = TeachingLoad::create($validatedData);
+    
+                return response()->json([
+                    'status' => 201,
+                    'message' => 'Teaching Load Assigned!',
+                    'data' => $teachingLoad
+                ], 201);
+            }
+    
+            // If there's exactly 2 users with the same name, update units and assign load
+            foreach ($getExistName as $unitsData) {
+                // Check if requested laboratory units exceed available units
+                if ($request->units_laboratory > $unitsData->units) {
+                    return response()->json(['error' => 'Laboratory units exceed available units!'], 400);
+                }
+    
+                // Check if requested lecture units exceed available units
+                if ($request->units_lecture > $unitsData->units) {
+                    return response()->json(['error' => 'Lecture units exceed available units!'], 400);
+                }
+    
+                // Update the units for laboratory and lecture
+
+                // $unitsData->update([
+                //     'units_laboratory' => $unitsData->units_laboratory - $request->units_laboratory,
+                //     'units_lecture' => $unitsData->units_lecture - $request->units_lecture
+                // ]);
+    
+                // Commit the transaction only after all updates are done
+                DB::commit();
+    
+                // Create the teaching load
+                $teachingLoad = TeachingLoad::create($validatedData);
+    
+                return response()->json([
+                    'status' => 201,
+                    'message' => 'Teaching Load Assigned!',
+                    'data' => $teachingLoad
+                ], 201);
             }
             
-
-            $filterUser = User::select('id','firstname', 'lastname', 'role')
-                               ->where('id', $validatedData['user_id'])
-                               ->first();
-                             
-
-            $recordCount = User::select('role', 'units')
-            ->where('firstname', $filterUser->firstname)
-            ->where('lastname', $filterUser->lastname)
-            ->count(); 
-
-
-            if ($recordCount === 2 ) {
-                    $filterName = User::select('role', 'units')
-                    ->where('firstname', $filterUser->firstname)
-                    ->where('lastname', $filterUser->lastname)
-                    ->where('role', '!=', $filterUser->role)
-                    ->first(); 
-            
-                $filterRole = User::select('id','role','units')
-                                    ->where('role', $filterName->role )
-                                    ->get();
-                    
-                foreach($filterRole as $unitsData){
-                        if ($request->units_laboratory > $unitsData->units || 
-                            $request->units_lecture > $unitsData->units) {
-                                return response()->json(['error' => 'Units Exceeds!'], 400);
-                        }
-                        
-                        $unitsData->update([
-                            'units' => $unitsData->units -= 1
-                        ]);
-                } 
-            }
-          
-
-            $filterRole = User::select('id','role','units')
-                                    ->where('role', $filterUser ->role )
-                                    ->get();
-                    
-                foreach($filterRole as $unitsData){
-                        if ($request->units_laboratory > $unitsData->units || 
-                            $request->units_lecture > $unitsData->units) {
-                                return response()->json(['error' => 'Units Exceeds!'], 400);
-                        }
-                        
-                        $unitsData->update([
-                            'units' => $unitsData->units -= 1
-                        ]);
-                } 
-            DB::commit();
-           
-            $teachingLoad = TeachingLoad::create($validatedData);
-
-
-            return response()->json(['status' => 201, 'message' => 'Teaching Load Created',
-             'data' => $teachingLoad
-            ], 201);
         } catch (\Throwable $th) {
             DB::rollback();
             return response()->json(['error' => $th->getMessage()], 500);
         }
     }
+    
 
     function assignedPerFaculty(Request $request)
     {

@@ -9,6 +9,10 @@
     import { useFormatDate } from "../hooks/useFormatDate";
     import { useSearchBar } from "../hooks/useSearchBar";
 
+    import picture1 from '../images/hierarchy-faculty-2.png'
+    import picture2 from '../images/hierarchy-faculty-1.png'
+    import picture3 from '../images/hierarchy-faculty-3.png'
+
     import ProgressBar from '../hooks/ProgressBar';
     import { useFetchUsers } from "../hooks/users/useFetchUsers";
     import { AuthContext } from '../minor_class/Faculty_UI';
@@ -457,6 +461,42 @@
           )}
 
           <div className={DashboardCSS["table-container"]}>
+            
+        <div className={DashboardCSS.dashboard} style={{ marginTop:'10rem', textAlign: 'center'  }}>
+            <label htmlFor="video-tutorial" className={DashboardCSS["matrics-title"]}>
+              Faculty Hierarchy
+            </label>
+        
+            <div className={DashboardCSS['image-container']}>
+              <div className={DashboardCSS["image-item"]}>
+                <img
+                  className={DashboardCSS['image']}
+                  src={picture1}
+                  height="500px"
+                />
+                {/* <p className={DashboardCSS['image-caption']}>VPAA, DEPT-CHAIR,SECRETARY</p> */}
+              </div>
+
+              <div className={DashboardCSS["image-item"]}>
+                <img
+                  className={DashboardCSS["image"]}
+                  src={picture2}
+                  height="500px"
+                />
+                {/* <p className={DashboardCSS["image-caption"]}>Dean, Faculty Members (2)</p> */}
+              </div>
+
+              <div className={DashboardCSS["image-item"]}>
+                <img
+                  className={DashboardCSS["image"]}
+                  src={picture3}
+                  height="500px"
+                />
+                {/* <p className={DashboardCSS["image-caption"]}>Faculty Members (2)</p> */}
+              </div>
+            </div>
+
+          </div>
             <p className={DashboardCSS["matrics-title"]}>
               {`Table Matrices for ${isAdmin ? "Faculty" : "Your"} Submittal Details`}
             </p>
@@ -502,9 +542,8 @@
             height="500px"        
           />
 
-
-
         </div>
+
         <ToastContainer/>
         </>
       );
