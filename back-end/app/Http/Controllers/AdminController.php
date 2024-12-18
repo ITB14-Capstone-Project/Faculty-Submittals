@@ -26,24 +26,41 @@ class AdminController
     public function reportsPerSemester()
     {
         try {
+            $perSemester = Submittals::with(
+                ['user' => function ($query) {
+                    $query->select(
+                        'id',
+                        'firstname',
+                        'lastname',
+                        'middlename'
+                    );
+                }, 'setDocuments' => function ($query) {
+                    $query->select(
+                        'id',
+                        'course',
+                        'document_name',
+                        'document_description',
+                        'file_format',
+                        'due_date',
+                        'assigned_by',
+                        'semester',
+                        'start_year',
+                        'end_year'
+                    );
+                }]
+            )->select(
+                'id',
+                'user_id',
+                'document_id',
+                'approved_by',
+                'approved_date',
+                'resubmission_message',
+                'status'
+            )->get();
 
-            $perSemester = Submittals::all();
+            // return response()->json($perSemester, 200);
 
-            foreach ($perSemester as $sem) {
-                $size = $sem->size;
-
-                if ($size >= 1073741824) {
-                    $sem->formatted_size = number_format($size / 1073741824, 2) . ' GB';
-                } elseif ($size >= 1048576) {
-                    $sem->formatted_size = number_format($size / 1048576, 2) . ' MB';
-                } elseif ($size >= 1024) {
-                    $sem->formatted_size = number_format($size / 1024, 2) . ' KB';
-                } else {
-                    $sem->formatted_size = $size . ' Bytes';
-                }
-            }
-
-            $pdf = Pdf::loadView('reports.report', compact('perSemester'));
+            $pdf = Pdf::loadView('reports.report', compact('perSemester'))->setPaper('a4', 'landscape');
             return $pdf->download('report.pdf');
         } catch (\Throwable $th) {
             return response()->json(['message' => $th->getMessage()], 500);
@@ -55,9 +72,38 @@ class AdminController
     {
         try {
 
-            $document = TeachingLoad::all();
+            $documents = SetDocuments::with([
+                'users' => function ($query) {
+                    $query->select(
+                        'id',
+                        'firstname',
+                        'lastname',
+                        'middlename'
+                    );
+                },
+                'submittals' => function ($query) {
+                    $query->select(
+                        'id',
+                        'document_id',
+                        'approved_date',
+                        'resubmission_message',
+                        'status'
+                    );
+                }
+            ])
+                ->select(
+                    'id',
+                    'user_id',
+                    'course',
+                    'document_name',
+                    'document_description',
+                    'due_date',
+                    'semester',
+                    'start_year',
+                    'end_year'
+                )->get();
 
-            $pdf = Pdf::loadView('reports.report', compact('document'));
+            $pdf = Pdf::loadView('reports.report', compact('documents'));
             return $pdf->download('report.pdf');
         } catch (\Throwable $th) {
             return response()->json(['message' => $th->getMessage()], 500);
@@ -218,11 +264,11 @@ class AdminController
     {
         try {
             $user = User::find($id);
-        
+
             if (!$user) {
                 return response()->json(['status' => 404, 'message' => 'User not found'], 404);
             }
-        
+
             $validator = Validator::make($request->all(), [
                 'attached_image' => 'nullable|string',
                 'firstname' => 'required|string|max:255',
@@ -235,26 +281,25 @@ class AdminController
                 'program' => 'nullable|in:information_technology,computer_science',
                 'employment_status' => 'required|in:full_time,part_time,permanent'
             ]);
-        
+
             if ($validator->fails()) {
                 return response()->json(['message' => $validator->errors()], 422);
             }
-        
+
             $validatedData = $validator->validated();
-        
+
             if (isset($validatedData['password'])) {
                 $validatedData['password'] = encrypt($validatedData['password']);
             } else {
                 unset($validatedData['password']);
             }
-    
+
             $user->update($validatedData);
-        
+
             return response()->json(['data' => $user, "message" => "Successfully Updated!"], 200);
         } catch (\Throwable $th) {
             return response()->json(['error' => $th->getMessage()], 500);
         }
-        
     }
 
 
@@ -420,11 +465,11 @@ class AdminController
 
     function assignedPerFaculty(Request $request)
     {
-        $data = SetDocuments::with(['submittals','users' => function($query) use ($request) {
-                                $query->select('id','email')->where('email', $request->email);
-                            }])
-                            ->where('course', null)
-                            ->get();
+        $data = SetDocuments::with(['submittals', 'users' => function ($query) use ($request) {
+            $query->select('id', 'email')->where('email', $request->email);
+        }])
+            ->where('course', null)
+            ->get();
 
 
         return response()->json(['status' => 200, 'data' => $data]);
@@ -524,7 +569,7 @@ class AdminController
 
             $validatedData = $validator->validated();
 
-            if($validatedData['units_lecture'] < 0 || $validatedData['units_laboratory'] < 0 ){
+            if ($validatedData['units_lecture'] < 0 || $validatedData['units_laboratory'] < 0) {
                 return response()->json(['message' => 'Invalid Negative Inputs!'], 400);
             }
 
@@ -565,7 +610,7 @@ class AdminController
 
         $validatedData = $validator->validated();
 
-        if($validatedData['units_lecture'] < 0 || $validatedData['units_laboratory'] < 0 ){
+        if ($validatedData['units_lecture'] < 0 || $validatedData['units_laboratory'] < 0) {
             return response()->json(['message' => 'Invalid Negative Inputs!'], 400);
         }
 
@@ -686,10 +731,10 @@ class AdminController
     function viewSetDocuments()
     {
         try {
-            $documents = SetDocuments::with(['teachingLoad', 'submittals', 'courses', 'users' => function($query) {
+            $documents = SetDocuments::with(['teachingLoad', 'submittals', 'courses', 'users' => function ($query) {
                 $query->select('id', 'lastname', 'firstname', 'middlename');
             }])->get();
-            
+
 
             return response()->json(['status' => 200, 'data' => $documents], 200);
         } catch (\Throwable $th) {
@@ -829,7 +874,7 @@ class AdminController
 
     function viewSubmittals()
     {
-        $submittals = Submittals::with(['user', 'setDocumentData'])->get();
+        $submittals = Submittals::with(['user', 'setDocuments'])->get();
 
         return response()->json(['status' => 200, 'data' => $submittals]);
     }
@@ -1047,47 +1092,50 @@ class AdminController
         }
     }
 
-    public function viewAcademicYear(){
-        $academicYear = AcademicYear::select('id','start_year', 'end_year', 'semester')->get();
+    public function viewAcademicYear()
+    {
+        $academicYear = AcademicYear::select('id', 'start_year', 'end_year', 'semester')->get();
 
         return response()->json(['data' => $academicYear], 200);
     }
-    public function viewCurrentAcademicYear(){
+    public function viewCurrentAcademicYear()
+    {
         $academicYear = AcademicYear::where('isCurrentYear', 'true')->select('start_year', 'end_year', 'semester')->first();
 
         return response()->json(['data' => $academicYear], 200);
     }
 
-    public function addNewAcademicYear(Request $request){
+    public function addNewAcademicYear(Request $request)
+    {
 
-        try{
-            
-            $validator = Validator::make($request->all(),[
+        try {
+
+            $validator = Validator::make($request->all(), [
                 'user_id' => 'required|exists:users,id',
                 'start_year' => 'required|string',
                 'end_year' => 'required|string',
             ]);
 
-            if($validator->fails()){
+            if ($validator->fails()) {
                 return response()->json(['error' => $validator->messages()], 422);
             }
 
             $validatedData = $validator->validated();
 
-            $isAcademicExist = AcademicYear::where('start_year', $validatedData['start_year'] )
-                                            ->where('end_year', $validatedData['end_year'] )->exists();
-                                            
-            $isYearMatch = $validatedData['end_year'] <= $validatedData['start_year'];   
-            
-            if($isAcademicExist){
+            $isAcademicExist = AcademicYear::where('start_year', $validatedData['start_year'])
+                ->where('end_year', $validatedData['end_year'])->exists();
+
+            $isYearMatch = $validatedData['end_year'] <= $validatedData['start_year'];
+
+            if ($isAcademicExist) {
                 return response()->json(['error' => 'Academic Year Exist already!'], 400);
-            }else if($isYearMatch){
+            } else if ($isYearMatch) {
                 return response()->json(['error' => 'Year must be 1 year apart only!'], 400);
             }
 
             $value_semester = ['first_semester', 'second_semester'];
 
-            foreach($value_semester as $semester){
+            foreach ($value_semester as $semester) {
                 AcademicYear::create([
                     'user_id' => $validatedData['user_id'],
                     'start_year' => $validatedData['start_year'],
@@ -1095,19 +1143,17 @@ class AdminController
                     'semester' => $semester
                 ]);
             }
-        
-            return response()->json(['message' => 'Academic Year Created!'], 201);
 
-        
-        }catch(\Throwable $th){
+            return response()->json(['message' => 'Academic Year Created!'], 201);
+        } catch (\Throwable $th) {
             return response()->json(['error' => $th->getMessage()], 500);
         }
-
     }
 
-    public function changeAcademicYear( $id = 0 ){
+    public function changeAcademicYear($id = 0)
+    {
 
-        try{
+        try {
 
             $academicYear = AcademicYear::where('id', $id);
 
@@ -1115,40 +1161,40 @@ class AdminController
                 'isCurrentYear' => 'true'
             ]);
 
-            AcademicYear::where('id', '!=', $id)->update(['isCurrentYear' => 'false']);  
+            AcademicYear::where('id', '!=', $id)->update(['isCurrentYear' => 'false']);
 
             return response()->json(['message' => 'Academic Year Changed!'], 200);
-
-        }catch(\Throwable $th){
+        } catch (\Throwable $th) {
             return response()->json(['error' => $th->getMessage()], 500);
         }
     }
 
-    public function viewUnits(){
-        try{
-            $data = User::select('role', DB::raw('MAX(id) AS id'), 'units' )
-                        ->groupBy('role', 'units')
-                        ->get();
+    public function viewUnits()
+    {
+        try {
+            $data = User::select('role', DB::raw('MAX(id) AS id'), 'units')
+                ->groupBy('role', 'units')
+                ->get();
 
             return response()->json(['data' => $data]);
-
-        }catch(\Throwable $th){
-            return response()->json(['error' => $th->getMessage() ], 500);
+        } catch (\Throwable $th) {
+            return response()->json(['error' => $th->getMessage()], 500);
         }
     }
 
-    public function editUnits(Request $request){
-        try{
+    public function editUnits(Request $request)
+    {
+        try {
             DB::beginTransaction();
 
-            $validator = Validator::make($request->all(),[
+            $validator = Validator::make($request->all(), [
                 'units' => 'required',
                 'role' => 'required|in:faculty_member,admin_dean,admin_department_chair,admin_secretary'
             ]);
 
-            if($validator->fails()){
+            if ($validator->fails()) {
                 return response()->json(['error' => $validator->messages()], 422);
-            }else if($request->units <= 0 ){
+            } else if ($request->units <= 0) {
                 return response()->json(['error' => 'Invalid Units value!'], 400);
             }
 
@@ -1160,18 +1206,17 @@ class AdminController
             }
             DB::commit();
             return response()->json(['message' => 'Units Updated to Facuty Successfully!'], 200);
-
-        
-        }catch(\Throwable $th){
+        } catch (\Throwable $th) {
             DB::rollback();
             return response()->json(['error' => $th->getMessage()], 500);
         }
     }
 
-    public function deleteUnits($id){
+    public function deleteUnits($id)
+    {
         DB::beginTransaction();
 
-        try{
+        try {
             $users = User::where('role', $id)->get();
 
             foreach ($users as $user) {
@@ -1182,61 +1227,60 @@ class AdminController
             DB::commit();
 
             return response()->json(['message' => 'Units Reset to Facuty Successfully!'], 200);
-
-        
-        }catch(\Throwable $th){
+        } catch (\Throwable $th) {
             DB::rollBack();
-            
+
             return response()->json(['error' => $th->getMessage()], 500);
         }
     }
 
-    public function viewMastery(){
-        try{
-            $model = Mastery::with(['users'=> function($query){
+    public function viewMastery()
+    {
+        try {
+            $model = Mastery::with(['users' => function ($query) {
                 $query->select('id', 'lastname', 'firstname', 'middlename');
             }])->get();
 
             return response()->json(['data' => $model], 200);
-        }catch(\Throwable $th){
+        } catch (\Throwable $th) {
             return response()->json(['error' => $th->getMessage()], 500);
         }
     }
-    
-    public function createMastery(Request $request){
-        try{
-            
-            $validator = Validator::make($request->all(),[
+
+    public function createMastery(Request $request)
+    {
+        try {
+
+            $validator = Validator::make($request->all(), [
                 'user_id' => 'required|string',
                 'mastery' => 'required|string',
             ]);
 
-            if($validator->fails()){
+            if ($validator->fails()) {
                 return response()->json(['error' => $validator->messages()], 422);
             }
 
             $validatedData = $validator->validated();
 
             Mastery::create($validatedData);
-            
-            return response()->json(['message' => 'Mastery Added to Facuty!'], 201);
 
-        
-        }catch(\Throwable $th){
+            return response()->json(['message' => 'Mastery Added to Facuty!'], 201);
+        } catch (\Throwable $th) {
             return response()->json(['error' => $th->getMessage()], 500);
         }
     }
 
-    public function editMastery(Request $request, $id){
-        try{
+    public function editMastery(Request $request, $id)
+    {
+        try {
 
             $finduser = Mastery::where('id', $id)->first();
 
-            $validator = Validator::make($request->all(),[
+            $validator = Validator::make($request->all(), [
                 'mastery' => 'required|string',
             ]);
 
-            if($validator->fails()){
+            if ($validator->fails()) {
                 return response()->json(['error' => $validator->messages()], 422);
             }
 
@@ -1244,26 +1288,22 @@ class AdminController
 
             $finduser->mastery = $validatedData['mastery'];
             $finduser->save();
-            
-            return response()->json(['message' => 'Mastery Updated to Facuty!'], 200);
 
-        
-        }catch(\Throwable $th){
+            return response()->json(['message' => 'Mastery Updated to Facuty!'], 200);
+        } catch (\Throwable $th) {
             return response()->json(['error' => $th->getMessage()], 500);
         }
     }
 
-    public function deleteMastery($id){
-        try{
+    public function deleteMastery($id)
+    {
+        try {
 
             $finduser = Mastery::find($id)->delete();
-            
-            return response()->json(['message' => 'Mastery Deleted to Facuty!'], 200);
 
-        
-        }catch(\Throwable $th){
+            return response()->json(['message' => 'Mastery Deleted to Facuty!'], 200);
+        } catch (\Throwable $th) {
             return response()->json(['error' => $th->getMessage()], 500);
         }
     }
-
 }

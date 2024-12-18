@@ -34,7 +34,7 @@ class Submittals extends Model
         return $this->belongsTo(User::class, 'user_id', 'id');
     }
 
-    public function setDocumentData()
+    public function setDocuments()
     {
         return $this->belongsTo(SetDocuments::class, 'document_id', 'id');
     }
