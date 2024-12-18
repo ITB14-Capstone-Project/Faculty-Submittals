@@ -1,3 +1,206 @@
+/* Basic modal styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  width: 90%;
+  max-height: 500px;
+  max-width: 600px;
+  text-align: center;
+  box-sizing: border-box;
+  overflow-y:auto;
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #333;
+}
+
+.modal-title {
+  font-size: 24px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.searchLabel {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 16px;
+}
+
+.searchInput:focus {
+  outline: 2px solid rgb(240, 88, 13);
+}
+
+.help-text {
+  font-size: 12px;
+  color: #666;
+  margin-top: 5px;
+}
+
+.table-container {
+  margin-top: 20px;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 12px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+.table th {
+  background-color: rgb(244, 121, 58);
+  color: white;
+}
+
+.table tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+.table tr:hover {
+  background-color: #ddd;
+}
+
+.action-buttons {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.button {
+  padding: 10px 20px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin: 5px;
+}
+
+.button:hover {
+  background-color: #45a049;
+}
+
+.openButton{
+  background-color: #45a049;
+}
+
+.openButton:hover{
+  background-color: #2d6930;
+}
+
+.back {
+  background-color: rgb(219, 23, 88);
+}
+
+.modal-footer {
+  margin-top: 20px;
+  text-align: center;
+}
+
+/* Responsive Design for Modal */
+@media (max-width: 768px) {
+  .modal-content {
+    width: 95%;
+    padding: 15px;
+  }
+
+  .modal-title {
+    font-size: 20px;
+  }
+
+  .searchInput {
+    font-size: 14px;
+    padding: 8px;
+  }
+
+  .table th, .table td {
+    padding: 8px;
+  }
+
+  .button {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+
+  .back {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+
+  .modal-close-btn {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-content {
+    width: 100%;
+    padding: 10px;
+  }
+
+  .modal-title {
+    font-size: 18px;
+  }
+
+  .searchInput {
+    font-size: 14px;
+    padding: 6px;
+  }
+
+  .table th, .table td {
+    font-size: 14px;
+    padding: 6px;
+  }
+
+  .button {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .back {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .modal-close-btn {
+    font-size: 32px;
+  }
+}
+
+/* Additional styling for dashboard and layout */
 .dashboard {
   padding: 20px;
   border-radius: 8px;
@@ -52,7 +255,6 @@
   margin: 20px 0;
 }
 
-
 .table th,
 .table td {
   padding: 12px;
@@ -72,6 +274,7 @@
 .table tr:hover {
   background-color: #ddd;
 }
+
 .button {
   padding: 0.5rem 1rem;
   border: none;
@@ -100,7 +303,7 @@
 }
 
 .submit-now, .remind-to-submit {
-  background-color: rgb(233, 143, 98);;
+  background-color: rgb(233, 143, 98);
 }
 
 .check-document {
@@ -118,7 +321,7 @@
 
 .searchInput:focus{
   outline: 2px solid rgb(240, 88, 13);
-} 
+}
 
 .image-container {
   display: flex;
@@ -155,6 +358,49 @@
   text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
 }
 
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modalContent {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  width: 300px;
+  text-align: center;
+}
+
+.modalContent button {
+  margin-top: 10px;
+}
+
+/* Inside Dashboard.module.css */
+.searchResults {
+  max-height: 300px;
+  overflow-y: auto;
+  margin-top: 10px;
+}
+
+.searchResults ul {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.searchResults li {
+  margin: 5px 0;
+  font-size: 16px;
+}
+
+/* Mobile-friendly responsive styles */
 @media (max-width: 768px) {
   .image-container {
     flex-direction: column;
@@ -164,12 +410,11 @@
   .image-item {
     margin-bottom: 20px;
   }
-}
 
-@media (max-width: 768px) {
   .dashboard {
     padding: 10px;
   }
+
   .table-container{
     overflow-x: auto;
   }
@@ -181,5 +426,73 @@
   .pie-chart-container {
     height: 250px;
     padding: 15px;
+  }
+
+  /* Modal responsiveness */
+  .modal-content {
+    width: 95%;
+    padding: 15px;
+  }
+
+  .modal-title {
+    font-size: 20px;
+  }
+
+  .searchInput {
+    font-size: 14px;
+    padding: 8px;
+  }
+
+  .table th, .table td {
+    padding: 8px;
+  }
+
+  .button {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+
+  .back {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+
+  .modal-close-btn {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-content {
+    width: 100%;
+    padding: 10px;
+  }
+
+  .modal-title {
+    font-size: 18px;
+  }
+
+  .searchInput {
+    font-size: 14px;
+    padding: 6px;
+  }
+
+  .table th, .table td {
+    font-size: 14px;
+    padding: 6px;
+  }
+
+  .button {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .back {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .modal-close-btn {
+    font-size: 32px;
   }
 }
