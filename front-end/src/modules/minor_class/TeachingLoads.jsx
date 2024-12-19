@@ -20,6 +20,7 @@ const TeachingLoads = ({ teachingLoads, onViewDocuments, selectedCourses }) => {
         <table id={SetDocumentCSS['tabular-design']}>
           <thead>
             <tr>
+              <th>Program</th>
               <th>Course</th>
               <th>Units <small>(Laboratory)</small></th>
               <th>Units <small>(Lecture)</small></th>
@@ -40,6 +41,7 @@ const TeachingLoads = ({ teachingLoads, onViewDocuments, selectedCourses }) => {
                   className={isSelected ? styles.selectedRow : "" }
                   key={index}
                 >
+                  <td className={styles.name}>{course.users?.program}</td>
                   <td className={styles.name}>{course.course}</td>
                   <td className={styles.name}>{course.users?.units_laboratory}</td>
                   <td className={styles.name}>{course.users?.units_lecture}</td>

@@ -478,7 +478,7 @@ class AdminController
     function assignedTeachingLoad(Request $request)
     {
         $data = TeachingLoad::with(['users' => function($query)  {
-            $query->select('id', 'units_laboratory', 'units_lecture');
+            $query->select('id', 'units_laboratory', 'units_lecture', 'program');
         }])->select('user_id', 'course', 'course_description', 'assigned_by', 'assigned_date')
           ->where('email', $request->email)
           ->get();
