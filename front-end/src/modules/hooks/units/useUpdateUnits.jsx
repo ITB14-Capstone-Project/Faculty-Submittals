@@ -32,7 +32,7 @@ export const useUpdateUnits = () => {
         switch (err.response.status) {
           case 422:
           case 400:
-            setUnitsUpdateError(Object.values(err.response.data.error).join(' And, '));
+            setUnitsUpdateError(String(err.response.data.error));
             break;
           case 500:
             setUnitsUpdateError('Internal Server Error. Please try again later. ' + err.response.data.error);

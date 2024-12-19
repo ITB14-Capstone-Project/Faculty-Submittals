@@ -21,7 +21,9 @@ class User extends Authenticatable
         'password',
         'role',
         'program',
-        'employment_status'
+        'employment_status',
+        'units_laboratory',
+        'units_lecture'
     ];
 
   

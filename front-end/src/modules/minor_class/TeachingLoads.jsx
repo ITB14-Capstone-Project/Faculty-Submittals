@@ -21,6 +21,8 @@ const TeachingLoads = ({ teachingLoads, onViewDocuments, selectedCourses }) => {
           <thead>
             <tr>
               <th>Course</th>
+              <th>Units <small>(Laboratory)</small></th>
+              <th>Units <small>(Lecture)</small></th>
               <th>Description</th>
               <th>Documents Submitted</th>
               <th>Actions</th>
@@ -39,6 +41,8 @@ const TeachingLoads = ({ teachingLoads, onViewDocuments, selectedCourses }) => {
                   key={index}
                 >
                   <td className={styles.name}>{course.course}</td>
+                  <td className={styles.name}>{course.users?.units_laboratory}</td>
+                  <td className={styles.name}>{course.users?.units_lecture}</td>
                   <td className={styles.description}>{course.course_description}</td>
                   <td className={styles.documentsStatus}>
                     {submittalsSummaryLoading ? (

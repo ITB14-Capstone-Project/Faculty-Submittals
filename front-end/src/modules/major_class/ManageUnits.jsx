@@ -22,7 +22,7 @@ const ManageUnits = () => {
   const { facultyMembers, fetchFacultyMembersLoading } = useFetchFacultyMembers();
 
   const [selectedRole, setSelectedRole] = useState([]);
-  const [newUnit, setNewUnit] = useState({ id: 0, units: '', role: '' });
+  const [newUnit, setNewUnit] = useState({ id: 0, units_laboratory: '', units_lecture:'', role: '' });
   const [editing, setEditing] = useState(false);
   const [editIndex, setEditIndex] = useState(null);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
@@ -48,25 +48,27 @@ const ManageUnits = () => {
       [name]: value,
     }));
   };
-
+console.log(newUnit )
   const handleAddUnit = async () => {
     if (editing) {
       const data = {
-        units: newUnit.units,
+        units_laboratory: newUnit.units_laboratory,
+        units_lecture: newUnit.units_lecture,
         role: editIndex,
       };
       await updateUnits(data, editIndex); 
-    } else {
-      selectedRole.forEach((role) => {
-        const data = {
-          units: newUnit.units,
-          role: role.modifiedRole,
-        };
-      // createUnits(data);
-      });
-    }
+    } 
+    // else {
+    //   selectedRole.forEach((role) => {
+    //     const data = {
+    //       units: newUnit.units,
+    //       role: role.modifiedRole,
+    //     };
+    //   // createUnits(data);
+    //   });
+    // }
 
-    setNewUnit({ units: '', role: '' });
+    setNewUnit({ units_laboratory: '', units_lecture: '', role: '' });
     setIsCreateModalOpen(false);
     setIsEditModalOpen(false);
     setEditing(false);
@@ -78,7 +80,7 @@ const ManageUnits = () => {
   };
 
   const handleEditUnit = (data) => {
-    setNewUnit({ units: data.units, role: data.role})
+    setNewUnit({ units_laboratory: data.units_laboratory, units_lecture: data.units_lecture, role: data.role})
     setEditIndex(data.role);
     setEditing(true);
     setIsEditModalOpen(true);
@@ -91,7 +93,7 @@ const ManageUnits = () => {
   const closeCreateModal = () => {
     setIsCreateModalOpen(false);
     setEditing(false);
-    setNewUnit({ units: '', role: '' });
+    setNewUnit({ units_laboratory: '', units_lecture: '', role: '' });
   };
 
   const openEditModal = () => {
@@ -101,7 +103,7 @@ const ManageUnits = () => {
   const closeEditModal = () => {
     setIsEditModalOpen(false);
     setEditing(false);
-    setNewUnit({ units: '', role: '' });
+    setNewUnit({ units_laboratory: '', units_lecture: '', role: '' });
   };
 
   useEffect(() => {
@@ -148,7 +150,8 @@ const ManageUnits = () => {
           <table id={styles.Table}>
             <thead>
               <tr>
-                <th>Units</th>
+                <th>Units <small>(Laboratory)</small></th>
+                <th>Units <small>(lecture)</small></th>
                 <th>Role</th>
                 <th>Actions</th>
               </tr>
@@ -162,7 +165,8 @@ const ManageUnits = () => {
               ) : (
                 units.map((unit, key) => (
                   <tr key={key}>
-                    <td>{unit.units === null ? <small>No Units Yet</small> : unit.units}</td>
+                    <td>{unit.units_laboratory === null ? <small>No Units Yet</small> : unit.units_laboratory}</td>
+                    <td>{unit.units_lecture === null ? <small>No Units Yet</small> : unit.units_lecture}</td>
                     <td>{getRoleName(unit.role)}</td>
                     {(role !== 'admin_secretary') && (
                     <td>
@@ -205,9 +209,19 @@ const ManageUnits = () => {
               id="unitName"
               type="number"
               min="0"
-              name="units"
+              name="units_laboratory"
               onChange={handleInputChange}
-              placeholder="Enter Quantity of Units"
+              placeholder="Enter Quantity of Units (lab)"
+              className={styles.input}
+            />
+          <br/>
+            <input
+              id="unitName"
+              type="number"
+              min="0"
+              name="units_lecture"
+              onChange={handleInputChange}
+              placeholder="Enter Quantity of Units (lect)"
               className={styles.input}
             />
 
@@ -252,10 +266,19 @@ const ManageUnits = () => {
               id="unitName"
               type="number"
               min="0"
-              name="units"
-              value={newUnit.units || ''}  
+              name="units_laboratory"
               onChange={handleInputChange}
-              placeholder="Enter Quantity of Units"
+              placeholder="Enter Quantity of Units (lab)"
+              className={styles.input}
+            />
+            <br/> 
+            <input
+              id="unitName"
+              type="number"
+              min="0"
+              name="units_lecture"
+              onChange={handleInputChange}
+              placeholder="Enter Quantity of Units (lect)"
               className={styles.input}
             />
           </div>

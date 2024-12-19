@@ -383,23 +383,23 @@ class AdminController
             // Case where there's not exactly 2 users with the same first and last name
             if ($countExistName !== 2) {
                 foreach ($getExistName as $names) {
-                    $filterRole = User::select('id', 'role', 'units')
+                    $filterRole = User::select('id', 'role', 'units_laboratory', 'units_lecture')
                         ->where('role', $names->role)
                         ->get();
                 }
     
-                $filterRole = User::select('id', 'role', 'units')
+                $filterRole = User::select('id', 'role', 'units_laboratory', 'units_lecture')
                     ->where('role', $filterUser->role)
                     ->get();
     
                 foreach ($filterRole as $unitsData) {
                     // Check if requested laboratory units exceed available units
-                    if ($request->units_laboratory > $unitsData->units) {
+                    if ($request->units_laboratory > $unitsData->units_laboratory) {
                         return response()->json(['error' => 'Laboratory units exceed available units!'], 400);
                     }
     
                     // Check if requested lecture units exceed available units
-                    if ($request->units_lecture > $unitsData->units) {
+                    if ($request->units_lecture > $unitsData->units_lecture) {
                         return response()->json(['error' => 'Lecture units exceed available units!'], 400);
                     }
     
@@ -427,12 +427,12 @@ class AdminController
             // If there's exactly 2 users with the same name, update units and assign load
             foreach ($getExistName as $unitsData) {
                 // Check if requested laboratory units exceed available units
-                if ($request->units_laboratory > $unitsData->units) {
+                if ($request->units_laboratory > $unitsData->units_laboratory) {
                     return response()->json(['error' => 'Laboratory units exceed available units!'], 400);
                 }
     
                 // Check if requested lecture units exceed available units
-                if ($request->units_lecture > $unitsData->units) {
+                if ($request->units_lecture > $unitsData->units_lecture) {
                     return response()->json(['error' => 'Lecture units exceed available units!'], 400);
                 }
     
@@ -477,7 +477,12 @@ class AdminController
 
     function assignedTeachingLoad(Request $request)
     {
-        $data = TeachingLoad::select('user_id', 'course', 'course_description', 'assigned_by', 'assigned_date')->where('email', $request->email)->get();
+        $data = TeachingLoad::with(['users' => function($query)  {
+            $query->select('id', 'units_laboratory', 'units_lecture');
+        }])->select('user_id', 'course', 'course_description', 'assigned_by', 'assigned_date')
+          ->where('email', $request->email)
+          ->get();
+        
 
         return response()->json(['status' => 200, 'data' => $data]);
     }
@@ -1172,8 +1177,8 @@ class AdminController
     public function viewUnits()
     {
         try {
-            $data = User::select('role', DB::raw('MAX(id) AS id'), 'units')
-                ->groupBy('role', 'units')
+            $data = User::select('role', DB::raw('MAX(id) AS id'), 'units_laboratory', 'units_lecture')
+                ->groupBy('role', 'units_laboratory', 'units_lecture')
                 ->get();
 
             return response()->json(['data' => $data]);
@@ -1188,20 +1193,22 @@ class AdminController
             DB::beginTransaction();
 
             $validator = Validator::make($request->all(), [
-                'units' => 'required',
+                'units_laboratory' => 'required',
+                'units_lecture' => 'required',
                 'role' => 'required|in:faculty_member,admin_dean,admin_department_chair,admin_secretary'
             ]);
 
             if ($validator->fails()) {
                 return response()->json(['error' => $validator->messages()], 422);
-            } else if ($request->units <= 0) {
+            } else if ($request->units_laboratory <= 0 || $request->units_lecture <= 0) {
                 return response()->json(['error' => 'Invalid Units value!'], 400);
             }
 
             $users = User::where('role', $request->role)->get();
 
             foreach ($users as $user) {
-                $user->units = $request->units;
+                $user->units_laboratory = $request->units_laboratory;
+                $user->units_lecture = $request->units_lecture;
                 $user->save();
             }
             DB::commit();
@@ -1220,7 +1227,8 @@ class AdminController
             $users = User::where('role', $id)->get();
 
             foreach ($users as $user) {
-                $user->units = '0';
+                $user->units_laboratory = '0';
+                $user->units_lecture = '0';
                 $user->save();
             }
 

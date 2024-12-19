@@ -25,7 +25,8 @@ return new class extends Migration
             $table->enum('program', ['information_technology', 'computer_science'])->nullable();
             
             $table->enum('employment_status', ['full_time','part_time', 'permanent'])->nullable();
-            $table->integer('units')->default(0)->nullable();
+            $table->integer('units_laboratory')->default(0)->nullable();
+            $table->integer('units_lecture')->default(0)->nullable();
 
             // $table->timestamp('role_updated_at')->nullable();
             // $table->timestamp('email_verified_at')->nullable();
