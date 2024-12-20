@@ -53,8 +53,8 @@ class UserController
             $validator = Validator::make($request->all(), [
                 'firstname' => 'required',
                 'lastname' => 'required',
-                'middlename' => 'required',
-                'email' => 'required|email',
+                'middlename' => 'nullable',
+                'email' => 'required|email|unique:users,email',
                 'gender' => 'required',
                 'role' => 'required|in:faculty_member,admin_dean,admin_department_chair,admin_secretary',
                 'program' => 'required|in:computer_science,information_technology',

@@ -269,10 +269,10 @@ const ManageUsers = () => {
                 <td>{member.id}</td>
                 <td style={{ textAlign: 'center'}}>
                   <small>{member.employment_status === "part_time"
-                    ? "Part-Time"
+                    ? "Part-Time - (9 units)": member.employment_status === "COS" ? "COS - (24 units)"
                     : member.employment_status === "full_time"
-                    ? "Full-Time"
-                    : member.employment_status === "permanent" && "Permanent"}</small>
+                    ? "Full-Time - (9 units)"
+                    : member.employment_status === "permanent" && "Permanent - (21 units)"}</small>
                 </td>
                 <td>{member.lastname.toUpperCase()}</td>
                 <td>{member.firstname.toUpperCase()}</td>
@@ -495,9 +495,10 @@ const ManageUsers = () => {
                     onChange={handleInputChange}
                   >
                     <option value="">Please Employment Status</option>
-                    <option value="full_time">Full-Time</option>
-                    <option value="part_time">Part-Time</option>
-                    <option value="permanent">Permanent</option>
+                    <option value="COS">COS - (24 units)</option>
+                    <option value="full_time">Full-Time - (9 units)</option>
+                    <option value="part_time">Part-Time - (9 units)</option>
+                    <option value="permanent">Permanent - (24 units)</option>
                   </select>
                 </div>
 

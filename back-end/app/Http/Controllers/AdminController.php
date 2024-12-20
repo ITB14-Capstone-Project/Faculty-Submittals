@@ -239,7 +239,7 @@ class AdminController
                 'password' => 'required|string',
                 'role' => 'required|in:admin_dean,admin_department_chair,admin_secretary,faculty_member',
                 'program' => 'nullable|in:information_technology,computer_science',
-                'employment_status' => 'nullable|in:full_time,part_time,permanent'
+                'employment_status' => 'nullable|in:COS,full_time,part_time,permanent'
             ]);
 
             // Handle validation errors
@@ -251,7 +251,37 @@ class AdminController
             $validatedData = $validator->validated();
             $validatedData['password'] = encrypt($validatedData['password']);
 
-            $user = User::create($validatedData);
+            if($validatedData['employment_status'] === 'COS') {
+                $validatedData['units_laboratory'] = 24;
+                $validatedData['units_lecture'] = 24;
+            }elseif($validatedData['employment_status'] === 'full_time') {
+                $validatedData['units_laboratory'] = 9;
+                $validatedData['units_lecture'] = 9;
+
+            }elseif($validatedData['employment_status'] === 'part_time') {
+                $validatedData['units_laboratory'] = 9;
+                $validatedData['units_lecture'] = 9;
+            }elseif($validatedData['employment_status'] === 'permanent') {
+                $validatedData['units_laboratory'] = 21;
+                $validatedData['units_lecture'] = 21;
+            }
+
+            $user = User::create([
+                'firstname' => $validatedData['firstname'] ?? null,
+                'lastname' => $validatedData['lastname'] ?? null,
+                'middlename' => $validatedData['middlename'] ?? null,
+                'gender' => $validatedData['gender'] ?? null,
+                'email' => $validatedData['email'] ?? null,
+                'password' => $validatedData['password'] ?? null,
+                'role' => $validatedData['role'] ?? null,
+                'program' => $validatedData['program'] ?? null,
+                'employment_status' => $validatedData['employment_status'] ?? null,
+                'units_laboratory' => $validatedData['units_laboratory'] ?? null,
+                'units_lecture' => $validatedData['units_lecture'] ?? null,
+
+                'units_laboratory' => $validatedData['units_laboratory'] ?? null,
+                'units_lecture' => $validatedData['units_lecture'] ?? null
+            ]);
 
             return response()->json(['data' => $user, "message" => "New faculty member has been created successfully."], 201);
         } catch (\Throwable $th) {
@@ -279,7 +309,7 @@ class AdminController
                 'password' => 'nullable|string',
                 'role' => 'required|in:admin_dean,admin_department_chair,admin_secretary,faculty_member',
                 'program' => 'nullable|in:information_technology,computer_science',
-                'employment_status' => 'required|in:full_time,part_time,permanent'
+                'employment_status' => 'required|in:COS,full_time,part_time,permanent'
             ]);
 
             if ($validator->fails()) {
@@ -294,9 +324,36 @@ class AdminController
                 unset($validatedData['password']);
             }
 
-            $user->update($validatedData);
+            if($validatedData['employment_status'] === 'COS') {
+                $validatedData['units_laboratory'] = 24;
+                $validatedData['units_lecture'] = 24;
+            }elseif($validatedData['employment_status'] === 'full_time') {
+                $validatedData['units_laboratory'] = 9;
+                $validatedData['units_lecture'] = 9;
 
-            return response()->json(['data' => $user, "message" => "Successfully Updated!"], 200);
+            }elseif($validatedData['employment_status'] === 'part_time') {
+                $validatedData['units_laboratory'] = 9;
+                $validatedData['units_lecture'] = 9;
+            }elseif($validatedData['employment_status'] === 'permanent') {
+                $validatedData['units_laboratory'] = 21;
+                $validatedData['units_lecture'] = 21;
+            }
+
+            $user->update([
+                'firstname' => $validatedData['firstname'] ?? null,
+                'lastname' => $validatedData['lastname'] ?? null,
+                'middlename' => $validatedData['middlename'] ?? null,
+                'gender' => $validatedData['gender'] ?? null,
+                'email' => $validatedData['email'] ?? null,
+                'role' => $validatedData['role'] ?? null,
+                'password' => isset($validatedData['password']) ? $validatedData['password'] : $user->password,
+                'program' => $validatedData['program'] ?? null,
+                'employment_status' => $validatedData['employment_status'] ?? null,
+                'units_laboratory' => $validatedData['units_laboratory'] ?? null,
+                'units_lecture' => $validatedData['units_lecture'] ?? null
+            ]);
+
+            return response()->json(['data' => $user, "message" => 'Updated Successfully!' ], 200);
         } catch (\Throwable $th) {
             return response()->json(['error' => $th->getMessage()], 500);
         }
@@ -364,7 +421,7 @@ class AdminController
             }
     
             // Fetch user details
-            $filterUser = User::select('id', 'firstname', 'lastname', 'role')
+            $filterUser = User::select('id', 'firstname', 'lastname', 'role', 'employment_status')
                 ->where('id', $validatedData['user_id'])
                 ->first();
     
@@ -377,19 +434,23 @@ class AdminController
             $getExistName = User::where('firstname', $filterUser->firstname)
                 ->where('lastname', $filterUser->lastname)
                 ->where('role', '!=', $filterUser->role)
+                ->where('employment_status', '!=', $filterUser->employment_status)
                 ->get();
                 
     
             // Case where there's not exactly 2 users with the same first and last name
             if ($countExistName !== 2) {
                 foreach ($getExistName as $names) {
-                    $filterRole = User::select('id', 'role', 'units_laboratory', 'units_lecture')
+                    $filterRole = User::select('id', 'role', 'employment_status', 'units_laboratory', 'units_lecture')
                         ->where('role', $names->role)
+                        ->where('employment_status', $names->employment_status)
                         ->get();
                 }
     
-                $filterRole = User::select('id', 'role', 'units_laboratory', 'units_lecture')
+                $filterRole = User::select('id', 'role', 'employment_status', 'units_laboratory', 'units_lecture')
+                    ->where('id', $filterUser->id)
                     ->where('role', $filterUser->role)
+                    ->where('employment_status', $filterUser->employment_status)
                     ->get();
     
                 foreach ($filterRole as $unitsData) {
@@ -404,11 +465,9 @@ class AdminController
                     }
     
                     // Update the units for laboratory and lecture
-
-                    // $unitsData->update([
-                    //     'units_laboratory' => $unitsData->units_laboratory - $request->units_laboratory,
-                    //     'units_lecture' => $unitsData->units_lecture - $request->units_lecture
-                    // ]);
+                    $unitsData->units_laboratory -= $request->units_laboratory;
+                    $unitsData->units_lecture -= $request->units_lecture;
+                    $unitsData->save();
                 }
     
                 // Commit the transaction only after all updates are done
@@ -1177,9 +1236,11 @@ class AdminController
     public function viewUnits()
     {
         try {
-            $data = User::select('role', DB::raw('MAX(id) AS id'), 'units_laboratory', 'units_lecture')
-                ->groupBy('role', 'units_laboratory', 'units_lecture')
-                ->get();
+            // $data = User::select('employment_status', DB::raw('MAX(id) AS id'), 'units_laboratory', 'units_lecture')
+            //     ->groupBy('employment_status', 'units_laboratory', 'units_lecture')
+            //     ->get();
+
+            $data = User::select('employment_status', 'units_laboratory', 'units_lecture')->whereNot('employment_status', null)->distinct()->get();;
 
             return response()->json(['data' => $data]);
         } catch (\Throwable $th) {
@@ -1195,7 +1256,7 @@ class AdminController
             $validator = Validator::make($request->all(), [
                 'units_laboratory' => 'required',
                 'units_lecture' => 'required',
-                'role' => 'required|in:faculty_member,admin_dean,admin_department_chair,admin_secretary'
+                'employment_status' => 'required|in:COS,full_time,part_time,permanent'
             ]);
 
             if ($validator->fails()) {
@@ -1204,7 +1265,7 @@ class AdminController
                 return response()->json(['error' => 'Invalid Units value!'], 400);
             }
 
-            $users = User::where('role', $request->role)->get();
+            $users = User::where('employment_status', $request->employment_status)->get();
 
             foreach ($users as $user) {
                 $user->units_laboratory = $request->units_laboratory;
@@ -1224,10 +1285,10 @@ class AdminController
         DB::beginTransaction();
 
         try {
-            $users = User::where('role', $id)->get();
+            $users = User::where('employment_status', $id)->get();
 
             foreach ($users as $user) {
-                $user->units_laboratory = '0';
+                $user->units_laboratory  = '0';
                 $user->units_lecture = '0';
                 $user->save();
             }

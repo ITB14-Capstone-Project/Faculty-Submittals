@@ -24,7 +24,7 @@ return new class extends Migration
             $table->enum('role', ['admin_dean', 'admin_department_chair', 'admin_secretary', 'faculty_member']); // Enum for roles
             $table->enum('program', ['information_technology', 'computer_science'])->nullable();
             
-            $table->enum('employment_status', ['full_time','part_time', 'permanent'])->nullable();
+            $table->enum('employment_status', ['COS','full_time','part_time', 'permanent'])->nullable();
             $table->integer('units_laboratory')->default(0)->nullable();
             $table->integer('units_lecture')->default(0)->nullable();
 

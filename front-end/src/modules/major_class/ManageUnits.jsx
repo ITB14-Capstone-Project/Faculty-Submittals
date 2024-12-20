@@ -22,20 +22,22 @@ const ManageUnits = () => {
   const { facultyMembers, fetchFacultyMembersLoading } = useFetchFacultyMembers();
 
   const [selectedRole, setSelectedRole] = useState([]);
-  const [newUnit, setNewUnit] = useState({ id: 0, units_laboratory: '', units_lecture:'', role: '' });
+  const [newUnit, setNewUnit] = useState({ id: 0, units_laboratory: '', units_lecture:'', employment_status: '' });
   const [editing, setEditing] = useState(false);
   const [editIndex, setEditIndex] = useState(null);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
-  const getRoleName = (role) => {
-    switch (role) {
-      case 'admin_dean':
-        return 'Dean';
-      case 'admin_department_chair':
-        return 'Department Chair';
-      case 'admin_secretary':
-        return 'Secretary';
+  const getEmploymentStatus = (employment_status) => {
+    switch (employment_status) {
+      case 'COS':
+        return 'COS';
+      case 'full_time':
+        return 'Full - Time';
+      case 'part_time':
+        return 'Part - Time';
+      case 'permanent':
+        return 'permanent';
       default:
         return 'Faculty Member';
     }
@@ -48,13 +50,13 @@ const ManageUnits = () => {
       [name]: value,
     }));
   };
-console.log(newUnit )
+
   const handleAddUnit = async () => {
     if (editing) {
       const data = {
         units_laboratory: newUnit.units_laboratory,
         units_lecture: newUnit.units_lecture,
-        role: editIndex,
+        employment_status: editIndex,
       };
       await updateUnits(data, editIndex); 
     } 
@@ -76,34 +78,34 @@ console.log(newUnit )
   };
 
   const handleDeleteUnit = async (data) => {
-    await deleteUnits(data.role); 
+    await deleteUnits(data.employment_status); 
   };
 
   const handleEditUnit = (data) => {
-    setNewUnit({ units_laboratory: data.units_laboratory, units_lecture: data.units_lecture, role: data.role})
-    setEditIndex(data.role);
+    setNewUnit({ units_laboratory: data.units_laboratory, units_lecture: data.units_lecture, employment_status: data.employment_status})
+    setEditIndex(data.employment_status);
     setEditing(true);
     setIsEditModalOpen(true);
   };
 
-  const openCreateModal = () => {
-    setIsCreateModalOpen(true);
-  };
+  // const openCreateModal = () => {
+  //   setIsCreateModalOpen(true);
+  // };
 
   const closeCreateModal = () => {
     setIsCreateModalOpen(false);
     setEditing(false);
-    setNewUnit({ units_laboratory: '', units_lecture: '', role: '' });
+    setNewUnit({ units_laboratory: '', units_lecture: '', employment_status: '' });
   };
 
-  const openEditModal = () => {
-    setIsEditModalOpen(true);
-  };
+  // const openEditModal = () => {
+  //   setIsEditModalOpen(true);
+  // };
 
   const closeEditModal = () => {
     setIsEditModalOpen(false);
     setEditing(false);
-    setNewUnit({ units_laboratory: '', units_lecture: '', role: '' });
+    setNewUnit({ units_laboratory: '', units_lecture: '', employment_status: '' });
   };
 
   useEffect(() => {
@@ -152,7 +154,7 @@ console.log(newUnit )
               <tr>
                 <th>Units <small>(Laboratory)</small></th>
                 <th>Units <small>(lecture)</small></th>
-                <th>Role</th>
+                <th>Employment Status</th>
                 <th>Actions</th>
               </tr>
             </thead>
@@ -167,7 +169,7 @@ console.log(newUnit )
                   <tr key={key}>
                     <td>{unit.units_laboratory === null ? <small>No Units Yet</small> : unit.units_laboratory}</td>
                     <td>{unit.units_lecture === null ? <small>No Units Yet</small> : unit.units_lecture}</td>
-                    <td>{getRoleName(unit.role)}</td>
+                    <td>{getEmploymentStatus(unit.employment_status)}</td>
                     {(role !== 'admin_secretary') && (
                     <td>
                       <button

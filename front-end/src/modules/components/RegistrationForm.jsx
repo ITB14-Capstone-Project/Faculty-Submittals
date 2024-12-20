@@ -9,7 +9,7 @@ import { useRegisterAccount } from "../hooks/register/useRegisterAccount";
 const RegistrationForm = () => {
   const { notify } = useToastMessage()
 
-  const { registerAccount, registerError, registerSuccess } = useRegisterAccount()
+  const { registerAccount, registerError, registerSuccess, setregisterError, setregisterSuccess } = useRegisterAccount()
   const navigate = useNavigate()
   const [formData, setFormData] = useState({
     firstName: "",
@@ -56,11 +56,13 @@ const RegistrationForm = () => {
   useEffect(()=>{
     if(registerError){
       notify('error', registerError);
+      setregisterError(null)
     } else if(registerSuccess){
       notify('success', registerSuccess);
+      setregisterSuccess(null)
     }
 
-  },[ registerError, registerSuccess ])
+  },[ registerError, registerSuccess, setregisterSuccess, setregisterError ])
 
   return (
     <div id={RegistrationCSS["registration"]}>
@@ -99,7 +101,6 @@ const RegistrationForm = () => {
                   placeholder="Input your Middle Initial/Name..."
                   onChange={handleChange}
                   value={formData.middlename}
-                  required
                 />
                 
             <select

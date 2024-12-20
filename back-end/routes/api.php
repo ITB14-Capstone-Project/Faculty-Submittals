@@ -15,6 +15,7 @@ Route::middleware("auth:sanctum")->group(function(){
             Route::post('change-password', [UserController::class, 'changePassword']);
 
             Route::get('faculty-members', [AdminController::class, 'fetchFacultyUsers']);
+            Route::get('employment-status', [AdminController::class, 'fetchEmploymentStatus']);
             Route::get('current-user', [AdminController::class, 'fetchCurrentUser']);
 
             Route::get('users', [AdminController::class, 'viewUsers']);

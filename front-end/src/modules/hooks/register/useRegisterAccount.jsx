@@ -50,6 +50,6 @@ export const useRegisterAccount = () => {
   };
 
   return { registerAccount, registerLoading, registerError,
-    registerSuccess
+    registerSuccess, setregisterError, setregisterSuccess
   };
 };
