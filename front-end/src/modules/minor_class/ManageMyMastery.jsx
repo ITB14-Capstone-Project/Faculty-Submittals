@@ -2,12 +2,14 @@ import React, { useState, useEffect, useContext } from 'react';
 import Modal from 'react-modal';
 import styles from '../styles/ManageMyMastery.module.css';
 import ManageUnitsCSS from '../styles/ManageUnits.module.css';
+import MultiSelect from 'multiselect-react-dropdown';
 import UseLoading from '../hooks/useLoading';
 
 import { useFetchMastery } from "../hooks/mastery/useFetchMastery";
 import { useCreateMastery } from "../hooks/mastery/useCreateMastery";
 import { useUpdateMastery } from "../hooks/mastery/useUpdateMastery";
 import { useDeleteMastery } from "../hooks/mastery/useDeleteMastery";
+import { useFetchCourses } from "../hooks/courses/useFetchCourses";
 import { useToastMessage } from '../hooks/useToastMessage';
 import { ToastContainer } from 'react-toastify';
 
@@ -19,6 +21,7 @@ const ManageMyMastery = () => {
   const { notify } = useToastMessage();
   const [newMastery, setNewMastery] = useState('');
   const [editMastery, setEditMastery] = useState('');
+  const [selectedCourses, setSelectedCourse] = useState([]);
   const [editIndex, setEditIndex] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -28,6 +31,7 @@ const ManageMyMastery = () => {
   const { createMastery, masteryError, masterySuccess, setMasterySuccess, setMasteryError } = useCreateMastery();
   const { updateMastery, masteryUpdateError, masteryUpdateSuccess, setMasteryUpdateSuccess, setMasteryUpdateError } = useUpdateMastery();
   const { deleteMastery, masteryDeleteError, masteryDeleteSuccess, setDeleteMasterySuccess, setDeleteMasteryError } = useDeleteMastery();
+   const { courses, fetchCoursesLoading } = useFetchCourses();
 
   useEffect(() => {
     const handleNotificationAndRefetch = (message, type) => {
@@ -61,15 +65,23 @@ const ManageMyMastery = () => {
 
   const handleAddMastery = async () => {
     if (newMastery) {
-      const masteryData = { mastery: newMastery, user_id: String(id) };
-      const result = await createMastery(masteryData);
-      if (result) {
-        setTimeout(() => {
-          refetchMasteryData();
-        }, 2000);
-      }
-      setNewMastery('');
-      setIsModalOpen(false);
+      selectedCourses.map(data=>{
+
+        const masteryData = { 
+          mastery: newMastery,
+          course_code: data.course_code,
+          course_description: data.course_description,
+          user_id: String(id)
+         };
+        const result = createMastery(masteryData);
+        if (result) {
+          setTimeout(() => {
+            refetchMasteryData();
+          }, 2000);
+        }
+        setNewMastery('');
+        setIsModalOpen(false);
+      })
     }
   };
 
@@ -102,7 +114,7 @@ const ManageMyMastery = () => {
     await deleteMastery(id);
   };
 
-  if (masteryFetchLoading) return <UseLoading />;
+  if (masteryFetchLoading || fetchCoursesLoading) return <UseLoading />;
 
   return (
     <div className={styles.container}>
@@ -120,6 +132,7 @@ const ManageMyMastery = () => {
           onChange={(e) => setSearchTerm(e.target.value)}
           className={styles.input}
         />
+
       </div>
 
       <div id={ManageUnitsCSS.tableWrapper}>
@@ -127,6 +140,8 @@ const ManageMyMastery = () => {
           <thead>
             <tr>
               <th>Mastery</th>
+              <th>Course</th>
+              <th>Course Description</th>
               <th style={{ textAlign: 'center' }}>Actions</th>
             </tr>
           </thead>
@@ -148,6 +163,8 @@ const ManageMyMastery = () => {
                       mastery.mastery
                     )}
                   </td>
+                  <td>{mastery.course_code}</td>
+                  <td>{mastery.course_description}</td>
                   <td className={ManageUnitsCSS.alignButtons}>
                     {editIndex === index ? (
                       <>
@@ -184,6 +201,20 @@ const ManageMyMastery = () => {
           onChange={(e) => setNewMastery(e.target.value)}
           className={styles.input}
         />
+         <br/>  <br/>
+         <MultiSelect
+          onSelect={(selectedList) => setSelectedCourse(selectedList)}
+          onRemove={(selectedList) => setSelectedCourse(selectedList)}
+          className={styles.input}
+          options={courses.data.map(course => ({
+            ...course,
+            displayCourse: `${course.course_code} - ${course.course_description}`
+          }))}
+          placeholder="Select Course"
+          displayValue="displayCourse"
+          style={{ searchBox: { border: 'none', padding: '0' } }}
+        />
+        <br/>
         <div className={styles.buttonGroup}>
           <button onClick={handleAddMastery} className={styles.button}>Add</button>
           <button onClick={() => setIsModalOpen(false)} className={`${styles.button} ${styles.cancelButton}`}>Cancel</button>

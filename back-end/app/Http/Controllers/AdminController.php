@@ -176,7 +176,7 @@ class AdminController
     function fetchFacultyUsers()
     {
 
-        $data = User::select('id', 'firstname', 'lastname', 'email')->where('role', 'faculty_member')->get();
+        $data = User::select('id', 'firstname', 'lastname', 'email', 'program')->where('role', 'faculty_member')->get();
 
         return response()->json(['status' => 200, 'data' => $data]);
     }
@@ -482,9 +482,22 @@ class AdminController
                     'data' => $teachingLoad
                 ], 201);
             }
+
+            foreach ($getExistName as $names) {
+                $filterRole = User::select('id', 'role', 'employment_status', 'units_laboratory', 'units_lecture')
+                    ->where('role', $names->role)
+                    ->where('employment_status', $names->employment_status)
+                    ->get();
+            }
+
+            $filterRole = User::select('id', 'role', 'employment_status', 'units_laboratory', 'units_lecture')
+                ->where('id', $filterUser->id)
+                ->where('role', $filterUser->role)
+                ->where('employment_status', $filterUser->employment_status)
+                ->get();
     
             // If there's exactly 2 users with the same name, update units and assign load
-            foreach ($getExistName as $unitsData) {
+            foreach ($filterRole as $unitsData) {
                 // Check if requested laboratory units exceed available units
                 if ($request->units_laboratory > $unitsData->units_laboratory) {
                     return response()->json(['error' => 'Laboratory units exceed available units!'], 400);
@@ -497,10 +510,9 @@ class AdminController
     
                 // Update the units for laboratory and lecture
 
-                // $unitsData->update([
-                //     'units_laboratory' => $unitsData->units_laboratory - $request->units_laboratory,
-                //     'units_lecture' => $unitsData->units_lecture - $request->units_lecture
-                // ]);
+                $unitsData->units_laboratory -= $request->units_laboratory;
+                $unitsData->units_lecture -= $request->units_lecture;
+                $unitsData->save();
     
                 // Commit the transaction only after all updates are done
                 DB::commit();
@@ -1323,6 +1335,8 @@ class AdminController
             $validator = Validator::make($request->all(), [
                 'user_id' => 'required|string',
                 'mastery' => 'required|string',
+                'course_code' => 'required|exists:courses,course_code',
+                'course_description' => 'required|exists:courses,course_description',
             ]);
 
             if ($validator->fails()) {

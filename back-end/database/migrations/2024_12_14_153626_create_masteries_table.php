@@ -15,7 +15,8 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('user_id');
             $table->string('mastery');
-
+            $table->string('course_code');
+            $table->text('course_description');
             $table->foreign('user_id')
                   ->references('id')
                   ->on('users')

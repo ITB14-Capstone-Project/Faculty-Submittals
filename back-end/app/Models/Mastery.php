@@ -9,7 +9,7 @@ class Mastery extends Model
 {
     use HasFactory;
     
-    protected $fillable = ['user_id','mastery'];
+    protected $fillable = ['user_id','mastery','course_code','course_description'];
 
     public function users(){
         return $this->belongsTo(User::class, 'user_id', 'id');
