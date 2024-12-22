@@ -86,9 +86,7 @@ Route::middleware("auth:sanctum")->group(function(){
             Route::get('submittals-summary', [AdminController::class, 'submittalsSummary']);
             Route::get('overall-submittals-summary', [AdminController::class, 'overallSubmittalsSummary']);
 
-            Route::get('report-per-semester', [AdminController::class, 'reportsPerSemester']);
-            Route::get('report-per-document', [AdminController::class, 'reportsPerDocument']);
-            Route::get('report-per-not-completed', [AdminController::class, 'reportsPerNotCompleted']);
+            Route::post('generate-report', [AdminController::class, 'consolidatedReports']);
 
             Route::get('current-academic-year', [AdminController::class, 'viewCurrentAcademicYear']);
             Route::get('academic-year', [AdminController::class, 'viewAcademicYear']);

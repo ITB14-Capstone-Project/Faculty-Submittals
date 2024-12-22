@@ -23,110 +23,64 @@ use Barryvdh\DomPDF\Facade\Pdf;
 
 class AdminController
 {
-    public function reportsPerSemester()
-    {
-        try {
-            $perSemester = Submittals::with(
-                ['user' => function ($query) {
-                    $query->select(
-                        'id',
-                        'firstname',
-                        'lastname',
-                        'middlename'
-                    );
-                }, 'setDocumentData' => function ($query) {
-                    $query->select(
-                        'id',
-                        'course',
-                        'document_name',
-                        'document_description',
-                        'file_format',
-                        'due_date',
-                        'assigned_by',
-                        'semester',
-                        'start_year',
-                        'end_year'
-                    );
-                }]
-            )->select(
-                'id',
-                'user_id',
-                'document_id',
-                'approved_by',
-                'approved_date',
-                'resubmission_message',
-                'status'
-            )->get();
-
-            // return response()->json($perSemester, 200);
-
-            $pdf = Pdf::loadView('reports.report', compact('perSemester'))->setPaper('a4', 'landscape');
-            return $pdf->download('report.pdf');
-        } catch (\Throwable $th) {
-            return response()->json(['message' => $th->getMessage()], 500);
-        }
-    }
-
-
-    public function reportsPerDocument()
+    public function consolidatedReports(Request $request)
     {
         try {
 
-            $documents = SetDocuments::with([
-                'users' => function ($query) {
-                    $query->select(
-                        'id',
-                        'firstname',
-                        'lastname',
-                        'middlename'
-                    );
-                },
+            $semester = $request->input('semester');
+            $start_year = $request->input('start_year');
+            $end_year = $request->input('end_year');
+            $course_code = $request->input('course_code');
+            $notCompleted = $request->input('not_completed');
+            $mastery = $request->input('mastery');
+
+            $notCompletedResults = null;
+            $masteryResults = null;
+            $semesterResults = null;
+            $courseCodeResults = null;
+
+            if ($notCompleted) {
+                $notCompletedResults = SetDocuments::with(['users:id,firstname,lastname,middlename', 'teachingLoad', 
                 'submittals' => function ($query) {
-                    $query->select(
-                        'id',
-                        'document_id',
-                        'approved_date',
-                        'resubmission_message',
-                        'status'
-                    );
-                }
-            ])
-                ->select(
-                    'id',
-                    'user_id',
-                    'course',
-                    'document_name',
-                    'document_description',
-                    'due_date',
-                    'semester',
-                    'start_year',
-                    'end_year'
-                )->get();
+                    $query->whereIn('status', ['submitted', 'resubmission', null]);
+                }])->get();
+            }
 
-            $pdf = Pdf::loadView('reports.report', compact('documents'));
-            return $pdf->download('report.pdf');
+            if ($mastery) {
+                $masteryResults = Mastery::with('users:id,firstname,lastname,middlename')
+                    ->where('mastery', $mastery)
+                    ->get();
+            }
+
+            if ($start_year && $end_year && $semester) {
+                $semesterResults = Submittals::with(['user:id,firstname,lastname,middlename', 'setDocumentData', 'masteries'])
+                    ->whereHas('setDocumentData', function ($query) use ($start_year, $end_year, $semester) {
+                        $query->where('semester', $semester)
+                            ->where('start_year', $start_year)
+                            ->where('end_year', $end_year);
+                    })->get();
+            }
+
+            if ($course_code) {
+                $courseCodeResults = Submittals::with(['user:id,firstname,lastname,middlename', 'setDocumentData', 'masteries'])
+                    ->whereHas('setDocumentData', function ($query) use ($course_code) {
+                        $query->where('course', $course_code);
+                    })->get();
+            }
+
+            $data = compact('notCompletedResults', 'semesterResults', 'courseCodeResults', 'masteryResults');
+            $data = array_filter($data);
+
+            $pdf = Pdf::loadView('reports.report', $data)->setPaper('a4', 'landscape');
+            return $pdf->download('Faculty-Submittals-Report.pdf');	
+            // return response()->json([ $semesterResults 
+            //   ], 200);
+
         } catch (\Throwable $th) {
             return response()->json(['message' => $th->getMessage()], 500);
         }
     }
-
-    public function reportsPerNotCompleted()
-    {
-        try {
-
-            $notYetCompleted = SetDocuments::with(['teachingLoad', 'submittals' => function ($query) {
-                $query->where(function ($q) {
-                    $q->where('status', '')
-                        ->orWhere('status', 'submitted');
-                });
-            }])->get();
-
-            $pdf = Pdf::loadView('reports.report', compact('notYetCompleted'));
-            return $pdf->download("report.pdf");
-        } catch (\Throwable $th) {
-            return response()->json(['message'  => $th->getMessage()], 500);
-        }
-    }
+    
 
     function documentInComplete()
     {
@@ -950,7 +904,7 @@ class AdminController
 
     function viewSubmittals()
     {
-        $submittals = Submittals::with(['user', 'setDocumentData'])->get();
+        $submittals = Submittals::with(['user', 'setDocumentData', 'masteries'])->get();
 
         return response()->json(['status' => 200, 'data' => $submittals]);
     }

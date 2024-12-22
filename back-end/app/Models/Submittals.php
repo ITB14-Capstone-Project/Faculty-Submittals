@@ -38,5 +38,10 @@ class Submittals extends Model
     {
         return $this->belongsTo(SetDocuments::class, 'document_id', 'id');
     }
+
+    public function masteries()
+    {
+        return $this->belongsTo(Mastery::class, 'user_id', 'user_id');
+    }
     
 }

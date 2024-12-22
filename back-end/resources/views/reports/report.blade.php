@@ -85,7 +85,7 @@
 </head>
 
 <body>
-    @if (isset($perSemester))
+    @if(isset($semesterResults))
         <div class="report-container">
             <div class="header">
                 <img src="{{ public_path('images/ccs-logo.png') }}" alt="Logo" class="logo">
@@ -112,7 +112,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($perSemester as $sem)
+                    @foreach ($semesterResults as $sem)
                         <tr>
                             <td>{{ $sem->setDocumentData->semester }}</td>
                             <td>{{ $sem->setDocumentData->start_year . '-' . $sem->setDocumentData->end_year }}</td>
@@ -133,7 +133,7 @@
                 </tbody>
             </table>
         </div>
-    @elseif (isset($documents))
+    @elseif(isset($courseCodeResults))
         <div class="report-container">
             <div class="header">
                 <img src="{{ public_path('images/ccs-logo.png') }}" alt="Logo" class="logo">
@@ -157,37 +157,30 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($documents as $document)
+                    @foreach ($courseCodeResults as $document)
                         <tr>
-                            <td>{{ $document->document_name }}</td>
-                            <td>{{ $document->document_description }}</td>
-                            <td>{{ $document->course }}</td>
-                            <td>{{ $document->users->lastname . ', ' . $document->users->firstname . ', ' . $document->users->middlename }}
+                            <td>{{ $document->setDocumentData->document_name }}</td>
+                            <td>{{ $document->setDocumentData->document_description }}</td>
+                            <td>{{ $document->course_code }}</td>
+                            <td>{{ $document->user->lastname . ', ' . $document->user->firstname . ', ' . $document->user->middlename }}
                             </td>
-                            <td>{{ $document->due_date }}</td>
-                            <td>{{ $document->start_year . '-' . $document->end_year }}</td>
-                            <td>{{ $document->semester }}</td>
-                            @if ($document->submittals->isEmpty())
-                                <td>Not yet submitted</td>
-                                <td>--</td>
-                                <td>--</td>
-                            @else
-                                @foreach ($document->submittals as $submittal)
-                                    <td>{{ $submittal->status ?? 'Not yet submitted' }}</td>
-                                    <td>{{ $submittal->approved_date ?? '--' }}</td>
-                                    <td>{{ $submittal->resubmission_message ?? '--' }}</td>
-                                @endforeach
-                            @endif
+                            <td>{{ $document->setDocumentData->due_date }}</td>
+                            <td>{{ $document->setDocumentData->start_year . '-' . $document->setDocumentData->end_year }}</td>
+                            <td>{{ $document->setDocumentData->semester === 'first_semester' ? 'First Semester' : 'Second Semester'  }}</td>               
+                            <td>{{ $document->status ?? 'Not yet submitted' }}</td>
+                            <td>{{ $document->approved_date ?? '--' }}</td>
+                            <td>{{ $document->resubmission_message ?? '--' }}</td>
+
                         </tr>
                     @endforeach
                 </tbody>
             </table>
         </div>
-    @elseif ($notYetCompleted)
+    @elseif (isset($notCompletedResults))
         <div class="report-container">
             <div class="header">
                 <img src="{{ public_path('images/ccs-logo.png') }}" alt="Logo" class="logo">
-                <h1>Reports for Not Yet Completed</h1>
+                <h1>Reports Per Not Yet Completed</h1>
                 <p class="report-date">Generated on:
                     {{ \Carbon\Carbon::now('Asia/Manila')->format('F j, Y @ h:i:s A') }}</p>
             </div>
@@ -201,7 +194,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($notYetCompleted as $doc)
+                    @foreach ($notCompletedResults as $doc)
                         <tr>
                             <td>{{ $doc->teachingLoad->user_id ?? '--' }}</td>
                             <td>{{ $doc->course ?? '--' }}</td>
@@ -212,6 +205,35 @@
                 </tbody>
             </table>
         </div>
+        @elseif(isset($masteryResults))
+        <div class="report-container">
+            <div class="header">
+                <img src="{{ public_path('images/ccs-logo.png') }}" alt="Logo" class="logo">
+                <h1>Reports Per Mastery</h1>
+                <p class="report-date">Generated on:
+                    {{ \Carbon\Carbon::now('Asia/Manila')->format('F j, Y @ h:i:s A') }}</p>
+            </div>
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th>Faculty ID</th>
+                        <th>Forte / Mastery</th>
+                        <th>Course Code</th>
+                        <th>Course Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($masteryResults as $master)
+                        <tr>
+                            <td>{{ $master->user_id ?? '--' }}</td>
+                            <td>{{ $master->mastery ?? '--' }}</td>
+                            <td>{{ $master->course_code ?? '--' }}</td>
+                            <td>{{ $master->course_description ?? '--' }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>   
     @endif
 
     <footer class="footer">

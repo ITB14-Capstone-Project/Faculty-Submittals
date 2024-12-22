@@ -1,83 +1,117 @@
 import React, { useState, useEffect } from "react";
 import GenerateReportsCSS from "../styles/GenerateReports.module.css";
-import SubmittedRequirementsCSS from "../styles/SubmittedRequirements.module.css";
 import { useFetchSubmittals } from "../hooks/submittals/useFetchSubmittals";
 import { useFetchTeachingLoads } from "../hooks/teaching-loads/useFetchTeachingLoads";
 import UseLoading from "../hooks/useLoading";
+import { useFetchAcademicYear } from "../hooks/academic-year/useFetchAcademicYear";
+import { ToastContainer } from "react-toastify";
+import { useToastMessage } from "../hooks/useToastMessage";
 
 const GenerateReports = () => {
-  const { submittals, notYetCompletedSubmittals, submittalsLoading } = useFetchSubmittals();
-  const { teachingLoads, teachingLoadsLoading } = useFetchTeachingLoads();
-  const [selectedYear, setSelectedYear] = useState("2023-2024");
-  const [semesterReportData, setSemesterReportData] = useState([]);
-  const [documentReportData, setDocumentReportData] = useState([]);
-  const [notYetCompletedData, setnotYetCompletedData] = useState([]);
-  const [isGeneratingBySemester, setIsGeneratingBySemester] = useState(false);
-  const [isGeneratingByDocument, setIsGeneratingByDocument] = useState(false);
-  const [isGeneratingByNotYetCompleted, setisGeneratingByNotYetCompleted] = useState(false);
+  const { notify } = useToastMessage();
+  const { submittals, submittalsLoading } = useFetchSubmittals();
+  const { teachingLoadsLoading } = useFetchTeachingLoads();
+  const { academicYear } = useFetchAcademicYear();
 
-  const formatSize = (size) => {
-    if (size >= 1073741824) {
-      return (size / 1073741824).toFixed(2) + ' GB';
-    } else if (size >= 1048576) {
-      return (size / 1048576).toFixed(2) + ' MB';
-    } else if (size >= 1024) {
-      return (size / 1024).toFixed(2) + ' KB';
-    } else {
-      return size + ' Bytes';
-    }
-  };
+  const [selectedYear, setSelectedYear] = useState("");
+  const [reportType, setReportType] = useState("");
+  const [selectedCourse, setSelectedCourse] = useState("");
+  const [selectedMastery, setSelectedMastery] = useState("");
+  const [academicYears, setAcademicYears] = useState([]);
+  const [availableCourses, setAvailableCourses] = useState([]);
+  const [availableMasteries, setAvailableMasteries] = useState([]);
+  const [isGenerating, setIsGenerating] = useState(false);
 
   useEffect(() => {
-    if (teachingLoads){
-      setDocumentReportData(teachingLoads);
-    } 
-    if (teachingLoads && teachingLoads.set_document_data) {
-      setCurrentAcademicYear(teachingLoads.set_document_data.assigned_date);
+    if (academicYear) {
+      setAcademicYears(
+        academicYear.map((ay) => ({
+          id: ay.id,
+          startYear: ay.start_year,
+          endYear: ay.end_year,
+          semester: ay.semester,
+        }))
+      );
     }
-    if(notYetCompletedSubmittals){
-      setnotYetCompletedData(notYetCompletedSubmittals);
+  }, [academicYear]);
+
+  useEffect(() => {
+    if (submittals) {
+      setAvailableCourses(
+        submittals.map((submittal) => ({
+          id: submittal.id,
+          courseCode: submittal.course_code,
+          courseDescription: submittal.masteries?.course_description || "No description available",
+        }))
+      );
     }
-  }, [submittals, teachingLoads, notYetCompletedSubmittals]);
+  }, [submittals]);
 
-  const handleSearchAndFilter = () => {
-    const filteredSemesterReportData = submittals.filter((field) => {
-      const [startYear, endYear] = selectedYear.split("-").map(Number);
-      const submissionYear = new Date(field.submitted_date).getFullYear();
+  useEffect(() => {
+    if (submittals) {
+      const masteries = submittals
+        .map((submittal) => ({
+          id: submittal.id,
+          mastery: submittal.masteries?.mastery || "No mastery available",
+        }));
 
-      return submissionYear >= startYear && submissionYear <= endYear;
-    });
-
-    setSemesterReportData(filteredSemesterReportData);
-  };
+      setAvailableMasteries(masteries);
+    } else {
+      setAvailableMasteries([]);
+    }
+  }, [submittals]);
 
   const handleYearChange = (event) => {
     setSelectedYear(event.target.value);
-    handleSearchAndFilter(); 
   };
 
-  const generateReport = async (url, filename, setIsGenerating) => {
+  const handleReportTypeChange = (event) => {
+    setReportType(event.target.value);
+  };
+
+  const handleCourseChange = (event) => {
+    setSelectedCourse(event.target.value);
+    setSelectedMastery(""); // Reset mastery when course changes
+  };
+
+  const handleMasteryChange = (event) => {
+    setSelectedMastery(event.target.value);
+  };
+
+  const generateConsolidatedReport = async () => {
     setIsGenerating(true);
     try {
-      const response = await fetch(url, {
-        method: "GET", 
+      const selectedAcademicYear = academicYears.find(
+        (ay) => `${ay.startYear}-${ay.endYear}` === selectedYear
+      );
+
+      const response = await fetch(`${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/generate-report`, {
+        method: "POST",
         headers: {
-          Authorization: `Bearer ${localStorage.getItem('token')}`,
-          Accept: "application/pdf , application/json"
-        }
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+          Accept: "application/pdf",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          semester: selectedAcademicYear?.semester,
+          start_year: selectedAcademicYear?.startYear,
+          end_year: selectedAcademicYear?.endYear,
+          course_code: selectedCourse,
+          mastery: selectedMastery,
+          not_completed: reportType === "not_completed",
+        }),
       });
 
       if (!response.ok) {
         const data = await response.json();
-        console.log(Object.values(data));
+        notify('error', String(Object.values(data)));
         return;
       }
-
       const blob = await response.blob();
       const urlObj = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = urlObj;
-      link.setAttribute("download", filename);
+      link.setAttribute("download", "Faculty-Submittals-Report.pdf");
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -89,151 +123,87 @@ const GenerateReports = () => {
     }
   };
 
-  const generateReportBySemester = () => {
-    generateReport(
-      `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/report-per-semester`,
-      "semester-report.pdf",
-      setIsGeneratingBySemester
-    );
+  const isGenerateButtonDisabled = () => {
+    const selectedCount = [selectedYear, reportType, selectedCourse, selectedMastery].filter(Boolean).length;
+    return selectedCount > 1;
   };
-
-  const generateReportByDocument = () => {
-    generateReport(
-      `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/report-per-document`,
-      "document-report.pdf",
-      setIsGeneratingByDocument
-    );
-  };
-
-  const generateReportByNotYetCompleted = () => {
-    generateReport(
-      `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/report-per-not-completed`,
-      "not-yet-completed-report.pdf",
-      setisGeneratingByNotYetCompleted
-    );
-  };
-
-  useEffect(() => {
-    handleSearchAndFilter();
-  }, [selectedYear, submittals]);
 
   if (submittalsLoading || teachingLoadsLoading) return <UseLoading />;
 
   return (
-    <>
-      <div className={GenerateReportsCSS["generate-reports-container"]}>
-        <h1>Reports by Semester</h1>
-        <div className={GenerateReportsCSS["course-list-controls"]}>
-          <div className="year-select">
-            <label>Select Academic Year</label>
-            <select
-              id="year-select"
-              value={selectedYear}
-              onChange={handleYearChange}
-            >
-              <option value="2023-2024">2023-2024</option>
-              <option value="2022-2023">2022-2023</option>
-            </select>
+    <div className={GenerateReportsCSS["generate-reports-container"]}>
+      <ToastContainer />
+      <h1>Generate Reports</h1>
+      <div className={GenerateReportsCSS["form-container"]}>
+        {[
+          {
+            label: "Select Academic Year",
+            onChange: handleYearChange,
+            type: "select",
+            options: academicYears.map((ay) => ({
+              key: ay.id,
+              value: `${ay.startYear}-${ay.endYear}`,
+              label: `${ay.startYear}-${ay.endYear} - ${
+                ay.semester === "first_semester" ? "First Semester" : "Second Semester"
+              }`,
+            })),
+          },
+          {
+            label: "Select Report Type",
+            value: reportType,
+            onChange: handleReportTypeChange,
+            type: "select",
+            options: [
+              { value: "not_completed", label: "Not Yet Completed" },
+            ],
+          },
+          {
+            label: "Select Course Code",
+            value: selectedCourse,
+            onChange: handleCourseChange,
+            type: "select",
+            options: availableCourses.map((course) => ({
+              key: course.id,
+              value: course.courseCode,
+              label: `${course.courseCode} - ${course.courseDescription}`,
+            })),
+          },
+          {
+            label: "Select Mastery",
+            onChange: handleMasteryChange,
+            type: "select",
+            options: availableMasteries.map((mastery) => ({
+              key: mastery.id,
+              value: mastery.mastery,
+              label: mastery.mastery,
+            })),
+          },
+        ].map(({ label, value, onChange, type, options }, index) => (
+          <div className={GenerateReportsCSS["form-group"]} key={index}>
+            <label>{label}</label>
+            {type === "select" ? (
+              <select value={value} onChange={onChange}>
+                <option value="">Select...</option>
+                {options.map(({ key, value, label }) => (
+                  <option key={key || value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <input type="text" value={value} onChange={onChange} placeholder="Enter value" />
+            )}
           </div>
-        </div>
-
-        <table className={GenerateReportsCSS["reports-table"]}>
-          <thead>
-            <tr>
-              <th>Document Name</th>
-              <th>Description</th>
-              <th>File Name</th>
-              <th>File Size</th>
-            </tr>
-          </thead>
-          <tbody>
-            {semesterReportData.map((field, index) => (
-              <tr key={index}>
-                <td>{field.set_document_data.document_name}</td>
-                <td>{field.set_document_data.document_description}</td>
-                <td>{field.document_name}</td>
-                <td>{formatSize(field.size)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-
-        <button
-          onClick={generateReportBySemester}
-          disabled={isGeneratingBySemester}
-          className={GenerateReportsCSS["generate-button"]}
-        >
-          {isGeneratingBySemester ? "Generating Report..." : "Download PDF Report"}
-        </button>
+        ))}
       </div>
-
-      <div className={GenerateReportsCSS["generate-reports-container"]}>
-        <h2>Reports by Document</h2>
-
-        <table className={GenerateReportsCSS["reports-table"]}>
-          <thead>
-            <tr>
-              <th>Course</th>
-              <th>Faculty ID</th>
-              <th>Full Name</th>
-              <th>Email</th>
-            </tr>
-          </thead>
-          <tbody>
-            {documentReportData.map((field, index) => (
-              <tr key={index}>
-                <td>{field.course}</td>
-                <td>{field.user_id}</td>
-                <td>{`${field.users?.firstname} ${field.users?.lastname}`}</td>
-                <td>{field.users?.email}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-
-        <button
-          onClick={generateReportByDocument}
-          disabled={isGeneratingByDocument}
-          className={GenerateReportsCSS["generate-button"]}
-        >
-          {isGeneratingByDocument ? "Generating Report..." : "Download PDF Report"}
-        </button>
-      </div>
-
-      <div className={GenerateReportsCSS["generate-reports-container"]}>
-        <h2>Reports by Not Yet Completed</h2>
-
-        <table className={GenerateReportsCSS["reports-table"]}>
-          <thead>
-            <tr>
-              <th>Course</th>
-              <th>Faculty ID</th>
-              <th>Email</th>
-              <th>Remarks</th>
-            </tr>
-          </thead>
-          <tbody>
-            {notYetCompletedData.map((field, index) => (
-              <tr key={index}>
-                <td>{field.course}</td>
-                <td>{field.teaching_load?.user_id}</td>
-                <td>{field.teaching_load?.email}</td>
-                <td>{field.submittals.length > 0 ? field.submittals.map(val => val.status).join(", ") : "Not Yet Submitted"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-
-        <button
-          onClick={generateReportByNotYetCompleted}
-          disabled={isGeneratingByNotYetCompleted}
-          className={GenerateReportsCSS["generate-button"]}
-        >
-          {isGeneratingByNotYetCompleted ? "Generating Report..." : "Download PDF Report"}
-        </button>
-      </div>
-      </>
-
+      <button
+        onClick={generateConsolidatedReport}
+        disabled={isGenerating || isGenerateButtonDisabled()}
+        className={GenerateReportsCSS["generate-button"]}
+      >
+        {isGenerating ? "Generating..." : "Download PDF Report"}
+      </button>
+    </div>
   );
 };
 
