@@ -7,20 +7,22 @@ import { useFetchAcademicYear } from "../hooks/academic-year/useFetchAcademicYea
 import { ToastContainer } from "react-toastify";
 import { useToastMessage } from "../hooks/useToastMessage";
 import Multiselect from 'multiselect-react-dropdown';
+import { useFetchMastery } from "../hooks/mastery/useFetchMastery";
 
 const GenerateReports = () => {
   const { notify } = useToastMessage();
   const { submittals, submittalsLoading } = useFetchSubmittals();
+  const { distinctMasteryData } = useFetchMastery()
   const { teachingLoadsLoading } = useFetchTeachingLoads();
   const { academicYear } = useFetchAcademicYear();
 
   // Use arrays for multi-select, and a single value for single-select
   const [selectedYear, setSelectedYear] = useState(null); // Single selection for Academic Year
   const [reportType, setReportType] = useState([]); // Single selection for Report Type
-  const [selectedCourse, setSelectedCourse] = useState([]); // Multi-select for Course Codes
+  const [selectedDocumentName, setSelectedDocumentName] = useState([]); // Multi-select for Course Codes
   const [selectedMastery, setSelectedMastery] = useState([]); // Multi-select for Mastery
   const [academicYears, setAcademicYears] = useState([]);
-  const [availableCourses, setAvailableCourses] = useState([]);
+  const [availableDocuments, setAvailableDocuments] = useState([]);
   const [availableMasteries, setAvailableMasteries] = useState([]);
   const [isGenerating, setIsGenerating] = useState(false);
 
@@ -39,11 +41,10 @@ const GenerateReports = () => {
 
   useEffect(() => {
     if (submittals) {
-      setAvailableCourses(
+      setAvailableDocuments(
         submittals.map((submittal) => ({
           id: submittal.id,
-          courseCode: submittal.course_code || '',
-          courseDescription: submittal.masteries?.course_description || '' ,
+          documentName: submittal.set_document_data?.document_name || '',
         }))
       );
     }
@@ -51,29 +52,30 @@ const GenerateReports = () => {
   }, [submittals]);
 
   useEffect(() => {
-    if (submittals) {
-      const masteries = submittals.map((submittal) => ({
-        id: submittal.id,
-        mastery: submittal.masteries?.mastery  || '',
+    if (distinctMasteryData) {
+      const masteries = distinctMasteryData.map((master) => ({
+        id: master.id,
+        mastery: master.mastery  || '',
       }));
       setAvailableMasteries(masteries);
     } else {
       setAvailableMasteries([]);
     }
-  }, [submittals]);
+  }, [distinctMasteryData]);
 
   const generateConsolidatedReport = async () => {
     setIsGenerating(true);
     try {
       const data = {
-        semester: selectedYear?.[0]?.value?.semester || '',
-        start_year: selectedYear?.[0]?.value?.startYear || '',
-        end_year: selectedYear?.[0]?.value?.endYear || '',
-        course_code: selectedCourse?.map(course => course.value).join(",") || '',
-        mastery: selectedMastery?.map(mastery => mastery.value).join(",") || '',
-        not_completed: reportType?.[0]?.value === "not_completed" || '',
+        semester: selectedYear.map((val) => val.value?.semester).filter(Boolean), 
+        start_year: selectedYear.map((val) => val.value?.startYear).filter(Boolean), 
+        end_year: selectedYear.map((val) => val.value?.endYear).filter(Boolean), 
+        document_name: selectedDocumentName?.map((doc) => doc.value).filter(Boolean), 
+        mastery: selectedMastery?.map((mastery) => mastery.value).filter(Boolean), 
+        not_completed: reportType?.map((report) => report.value).filter(Boolean),
+        
       };
-
+      // console.log(data)
       const response = await fetch(`${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/generate-report`, {
         method: "POST",
         headers: {
@@ -107,7 +109,7 @@ const GenerateReports = () => {
   };
 
   const isGenerateButtonDisabled = () => {
-    const selectedCount = [selectedYear, reportType, selectedCourse.length, selectedMastery.length].filter(Boolean).length;
+    const selectedCount = [selectedYear, reportType, selectedDocumentName.length, selectedMastery.length].filter(Boolean).length;
     return selectedCount <= 1;
   };
 
@@ -140,15 +142,15 @@ const GenerateReports = () => {
             options: [{ value: "not_completed", label: "Not Yet Completed" }],
           },
           {
-            label: "Select Course Code",
-            value: selectedCourse,
-            onChange: setSelectedCourse,
+            label: "Select Document",
+            value: selectedDocumentName,
+            onChange: setSelectedDocumentName,
             type: "multiselect",
             isMulti: true,
-            options: availableCourses.map((course) => ({
+            options: availableDocuments.map((course) => ({
               key: course.id,
-              value: course.courseCode,
-              label: `${course.courseCode} - ${course.courseDescription}`,
+              value: course.documentName,
+              label: course.documentName,
             })),
           },
           {

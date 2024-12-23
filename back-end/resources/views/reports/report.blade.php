@@ -114,7 +114,7 @@
                 <tbody>
                     @foreach ($semesterResults as $sem)
                         <tr>
-                            <td>{{ $sem->setDocumentData->semester }}</td>
+                            <td>{{ $sem->setDocumentData->semester === 'first_semester' ? 'First Semester' : 'Second Semester' }}</td>
                             <td>{{ $sem->setDocumentData->start_year . '-' . $sem->setDocumentData->end_year }}</td>
                             <td>{{ $sem->user->lastname }}, {{ $sem->user->firstname }} {{ $sem->user->middlename }}
                             </td>
@@ -133,7 +133,7 @@
                 </tbody>
             </table>
         </div>
-    @elseif(isset($courseCodeResults))
+    @elseif(isset($documentNameResults))
         <div class="report-container">
             <div class="header">
                 <img src="{{ public_path('images/ccs-logo.png') }}" alt="Logo" class="logo">
@@ -157,7 +157,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($courseCodeResults as $document)
+                    @foreach ($documentNameResults as $document)
                         <tr>
                             <td>{{ $document->setDocumentData->document_name }}</td>
                             <td>{{ $document->setDocumentData->document_description }}</td>

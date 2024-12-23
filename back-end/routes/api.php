@@ -70,6 +70,7 @@ Route::middleware("auth:sanctum")->group(function(){
             Route::put('units/{id}', [AdminController::class, 'editUnits']);
             Route::delete('units/{id}', [AdminController::class, 'deleteUnits']);
 
+            Route::get('distinct-mastery', [AdminController::class, 'viewUniqueMastery']);
             Route::get('mastery', [AdminController::class, 'viewMastery']);
             Route::post('mastery', [AdminController::class, 'createMastery']);
             Route::put('mastery/{id}', [AdminController::class, 'editMastery']);

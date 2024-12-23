@@ -31,52 +31,59 @@ class AdminController
             $semester = $request->input('semester');
             $start_year = $request->input('start_year');
             $end_year = $request->input('end_year');
-            $course_code = $request->input('course_code');
+            $document_name = $request->input('document_name');
             $notCompleted = $request->input('not_completed');
             $mastery = $request->input('mastery');
-
+        
             $notCompletedResults = null;
             $masteryResults = null;
             $semesterResults = null;
-            $courseCodeResults = null;
-
-            if ($notCompleted) {
+            $documentNameResults = null;
+        
+            // Fetch results for 'notCompleted' condition
+            if (!empty($notCompleted) && !in_array('', $notCompleted)) {
                 $notCompletedResults = SetDocuments::with(['users:id,firstname,lastname,middlename', 'teachingLoad', 
                 'submittals' => function ($query) {
                     $query->whereIn('status', ['submitted', 'resubmission', null]);
                 }])->get();
             }
-
-            if ($mastery) {
+        
+            // Fetch results for 'mastery' condition
+            if (!empty($mastery) && !in_array('', $mastery)) {
                 $masteryResults = Mastery::with('users:id,firstname,lastname,middlename')
-                    ->where('mastery', $mastery)
+                    ->whereIn('mastery', $mastery)
                     ->get();
             }
-
-            if ($start_year && $end_year && $semester) {
+        
+            // Fetch results for semester, start_year, end_year condition
+            if (!empty($start_year) && !empty($end_year) && !empty($semester) &&
+               !in_array('', $start_year) && !in_array('', $end_year) && !in_array('', $semester)) {
                 $semesterResults = Submittals::with(['user:id,firstname,lastname,middlename', 'setDocumentData', 'masteries'])
                     ->whereHas('setDocumentData', function ($query) use ($start_year, $end_year, $semester) {
-                        $query->where('semester', $semester)
-                            ->where('start_year', $start_year)
-                            ->where('end_year', $end_year);
+                        $query->whereIn('semester', $semester)
+                            ->whereIn('start_year', $start_year)
+                            ->whereIn('end_year', $end_year);
                     })->get();
             }
-
-            if ($course_code) {
-                $courseCodeResults = Submittals::with(['user:id,firstname,lastname,middlename', 'setDocumentData', 'masteries'])
-                    ->whereHas('setDocumentData', function ($query) use ($course_code) {
-                        $query->where('course', $course_code);
+        
+            // Fetch results for multiple document names efficiently using whereIn()
+            if (!empty($document_name) && !in_array('', $document_name)) {
+                $documentNameResults = Submittals::with(['user:id,firstname,lastname,middlename', 'setDocumentData', 'masteries'])
+                    ->whereHas('setDocumentData', function ($query) use ($document_name) {           
+                        $query->whereIn('document_name', $document_name);
                     })->get();
             }
-
-            $data = compact('notCompletedResults', 'semesterResults', 'courseCodeResults', 'masteryResults');
-            $data = array_filter($data);
+        
+            // Prepare data for response
+            $data = compact('notCompletedResults', 'semesterResults', 'documentNameResults', 'masteryResults');
+            $data = array_filter($data);  
+        
             DB::commit();
-
+        
+         
+            // return response()->json([ 'data' => $data ], 200);
             $pdf = Pdf::loadView('reports.report', $data)->setPaper('a4', 'landscape');
             return $pdf->download('Faculty-Submittals-Report.pdf');	
-            // return response()->json([ $semesterResults 
-            //   ], 200);
 
         } catch (\Throwable $th) {
             DB::rollback();
@@ -1268,6 +1275,21 @@ class AdminController
         } catch (\Throwable $th) {
             DB::rollBack();
 
+            return response()->json(['error' => $th->getMessage()], 500);
+        }
+    }
+
+    public function viewUniqueMastery()
+    {
+        try {
+            $model = Mastery::select('user_id','mastery')->with(['users' => function ($query) {
+                $query->select('id', 'lastname', 'firstname', 'middlename');
+            }])
+            ->distinct('mastery')
+            ->get();
+
+            return response()->json(['data' => $model], 200);
+        } catch (\Throwable $th) {
             return response()->json(['error' => $th->getMessage()], 500);
         }
     }
