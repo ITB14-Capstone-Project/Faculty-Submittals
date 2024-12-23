@@ -10,10 +10,8 @@ import { useFetchSetDocuments } from "../hooks/set-documents/useFetchSetDocument
 import { useFormatDate } from "../hooks/useFormatDate";
 import { useSearchBar } from "../hooks/useSearchBar";
 
-import picture1 from '../images/hierarchy-faculty-2.png'
-import picture2 from '../images/hierarchy-faculty-1.png'
-import picture3 from '../images/hierarchy-faculty-3.png'
 
+import OrgChart from '../hooks/OrgChart';
 import ProgressBar from '../hooks/ProgressBar';
 import { useFetchUsers } from "../hooks/users/useFetchUsers";
 import { AuthContext } from '../minor_class/Faculty_UI';
@@ -21,7 +19,6 @@ import { useOpenDocument } from '../hooks/usePreviewDocument';
 import { useNavigate } from "react-router-dom";
 import { useFetchSubmittals } from "../hooks/submittals/useFetchSubmittals";
 import { useRemindtoSubmit } from "../hooks/notifications/useRemindtoSubmit";
-
 import { ToastContainer } from "react-toastify";
 
 const Dashboard = ({ type }) => {
@@ -33,13 +30,12 @@ const Dashboard = ({ type }) => {
 
   const { getFilteredData } = useSearchBar();
   const [searchTerm, setSearchTerm] = useState("");
-
   const { users, fetchUsersLoading} = useFetchUsers();
   const { setDocuments, documentsLoading } = useFetchSetDocuments();
   const  { submittals, submittalsLoading } = useFetchSubmittals()
   const { remindToSubmit } = useRemindtoSubmit()
   const [ isModalOpen , setisModalOpen ] = useState(false)
-  
+
   const { formatDate } = useFormatDate();
   const { setdocumentPath } = useOpenDocument();
 
@@ -471,7 +467,49 @@ const Dashboard = ({ type }) => {
       },
     },
   };
-  
+  const data = {
+    name: users.find(user => user.role === "admin_dean")?.firstname + " " + users.find(user => user.role === "admin_dean")?.lastname || "Dean",
+    position: "Dean",
+    employment_status: users.find(user => user.role === "admin_dean")?.employment_status || "No status",
+    mastery: users.find(user => user.role === "admin_dean")?.masteries?.mastery || "No mastery",
+    program: users.find(user => user.role === "admin_dean")?.program || "No program",
+    children: [
+      { 
+        name: users.find(user => user.role === "admin_secretary")?.firstname + " " + users.find(user => user.role === "admin_secretary")?.lastname || "Secretary",
+        position: "Secretary",
+        employment_status: users.find(user => user.role === "admin_secretary")?.employment_status || "No status",
+        mastery: users.find(user => user.role === "admin_secretary")?.masteries?.mastery || "No mastery",
+        program: users.find(user => user.role === "admin_secretary")?.program || "No program",
+        children: users
+          .filter(user => user.role === "faculty_member")
+          .map(faculty => ({
+            name: `${faculty.firstname} ${faculty.lastname}`,
+            position: faculty.role,
+            employment_status: faculty.employment_status || "No status",
+            mastery: faculty.masteries?.mastery || "No mastery",
+            program: faculty.program || "No program"
+          }))
+      },
+      ...users
+        .filter(user => user.role === "admin_department_chair")
+        .map(departmentChair => ({
+          name: `${departmentChair.firstname} ${departmentChair.lastname}`,
+          position: "Department Chair",
+          employment_status: departmentChair.employment_status || "No status",
+          mastery: departmentChair.masteries?.mastery || "No mastery",
+          program: departmentChair.program || "No program",
+          children: users
+            .filter(user => user.role === "faculty_member" && user.program === departmentChair.program)
+            .map(faculty => ({
+              name: `${faculty.firstname} ${faculty.lastname}`,
+              position: faculty.role,
+              employment_status: faculty.employment_status || "No status",
+              mastery: faculty.masteries?.mastery || "No mastery",
+              program: faculty.program || "No program"
+            }))
+        }))
+    ],
+  };
   if (documentsLoading || submittalsLoading || fetchUsersLoading) return <UseLoading />;
   if (submittals === 0 || setDocuments === 0 || users === 0) return <NoRecordsFound />;
 
@@ -496,6 +534,10 @@ const Dashboard = ({ type }) => {
           <div className={DashboardCSS["dashboard-card"]}>
             <div className={DashboardCSS["bar-chart-container"]}>
               <Bar data={barChart2} options={barChartOption2} />
+            </div>
+            <div> 
+              <h1>Organization Chart</h1>
+              <OrgChart data={data} />
             </div>
         </div>
         </div>
@@ -567,49 +609,6 @@ const Dashboard = ({ type }) => {
         </div>
       )}
 
-
-      <div className={DashboardCSS["table-container"]}>
-        
-    <div className={DashboardCSS.dashboard} style={{ marginTop:'10rem', textAlign: 'center'  }}>
-        <label htmlFor="video-tutorial" className={DashboardCSS["matrics-title"]}>
-          Faculty Hierarchy
-        </label>
-    
-        <div className={DashboardCSS['image-container']}>
-          <div className={DashboardCSS["image-item"]}>
-            <img
-              className={DashboardCSS['image']}
-              src={picture1}
-              height="500px"
-            />
-            {/* <p className={DashboardCSS['image-caption']}>VPAA, DEPT-CHAIR,SECRETARY</p> */}
-          </div>
-
-          <div className={DashboardCSS["image-item"]}>
-            <img
-              className={DashboardCSS["image"]}
-              src={picture2}
-              height="500px"
-            />
-            {/* <p className={DashboardCSS["image-caption"]}>Dean, Faculty Members (2)</p> */}
-          </div>
-
-          <div className={DashboardCSS["image-item"]}>
-            <img
-              className={DashboardCSS["image"]}
-              src={picture3}
-              height="500px"
-            />
-            {/* <p className={DashboardCSS["image-caption"]}>Faculty Members (2)</p> */}
-          </div>
-        </div>
-
-      </div>
-        <p className={DashboardCSS["matrics-title"]}>
-          {`Table Matrices for ${isAdmin ? "Faculty" : "Your"} Submittal Details`}
-        </p>
-
-      </div>
     
     </div>
 

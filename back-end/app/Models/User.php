@@ -26,5 +26,7 @@ class User extends Authenticatable
         'units_lecture'
     ];
 
-  
+  public function masteries(){
+    return $this->hasOne(Mastery::class, 'user_id', 'id');
+  }
 }

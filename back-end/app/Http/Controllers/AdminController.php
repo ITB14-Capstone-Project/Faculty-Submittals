@@ -26,6 +26,7 @@ class AdminController
     public function consolidatedReports(Request $request)
     {
         try {
+            DB::beginTransaction();
 
             $semester = $request->input('semester');
             $start_year = $request->input('start_year');
@@ -70,6 +71,7 @@ class AdminController
 
             $data = compact('notCompletedResults', 'semesterResults', 'courseCodeResults', 'masteryResults');
             $data = array_filter($data);
+            DB::commit();
 
             $pdf = Pdf::loadView('reports.report', $data)->setPaper('a4', 'landscape');
             return $pdf->download('Faculty-Submittals-Report.pdf');	
@@ -77,6 +79,7 @@ class AdminController
             //   ], 200);
 
         } catch (\Throwable $th) {
+            DB::rollback();
             return response()->json(['message' => $th->getMessage()], 500);
         }
     }
@@ -158,7 +161,7 @@ class AdminController
     {
         try {
 
-            $data = User::select(
+            $data = User::with('masteries:id,user_id,mastery')->select(
                 'id',
                 'firstname',
                 'lastname',
