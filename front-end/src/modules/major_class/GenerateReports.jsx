@@ -42,18 +42,19 @@ const GenerateReports = () => {
       setAvailableCourses(
         submittals.map((submittal) => ({
           id: submittal.id,
-          courseCode: submittal.course_code,
-          courseDescription: submittal.masteries?.course_description ,
+          courseCode: submittal.course_code || '',
+          courseDescription: submittal.masteries?.course_description || '' ,
         }))
       );
     }
+   
   }, [submittals]);
 
   useEffect(() => {
     if (submittals) {
       const masteries = submittals.map((submittal) => ({
         id: submittal.id,
-        mastery: submittal.masteries?.mastery ,
+        mastery: submittal.masteries?.mastery  || '',
       }));
       setAvailableMasteries(masteries);
     } else {
@@ -65,14 +66,14 @@ const GenerateReports = () => {
     setIsGenerating(true);
     try {
       const data = {
-        semester: selectedYear[0].value.semester,
-        start_year: selectedYear[0].value.startYear,
-        end_year: selectedYear[0].value.endYear,
-        course_code: selectedCourse.map(course => course.value).join(","),
-        mastery: selectedMastery.map(mastery => mastery.value).join(","),
-        not_completed: reportType.map(val=>val.value).toString() === "not_completed",
+        semester: selectedYear?.[0]?.value?.semester || '',
+        start_year: selectedYear?.[0]?.value?.startYear || '',
+        end_year: selectedYear?.[0]?.value?.endYear || '',
+        course_code: selectedCourse?.map(course => course.value).join(",") || '',
+        mastery: selectedMastery?.map(mastery => mastery.value).join(",") || '',
+        not_completed: reportType?.[0]?.value === "not_completed" || '',
       };
-     
+
       const response = await fetch(`${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/generate-report`, {
         method: "POST",
         headers: {
@@ -158,8 +159,8 @@ const GenerateReports = () => {
             isMulti: true,
             options: availableMasteries.map((mastery) => ({
               key: mastery.id,
-              value: mastery.mastery,
-              label: mastery.mastery,
+              value: mastery?.mastery,
+              label: mastery?.mastery,
             })),
           },
         ].map(({ label, value, onChange, isMulti, type, options }, index) => (
@@ -187,7 +188,7 @@ const GenerateReports = () => {
 
       <button
         onClick={generateConsolidatedReport}
-        disabled={isGenerating || isGenerateButtonDisabled()}
+        disabled={isGenerateButtonDisabled()}
         className={GenerateReportsCSS["generate-button"]}
       >
         {isGenerating ? "Generating..." : "Download PDF Report"}
