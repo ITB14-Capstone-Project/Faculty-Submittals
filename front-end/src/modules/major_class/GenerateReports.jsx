@@ -6,6 +6,7 @@ import UseLoading from "../hooks/useLoading";
 import { useFetchAcademicYear } from "../hooks/academic-year/useFetchAcademicYear";
 import { ToastContainer } from "react-toastify";
 import { useToastMessage } from "../hooks/useToastMessage";
+import Multiselect from 'multiselect-react-dropdown';
 
 const GenerateReports = () => {
   const { notify } = useToastMessage();
@@ -13,10 +14,11 @@ const GenerateReports = () => {
   const { teachingLoadsLoading } = useFetchTeachingLoads();
   const { academicYear } = useFetchAcademicYear();
 
-  const [selectedYear, setSelectedYear] = useState("");
-  const [reportType, setReportType] = useState("");
-  const [selectedCourse, setSelectedCourse] = useState("");
-  const [selectedMastery, setSelectedMastery] = useState("");
+  // Use arrays for multi-select, and a single value for single-select
+  const [selectedYear, setSelectedYear] = useState(null); // Single selection for Academic Year
+  const [reportType, setReportType] = useState([]); // Single selection for Report Type
+  const [selectedCourse, setSelectedCourse] = useState([]); // Multi-select for Course Codes
+  const [selectedMastery, setSelectedMastery] = useState([]); // Multi-select for Mastery
   const [academicYears, setAcademicYears] = useState([]);
   const [availableCourses, setAvailableCourses] = useState([]);
   const [availableMasteries, setAvailableMasteries] = useState([]);
@@ -41,7 +43,7 @@ const GenerateReports = () => {
         submittals.map((submittal) => ({
           id: submittal.id,
           courseCode: submittal.course_code,
-          courseDescription: submittal.masteries?.course_description || "No description available",
+          courseDescription: submittal.masteries?.course_description ,
         }))
       );
     }
@@ -49,42 +51,28 @@ const GenerateReports = () => {
 
   useEffect(() => {
     if (submittals) {
-      const masteries = submittals
-        .map((submittal) => ({
-          id: submittal.id,
-          mastery: submittal.masteries?.mastery || "No mastery available",
-        }));
-
+      const masteries = submittals.map((submittal) => ({
+        id: submittal.id,
+        mastery: submittal.masteries?.mastery ,
+      }));
       setAvailableMasteries(masteries);
     } else {
       setAvailableMasteries([]);
     }
   }, [submittals]);
 
-  const handleYearChange = (event) => {
-    setSelectedYear(event.target.value);
-  };
-
-  const handleReportTypeChange = (event) => {
-    setReportType(event.target.value);
-  };
-
-  const handleCourseChange = (event) => {
-    setSelectedCourse(event.target.value);
-    setSelectedMastery(""); // Reset mastery when course changes
-  };
-
-  const handleMasteryChange = (event) => {
-    setSelectedMastery(event.target.value);
-  };
-
   const generateConsolidatedReport = async () => {
     setIsGenerating(true);
     try {
-      const selectedAcademicYear = academicYears.find(
-        (ay) => `${ay.startYear}-${ay.endYear}` === selectedYear
-      );
-
+      const data = {
+        semester: selectedYear[0].value.semester,
+        start_year: selectedYear[0].value.startYear,
+        end_year: selectedYear[0].value.endYear,
+        course_code: selectedCourse.map(course => course.value).join(","),
+        mastery: selectedMastery.map(mastery => mastery.value).join(","),
+        not_completed: reportType.map(val=>val.value).toString() === "not_completed",
+      };
+     
       const response = await fetch(`${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/generate-report`, {
         method: "POST",
         headers: {
@@ -92,21 +80,15 @@ const GenerateReports = () => {
           Accept: "application/pdf",
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-          semester: selectedAcademicYear?.semester,
-          start_year: selectedAcademicYear?.startYear,
-          end_year: selectedAcademicYear?.endYear,
-          course_code: selectedCourse,
-          mastery: selectedMastery,
-          not_completed: reportType === "not_completed",
-        }),
+        body: JSON.stringify(data),
       });
 
       if (!response.ok) {
         const data = await response.json();
-        notify('error', String(Object.values(data)));
+        notify("error", String(Object.values(data)));
         return;
       }
+
       const blob = await response.blob();
       const urlObj = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
@@ -124,8 +106,8 @@ const GenerateReports = () => {
   };
 
   const isGenerateButtonDisabled = () => {
-    const selectedCount = [selectedYear, reportType, selectedCourse, selectedMastery].filter(Boolean).length;
-    return selectedCount > 1;
+    const selectedCount = [selectedYear, reportType, selectedCourse.length, selectedMastery.length].filter(Boolean).length;
+    return selectedCount <= 1;
   };
 
   if (submittalsLoading || teachingLoadsLoading) return <UseLoading />;
@@ -138,30 +120,30 @@ const GenerateReports = () => {
         {[
           {
             label: "Select Academic Year",
-            onChange: handleYearChange,
-            type: "select",
+            value: selectedYear,
+            onChange: setSelectedYear,
+            type: "multiselect",
+            isMulti: false,
             options: academicYears.map((ay) => ({
               key: ay.id,
-              value: `${ay.startYear}-${ay.endYear}`,
-              label: `${ay.startYear}-${ay.endYear} - ${
-                ay.semester === "first_semester" ? "First Semester" : "Second Semester"
-              }`,
+              value: ay,
+              label: `${ay.startYear}-${ay.endYear} - ${ay.semester === "first_semester" ? "First Semester" : "Second Semester"}`,
             })),
           },
           {
             label: "Select Report Type",
             value: reportType,
-            onChange: handleReportTypeChange,
-            type: "select",
-            options: [
-              { value: "not_completed", label: "Not Yet Completed" },
-            ],
+            onChange: setReportType,
+            type: "multiselect",
+            isMulti: false,
+            options: [{ value: "not_completed", label: "Not Yet Completed" }],
           },
           {
             label: "Select Course Code",
             value: selectedCourse,
-            onChange: handleCourseChange,
-            type: "select",
+            onChange: setSelectedCourse,
+            type: "multiselect",
+            isMulti: true,
             options: availableCourses.map((course) => ({
               key: course.id,
               value: course.courseCode,
@@ -170,32 +152,39 @@ const GenerateReports = () => {
           },
           {
             label: "Select Mastery",
-            onChange: handleMasteryChange,
-            type: "select",
+            value: selectedMastery,
+            onChange: setSelectedMastery,
+            type: "multiselect",
+            isMulti: true,
             options: availableMasteries.map((mastery) => ({
               key: mastery.id,
               value: mastery.mastery,
               label: mastery.mastery,
             })),
           },
-        ].map(({ label, value, onChange, type, options }, index) => (
+        ].map(({ label, value, onChange, isMulti, type, options }, index) => (
           <div className={GenerateReportsCSS["form-group"]} key={index}>
             <label>{label}</label>
-            {type === "select" ? (
-              <select value={value} onChange={onChange}>
-                <option value="">Select...</option>
-                {options.map(({ key, value, label }) => (
-                  <option key={key || value} value={value}>
-                    {label}
-                  </option>
-                ))}
-              </select>
+            {type === "multiselect" ? (
+              <Multiselect
+                options={options}
+                selectedValues={value}
+                onSelect={onChange}
+                onRemove={onChange}
+                displayValue="label"
+                placeholder="Select..."
+                closeIcon="cancel"
+                showCheckbox={true}
+                isObject={true}
+                isMulti={isMulti}
+              />
             ) : (
-              <input type="text" value={value} onChange={onChange} placeholder="Enter value" />
+              <input type="text" value={value} onChange={(e) => onChange(e.target.value)} placeholder="Enter value" />
             )}
           </div>
         ))}
       </div>
+
       <button
         onClick={generateConsolidatedReport}
         disabled={isGenerating || isGenerateButtonDisabled()}
