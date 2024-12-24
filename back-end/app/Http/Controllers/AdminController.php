@@ -343,7 +343,7 @@ class AdminController
         //  ->selectRaw('MIN(id) as id , course')
         //  ->groupBy('course')   
 
-        $data = TeachingLoad::with("users")
+        $data = TeachingLoad::with("users:id,firstname,lastname,middlename", 'courses:course_code,units_laboratory,units_lecture')
             ->select('id', 'user_id', 'course', 'course_description')
             ->get();
 
@@ -514,7 +514,8 @@ class AdminController
     {
         $data = TeachingLoad::with(['users' => function($query)  {
             $query->select('id', 'units_laboratory', 'units_lecture', 'program');
-        }])->select('user_id', 'course', 'course_description', 'assigned_by', 'assigned_date')
+        }, 'courses:course_code,units_lecture,units_laboratory'])
+          ->select('user_id', 'course', 'course_description', 'assigned_by', 'assigned_date')
           ->where('email', $request->email)
           ->get();
         

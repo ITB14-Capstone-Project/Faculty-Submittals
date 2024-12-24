@@ -4,6 +4,7 @@ import SetDocumentCSS from "../styles/SetDocuments.module.css";
 import NoRecordsFound from "../hooks/useNoRecordsFound";
 import { useFetchTeachingLoads } from "../hooks/teaching-loads/useFetchTeachingLoads";
 import UseLoading from "../hooks/useLoading";
+import { FaFlask, FaChalkboardTeacher } from 'react-icons/fa'; 
 
 const TeachingLoads = ({ teachingLoads, onViewDocuments, selectedCourses }) => {
 
@@ -17,13 +18,50 @@ const TeachingLoads = ({ teachingLoads, onViewDocuments, selectedCourses }) => {
       {teachingLoads.length <= 0 ? (
         <NoRecordsFound />
       ) : (
+        <>
+
+      <div className={SetDocumentCSS["teaching-loads"]}>
+      <h1 className={SetDocumentCSS["header-units"]}>Available Units</h1>
+        <div className={SetDocumentCSS["teaching-load"]}>
+          <span className={SetDocumentCSS["icon-laboratory"]} aria-hidden="true"></span>
+          <label htmlFor="laboratory" className={SetDocumentCSS["label"]}>
+          <FaFlask />
+            <strong>Laboratory:</strong> 
+            <span className={SetDocumentCSS["units"]}>
+              {teachingLoads?.[0]?.users?.units_laboratory ?? "N/A"} units
+            </span>
+          </label>
+        </div>
+        <div className={SetDocumentCSS["teaching-load"]}>
+          <span className={SetDocumentCSS["icon-lecture"]} aria-hidden="true"></span>
+          <label htmlFor="lecture" className={SetDocumentCSS["label"]}>
+          <FaChalkboardTeacher />
+            <strong>Lecture:</strong> 
+            <span className={SetDocumentCSS["units"]}>
+              {teachingLoads?.[0]?.users?.units_lecture ?? "N/A"} units
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div className={SetDocumentCSS["teaching-loads"]}>
+      <h1 className={SetDocumentCSS["header-units"]}>Faculty Program</h1>
+        <div className={SetDocumentCSS["teaching-load"]}>
+          <span className={SetDocumentCSS["icon-laboratory"]} aria-hidden="true"></span>
+          <label htmlFor="laboratory" className={SetDocumentCSS["label"]}>
+           
+            {teachingLoads?.[0]?.users?.program === 'information_technology' ?
+              'Information Technology' : 'Computer Science' ?? "N/A"}
+          </label>
+        </div>
+      </div>
+
         <table id={SetDocumentCSS['tabular-design']}>
           <thead>
             <tr>
-              <th>Program</th>
+              <th>Units (Laboratory)</th>
+              <th>Units (Lecture)</th>
               <th>Course</th>
-              <th>Units <small>(Laboratory)</small></th>
-              <th>Units <small>(Lecture)</small></th>
               <th>Description</th>
               <th>Documents Submitted</th>
               <th>Actions</th>
@@ -41,10 +79,9 @@ const TeachingLoads = ({ teachingLoads, onViewDocuments, selectedCourses }) => {
                   className={isSelected ? styles.selectedRow : "" }
                   key={index}
                 >
-                  <td className={styles.name}>{course.users?.program}</td>
+                  <td className={styles.name}><strong>{course.courses?.units_laboratory}</strong> units</td>
+                  <td className={styles.name}><strong>{course.courses?.units_lecture}</strong> units</td>
                   <td className={styles.name}>{course.course}</td>
-                  <td className={styles.name}>{course.users?.units_laboratory}</td>
-                  <td className={styles.name}>{course.users?.units_lecture}</td>
                   <td className={styles.description}>{course.course_description}</td>
                   <td className={styles.documentsStatus}>
                     {submittalsSummaryLoading ? (
@@ -83,6 +120,7 @@ const TeachingLoads = ({ teachingLoads, onViewDocuments, selectedCourses }) => {
             })}
           </tbody>
         </table>
+        </>
       )}
     </div>
   );

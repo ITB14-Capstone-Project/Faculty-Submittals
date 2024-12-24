@@ -34,7 +34,7 @@ const MyCourses = () => {
     assignedDocumentsError,
     refetchAssignedDocuments,
   } = useAssignedDocuments(selectedCourse);
-
+console.log(assignedTeachingLoad)
   useEffect(() => {
     if (!assignedDocumentsLoading && !assignedTeachingLoadLoading) {
       const activeData = showDocuments
