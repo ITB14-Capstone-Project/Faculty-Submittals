@@ -116,7 +116,7 @@
 
 
 #tabular-design td {
-  text-align: left;
+  text-align: center;
   color: #555;
   padding: 15px 20px;
   border-bottom: 2px solid #eaeaea;
@@ -365,6 +365,13 @@
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
+.program-placeholder{
+  margin-top: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+}
 /* Individual Teaching Load Item */
 .teaching-load {
   display: flex;
@@ -403,6 +410,11 @@
 
 .icon-lecture::before {
   font-size: 20px;
+}
+
+.centralize-content {
+  display:flex;
+  flex-direction: column;
 }
 
 /* Responsive Design */

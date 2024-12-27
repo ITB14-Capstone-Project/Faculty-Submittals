@@ -230,7 +230,7 @@ const ManageMastery = () => {
            
             {filteredMasteries.length === 0 ? (
                <tr>
-                 <td colSpan={3}>No Records Found!</td>
+                 <td colSpan={4}>No Records Found!</td>
                </tr>
             ) : (filteredMasteries.map((mastery, index) => (
               <tr key={mastery.id}>

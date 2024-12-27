@@ -162,7 +162,7 @@ const ManageUnits = () => {
             <tbody>
               {units.length === 0 ? (
                 <tr>
-                  <td colSpan='3' className={styles.noUnitsText}>No units available</td>
+                  <td colSpan='4' className={styles.noUnitsText}>No units available</td>
                 </tr>
               ) : (
                 units.map((unit, key) => (
