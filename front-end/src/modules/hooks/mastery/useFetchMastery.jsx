@@ -36,7 +36,7 @@ export const useFetchMastery = () => {
         setMasteryData(response.data.data);
         setDistinctMasteryData(response2.data.data);
       }
-      
+     
       return response.data.data;
     } catch (err) {
       if (err.response) {

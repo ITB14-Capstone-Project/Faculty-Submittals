@@ -4,6 +4,7 @@ import axios from "axios";
 
 export const useFetchCourses = () => {
   const [courses, setCourses] = useState([]);
+  const [distinctCourses, setDistinctCourses] = useState([]);
   const [fetchCoursesLoading, setFetchCoursesLoading] = useState(true);
   const [fetchCoursesError, setFetchCoursesError] = useState(null);
 
@@ -17,6 +18,15 @@ export const useFetchCourses = () => {
           }
         }
       );
+
+      const response2 = await axios.get(
+        `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/distinct-courses`, {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('token')}`
+          }
+        }
+      );
+      setDistinctCourses(response2.data.data);
       setCourses(response.data);
       setFetchCoursesError(null); // Clear any previous errors
     } catch (err) {
@@ -33,6 +43,7 @@ export const useFetchCourses = () => {
 
   // Return the courses, loading state, errors, and the refetch function
   return {
+    distinctCourses,
     courses,
     fetchCoursesLoading,
     fetchCoursesError,

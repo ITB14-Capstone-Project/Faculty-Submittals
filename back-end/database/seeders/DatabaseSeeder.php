@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Models\Privileges;
 use App\Models\Courses;
 use App\Models\Documents;
+use App\Models\Mastery;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -416,6 +417,81 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
+     
+
+    // Default mastery courses
+    $defaultMastery = [
+    'Business Process and software development courses' => [
+        ['course' => 'CCS101', 'course_description' => 'Introduction to Computing'],
+        ['course' => 'CCS105', 'course_description' => 'Human Computer Interaction 1'],
+        ['course' => 'CCS106', 'course_description' => 'Social and Professional Issues'],
+        ['course' => 'CCS109', 'course_description' => 'System Analysis and Design'],
+        ['course' => 'CCS110', 'course_description' => 'Information and Management 1'],
+        ['course' => 'CCS112', 'course_description' => 'Application and Development and Emerging Technologies'],
+        ['course' => 'CS104', 'course_description' => 'Database Management System'],
+        ['course' => 'CS120', 'course_description' => 'Seminars'],
+        ['course' => 'IT101', 'course_description' => 'E-Commerce'],
+        ['course' => 'IT102', 'course_description' => 'Database Administration'],
+        ['course' => 'ITE13', 'course_description' => 'Object-Oriented Analysis and Design using UML'],
+        ['course' => 'IT500', 'course_description' => 'On-the-Job Training'],
+        ['course' => 'Free Elective 1', 'course_description' => 'Knowledge Management'],
+        ['course' => 'Free Elective 2', 'course_description' => 'Technopreneurship']
+    ],
+    'Core Computing Studies and Research' => [
+        ['course' => 'CCS101', 'course_description' => 'Computer Programming 1'],
+        ['course' => 'CCS102', 'course_description' => 'Computer Programming 2'],
+        ['course' => 'CCS104', 'course_description' => 'Discrete Structures'],
+        ['course' => 'CCS105', 'course_description' => 'Data Structures and Algorithms'],
+        ['course' => 'CCS108', 'course_description' => 'Object-Oriented Programming'],
+        ['course' => 'CS116', 'course_description' => 'Thesis 1'],
+        ['course' => 'CS117', 'course_description' => 'Thesis 2'],
+        ['course' => 'CS118', 'course_description' => 'Computing Graphics Programming'],
+        ['course' => 'CS119', 'course_description' => 'Artificial Intelligence'],
+        ['course' => 'Free Elective 3', 'course_description' => 'Data Mining'],
+        ['course' => 'Free Elective 4', 'course_description' => 'Human Computer Interaction']
+    ],
+    'Computer Architecture, Networks and Communication' => [
+        ['course' => 'CCS111', 'course_description' => 'Networking and Communication'],
+        ['course' => 'CCS113', 'course_description' => 'Information Assurance and Security'],
+        ['course' => 'CS108', 'course_description' => 'Logic Design and Switching'],
+        ['course' => 'CS112', 'course_description' => 'Principles of Operating System'],
+        ['course' => 'IT103', 'course_description' => 'Information System Security'],
+        ['course' => 'IT105', 'course_description' => 'Parallel Processing']
+    ],
+    'Multimedia, Mobile and Web Development' => [
+        ['course' => 'CS109', 'course_description' => 'Web Development'],
+        ['course' => 'CS121', 'course_description' => 'Animation'],
+        ['course' => 'ITE14', 'course_description' => 'Mobile Application Development']
+    ]
+];
+
+// user_ids for each mastery
+$user_ids = [
+    'Business Process and software development courses' => [1005, 1029, 1010],
+    'Core Computing Studies and Research' => [1005, 1029, 1012],
+    'Computer Architecture, Networks and Communication' => [1003, 1004],
+    'Multimedia, Mobile and Web Development' => [1012, 1004]
+];
+
+// Loop through each mastery and its corresponding courses
+foreach ($defaultMastery as $mastery => $courses) {
+    // Get the corresponding user_ids for the mastery
+    $users = $user_ids[$mastery];
+
+    // Loop through all user_ids for the given mastery
+    foreach ($users as $user_id) {
+        // Loop through each course for the current mastery
+        foreach ($courses as $course) {
+            // Insert the course for the current user_id
+            Mastery::create([
+                'user_id' => $user_id,
+                'mastery' => $mastery,
+                'course_code' => $course['course'],
+                'course_description' => $course['course_description']
+            ]);
+        }
+    }
+}
         /* - - - - - -(default document)- - - - - - */
 
         $defaultDocuments = [
@@ -542,7 +618,7 @@ class DatabaseSeeder extends Seeder
 
         $CS = [
             // First Year - First Semester
-            ['course_code' => 'MAT101', 'course_description' => 'Mathematics in the Modern World', 'year_level' => 1, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
+            ['course_code' => 'MATH101', 'course_description' => 'Mathematics in the Modern World', 'year_level' => 1, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
             ['course_code' => 'PSY100', 'course_description' => 'Understanding the Self', 'year_level' => 1, 'semester' => 'first_semester', 'units_lecture' => 3 ,'units_laboratory' => 0],
             ['course_code' => 'READ100', 'course_description' => 'Science and Development of Reading', 'year_level' => 1, 'semester' => 'first_semester','units_lecture' => 3 ,'units_laboratory' => 0],
             ['course_code' => 'CCS101', 'course_description' => 'Introduction to Computing', 'year_level' => 1, 'semester' => 'first_semester', 'units_lecture' => 2 ,'units_laboratory' => 1],

@@ -11,11 +11,13 @@ import { ToastContainer } from 'react-toastify';
 import Modal from 'react-modal';
 import UseLoading from '../hooks/useLoading';
 import { AuthContext } from './Admin_UI';
+import { useCreateUnits } from '../hooks/units/useCreateUnits';
 
 const ManageUnits = () => {
   const { role } = useContext(AuthContext);
   const { notify } = useToastMessage();
 
+  const { createUnits, unitsCreateSuccess, unitscreateError } = useCreateUnits();
   const { updateUnits, unitsUpdateSuccess, unitsUpdateError, setUnitsUpdateError, setUnitsUpdateSuccess } = useUpdateUnits();
   const { deleteUnits, unitsDeleteSuccess, unitsDeleteError } = useDeleteUnits();
   const { refetchUnits, units, unitsFetchLoading, unitsFetchError } = useFetchUnits();
@@ -39,7 +41,7 @@ const ManageUnits = () => {
       case 'permanent':
         return 'permanent';
       default:
-        return 'Faculty Member';
+        return '--';
     }
   };
 
@@ -60,15 +62,16 @@ const ManageUnits = () => {
       };
       await updateUnits(data, editIndex); 
     } 
-    // else {
-    //   selectedRole.forEach((role) => {
-    //     const data = {
-    //       units: newUnit.units,
-    //       role: role.modifiedRole,
-    //     };
-    //   // createUnits(data);
-    //   });
-    // }
+    else {
+      selectedRole.forEach((role) => {
+        const data = {
+          units_laboratory: newUnit.units_laboratory,
+          units_lecture: newUnit.units_lecture,
+          email: role.email,
+        };
+      createUnits(data);
+      });
+    }
 
     setNewUnit({ units_laboratory: '', units_lecture: '', role: '' });
     setIsCreateModalOpen(false);
@@ -88,9 +91,9 @@ const ManageUnits = () => {
     setIsEditModalOpen(true);
   };
 
-  // const openCreateModal = () => {
-  //   setIsCreateModalOpen(true);
-  // };
+  const openCreateModal = () => {
+    setIsCreateModalOpen(true);
+  };
 
   const closeCreateModal = () => {
     setIsCreateModalOpen(false);
@@ -113,6 +116,8 @@ const ManageUnits = () => {
       if (condition) notify(type, message);
     };
 
+    checkAndNotify(unitsCreateSuccess, 'success', unitsCreateSuccess);
+    checkAndNotify(unitscreateError, 'error', unitscreateError);
     checkAndNotify(unitsUpdateSuccess, 'success', unitsUpdateSuccess);
     checkAndNotify(unitsUpdateError, 'error', unitsUpdateError);
     checkAndNotify(unitsDeleteSuccess, 'success', unitsDeleteSuccess);
@@ -137,13 +142,13 @@ const ManageUnits = () => {
 
   return (
     <div className={styles.mainContent}>
-      {/* <div className={styles.buttonGroup}>
+      <div className={styles.buttonGroup}>
         {(role !== 'admin_secretary') && (
           <button onClick={openCreateModal} className={styles.button}>
             Add Unit
           </button>
         )}
-      </div> */}
+      </div>
 
       <div className={`${styles.container} ${ManageUserCSS['main-content']}`}>
         <h2 className={styles.heading}>Manage Units</h2>
@@ -155,6 +160,7 @@ const ManageUnits = () => {
                 <th>Units <small>(Laboratory)</small></th>
                 <th>Units <small>(lecture)</small></th>
                 <th>Employment Status</th>
+                <th>Faculty Name</th>
                 <th>Actions</th>
               </tr>
             </thead>
@@ -170,6 +176,7 @@ const ManageUnits = () => {
                     <td>{unit.units_laboratory === null ? <small>No Units Yet</small> : unit.units_laboratory}</td>
                     <td>{unit.units_lecture === null ? <small>No Units Yet</small> : unit.units_lecture}</td>
                     <td>{getEmploymentStatus(unit.employment_status)}</td>
+                    <td>{`${unit.firstname}, ${unit.lastname} ${unit.middlename} `}</td>
                     {(role !== 'admin_secretary') && (
                     <td>
                       <button
@@ -204,9 +211,7 @@ const ManageUnits = () => {
         >
           <h2>Create a Unit</h2>
           <div className={styles.inputGroup}>
-            <label htmlFor="unitName" className={styles.inputLabel}>
-              Unit Name
-            </label>
+            <label htmlFor="unitName" className={styles.inputLabel}>Units (Laboratory):</label>
             <input
               id="unitName"
               type="number"
@@ -217,6 +222,7 @@ const ManageUnits = () => {
               className={styles.input}
             />
           <br/>
+          <label htmlFor="unitName" className={styles.inputLabel}>Units (Lecture):</label>
             <input
               id="unitName"
               type="number"
@@ -226,7 +232,8 @@ const ManageUnits = () => {
               placeholder="Enter Quantity of Units (lect)"
               className={styles.input}
             />
-
+            <br/>
+            <label htmlFor="unitName" className={styles.inputLabel}>Select Faculty:</label>
             <Multiselect
               options={!fetchFacultyMembersLoading && facultyMembers.map(faculty => ({
                 ...faculty,

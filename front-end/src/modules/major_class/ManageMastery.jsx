@@ -15,11 +15,9 @@ import { ToastContainer } from 'react-toastify';
 import { AuthContext } from "./Admin_UI";
 
 const ManageMastery = () => {
-  const { role } = useContext(AuthContext) || { role: null}
+  const { role } = useContext(AuthContext) || { role: null }
   const { notify } = useToastMessage();
   const [newMastery, setNewMastery] = useState("");
-
-  const [SelectedProgram, setSelectedProgram] = useState("");
   const [selectedFaculty, setSelectedFaculty] = useState([]);
   const [selectedCourses, setSelectedCourse] = useState([]);
   const [editIndex, setEditIndex] = useState(null);
@@ -27,30 +25,33 @@ const ManageMastery = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-
-  const { courses, fetchCoursesLoading } = useFetchCourses();
+  const { distinctCourses, fetchCoursesLoading } = useFetchCourses();
   const { facultyMembers, fetchFacultyMembersLoading } = useFetchFacultyMembers();
-  const { masteryData, masteryFetchLoading, refetchMasteryData } = useFetchMastery();
+  const { distinctMasteryData, masteryData, masteryFetchLoading, refetchMasteryData } = useFetchMastery();
   const { createMastery, masteryError, masterySuccess, setMasterySuccess, setMasteryError } = useCreateMastery();
   const { updateMastery, masteryUpdateError, masteryUpdateSuccess, setMasteryUpdateSuccess, setMasteryUpdateError } = useUpdateMastery();
   const { deleteMastery, masteryDeleteError, masteryDeleteSuccess, setDeleteMasterySuccess, setDeleteMasteryError } = useDeleteMastery();
 
   const handleAddMastery = async () => {
     await Promise.all(
-      selectedFaculty.map(selected=>{
-        selectedCourses.map(course=>{
+      selectedFaculty.map(selected => {
+        selectedCourses.map(course => {
           if (newMastery && selectedFaculty.length > 0) {
-            const masteryData = { mastery: newMastery, user_id: selected.id.toString(), 
-                course_code: course.course_code.toString(), course_description: course.course_description.toString() };
+            const masteryData = {
+              mastery: newMastery,
+              user_id: selected.id.toString(),
+              course_code: course.course_code.toString(),
+              course_description: course.course_description.toString()
+            };
 
             const result = createMastery(masteryData);
             if (result) {
               setIsModalOpen(false);
-              setNewMastery(""); 
-              setSelectedFaculty([]); 
-              setSelectedCourse([]); 
+              setNewMastery("");
+              setSelectedFaculty([]);
+              setSelectedCourse([]);
               setTimeout(async () => {
-                refetchMasteryData(); 
+                refetchMasteryData();
               }, 2000);
             }
           }
@@ -69,17 +70,17 @@ const ManageMastery = () => {
     const id = masteryData[editIndex].id;
     const result = await updateMastery(updatedMasteryData, id);
     if (result) {
-      setEditIndex(null); 
-      setEditMastery(""); 
+      setEditIndex(null);
+      setEditMastery("");
       setTimeout(async () => {
-        refetchMasteryData(); 
+        refetchMasteryData();
       }, 2000);
     }
   };
 
   const handleCancelEditMastery = () => {
-    setEditIndex(null); 
-    setEditMastery(""); 
+    setEditIndex(null);
+    setEditMastery("");
   };
 
   const handleDeleteMastery = async (id) => {
@@ -104,7 +105,7 @@ const ManageMastery = () => {
         }, 2000);
       }
     };
-  
+
     handleNotificationAndRefetch(masteryError, 'error');
     handleNotificationAndRefetch(masteryUpdateError, 'error');
     handleNotificationAndRefetch(masteryDeleteError, 'error');
@@ -112,17 +113,14 @@ const ManageMastery = () => {
     handleNotificationAndRefetch(masteryUpdateSuccess, 'success');
     handleNotificationAndRefetch(masteryDeleteSuccess, 'success');
 
-    setMasterySuccess(null) 
-    setMasteryError(null) 
-    setMasteryUpdateSuccess(null)
-    setMasteryUpdateError(null)
-    setDeleteMasteryError(null)
-    setDeleteMasterySuccess(null)
-
+    setMasterySuccess(null);
+    setMasteryError(null);
+    setMasteryUpdateSuccess(null);
+    setMasteryUpdateError(null);
+    setDeleteMasteryError(null);
+    setDeleteMasterySuccess(null);
   }, [masteryError, masterySuccess, masteryUpdateError, masteryUpdateSuccess, masteryDeleteError, masteryDeleteSuccess,
-    setMasterySuccess,setMasteryError, setMasteryUpdateSuccess,setMasteryUpdateError, setDeleteMasteryError, setDeleteMasterySuccess 
-  ]);
-  
+    setMasterySuccess, setMasteryError, setMasteryUpdateSuccess, setMasteryUpdateError, setDeleteMasteryError, setDeleteMasterySuccess]);
 
   if (fetchFacultyMembersLoading || masteryFetchLoading || fetchCoursesLoading) return <UseLoading />;
 
@@ -130,11 +128,11 @@ const ManageMastery = () => {
     <div className={styles.container}>
       <h2>Manage Masteries</h2>
       <div className={ManageUnitsCSS.buttonGroup}>
-      {(role !== 'admin_secretary') && (
-        <button onClick={() => setIsModalOpen(true)} className={ManageUnitsCSS.button}>
-          Add New Mastery
-        </button>
-      )}
+        {(role !== 'admin_secretary') && (
+          <button onClick={() => setIsModalOpen(true)} className={ManageUnitsCSS.button}>
+            Add New Mastery
+          </button>
+        )}
       </div>
 
       {isModalOpen && (
@@ -146,7 +144,7 @@ const ManageMastery = () => {
             </span>
             <h3>Add New Mastery</h3>
 
-            <label htmlFor="faculty" className={styles.left} title="Select Faculty"><small>Select Faculty</small></label>
+            <label htmlFor="faculty" className={styles.left} title="Select Faculty"><small>Select Faculty:</small></label>
             <MultiSelect
               id='faculty'
               onSelect={(selectedList) => setSelectedFaculty(selectedList)}
@@ -155,50 +153,35 @@ const ManageMastery = () => {
                 ...faculty,
                 displayValue: `${faculty.lastname}, ${faculty.firstname}`
               }))}
-              placeholder="Select Faculty"
+              placeholder="Select here..."
               displayValue="displayValue"
               style={{ searchBox: { border: 'none', padding: '0' } }}
               className={styles.select}
             />
+            <label htmlFor="courses" className={styles.left} title="Enter Mastery"><small>Enter New Mastery:</small></label>
+            <input
+              type="text"
+              placeholder="Enter mastery"
+              onChange={(e) => setNewMastery(e.target.value)}
+              className={styles.input}
+            />
+            <br />
 
-            <label htmlFor="program" className={styles.left} title="Select Program"><small>Select Program</small></label>
-              <div>
-                  <select
-                  id="program"
-                  name="program"
-                  className={styles.input}
-                  style={{ fontSize: '13px' }}
-                  onChange={(e)=>setSelectedProgram(e.target.value)}
-                 >
-
-                  <option value="" >Select Program</option>
-                  <option value="information_technology">Information Technology</option>
-                  <option value="computer_science">Computer Science</option>
-                 </select>
-              </div>
-            
             <label htmlFor="courses" className={styles.left} title="Select Courses"><small>Select Courses:</small></label>
             <MultiSelect
               id='courses'
               onSelect={(selectedList) => setSelectedCourse(selectedList)}
               onRemove={(selectedList) => setSelectedCourse(selectedList)}
-              options={courses.data.filter(data=>data.program.includes(SelectedProgram))
-                .map(course => ({
+              options={distinctCourses.map(course => ({
                 ...course,
                 displayCourse: `${course.course_code} - ${course.course_description}`
               }))}
-              placeholder="Select Course"
+              placeholder="Select here..."
               displayValue="displayCourse"
               style={{ searchBox: { border: 'none', padding: '0' } }}
               className={styles.select}
             />
-            <br/>
-            <input
-              type="text"
-              placeholder="Enter new mastery"
-              onChange={(e) => setNewMastery(e.target.value)}
-              className={styles.select}
-            />
+
             <button onClick={handleAddMastery} className={styles.button}>
               Add Mastery
             </button>
@@ -227,62 +210,84 @@ const ManageMastery = () => {
             </tr>
           </thead>
           <tbody>
-           
-            {filteredMasteries.length === 0 ? (
-               <tr>
-                 <td colSpan={4}>No Records Found!</td>
-               </tr>
-            ) : (filteredMasteries.map((mastery, index) => (
-              <tr key={mastery.id}>
-                <td>
-                  {editIndex === index ? (
-                    <input
-                      type="text"
-                      value={editMastery || ""}
-                      onChange={(e) => setEditMastery(e.target.value)}
-                      className={styles.input}
-                    />
-                  ) : (
-                    mastery.mastery
-                  )}
-                </td>
-                <td>{`${mastery.users.firstname}, ${mastery.users.lastname} ${mastery.users.middlename}`}</td>
-                <td>{`${mastery.course_code}, ${mastery.course_description}`}</td>
-
-                {(role !== 'admin_secretary') && (
-                <td>
-                  {editIndex === index ? (
-                    
-                    <>
-                      <button onClick={handleSaveEditMastery} className={styles.saveButton}>
-                        Save
-                      </button>
-                      <button onClick={handleCancelEditMastery} className={styles.cancelButton}>
-                        Cancel
-                      </button>
-                    </>
-                  ) : (
-                    <>
-                      <button
-                        onClick={() => handleEditMastery(index)}
-                        className={styles.editButton}
-                      >
-                        Edit
-                      </button>
-                      <button
-                        onClick={() => handleDeleteMastery(mastery.id)}
-                        className={styles.deleteButton}
-                      >
-                        Delete
-                      </button>
-                    </>
-                  )}
-                </td>
-                )}
+            {distinctMasteryData.length === 0 ? (
+              <tr>
+                <td colSpan={4}>No Records Found!</td>
               </tr>
-            )
-            ))}
+            ) : (
+              distinctMasteryData.map((mastery, index) => (
+                <tr key={mastery.id}>
+                  {/* Mastery Name */}
+                  <td>
+                    {editIndex === index ? (
+                      <input
+                        type="text"
+                        value={editMastery || ""}
+                        onChange={(e) => setEditMastery(e.target.value)}
+                        className={styles.input}
+                      />
+                    ) : (
+                      mastery.mastery
+                    )}
+                  </td>
+
+                  <td>
+                    {mastery.courses?.length > 0
+                      ? [
+                          ...new Set(mastery.courses.map(course => 
+                            course.user ? `${course.user.firstname} ${course.user.lastname}` : '')
+                        )].join(', ')
+                      : 'No faculty assigned'}
+                  </td>
+
+                  {/* Course List */}
+                  <td>
+                    {mastery.courses?.length > 0
+                      ? [
+                          ...new Set(mastery.courses.map(course => 
+                            `${course.course_code}`)
+                        )].join(', ')
+                      : 'No courses assigned'}
+                  </td>
+
+                  {/* Edit/Delete Actions */}
+                  {(role !== 'admin_secretary') && (
+                    <td>
+                      {editIndex === index ? (
+                        <>
+                          <button onClick={handleSaveEditMastery} className={styles.saveButton}>
+                            Save
+                          </button>
+                          <button onClick={handleCancelEditMastery} className={styles.cancelButton}>
+                            Cancel
+                          </button>
+                        </>
+                      ) : (
+                        <>
+                          <button
+                            onClick={() => handleEditMastery(index)}
+                            className={styles.editButton}
+                          >
+                            Edit
+                          </button>
+                          <button
+                            onClick={() => handleDeleteMastery(mastery.id)}
+                            className={styles.deleteButton}
+                          >
+                            Delete
+                          </button>
+                        </>
+                      )}
+                    </td>
+                  )}
+                </tr>
+              ))
+            )}
           </tbody>
+
+
+
+
         </table>
       </div>
       <ToastContainer />

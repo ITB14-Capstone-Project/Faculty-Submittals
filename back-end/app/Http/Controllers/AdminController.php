@@ -588,6 +588,20 @@ class AdminController
         return response()->json(['status' => 200, 'data' => $courses]);
     }
 
+    function viewDistinctCourses()
+    {
+        $courses = Courses::select(
+            DB::raw('MAX(id) as id'),
+            DB::raw('MAX(user_id) as user_id'),
+            DB::raw('MAX(course_code) as course_code'),
+            DB::raw('MAX(course_description) as course_description'),
+        )
+        ->groupBy('course_code')
+        ->get();
+
+        return response()->json(['status' => 200, 'data' => $courses]);
+    }
+
     function assignCourses(Request $request)
     {
         try {
@@ -1217,10 +1231,41 @@ class AdminController
             //     ->groupBy('employment_status', 'units_laboratory', 'units_lecture')
             //     ->get();
 
-            $data = User::select('employment_status', 'units_laboratory', 'units_lecture')->whereNot('employment_status', null)->distinct()->get();;
+            $data = User::select('employment_status', 'units_laboratory', 'units_lecture', 'firstname', 'lastname', 'middlename',)->distinct()->get();;
 
             return response()->json(['data' => $data]);
         } catch (\Throwable $th) {
+            return response()->json(['error' => $th->getMessage()], 500);
+        }
+    }
+
+    public function createUnits(Request $request)
+    {
+        try {
+            DB::beginTransaction();
+
+            $validator = Validator::make($request->all(), [
+                'units_laboratory' => 'required',
+                'units_lecture' => 'required',
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json(['error' => $validator->messages()], 422);
+            } else if ($request->units_laboratory <= 0 || $request->units_lecture <= 0) {
+                return response()->json(['error' => 'Invalid Units value!'], 400);
+            }
+
+            $users = User::where('email', $request->email)->get();
+
+            foreach ($users as $user) {
+                $user->units_laboratory = $request->units_laboratory;
+                $user->units_lecture = $request->units_lecture;
+                $user->save();
+            }
+            DB::commit();
+            return response()->json(['message' => 'Units Created to Facuty Successfully!'], 200);
+        } catch (\Throwable $th) {
+            DB::rollback();
             return response()->json(['error' => $th->getMessage()], 500);
         }
     }
@@ -1283,16 +1328,34 @@ class AdminController
     public function viewUniqueMastery()
     {
         try {
-            $model = Mastery::select('user_id','mastery')->with(['users' => function ($query) {
-                $query->select('id', 'lastname', 'firstname', 'middlename');
-            }])
-            ->distinct('mastery')
-            ->get();
-
-            return response()->json(['data' => $model], 200);
+            // Fetch data, including related users, and group by the 'mastery' field
+            $masteries = Mastery::with(['users:id,lastname,firstname,middlename'])
+                ->get()
+                ->groupBy('mastery');  // Grouping by mastery
+        
+            // Map through the grouped masteries to structure the data as expected
+            $result = $masteries->map(function ($items, $masteryKey) {
+                return [
+                    'id' => $items->first()->id, // Get the id from the first item
+                    'mastery' => $masteryKey, // The mastery name as the key
+                    'courses' => $items->map(function ($item) {
+                        return [
+                            'user' => $item->users,  
+                            'course_code' => $item->course_code,
+                            'course_description' => $item->course_description
+                        ];
+                    })
+                ];
+            })->values();  // Reset the array indexes to keep the structure clean
+        
+            // Return the result wrapped in a 'data' key
+            return response()->json(['data' => $result], 200);
         } catch (\Throwable $th) {
+            // Handle errors and return the error message
             return response()->json(['error' => $th->getMessage()], 500);
         }
+        
+        
     }
 
     public function viewMastery()
