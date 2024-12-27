@@ -371,6 +371,21 @@
   z-index: 1000;
 }
 
+.pie-chart-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 50px;
+  height: 400px; 
+  width: 400px; 
+  margin: auto; 
+}
+
+.pie-chart-container h2{
+  white-space: nowrap;
+}
+
 .modalContent {
   background-color: white;
   padding: 20px;
@@ -424,10 +439,10 @@
   }
 
   .pie-chart-container {
-    height: 250px;
-    padding: 15px;
+    height: 250px; 
+    width: 250px; 
+    padding: 30px; 
   }
-
   /* Modal responsiveness */
   .modal-content {
     width: 95%;
@@ -494,5 +509,15 @@
 
   .modal-close-btn {
     font-size: 32px;
+  }
+
+  .pie-chart-container {
+    height: 200px; 
+    width: 200px; 
+    padding: 20px; 
+  }
+
+  .pie-chart-container h2{
+    font-size: x-small;
   }
 }

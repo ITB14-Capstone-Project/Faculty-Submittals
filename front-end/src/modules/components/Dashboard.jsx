@@ -12,7 +12,7 @@ import { useSearchBar } from "../hooks/useSearchBar";
 
 
 import OrgChart from '../hooks/OrgChart';
-import ProgressBar from '../hooks/ProgressBar';
+// import ProgressBar from '../hooks/ProgressBar';
 import { useFetchUsers } from "../hooks/users/useFetchUsers";
 import { AuthContext } from '../minor_class/Faculty_UI';
 import { useOpenDocument } from '../hooks/usePreviewDocument';
@@ -383,9 +383,6 @@ const Dashboard = ({ type }) => {
   const AllCompletedFaculty = filteredAdminRecords.filter(doc => doc.Status.toString() === 'approved').length;
   const AllNotYetCompletedFaculty = filteredAdminRecords.filter(doc => doc.Status.toString() !== 'approved').length;
 
-  const completed = filteredFacultyRecords.filter(doc => doc.status.toString() === 'approved').length;
-  const notYetCompleted = filteredFacultyRecords.filter(doc => !doc.status.toString() || doc.status.toString() !== 'approved').length;
-  const totalCount = completed + notYetCompleted;
 
   const barData = {
     labels: ['Submittals'],
@@ -400,14 +397,10 @@ const Dashboard = ({ type }) => {
         data: [AllNotYetCompletedFaculty],
         backgroundColor: '#f87f2e',
       },
-      {
-        label: 'Total Submittals',
-        data: [totalCount],
-        backgroundColor: '#f87f2e',
-      },
 
     ],
   };
+
   const options = {
     responsive: true,
     plugins: {
@@ -434,6 +427,53 @@ const Dashboard = ({ type }) => {
       },
     },
   };
+
+  const completed = filteredFacultyRecords.filter(doc => doc.status.toString() === 'approved').length;
+  const notYetCompleted = filteredFacultyRecords.filter(doc => !doc.status.toString() || doc.status.toString() !== 'approved').length;
+  const totalSubmittals = filteredFacultyRecords.length;
+
+  // Calculate progress percentage
+  const progressPercentage = totalSubmittals > 0 ? (completed / totalSubmittals) * 100 : 0;
+
+  // Pie chart data based on completed and not completed submittals
+  const pieData = {
+    labels: ['Completed', 'Not Completed'],
+    datasets: [{
+      data: [completed, notYetCompleted],
+      backgroundColor: ['#4caf50', '#ff9800'], // Green for completed, Orange for not completed
+      hoverBackgroundColor: ['#45a047', '#fb8c00'],
+    }],
+  };
+
+  // Pie chart options
+  const pieOptions = {
+    responsive: true,
+    plugins: {
+      legend: {
+        display: true,
+        position: 'top',
+      },
+      tooltip: {
+        callbacks: {
+          label: ({ label = "", raw = 0 }) => {
+            // Calculate percentage of total submittals for each section
+            const percentage = totalSubmittals ? ((raw / totalSubmittals) * 100).toFixed(2) + "%" : "0%";
+            return `${label}: ${raw} submittals (${percentage})`;
+          },
+        },
+      },
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        title: {
+          display: true,
+          text: 'Number of Submittals',
+        },
+      },
+    },
+  };
+  
   
   const totalUsersCount = users.length;
 
@@ -513,9 +553,6 @@ const Dashboard = ({ type }) => {
   if (documentsLoading || submittalsLoading || fetchUsersLoading) return <UseLoading />;
   if (submittals === 0 || setDocuments === 0 || users === 0) return <NoRecordsFound />;
 
-  const totalSubmittals = filteredFacultyRecords.length;
-  const progressPercentage = totalSubmittals > 0 ? (completed / totalSubmittals) * 100 : 0;
-
   return (
     <>
     <button
@@ -544,9 +581,11 @@ const Dashboard = ({ type }) => {
       )}
 
       {!isAdmin && (
-          <div className="mb-4">
-          <ProgressBar percentage={progressPercentage} />
-        </div>
+             <div className={DashboardCSS['pie-chart-container']}>
+                <h2>Submittals Progress</h2>
+                <Pie data={pieData} options={pieOptions}  />
+                <p>Progress: {progressPercentage.toFixed(2)}%</p>
+            </div>
       )}
 
       {isModalOpen && (
