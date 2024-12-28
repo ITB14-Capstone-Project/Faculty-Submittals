@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useContext } from "react";
-import { Bar } from "react-chartjs-2";
-import { Pie } from "react-chartjs-2";
+import ChartDataLabels from 'chartjs-plugin-datalabels';
+import { Pie,  Line, Doughnut  } from "react-chartjs-2";
 import "chart.js/auto";
+
+
 import DashboardCSS from "../styles/Dashboard.module.css";
 import ManageAcademicYearCSS from "../styles/ManageAcademicYear.module.css";
 import UseLoading from "../hooks/useLoading";
@@ -72,7 +74,7 @@ const Dashboard = ({ type }) => {
   
         setListFacultyMembers(filteredFacultyMembers);
       }
-  
+
       if (setDocuments) {
         const adminDocumentsData = setDocuments.map(docs => ({
           document_id: docs.id ?? '--',
@@ -105,6 +107,9 @@ const Dashboard = ({ type }) => {
             : ['--'],
           ApprovedDate: docs.submittals.length > 0
             ? docs.submittals.map(approvedAt => approvedAt.approved_date)
+            : ['--'],
+          YearLevel: docs.courses
+            ? docs.courses.year_level
             : ['--'],
         }));
   
@@ -382,26 +387,20 @@ const Dashboard = ({ type }) => {
 
   const AllCompletedFaculty = filteredAdminRecords.filter(doc => doc.Status.toString() === 'approved').length;
   const AllNotYetCompletedFaculty = filteredAdminRecords.filter(doc => doc.Status.toString() !== 'approved').length;
+  const totalUsersCount = users.length;
 
-
-  const barData = {
-    labels: ['Submittals'],
+  const pieDataAdmin = {
+    labels: ['Completed Per Documents', 'Not Yet Completed Per Documents'],
     datasets: [
       {
-        label: 'Completed',
-        data: [AllCompletedFaculty],
-        backgroundColor: '#4CAF50',
+        label: 'Submittals Per Documents',
+        data: [AllCompletedFaculty, AllNotYetCompletedFaculty], 
+        backgroundColor: ['#4CAF50', '#f87f2e'], 
       },
-      {
-        label: 'Not Yet Completed',
-        data: [AllNotYetCompletedFaculty],
-        backgroundColor: '#f87f2e',
-      },
-
     ],
   };
-
-  const options = {
+  
+  const pieOptionAdmin = {
     responsive: true,
     plugins: {
       legend: {
@@ -412,21 +411,227 @@ const Dashboard = ({ type }) => {
         callbacks: {
           label: ({ label = "", raw = 0 }) => {
             const percentage = totalUsersCount ? ((raw / totalUsersCount) * 100).toFixed(2) + "%" : "0%";
-            return `${label}: ${raw} users (${percentage})`;
+            return `${label}: ${raw} Document (${percentage})`;
           },
         },
       },
     },
-    scales: {
-      y: {
-        beginAtZero: true,
-        title: {
-          display: true,
-          text: 'Number of Submittals',
+  };
+// Filter records by YearLevel
+const firstYear = filteredAdminRecords.filter(doc => doc.YearLevel.includes(1));
+const secondYear = filteredAdminRecords.filter(doc => doc.YearLevel.includes(2));
+const thirdYear = filteredAdminRecords.filter(doc => doc.YearLevel.includes(3));
+const fourthYear = filteredAdminRecords.filter(doc => doc.YearLevel.includes(4));
+
+// Compute the "Not Completed" and "Completed" counts for each year level
+const firstYearNotCompleted = firstYear.filter(doc => doc.Status[0] !== 'approved').length;
+const firstYearCompleted = firstYear.length - firstYearNotCompleted;  // The rest are considered completed
+
+const secondYearNotCompleted = secondYear.filter(doc => doc.Status[0] !== 'approved').length;
+const secondYearCompleted = secondYear.length - secondYearNotCompleted;
+
+const thirdYearNotCompleted = thirdYear.filter(doc => doc.Status[0] !== 'approved').length;
+const thirdYearCompleted = thirdYear.length - thirdYearNotCompleted;
+
+const fourthYearNotCompleted = fourthYear.filter(doc => doc.Status[0] !== 'approved').length;
+const fourthYearCompleted = fourthYear.length - fourthYearNotCompleted;
+
+// Now you have the completed and not completed counts for each year level
+
+// Define line chart data for each year level
+const lineChartData = {
+  labels: ['First Year', 'Second Year', 'Third Year', 'Fourth Year'],  // Labels for each year
+  datasets: [
+    {
+      label: 'Not Completed',
+      data: [firstYearNotCompleted, secondYearNotCompleted, thirdYearNotCompleted, fourthYearNotCompleted],  // Data for "Not Completed"
+      borderColor: '#f87f2e',  // Orange for Not Completed
+      backgroundColor: 'rgba(248, 127, 46, 0.2)',  // Slightly transparent orange for the fill area
+      fill: true,  // Fill the area under the line
+      tension: 0.4,  // Make the line smoother
+    },
+    {
+      label: 'Completed',
+      data: [firstYearCompleted, secondYearCompleted, thirdYearCompleted, fourthYearCompleted],  // Data for "Completed"
+      borderColor: '#4CAF50',  // Green for Completed
+      backgroundColor: 'rgba(76, 175, 80, 0.2)',  // Slightly transparent green for the fill area
+      fill: true,  // Fill the area under the line
+      tension: 0.4,  // Make the line smoother
+    },
+  ],
+};
+
+
+// Define chart options
+const lineChartOptions = {
+  responsive: true,
+  plugins: {
+    title: {
+      display: true,
+      text: 'Submittals Completion by Year Level',
+    },
+    tooltip: {
+      mode: 'index',
+      intersect: false,
+    },
+  },
+  scales: {
+    x: {
+      title: {
+        display: true,
+        text: 'Year Level',
+      },
+    },
+    y: {
+      title: {
+        display: true,
+        text: 'Count of Submittals',
+      },
+      beginAtZero: true,  // Ensure the Y-axis starts from zero
+    },
+  },
+};
+
+// Define the doughnut chart data for each year level
+const doughnutDataAdmin = [
+  {
+    labels: ['Completed', 'Not Completed', 'No Remaining Submissions'],
+    datasets: [
+      {
+        data: [
+          firstYearCompleted,
+          firstYearNotCompleted,
+          firstYearCompleted === 0 && firstYearNotCompleted === 0 ? 1 : 0, // Show No Remaining Submissions if both are 0
+        ],
+        backgroundColor: ['#4CAF50', '#f87f2e', '#ccc'], // Green for Completed, Orange for Not Completed, Gray for "No Remaining Submissions"
+        borderWidth: 1,
+      },
+    ],
+  },
+  {
+    labels: ['Completed', 'Not Completed', 'No Remaining Submissions'],
+    datasets: [
+      {
+        data: [
+          secondYearCompleted,
+          secondYearNotCompleted,
+          secondYearCompleted === 0 && secondYearNotCompleted === 0 ? 1 : 0, // Show No Remaining Submissions if both are 0
+        ],
+        backgroundColor: ['#4CAF50', '#f87f2e', '#ccc'], // Green for Completed, Orange for Not Completed, Gray for "No Remaining Submissions"
+        borderWidth: 1,
+      },
+    ],
+  },
+  {
+    labels: ['Completed', 'Not Completed', 'No Remaining Submissions'],
+    datasets: [
+      {
+        data: [
+          thirdYearCompleted,
+          thirdYearNotCompleted,
+          thirdYearCompleted === 0 && thirdYearNotCompleted === 0 ? 1 : 0, // Show No Remaining Submissions if both are 0
+        ],
+        backgroundColor: ['#4CAF50', '#f87f2e', '#ccc'], // Green for Completed, Orange for Not Completed, Gray for "No Remaining Submissions"
+        borderWidth: 1,
+      },
+    ],
+  },
+  {
+    labels: ['Completed', 'Not Completed', 'No Remaining Submissions'],
+    datasets: [
+      {
+        data: [
+          fourthYearCompleted,
+          fourthYearNotCompleted,
+          fourthYearCompleted === 0 && fourthYearNotCompleted === 0 ? 1 : 0, // Show No Remaining Submissions if both are 0
+        ],
+        backgroundColor: ['#4CAF50', '#f87f2e', '#ccc'], // Green for Completed, Orange for Not Completed, Gray for "No Remaining Submissions"
+        borderWidth: 1,
+      },
+    ],
+  },
+];
+
+const doughnutOptionsAdmin = {
+  responsive: true,
+  plugins: {
+    legend: {
+      position: 'top',
+    },
+    tooltip: {
+      callbacks: {
+        label: function (context) {
+          let total = 0;
+          context.chart.data.datasets.forEach((dataset) => {
+            total += dataset.data[context.dataIndex];
+          });
+          const value = context.raw;
+          const percentage = ((value / total) * 100).toFixed(2);
+          return `${context.label}: ${percentage}%`;
         },
       },
     },
-  };
+    datalabels: {
+      formatter: (value, ctx) => {
+        let total = 0;
+        ctx.chart.data.datasets.forEach((dataset) => {
+          total += dataset.data[ctx.dataIndex];
+        });
+        const percentage = ((value / total) * 100).toFixed(2);
+        return percentage + '%';
+      },
+      color: '#fff',
+      font: {
+        weight: 'bold',
+        size: 20,
+      },
+      anchor: 'center',
+      align: 'center',
+    },
+    beforeDraw: function (chart) {
+      const ctx = chart.ctx;
+      const width = chart.width;
+      const height = chart.height;
+      const fontSize = (height / 10).toFixed(2);  // Adjust the font size relative to the chart height
+      const fontFamily = 'Helvetica Neue';
+      ctx.restore();
+      ctx.font = fontSize + "px " + fontFamily;
+      ctx.textBaseline = "middle";
+      ctx.textAlign = "center";
+
+      let total = 0;
+      chart.data.datasets.forEach((dataset) => {
+        total += dataset.data.reduce((acc, value) => acc + value, 0); // Sum of all slices
+      });
+
+      const centerLabel = `${((total / total) * 100).toFixed(0)}%`; // Calculate 100% if you want to display total percentage
+
+      ctx.fillStyle = '#000000'; // Set color to black for the center label text
+      ctx.fillText(centerLabel, width / 2, height / 2);  // Draw the label at the center of the doughnut
+      ctx.save();
+    },
+  },
+};
+
+//  // Define pie chart options (same for all)
+//  const pieOptionAdmin1 = {
+//    responsive: true,
+//    plugins: {
+//      legend: {
+//        display: true,
+//        position: "top",
+//      },
+//      tooltip: {
+//        callbacks: {
+//          label: ({ label = "", raw = 0 }) => {
+//            const percentage = totalUsersCount ? ((raw / totalUsersCount) * 100).toFixed(2) + "%" : "0%";
+//            return `${label}: ${raw} submittals (${percentage})`;
+//          },
+//        },
+//      },
+//    },
+//  };
+
 
   const completed = filteredFacultyRecords.filter(doc => doc.status.toString() === 'approved').length;
   const notYetCompleted = filteredFacultyRecords.filter(doc => !doc.status.toString() || doc.status.toString() !== 'approved').length;
@@ -473,40 +678,7 @@ const Dashboard = ({ type }) => {
       },
     },
   };
-  
-  
-  const totalUsersCount = users.length;
 
-  const facultyCount = listFacultyMembers.length;  
-  
-  const barChart2 = {
-    labels: ['All Faculty'],
-    datasets: [
-      {
-        label: 'Faculty Members',
-        data: [facultyCount],  
-        backgroundColor: ["#4CAF50", "#f87f2e"], 
-        hoverOffset: 4,  
-      },
-    ],
-  };
-  
-  const barChartOption2 = {
-    responsive: true,
-    plugins: {
-      legend: {
-        position: "top",
-      },
-      tooltip: {
-        callbacks: {
-          label: ({ label = "", raw = 0 }) => {
-            const percentage = ((raw / totalUsersCount) * 100).toFixed(2);
-            return `${label}: ${raw} users (${percentage}%)`;
-          },
-        },
-      },
-    },
-  };
   const data = {
     name: users.find(user => user.role === "admin_dean")?.firstname + " " + users.find(user => user.role === "admin_dean")?.lastname || "Dean",
     position: "Dean",
@@ -550,6 +722,7 @@ const Dashboard = ({ type }) => {
         }))
     ],
   };
+
   if (documentsLoading || submittalsLoading || fetchUsersLoading) return <UseLoading />;
   if (submittals === 0 || setDocuments === 0 || users === 0) return <NoRecordsFound />;
 
@@ -565,13 +738,38 @@ const Dashboard = ({ type }) => {
             
       {isAdmin && (
         <div className={DashboardCSS["dashboard-card"]}>
-          <div className={DashboardCSS["bar-chart-container"]}>
-            <Bar data={barData} options={options} />
-          </div>
-          <div className={DashboardCSS["dashboard-card"]}>
-            <div className={DashboardCSS["bar-chart-container"]}>
-              <Bar data={barChart2} options={barChartOption2} />
+           <div className={DashboardCSS["chart-container"]}>
+            <div className={DashboardCSS["pie-chart-container"]}>
+              <label>First Year</label>
+              <Doughnut data={doughnutDataAdmin[0]} options={doughnutOptionsAdmin} />
             </div>
+
+            <div className={DashboardCSS["pie-chart-container"]}>
+              <label>Second Year</label>
+              <Doughnut data={doughnutDataAdmin[1]} options={doughnutOptionsAdmin} />
+            </div>
+
+            <div className={DashboardCSS["pie-chart-container"]}>
+              <label>Third Year</label>
+              <Doughnut data={doughnutDataAdmin[2]} options={doughnutOptionsAdmin} />
+            </div>
+
+            <div className={DashboardCSS["pie-chart-container"]}>
+              <label>Fourth Year</label>
+              <Doughnut data={doughnutDataAdmin[3]} options={doughnutOptionsAdmin} />
+            </div>
+          </div>
+
+          <div className={DashboardCSS["chart-container"]}>
+              <div className={DashboardCSS["pie-chart-container"]}>
+                <Pie data={pieDataAdmin} options={pieOptionAdmin} />
+              </div>  
+                <div className={DashboardCSS["line-chart-container"]} >
+                  <Line data={lineChartData} options={lineChartOptions} />
+                </div>
+          </div>  
+
+          <div className={DashboardCSS["dashboard-card"]} >
             <div> 
               <h1>Organization Chart</h1>
               <OrgChart data={data} />

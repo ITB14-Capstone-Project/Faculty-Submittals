@@ -9,7 +9,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1;
+  z-index: 2;
 }
 
 .modal-content {
@@ -17,8 +17,7 @@
   padding: 20px;
   border-radius: 8px;
   width: 90%;
-  max-height: 500px;
-  max-width: 600px;
+  max-height: 70%;
   text-align: center;
   box-sizing: border-box;
   overflow-y:auto;
@@ -101,7 +100,6 @@
 
 .button {
   padding: 10px 20px;
-  background-color: #4CAF50;
   color: white;
   border: none;
   border-radius: 4px;
@@ -135,6 +133,10 @@
   .modal-content {
     width: 95%;
     padding: 15px;
+  }
+
+  .modal-overlay {
+    right: 10px;
   }
 
   .modal-title {
@@ -202,6 +204,7 @@
 
 /* Additional styling for dashboard and layout */
 .dashboard {
+  margin-top: 20px;
   padding: 20px;
   border-radius: 8px;
   box-shadow: 0 1px 30px 10px rgba(0, 0, 0, 0.1);
@@ -231,16 +234,6 @@
   margin-bottom: 20px;
 }
 
-.bar-chart-container {
-  transition: 0.5s ease-in-out;
-  width: 100%;
-  max-width: 700px;
-  margin: auto;
-  padding: 20px;
-  border-radius: 8px;
-  display: flex;
-  justify-content: center;
-}
 
 .matrics-title {
   text-align: center;
@@ -297,9 +290,16 @@
 .view-documents {
   background-color: #1a41c3;
 }
+.view-documents:hover {
+  background-color: #0d2163;
+}
 
 .back {
   background-color: rgb(219, 23, 88);
+}
+
+.back:hover {
+  background-color: rgb(171, 17, 68);
 }
 
 .submit-now, .remind-to-submit {
@@ -309,6 +309,7 @@
 .check-document {
   background-color: rgb(0, 191, 99);
 }
+
 
 .searchInput {
   width: 100%;
@@ -368,22 +369,35 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1000;
+  z-index: 1;
 }
 
-.pie-chart-container {
+.chart-container{
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  justify-content: space-between;
+}
+.pie-chart-container {
   padding: 50px;
   height: 400px; 
   width: 400px; 
   margin: auto; 
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.line-chart-container{
+  display: flex;
+  align-items: center;
+   height: 50rem; 
+   width: 50rem; 
+   margin: auto; 
+   max-width: 100%;
+   box-sizing: border-box;
 }
 
 .pie-chart-container h2{
   white-space: nowrap;
+  font-size: 1.2rem;
 }
 
 .modalContent {
@@ -415,6 +429,12 @@
   font-size: 16px;
 }
 
+@media (max-width: 1768px) {
+  .chart-container {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+  }
+}
 /* Mobile-friendly responsive styles */
 @media (max-width: 768px) {
   .image-container {
@@ -424,13 +444,14 @@
 
   .image-item {
     margin-bottom: 20px;
+    width: 100%;
   }
 
   .dashboard {
     padding: 10px;
   }
 
-  .table-container{
+  .table-container {
     overflow-x: auto;
   }
 
@@ -439,10 +460,26 @@
   }
 
   .pie-chart-container {
-    height: 250px; 
-    width: 250px; 
-    padding: 30px; 
+    height: 250px;
+    width: 250px;
+    padding: 30px;
+    margin: auto; /* Center the pie chart */
   }
+
+  .line-chart-container {
+    width: 100%;
+    height: 300px; /* Ensure the line chart has enough space */
+    padding: 20px;
+    margin: auto;
+  }
+  .chart-container {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    width: 100%;
+    margin: 10px 0;
+  }
+
   /* Modal responsiveness */
   .modal-content {
     width: 95%;
@@ -477,6 +514,7 @@
   }
 }
 
+/* Mobile-first adjustments for even smaller devices */
 @media (max-width: 480px) {
   .modal-content {
     width: 100%;
@@ -485,6 +523,7 @@
 
   .modal-title {
     font-size: 18px;
+    margin-bottom: 10px;
   }
 
   .searchInput {
@@ -512,12 +551,45 @@
   }
 
   .pie-chart-container {
-    height: 200px; 
-    width: 200px; 
-    padding: 20px; 
+    height: 200px;
+    width: 200px;
+    padding: 20px;
+    margin: auto; /* Ensure chart is centered */
   }
 
-  .pie-chart-container h2{
-    font-size: x-small;
+  .line-chart-container {
+    width: 100%;
+    height: 250px; /* Reduced height for mobile devices */
+    padding: 15px;
+    margin: auto;
+  }
+
+  .chart-container {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    width: 100%;
+    margin: 10px 0;
+  }
+
+  .pie-chart-container h2 {
+    font-size: 14px;
+    margin-top: 10px;
+  }
+
+  /* Adjust the layout for image and chart container */
+  .image-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .image-item {
+    margin-bottom: 10px;
+    width: 90%; /* Adjust image container for smaller screens */
+  }
+
+  .image-item .image {
+    width: 100%;
+    height: auto;
   }
 }
