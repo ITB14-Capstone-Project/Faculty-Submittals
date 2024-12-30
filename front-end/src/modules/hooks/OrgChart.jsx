@@ -11,6 +11,7 @@ const OrgChartNode = ({ data }) => {
       <div className={OrgChartCSS["org-chart-node-content"]} onClick={handleToggle}>
         <h3>{data.name}</h3>
         <p>{data.position}</p>
+        <p>{data.mastery}</p>
         <span className={OrgChartCSS["expand-icon"]}>
           {isExpanded ? '▲' : '▼'}
         </span>

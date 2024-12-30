@@ -21,6 +21,7 @@ import { useNavigate } from "react-router-dom";
 import { useFetchSubmittals } from "../hooks/submittals/useFetchSubmittals";
 import { useRemindtoSubmit } from "../hooks/notifications/useRemindtoSubmit";
 import { ToastContainer } from "react-toastify";
+import { useFetchMastery } from "../hooks/mastery/useFetchMastery";
 
 const Dashboard = ({ type }) => {
   const isAdmin = type === "admin";
@@ -33,7 +34,9 @@ const Dashboard = ({ type }) => {
   const [searchTerm, setSearchTerm] = useState("");
   const { users, fetchUsersLoading} = useFetchUsers();
   const { setDocuments, documentsLoading } = useFetchSetDocuments();
-  const  { submittals, submittalsLoading } = useFetchSubmittals()
+  const { submittals, submittalsLoading } = useFetchSubmittals()
+  const { distinctMasteryData } = useFetchMastery();
+
   const { remindToSubmit } = useRemindtoSubmit()
   const [ isModalOpen , setisModalOpen ] = useState(false)
 
@@ -605,67 +608,9 @@ const doughnutOptionsAdmin = {
         },
       },
     },
-    datalabels: {
-      formatter: (value, ctx) => {
-        let total = 0;
-        ctx.chart.data.datasets.forEach((dataset) => {
-          total += dataset.data[ctx.dataIndex];
-        });
-        const percentage = ((value / total) * 100).toFixed(2);
-        return percentage + '%';
-      },
-      color: '#fff',
-      font: {
-        weight: 'bold',
-        size: 20,
-      },
-      anchor: 'center',
-      align: 'center',
-    },
-    beforeDraw: function (chart) {
-      const ctx = chart.ctx;
-      const width = chart.width;
-      const height = chart.height;
-      const fontSize = (height / 10).toFixed(2);  // Adjust the font size relative to the chart height
-      const fontFamily = 'Helvetica Neue';
-      ctx.restore();
-      ctx.font = fontSize + "px " + fontFamily;
-      ctx.textBaseline = "middle";
-      ctx.textAlign = "center";
-
-      let total = 0;
-      chart.data.datasets.forEach((dataset) => {
-        total += dataset.data.reduce((acc, value) => acc + value, 0); // Sum of all slices
-      });
-
-      const centerLabel = `${((total / total) * 100).toFixed(0)}%`; // Calculate 100% if you want to display total percentage
-
-      ctx.fillStyle = '#000000'; // Set color to black for the center label text
-      ctx.fillText(centerLabel, width / 2, height / 2);  // Draw the label at the center of the doughnut
-      ctx.save();
-    },
+   
   },
 };
-
-//  // Define pie chart options (same for all)
-//  const pieOptionAdmin1 = {
-//    responsive: true,
-//    plugins: {
-//      legend: {
-//        display: true,
-//        position: "top",
-//      },
-//      tooltip: {
-//        callbacks: {
-//          label: ({ label = "", raw = 0 }) => {
-//            const percentage = totalUsersCount ? ((raw / totalUsersCount) * 100).toFixed(2) + "%" : "0%";
-//            return `${label}: ${raw} submittals (${percentage})`;
-//          },
-//        },
-//      },
-//    },
-//  };
-
 
   const completed = filteredFacultyRecords.filter(doc => doc.status.toString() === 'approved').length;
   const notYetCompleted = filteredFacultyRecords.filter(doc => !doc.status.toString() || doc.status.toString() !== 'approved').length;
@@ -714,26 +659,74 @@ const doughnutOptionsAdmin = {
   };
 
   const data = {
-    name: users.find(user => user.role === "admin_dean")?.firstname + " " + users.find(user => user.role === "admin_dean")?.lastname || "Dean",
+    name: users.find(user => user.role === "admin_dean")?.firstname + " " + users.find(user => user.role === "admin_dean")?.lastname,
     position: "Dean",
-    employment_status: users.find(user => user.role === "admin_dean")?.employment_status || "No status",
-    mastery: users.find(user => user.role === "admin_dean")?.masteries?.mastery || "No mastery",
-    program: users.find(user => user.role === "admin_dean")?.program || "No program",
+    employment_status: users.find(user => user.role === "admin_dean")?.employment_status,
+    mastery: users.find(user => user.role === "admin_dean")?.masteries?.mastery,
+    program: users.find(user => user.role === "admin_dean")?.program,
+    mastery_courses: (function () {
+      const mastery = users.find(user => user.role === "admin_dean")?.masteries?.mastery;
+      if (!mastery) return [];
+      const masteryData = distinctMasteryData.find(data => data.mastery === mastery);
+      return masteryData ? masteryData.courses.map(course => ({
+        course_code: course.course_code,
+        course_description: course.course_description
+      })) : [];
+    })(),
     children: [
-      { 
-        name: users.find(user => user.role === "admin_secretary")?.firstname + " " + users.find(user => user.role === "admin_secretary")?.lastname || "Secretary",
+      {
+        name: users.find(user => user.role === "admin_secretary")?.firstname + " " + users.find(user => user.role === "admin_secretary")?.lastname,
         position: "Secretary",
-        employment_status: users.find(user => user.role === "admin_secretary")?.employment_status || "No status",
-        mastery: users.find(user => user.role === "admin_secretary")?.masteries?.mastery || "No mastery",
-        program: users.find(user => user.role === "admin_secretary")?.program || "No program",
+        employment_status: users.find(user => user.role === "admin_secretary")?.employment_status,
+        mastery: users.find(user => user.role === "admin_secretary")?.masteries?.mastery,
+        program: users.find(user => user.role === "admin_secretary")?.program,
+        mastery_courses: (function () {
+          const mastery = users.find(user => user.role === "admin_secretary")?.masteries?.mastery;
+          if (!mastery) return [];
+          const masteryData = distinctMasteryData.find(data => data.mastery === mastery);
+          return masteryData ? masteryData.courses.map(course => ({
+            course_code: course.course_code,
+            course_description: course.course_description
+          })) : [];
+        })(),
         children: users
           .filter(user => user.role === "faculty_member")
           .map(faculty => ({
             name: `${faculty.firstname} ${faculty.lastname}`,
             position: faculty.role,
-            employment_status: faculty.employment_status || "No status",
-            mastery: faculty.masteries?.mastery || "No mastery",
-            program: faculty.program || "No program"
+            employment_status: faculty.employment_status,
+            mastery: faculty.masteries?.mastery,
+            program: faculty.program,
+            mastery_courses: (function () {
+              const mastery = faculty.masteries?.mastery;
+              if (!mastery) return [];
+              const masteryData = distinctMasteryData.find(data => data.mastery === mastery);
+              return masteryData ? masteryData.courses.map(course => ({
+                course_code: course.course_code,
+                course_description: course.course_description
+              })) : [];
+            })(),
+            children: (function () {
+              const courses = [];
+              // Check if the faculty member has courses from the mastery data
+              const mastery = faculty.masteries?.mastery;
+              if (mastery) {
+                const masteryData = distinctMasteryData.find(data => data.mastery === mastery);
+                if (masteryData) {
+                  masteryData.courses.forEach(course => {
+                    if (course.user.id === faculty.id) {
+                      courses.push({
+                        name: `${course.user.firstname} ${course.user.lastname}`,
+                        position: "Instructor",
+                        course_code: course.course_code,
+                        course_description: course.course_description
+                      });
+                    }
+                  });
+                }
+              }
+              return courses;
+            })()
           }))
       },
       ...users
@@ -741,21 +734,61 @@ const doughnutOptionsAdmin = {
         .map(departmentChair => ({
           name: `${departmentChair.firstname} ${departmentChair.lastname}`,
           position: "Department Chair",
-          employment_status: departmentChair.employment_status || "No status",
-          mastery: departmentChair.masteries?.mastery || "No mastery",
-          program: departmentChair.program || "No program",
+          employment_status: departmentChair.employment_status,
+          mastery: departmentChair.masteries?.mastery,
+          program: departmentChair.program,
+          mastery_courses: (function () {
+            const mastery = departmentChair.masteries?.mastery;
+            if (!mastery) return [];
+            const masteryData = distinctMasteryData.find(data => data.mastery === mastery);
+            return masteryData ? masteryData.courses.map(course => ({
+              course_code: course.course_code,
+              course_description: course.course_description
+            })) : [];
+          })(),
           children: users
             .filter(user => user.role === "faculty_member" && user.program === departmentChair.program)
             .map(faculty => ({
               name: `${faculty.firstname} ${faculty.lastname}`,
               position: faculty.role,
-              employment_status: faculty.employment_status || "No status",
-              mastery: faculty.masteries?.mastery || "No mastery",
-              program: faculty.program || "No program"
+              employment_status: faculty.employment_status,
+              mastery: faculty.masteries?.mastery,
+              program: faculty.program,
+              mastery_courses: (function () {
+                const mastery = faculty.masteries?.mastery;
+                if (!mastery) return [];
+                const masteryData = distinctMasteryData.find(data => data.mastery === mastery);
+                return masteryData ? masteryData.courses.map(course => ({
+                  course_code: course.course_code,
+                  course_description: course.course_description
+                })) : [];
+              })(),
+              children: (function () {
+                const courses = [];
+                // Check if the faculty member has courses from the mastery data
+                const mastery = faculty.masteries?.mastery;
+                if (mastery) {
+                  const masteryData = distinctMasteryData.find(data => data.mastery === mastery);
+                  if (masteryData) {
+                    masteryData.courses.forEach(course => {
+                      if (course.user.id === faculty.id) {
+                        courses.push({
+                          name: course.course_code,
+                          position: course.course_description
+                        });
+                      }
+                    });
+                  }
+                }
+                return courses;
+              })()
             }))
         }))
-    ],
+    ]
   };
+  
+  
+  
 
   if (documentsLoading || submittalsLoading || fetchUsersLoading) return <UseLoading />;
   if (submittals === 0 || setDocuments === 0 || users === 0) return <NoRecordsFound />;
@@ -805,7 +838,7 @@ const doughnutOptionsAdmin = {
 
           <div className={DashboardCSS["dashboard-card"]} >
             <div> 
-              <h1>Organization Chart</h1>
+              <h1>Organization Chart <small>(CCS Department)</small></h1>
               <OrgChart data={data} />
             </div>
         </div>
