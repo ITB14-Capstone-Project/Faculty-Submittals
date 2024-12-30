@@ -4,7 +4,7 @@ import ProgressBarCSS from '../styles/ProgressBar.module.css';
 const ProgressBar = ({ percentage = 0 }) => {
   return (
     <div className={ProgressBarCSS['progress-bar-container']}>
-      <h1>Progress of Overall Submitted Documents </h1>
+      {/* <h1>Progress of Overall Submitted Documents </h1> */}
       <div className={ProgressBarCSS["progress"]}>
         <div
           className={ProgressBarCSS["progress-bar"]}

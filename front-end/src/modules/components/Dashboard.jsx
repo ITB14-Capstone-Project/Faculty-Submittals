@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useContext } from "react";
-import ChartDataLabels from 'chartjs-plugin-datalabels';
 import { Pie,  Line, Doughnut  } from "react-chartjs-2";
 import "chart.js/auto";
 
@@ -14,7 +13,7 @@ import { useSearchBar } from "../hooks/useSearchBar";
 
 
 import OrgChart from '../hooks/OrgChart';
-// import ProgressBar from '../hooks/ProgressBar';
+import ProgressBar from '../hooks/ProgressBar';
 import { useFetchUsers } from "../hooks/users/useFetchUsers";
 import { AuthContext } from '../minor_class/Faculty_UI';
 import { useOpenDocument } from '../hooks/usePreviewDocument';
@@ -111,6 +110,9 @@ const Dashboard = ({ type }) => {
           YearLevel: docs.courses
             ? docs.courses.year_level
             : ['--'],
+            ResubmissionComment: docs.submittals.length > 0
+            ? docs.submittals.map(resubmit => resubmit.resubmission_message)
+            : ['--'],
         }));
   
         filteredData = adminDocumentsData; 
@@ -144,6 +146,9 @@ const Dashboard = ({ type }) => {
           assignedDate: val.assigned_date ?? '--',
           submittedDate: val.submittals.length > 0
             ? val.submittals.map(submittals => submittals.submitted_date)
+            : ['--'],
+            ResubmissionComment: val.submittals.length > 0
+            ? val.submittals.map(resubmit => resubmit.resubmission_message)
             : ['--'],
         }));
   
@@ -207,6 +212,7 @@ const Dashboard = ({ type }) => {
             <th>Approved Date</th>
             <th>Approved By</th>
             <th>Status</th>
+            <th>Resubmission Comment</th>
             <th>Action</th>
           </tr>
         );
@@ -235,6 +241,7 @@ const Dashboard = ({ type }) => {
           <tr>
             <th>Document Name</th>
             <th>Status</th>
+            <th>Resubmission Comment</th>
             <th>Action</th>
           </tr>
         );
@@ -264,6 +271,7 @@ const Dashboard = ({ type }) => {
             <td>{doc.ApprovedDate.toString() ? formatDate(doc.ApprovedDate) : '--'}</td>
             <td>{doc.ApprovedBy.toString() ? doc.ApprovedBy : '--'}</td>
             <td>{doc.Status}</td>
+            <td>{doc.ResubmissionComment ?? '--'}</td> 
             <td>
               {doc.Status.toString() === 'approved' || 'submitted'? 
                 <button className={`${DashboardCSS.button} ${DashboardCSS["check-document"]}`}
@@ -318,17 +326,42 @@ const Dashboard = ({ type }) => {
         ));
       }
 
-      return listFacultyMembers.map((faculty, index) => (
-        <tr key={index}>
-          <td>{faculty.fullname}</td>
-          <td>{faculty.Status}</td>
-          <td>
-            <button onClick={() => handleViewDocuments(faculty)} className={`${DashboardCSS.button} ${DashboardCSS["view-documents"]}`}>
-              View Courses
-            </button>
-          </td>
-        </tr>
-      ));
+      return listFacultyMembers.map((faculty, index) => {
+
+        const facultyItems = listFacultyMembers.filter(facultyItem => facultyItem.user_id === faculty.user_id);
+      
+        
+        const completedCount = facultyItems.filter(facultyItem => facultyItem.Status === 'completed').length;
+      
+
+        const totalCount = filteredAdminRecords.filter(facultyItem => facultyItem.user_id === faculty.user_id).length;
+      
+
+        const percentage = totalCount === 0 ? 0 : (completedCount / totalCount) * 100;
+      
+        return (
+          <tr key={index}>
+            <td>{faculty.fullname}</td>
+            <td>
+              <ProgressBar 
+                percentage={percentage}  
+              />
+            </td>
+            <td>
+              <button 
+                onClick={() => handleViewDocuments(faculty)} 
+                className={`${DashboardCSS.button} ${DashboardCSS["view-documents"]}`}
+              >
+                View Courses
+              </button>
+            </td>
+          </tr>
+        );
+      });
+      
+      
+      
+      
     } else {
       if (selectedFacultyDocument) {
         const facultyDocuments = filteredFacultyRecords.filter(doc => Number(doc.set_document_id) === Number(selectedFacultyDocument));
@@ -346,6 +379,7 @@ const Dashboard = ({ type }) => {
           <tr key={index}>
             <td>{doc.document_name}</td>
             <td>{doc.status}</td>
+            <td>{doc.ResubmissionComment ?? '--'}</td> 
             <td>
               {doc.status.toString() === 'approved' || doc.status.toString() === 'submitted' ? (
                 <button 

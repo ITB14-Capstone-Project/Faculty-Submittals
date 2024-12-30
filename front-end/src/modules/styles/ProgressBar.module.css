@@ -19,7 +19,7 @@
   .progress-bar {
     height: 100%;
     background-color: #4caf50;
-    color: white;
+    color: black;
     text-align: center;
     line-height: 20px; 
     background-image: linear-gradient(
