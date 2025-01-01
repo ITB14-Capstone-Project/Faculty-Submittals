@@ -19,9 +19,9 @@ const ManageRepository = () => {
   const { setDocuments, documentsLoading } = useFetchSetDocuments();
   const { formatDate } = useFormatDate();
 
-  const [selectedDepartment, setselectedDepartment ] = useState("")
-  const [selectedYearLevel, setselectedYearLevel ] = useState("")
-  const [selectedSemester, setselectedSemester ] = useState("")
+  const [selectedDepartment, setselectedDepartment] = useState("");
+  const [selectedYearLevel, setselectedYearLevel] = useState("");
+  const [selectedSemester, setselectedSemester] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
   const [filteredData, setFilteredData] = useState([]);
   const [selectedCourse, setSelectedCourse] = useState(null);
@@ -34,7 +34,7 @@ const ManageRepository = () => {
   const [modalDocument, setModalDocument] = useState(null);
 
   useEffect(() => {
-    if ( facultyMembers && setDocuments && courses && setDocuments && Array.isArray(courses.data)) {
+    if (facultyMembers && setDocuments && courses && setDocuments && Array.isArray(courses.data)) {
       const formattedDocuments = setDocuments.flatMap(item =>
         item.submittals
           .filter(submittal => submittal.status === "approved")
@@ -50,15 +50,34 @@ const ManageRepository = () => {
             term: "--",
             academicYear: "--",
             documentPath: submittal.document_path,
-            courseCode: item.teaching_load.course
+            courseCode: item.teaching_load.course,
+            department: item.teaching_load.department, // Added department
+            year_level: item.teaching_load.year_level,  // Added year level
+            semester: item.teaching_load.semester      // Added semester
           }))
       );
       setRepoDocuments(formattedDocuments);
       setFilteredData(formattedDocuments); 
       setCoursesData(courses.data);
-    } 
+    }
   }, [setDocuments, courses, facultyMembers]);
-  
+
+  useEffect(() => {
+    let filteredDocs = repoDocuments;
+
+    if (selectedDepartment) {
+      filteredDocs = filteredDocs.filter(doc => doc.department === selectedDepartment);
+    }
+    if (selectedYearLevel) {
+      filteredDocs = filteredDocs.filter(doc => doc.year_level === selectedYearLevel);
+    }
+    if (selectedSemester) {
+      filteredDocs = filteredDocs.filter(doc => doc.semester === selectedSemester);
+    }
+
+    const filtered = getFilteredData(searchTerm, filteredDocs);
+    setFilteredData(filtered);
+  }, [searchTerm, repoDocuments, selectedDepartment, selectedYearLevel, selectedSemester, selectedCourse]);
 
   const handleSearchChange = (e) => {
     setSearchTerm(e.target.value);
@@ -76,13 +95,6 @@ const ManageRepository = () => {
     setSelectedDocument(null);
     setFilteredData(coursesData);  
   };
-
-  useEffect(() => {
-    let activeData = selectedCourse ? repoDocuments.filter(doc => doc.courseCode === selectedCourse) : coursesData;
-    
-    const filtered = getFilteredData(searchTerm, activeData);
-    setFilteredData(filtered);
-  }, [searchTerm, repoDocuments, selectedCourse, coursesData]);
 
   const handleToggleRecords = () => {
     setVisibleRecords(showAllRecords ? 10 : filteredData.length);
@@ -117,66 +129,57 @@ const ManageRepository = () => {
 
       {!selectedCourse && !selectedDocument ? (
         <>
-          <div className={SetDocumentsCSS["align-dropdown"]}>
+          {/* <div className={SetDocumentsCSS["align-dropdown"]}>
             <div className={SetDocumentsCSS["dropdown-department-2"]}>
-              <label htmlFor="department">
-                  Select Department:
-              </label>
-                <select id="department"
-                onChange={(e)=>setselectedDepartment(e.target.value)}>
-                    <option value="">Select Here</option>
-                    <option value="information_technology">Information Technology</option>
-                    <option value="computer_science">Computer Science</option>
-                </select>
-              </div>
-
-              <div className={SetDocumentsCSS["dropdown-department-2"]}>
-            <label htmlFor="year_level">
-                Select Year Level:
-            </label>
-              <select id="department" onChange={(e)=>setselectedYearLevel(e.target.value)}>
-                  <option value="">Select Here</option>
-                  <option value="1">1st Year</option>
-                  <option value="2">2nd Year</option>
-                  <option value="3">3rd Year</option>
-                  <option value="4">4th Year</option>
+              <label htmlFor="department">Select Department:</label>
+              <select id="department" onChange={(e) => setselectedDepartment(e.target.value)}>
+                <option value="">Select Here</option>
+                <option value="information_technology">Information Technology</option>
+                <option value="computer_science">Computer Science</option>
               </select>
             </div>
+
             <div className={SetDocumentsCSS["dropdown-department-2"]}>
-              <label htmlFor="semester">
-                  Select Semester:
-              </label>
-                <select id="semester" onChange={(e)=>setselectedSemester(e.target.value)}>
-                  <option value="">Select Here</option>
-                  <option value="first_semester">First Semester</option>
-                  <option value="second_semester">Second Semester</option>
-                </select>
+              <label htmlFor="year_level">Select Year Level:</label>
+              <select id="year_level" onChange={(e) => setselectedYearLevel(e.target.value)}>
+                <option value="">Select Here</option>
+                <option value="1">1st Year</option>
+                <option value="2">2nd Year</option>
+                <option value="3">3rd Year</option>
+                <option value="4">4th Year</option>
+              </select>
             </div>
-        </div>
-      
-        <div className={styles.container}>  
-          {filteredData.length > 0 ? (
-            filteredData.filter(dept=>dept.department === selectedDepartment 
-              && dept.year_level === selectedYearLevel 
-              && dept.semester === selectedSemester )
-              .map((course, index) => (
-              <div key={index} className={styles.card}>
-                <h3 className={styles.name}>{course.course_code}</h3>
-                <p className={styles.description}>
-                  <span>{course.course_description}</span>
-                </p>
-                <button
-                  className={styles.detailsButton}
-                  onClick={() => handleCourseSelection(course.course_code)}
-                >
-                  View Documents
-                </button>
-              </div>
-            ))
-          ) : (
-            <NoRecordsFound />
-          )}
-        </div>
+
+            <div className={SetDocumentsCSS["dropdown-department-2"]}>
+              <label htmlFor="semester">Select Semester:</label>
+              <select id="semester" onChange={(e) => setselectedSemester(e.target.value)}>
+                <option value="">Select Here</option>
+                <option value="first_semester">First Semester</option>
+                <option value="second_semester">Second Semester</option>
+              </select>
+            </div>
+          </div> */}
+
+          <div className={styles.container}>  
+            {filteredData.length > 0 ? (
+              filteredData.map((course, index) => (
+                <div key={index} className={styles.card}>
+                  <h3 className={styles.name}>{course.courseCode}</h3>
+                  <p className={styles.description}>
+                    <span>{course.courseDescription}</span>
+                  </p>
+                  <button
+                    className={styles.detailsButton}
+                    onClick={() => handleCourseSelection(course.courseCode)}
+                  >
+                    View Documents
+                  </button>
+                </div>
+              ))
+            ) : (
+              <NoRecordsFound />
+            )}
+          </div>
         </>
       ) : !selectedDocument ? (
         <>
@@ -191,8 +194,7 @@ const ManageRepository = () => {
             filteredData.map((document, index) => (
               <section key={index}>
                 <div className={styles.container}>
-                 
-                  <div className={styles.card} style={{ maxWidth: '300px'}}>
+                  <div className={styles.card} style={{ maxWidth: '300px' }}>
                     <h3 className={styles.name}>"<i>{document.documentName.toUpperCase()}</i>"</h3>
                     <p className={styles.description}>
                       <span>{document.user_id}</span>
@@ -270,9 +272,13 @@ const ManageRepository = () => {
               >
                 Preview File
               </a>
-              <button className={ManageRepositoryCSS["modal-button"]}>
+              <a
+                href={`http://127.0.0.1:8000/storage/${modalDocument.documentPath}`}
+                download
+                className={ManageRepositoryCSS["modal-button"]}
+              >
                 Download
-              </button>
+              </a>
             </div>
           </div>
         </div>
