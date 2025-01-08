@@ -180,7 +180,8 @@ nav {
     .side-bar{
         overflow-x: auto;
         width: 58px;
-        transition: .3s ease-in-out;    
+        transition: .3s ease-in-out; 
+        z-index: 0;   
     }   
     .side-bar-header, .system-name, .semestral-info{
         display: none;
@@ -210,7 +211,7 @@ nav {
         margin-left: -12rem;
     }
     header{
-       margin-left: -12rem;
+       margin-left: -15rem;
        white-space: nowrap;
     }
     footer{
