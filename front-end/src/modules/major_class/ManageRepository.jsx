@@ -265,7 +265,7 @@ const ManageRepository = () => {
 
             <div className={ManageRepositoryCSS["modal-buttons-container"]}>
               <a
-                href={`http://127.0.0.1:8000/storage/${modalDocument.documentPath}`}
+                href={`${import.meta.env.VITE_APP_BACKEND_URL}/storage/${modalDocument.documentPath}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={ManageRepositoryCSS["modal-button"]}
@@ -273,7 +273,7 @@ const ManageRepository = () => {
                 Preview File
               </a>
               <a
-                href={`http://127.0.0.1:8000/storage/${modalDocument.documentPath}`}
+                href={`${import.meta.env.VITE_APP_BACKEND_URL}/storage/${modalDocument.documentPath}`}
                 download
                 className={ManageRepositoryCSS["modal-button"]}
               >
