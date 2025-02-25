@@ -1,7 +1,7 @@
 .side-bar {
     position: fixed;
     left: 0;
-    top: 0;
+    top: 50px;
     bottom: 0;
     width: 15rem;
     background-color: #fff;
@@ -211,7 +211,7 @@ nav {
         margin-left: -12rem;
     }
     header{
-       margin-left: -12rem;
+       margin-left: -15rem;
        white-space: nowrap;
     }
     footer{
