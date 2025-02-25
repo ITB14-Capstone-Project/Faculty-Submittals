@@ -8,7 +8,7 @@ header {
   justify-content: space-between;
   background-color: rgb(244, 121, 58);
   padding: 0rem 1rem 0rem 16rem;
-  z-index: 1;
+  z-index: 0;
 }
 
 .header-left-container, .header-right-container {
@@ -234,6 +234,9 @@ header {
     .header-left-container ul{
      display: inline-block; 
      font-size: 8px;   
+    }
+    .header-left-container {
+      text-align: center;
     }
     .header-right-container ul{
       display: grid;
