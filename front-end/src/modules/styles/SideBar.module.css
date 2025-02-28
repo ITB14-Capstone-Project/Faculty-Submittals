@@ -1,7 +1,7 @@
 .side-bar {
     position: fixed;
     left: 0;
-    top: 50px;
+    top: 0;
     bottom: 0;
     width: 15rem;
     background-color: #fff;
@@ -178,6 +178,7 @@ nav {
 @media (max-width: 70rem)
 {
     .side-bar{
+        top: 50px;
         overflow-x: auto;
         width: 58px;
         transition: .3s ease-in-out; 
