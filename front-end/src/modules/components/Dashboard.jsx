@@ -923,7 +923,7 @@ const doughnutOptionsAdmin = {
     
       <iframe
         id="video-tutorial"
-        src="https://drive.google.com/file/d/1P5IDcKwoT3L2YT05xDa3xk-JodTAeedg/preview?fbclid=IwY2xjawGrhGFleHRuA2FlbQIxMAABHezg1Bn9moKCmIMtvZ6CTbK_Ut-n1g37TBJUXC-r22hQyd0N2chwgLVFXw_aem_F24I0hCPn06q0iwRKVB-BA&pli=1"
+        src="https://drive.google.com/file/d/12OjAKy-_3bSpLZCO8Q9LfLfQIjx-BwK3/view?usp=drive_link"
         height="500px"        
       />
 
