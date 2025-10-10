@@ -1,4 +1,5 @@
-version: "3"
+version: "3.8"
+
 networks:
   application:
     driver: bridge
@@ -10,11 +11,12 @@ services:
       dockerfile: Dockerfile
     container_name: ITB14Back-end
     ports:
-      - 8000:8000
+      - "8000:8000"
     volumes:
       - .:/app
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     environment:
       - DB_CONNECTION=mysql
       - DB_HOST=db
@@ -24,16 +26,16 @@ services:
       - DB_PASSWORD=root_password
     networks:
       - application 
-    entrypoint: ['/bin/sh', '-c']
-    command:
-      - |
-        composer install
-        php artisan migrate
-        php artisan serve --host=0.0.0.0 --port=8000
+    entrypoint: ["/bin/sh", "-c"]
+    command: |
+      composer install
+      php artisan config:clear
+      php artisan migrate
+      php artisan serve --host=0.0.0.0 --port=8000
 
   db:
-    image: mysql:8.0 
-    # container_name: mysql-container  <-- Optional
+    image: mysql:8.0
+    container_name: mysql-db
     ports:
       - "3306:3306"
     volumes:
@@ -41,12 +43,10 @@ services:
     environment:
       - MYSQL_ROOT_PASSWORD=root_password
       - MYSQL_DATABASE=faculty_submittals_monitoring_system_db
-      - MYSQL_USERNAME=root
-      - MYSQL_PASSWORD=root_password
     networks:
       - application
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$MYSQL_ROOT_PASSWORD"]
-      interval: 5s
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot_password"]
+      interval: 10s
       timeout: 5s
       retries: 5
