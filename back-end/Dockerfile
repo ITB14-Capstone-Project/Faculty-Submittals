@@ -1,10 +1,11 @@
-# Use an official PHP image as the base image
+# Use an official PHP image with FPM
 FROM php:8.2.0-fpm
 
 # Install system dependencies and PHP extensions
 RUN apt-get update && apt-get install -y \
     git \
     unzip \
+    curl \
     libpng-dev \
     libjpeg62-turbo-dev \
     libfreetype6-dev \
@@ -15,21 +16,18 @@ RUN apt-get update && apt-get install -y \
 # Install Composer globally
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
 
-# Set working directory inside the container
+# Set the working directory
 WORKDIR /app
 
-# Copy the application code into the container
-COPY . /app
+# Copy application source code into the container
+COPY . .
 
-# Set file permissions (to ensure correct access for the app)
-RUN chown -R www-data:www-data /app
+# Set permissions for Laravel
+RUN chown -R www-data:www-data /app \
+    && chmod -R 755 /app/storage /app/bootstrap/cache
 
-# Install additional dependencies like Node.js or others if needed
-# For example, if you're using Laravel Mix (for front-end assets):
-# RUN apt-get install -y nodejs npm
-
-# Expose the port that Laravel will run on
+# Expose Laravel port
 EXPOSE 8000
 
-# Default command (can be overridden in docker-compose)
+# Default command (overridden in docker-compose)
 CMD ["php-fpm"]
