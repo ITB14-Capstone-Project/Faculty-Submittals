@@ -41,7 +41,7 @@ services:
     environment:
       - MYSQL_ROOT_PASSWORD=root_password
       - MYSQL_DATABASE=faculty_submittals_monitoring_system_db
-      - MYSQL_USER=root
+      - MYSQL_USERNAME=root
       - MYSQL_PASSWORD=root_password
     networks:
       - application
