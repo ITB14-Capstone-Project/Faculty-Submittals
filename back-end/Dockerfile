@@ -26,6 +26,8 @@ COPY . .
 RUN chown -R www-data:www-data /app \
     && chmod -R 755 /app/storage /app/bootstrap/cache
 
+# Expose Laravel port
+EXPOSE 8000
 
 # Default command (overridden in docker-compose)
 CMD ["php-fpm"]
