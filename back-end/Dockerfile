@@ -1,33 +1,24 @@
-# Use an official PHP image with FPM
-FROM php:8.2.0-fpm
+# Use PHP CLI instead of FPM so we can serve HTTP traffic
+FROM php:8.2-cli
 
-# Install system dependencies and PHP extensions
+# Install dependencies
 RUN apt-get update && apt-get install -y \
-    git \
-    unzip \
-    curl \
-    libpng-dev \
-    libjpeg62-turbo-dev \
-    libfreetype6-dev \
-    libzip-dev \
-    && docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install gd zip pdo pdo_mysql
+    git unzip curl libzip-dev libpng-dev libjpeg-dev libfreetype6-dev \
+    && docker-php-ext-install pdo pdo_mysql zip
 
 # Install Composer globally
-RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
-# Set the working directory
+# Set working directory
 WORKDIR /app
 
-# Copy application source code into the container
+# Copy app source
 COPY . .
 
-# Set permissions for Laravel
-RUN chown -R www-data:www-data /app \
-    && chmod -R 755 /app/storage /app/bootstrap/cache
+# Set permissions
+RUN chmod -R 755 /app
 
-# Expose Laravel port
 EXPOSE 8000
 
-# Default command (overridden in docker-compose)
-CMD ["php-fpm"]
+# Run Laravel's built-in HTTP server on container start
+CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000"]
