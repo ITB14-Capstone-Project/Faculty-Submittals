@@ -11,12 +11,12 @@ services:
     volumes:
       - .:/app
     environment:
-      DB_CONNECTION: pgsql
-      DB_HOST: dpg-d3m1083ipnbc73adj6t0-a
-      DB_PORT: 5432
-      DB_DATABASE: faculty_submittals_db
-      DB_USERNAME: fs_admin
-      DB_PASSWORD: uLINVuKkW2RK1aVr8MBy7xWCSi31PK9I
+       DB_CONNECTION: pgsql
+       DB_HOST: dpg-d3m1083ipnbc73adj6t0-a
+       DB_PORT: 5432
+       DB_DATABASE: faculty_submittals_db
+       DB_USERNAME: fs_admin
+       DB_PASSWORD: uLINVuKkW2RK1aVr8MBy7xWCSi31PK9I
     depends_on:
       db:
         condition: service_healthy
@@ -24,8 +24,9 @@ services:
       sh -c "
         php artisan config:clear &&
         php artisan key:generate &&
-        php artisan migrate --force &&
-        php-fpm
+        php artisan migrate &&
+        php artisan db:seed &&
+        php artisan serve --host=0.0.0.0 --port=8000
       "
 
   db:
