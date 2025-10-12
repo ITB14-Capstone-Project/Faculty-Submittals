@@ -11,11 +11,11 @@ services:
     volumes:
       - .:/app
     environment:
-      DB_CONNECTION: mysql
+      DB_CONNECTION: pgsql
       DB_HOST: db
-      DB_PORT: 3306
+      DB_PORT: 5432
       DB_DATABASE: faculty_submittals_monitoring_system_db
-      DB_USERNAME: root
+      DB_USERNAME: postgres
       DB_PASSWORD: root_password
     depends_on:
       db:
@@ -29,21 +29,21 @@ services:
       "
 
   db:
-    image: mysql:8.0
-    container_name: mysql-db
+    image: postgres:15
+    container_name: postgres-db
     ports:
-      - "3306:3306"
+      - "5432:5432"
     environment:
-      MYSQL_ROOT_PASSWORD: root_password
-      MYSQL_DATABASE: faculty_submittals_monitoring_system_db
-      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root_password
+      POSTGRES_DB: faculty_submittals_monitoring_system_db
     volumes:
-      - mysql-data:/var/lib/mysql
+      - pg-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot_password"]
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 10s
       timeout: 5s
       retries: 5
 
 volumes:
-  mysql-data:
+  pg-data:
