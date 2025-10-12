@@ -22,8 +22,8 @@ RUN composer install --no-interaction --prefer-dist --optimize-autoloader
 RUN chown -R www-data:www-data /app/storage /app/bootstrap/cache \
     && chmod -R 755 /app/storage /app/bootstrap/cache
 
-# Expose Laravel port
-EXPOSE 8000
+# Expose the necessary port
+EXPOSE 9000
 
-# Start Laravel development server
-CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000"]
+# Start PHP-FPM (instead of using php artisan serve)
+CMD ["php-fpm"]
