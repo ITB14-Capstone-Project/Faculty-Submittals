@@ -225,11 +225,12 @@ const MyFacultyMemberList = () => {
               >
                 &times;
               </span>
-              <embed
-                src={`${import.meta.env.VITE_APP_BACKEND_URL}/storage/${imageToShow}`}
-                type="application/pdf"
-                width="100%"
-                height="600px"
+              <iframe
+                title="pdf-show"
+                className={MyFacultyMemberListCSS["pdf-show"]}
+                src={`https://docs.google.com/gview?url=${encodeURIComponent(
+                  `${import.meta.env.VITE_APP_BACKEND_URL}/storage/${imageToShow}`
+                )}&embedded=true`}
               />
             </div>
           </div>
