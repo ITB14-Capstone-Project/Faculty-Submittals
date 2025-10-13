@@ -26,7 +26,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1001,
                 'firstname' => 'Angelica',
-                'lastName' => 'Aquino',
+                'lastname' => 'Aquino',
                 'middlename' => 'M',
                 'gender' => null,
                 'email' => 'aquino@gmail.com',
@@ -37,7 +37,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1002,
                 'firstname' => 'Christian',
-                'lastName' => 'Bana',
+                'lastname' => 'Bana',
                 'middlename' => 'M',
                 'gender' => null,
                 'email' => 'bana@gmail.com',
@@ -48,7 +48,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1003,
                 'firstname' => 'Joseph',
-                'lastName' => 'Cartagenas',
+                'lastname' => 'Cartagenas',
                 'middlename' => 'D',
                 'gender' => null,
                 'email' => 'cartagenas@gmail.com',
@@ -59,7 +59,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1004,
                 'firstname' => 'Ramiro',
-                'lastName' => 'Dela Cruz',
+                'lastname' => 'Dela Cruz',
                 'middlename' => 'Z',
                 'gender' => null,
                 'email' => 'delacruz@gmail.com',
@@ -70,7 +70,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1005,
                 'firstname' => 'Melissa',
-                'lastName' => 'Dimaculangan',
+                'lastname' => 'Dimaculangan',
                 'middlename' => 'A',
                 'gender' => null,
                 'email' => 'dimaculangan@gmail.com',
@@ -81,7 +81,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1006,
                 'firstname' => 'Luvim',
-                'lastName' => 'Eusebio',
+                'lastname' => 'Eusebio',
                 'middlename' => 'M',
                 'gender' => null,
                 'email' => 'eusebio@gmail.com',
@@ -92,7 +92,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1007,
                 'firstname' => 'Fe',
-                'lastName' => 'Hablanida',
+                'lastname' => 'Hablanida',
                 'middlename' => 'L',
                 'gender' => null,
                 'email' => 'hablanida@gmail.com',
@@ -103,7 +103,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1008,
                 'firstname' => 'Evangelina',
-                'lastName' => 'Magaling',
+                'lastname' => 'Magaling',
                 'middlename' => 'A',
                 'gender' => null,
                 'email' => 'magaling@gmail.com',
@@ -114,7 +114,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1009,
                 'firstname' => 'Gima',
-                'lastName' => 'Montecillo',
+                'lastname' => 'Montecillo',
                 'middlename' => 'B',
                 'gender' => null,
                 'email' => 'montecillo@gmail.com',
@@ -125,7 +125,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1010,
                 'firstname' => 'John Patrick',
-                'lastName' => 'Ogalesco',
+                'lastname' => 'Ogalesco',
                 'middlename' => 'M',
                 'gender' => null,
                 'email' => 'ogalesco@gmail.com',
@@ -136,7 +136,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1011,
                 'firstname' => 'Arcelito',
-                'lastName' => 'Quiatchon',
+                'lastname' => 'Quiatchon',
                 'middlename' => 'C',
                 'gender' => null,
                 'email' => 'quiatchon@gmail.com',
@@ -147,7 +147,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1012,
                 'firstname' => 'Janus Raymond',
-                'lastName' => 'Tan',
+                'lastname' => 'Tan',
                 'middlename' => 'C',
                 'gender' => null,
                 'email' => 'tan@gmail.com',
@@ -159,7 +159,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1013,
                 'firstname' => 'Marvin',
-                'lastName' => 'Bicua',
+                'lastname' => 'Bicua',
                 'middlename' => 'H',
                 'gender' => null,
                 'email' => 'bicua@gmail.com',
@@ -170,7 +170,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1014,
                 'firstname' => 'Ronnel',
-                'lastName' => 'Ocampo',
+                'lastname' => 'Ocampo',
                 'middlename' => 'C',
                 'gender' => null,
                 'email' => 'ocampo@gmail.com',
@@ -181,7 +181,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1015,
                 'firstname' => 'Sairine',
-                'lastName' => 'Pregonero',
+                'lastname' => 'Pregonero',
                 'middlename' => 'C',
                 'gender' => null,
                 'email' => 'pregonero@gmail.com',
@@ -192,7 +192,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1016,
                 'firstname' => 'Kristel',
-                'lastName' => 'Rebana',
+                'lastname' => 'Rebana',
                 'middlename' => 'O',
                 'gender' => null,
                 'email' => 'rebana@gmail.com',
@@ -204,7 +204,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1017,
                 'firstname' => 'Neil Tristan',
-                'lastName' => 'Alcabasa',
+                'lastname' => 'Alcabasa',
                 'middlename' => 'M',
                 'gender' => null,
                 'email' => 'alcabasa@gmail.com',
@@ -215,7 +215,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1018,
                 'firstname' => 'Roselle',
-                'lastName' => 'Bengco',
+                'lastname' => 'Bengco',
                 'middlename' => 'R',
                 'gender' => null,
                 'email' => 'bengco@gmail.com',
@@ -226,7 +226,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1019,
                 'firstname' => 'Mc Well',
-                'lastName' => 'Bunao',
+                'lastname' => 'Bunao',
                 'middlename' => 'N',
                 'gender' => null,
                 'email' => 'bunao@gmail.com',
@@ -237,7 +237,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1020,
                 'firstname' => 'Fernan Christopher',
-                'lastName' => 'Capito',
+                'lastname' => 'Capito',
                 'middlename' => 'C',
                 'gender' => null,
                 'email' => 'capito@gmail.com',
@@ -248,7 +248,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1021,
                 'firstname' => 'Renzo',
-                'lastName' => 'Evangelista',
+                'lastname' => 'Evangelista',
                 'middlename' => 'F',
                 'gender' => null,
                 'email' => 'evangelista@gmail.com',
@@ -259,7 +259,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1022,
                 'firstname' => 'Luigi Kim',
-                'lastName' => 'Flora',
+                'lastname' => 'Flora',
                 'middlename' => 'L',
                 'gender' => null,
                 'email' => 'flora@gmail.com',
@@ -270,7 +270,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1023,
                 'firstname' => 'Kier',
-                'lastName' => 'Panollera',
+                'lastname' => 'Panollera',
                 'middlename' => 'V',
                 'gender' => null,
                 'email' => 'panollera@gmail.com',
@@ -281,7 +281,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1024,
                 'firstname' => 'MC Autine Philip',
-                'lastName' => 'Redondo',
+                'lastname' => 'Redondo',
                 'middlename' => 'M',
                 'gender' => null,
                 'email' => 'redondo@gmail.com',
@@ -292,7 +292,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1025,
                 'firstname' => 'Bren',
-                'lastName' => 'Salamat',
+                'lastname' => 'Salamat',
                 'middlename' => 'C',
                 'gender' => null,
                 'email' => 'salamat@gmail.com',
@@ -303,7 +303,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1026,
                 'firstname' => 'Daniel',
-                'lastName' => 'Torres',
+                'lastname' => 'Torres',
                 'middlename' => 'G',
                 'gender' => null,
                 'email' => 'torres@gmail.com',
@@ -314,7 +314,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1027,
                 'firstname' => 'Gia Mae',
-                'lastName' => 'Gaviola',
+                'lastname' => 'Gaviola',
                 'middlename' => 'L',
                 'gender' => null,
                 'email' => 'gaviola@gmail.com',
@@ -326,7 +326,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1028,
                 'firstname' => 'Arcelito',
-                'lastName' => 'Quiatchon',
+                'lastname' => 'Quiatchon',
                 'middlename' => 'C',
                 'gender' => null,
                 'email' => 'quiatchon11@gmail.com',
@@ -338,7 +338,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1029,
                 'firstname' => 'Evangelina',
-                'lastName' => 'Magaling',
+                'lastname' => 'Magaling',
                 'middlename' => 'A',
                 'gender' => null,
                 'email' => 'magaling08@gmail.com',
@@ -350,7 +350,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1030,
                 'firstname' => 'Gima',
-                'lastName' => 'Montecillo',
+                'lastname' => 'Montecillo',
                 'middlename' => 'B',
                 'gender' => null,
                 'email' => 'montecillo09@gmail.com',
