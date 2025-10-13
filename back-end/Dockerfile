@@ -22,9 +22,9 @@ RUN composer install --no-interaction --prefer-dist --optimize-autoloader
 RUN chown -R www-data:www-data /app/storage /app/bootstrap/cache \
     && chmod -R 755 /app/storage /app/bootstrap/cache
 
-# Expose Laravel port
+# Expose port (Render will override with $PORT)
 EXPOSE 8000
 
-# Start Laravel: run migrations, seed, then serve
-CMD php artisan key:generate --force && php artisan migrate --force && php artisan db:seed --force && php artisan serve --host=0.0.0.0 --port=8000
-
+# Run migrations, seed database, and start Laravel server
+# Assumes all sensitive variables (APP_KEY, DB_*) are set in Render's environment variables
+CMD php artisan migrate --force && php artisan db:seed --force && php artisan serve --host=0.0.0.0 --port=$PORT
