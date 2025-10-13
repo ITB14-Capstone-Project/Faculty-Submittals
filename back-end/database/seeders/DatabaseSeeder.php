@@ -25,7 +25,7 @@ class DatabaseSeeder extends Seeder
             // FT-PERMANENT
             [
                 'id' => 1001,
-                'firstName' => 'Angelica',
+                'firstname' => 'Angelica',
                 'lastName' => 'Aquino',
                 'middleName' => 'M',
                 'gender' => null,
@@ -36,7 +36,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 1002,
-                'firstName' => 'Christian',
+                'firstname' => 'Christian',
                 'lastName' => 'Bana',
                 'middleName' => 'M',
                 'gender' => null,
@@ -47,7 +47,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 1003,
-                'firstName' => 'Joseph',
+                'firstname' => 'Joseph',
                 'lastName' => 'Cartagenas',
                 'middleName' => 'D',
                 'gender' => null,
@@ -58,7 +58,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 1004,
-                'firstName' => 'Ramiro',
+                'firstname' => 'Ramiro',
                 'lastName' => 'Dela Cruz',
                 'middleName' => 'Z',
                 'gender' => null,
@@ -69,7 +69,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 1005,
-                'firstName' => 'Melissa',
+                'firstname' => 'Melissa',
                 'lastName' => 'Dimaculangan',
                 'middleName' => 'A',
                 'gender' => null,
@@ -80,7 +80,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 1006,
-                'firstName' => 'Luvim',
+                'firstname' => 'Luvim',
                 'lastName' => 'Eusebio',
                 'middleName' => 'M',
                 'gender' => null,
@@ -91,7 +91,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 1007,
-                'firstName' => 'Fe',
+                'firstname' => 'Fe',
                 'lastName' => 'Hablanida',
                 'middleName' => 'L',
                 'gender' => null,
@@ -102,7 +102,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 1008,
-                'firstName' => 'Evangelina',
+                'firstname' => 'Evangelina',
                 'lastName' => 'Magaling',
                 'middleName' => 'A',
                 'gender' => null,
@@ -113,7 +113,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 1009,
-                'firstName' => 'Gima',
+                'firstname' => 'Gima',
                 'lastName' => 'Montecillo',
                 'middleName' => 'B',
                 'gender' => null,
@@ -124,7 +124,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 1010,
-                'firstName' => 'John Patrick',
+                'firstname' => 'John Patrick',
                 'lastName' => 'Ogalesco',
                 'middleName' => 'M',
                 'gender' => null,
@@ -135,7 +135,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 1011,
-                'firstName' => 'Arcelito',
+                'firstname' => 'Arcelito',
                 'lastName' => 'Quiatchon',
                 'middleName' => 'C',
                 'gender' => null,
@@ -146,7 +146,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 1012,
-                'firstName' => 'Janus Raymond',
+                'firstname' => 'Janus Raymond',
                 'lastName' => 'Tan',
                 'middleName' => 'C',
                 'gender' => null,
@@ -158,7 +158,7 @@ class DatabaseSeeder extends Seeder
             // FT-COS
             [
                 'id' => 1013,
-                'firstName' => 'Marvin',
+                'firstname' => 'Marvin',
                 'lastName' => 'Bicua',
                 'middleName' => 'H',
                 'gender' => null,
@@ -169,7 +169,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 1014,
-                'firstName' => 'Ronnel',
+                'firstname' => 'Ronnel',
                 'lastName' => 'Ocampo',
                 'middleName' => 'C',
                 'gender' => null,
@@ -180,7 +180,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 1015,
-                'firstName' => 'Sairine',
+                'firstname' => 'Sairine',
                 'lastName' => 'Pregonero',
                 'middleName' => 'C',
                 'gender' => null,
@@ -191,7 +191,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 1016,
-                'firstName' => 'Kristel',
+                'firstname' => 'Kristel',
                 'lastName' => 'Rebana',
                 'middleName' => 'O',
                 'gender' => null,
@@ -203,7 +203,7 @@ class DatabaseSeeder extends Seeder
             // PART-TIME
             [
                 'id' => 1017,
-                'firstName' => 'Neil Tristan',
+                'firstname' => 'Neil Tristan',
                 'lastName' => 'Alcabasa',
                 'middleName' => 'M',
                 'gender' => null,
@@ -214,7 +214,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 1018,
-                'firstName' => 'Roselle',
+                'firstname' => 'Roselle',
                 'lastName' => 'Bengco',
                 'middleName' => 'R',
                 'gender' => null,
@@ -225,7 +225,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 1019,
-                'firstName' => 'Mc Well',
+                'firstname' => 'Mc Well',
                 'lastName' => 'Bunao',
                 'middleName' => 'N',
                 'gender' => null,
@@ -236,7 +236,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 1020,
-                'firstName' => 'Fernan Christopher',
+                'firstname' => 'Fernan Christopher',
                 'lastName' => 'Capito',
                 'middleName' => 'C',
                 'gender' => null,
@@ -247,7 +247,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 1021,
-                'firstName' => 'Renzo',
+                'firstname' => 'Renzo',
                 'lastName' => 'Evangelista',
                 'middleName' => 'F',
                 'gender' => null,
@@ -258,7 +258,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 1022,
-                'firstName' => 'Luigi Kim',
+                'firstname' => 'Luigi Kim',
                 'lastName' => 'Flora',
                 'middleName' => 'L',
                 'gender' => null,
@@ -269,7 +269,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 1023,
-                'firstName' => 'Kier',
+                'firstname' => 'Kier',
                 'lastName' => 'Panollera',
                 'middleName' => 'V',
                 'gender' => null,
@@ -280,7 +280,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 1024,
-                'firstName' => 'MC Autine Philip',
+                'firstname' => 'MC Autine Philip',
                 'lastName' => 'Redondo',
                 'middleName' => 'M',
                 'gender' => null,
@@ -291,7 +291,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 1025,
-                'firstName' => 'Bren',
+                'firstname' => 'Bren',
                 'lastName' => 'Salamat',
                 'middleName' => 'C',
                 'gender' => null,
@@ -302,7 +302,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 1026,
-                'firstName' => 'Daniel',
+                'firstname' => 'Daniel',
                 'lastName' => 'Torres',
                 'middleName' => 'G',
                 'gender' => null,
@@ -313,7 +313,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 1027,
-                'firstName' => 'Gia Mae',
+                'firstname' => 'Gia Mae',
                 'lastName' => 'Gaviola',
                 'middleName' => 'L',
                 'gender' => null,
@@ -325,7 +325,7 @@ class DatabaseSeeder extends Seeder
 
             [
                 'id' => 1028,
-                'firstName' => 'Arcelito',
+                'firstname' => 'Arcelito',
                 'lastName' => 'Quiatchon',
                 'middleName' => 'C',
                 'gender' => null,
@@ -337,7 +337,7 @@ class DatabaseSeeder extends Seeder
 
             [
                 'id' => 1029,
-                'firstName' => 'Evangelina',
+                'firstname' => 'Evangelina',
                 'lastName' => 'Magaling',
                 'middleName' => 'A',
                 'gender' => null,
@@ -349,7 +349,7 @@ class DatabaseSeeder extends Seeder
             
             [
                 'id' => 1030,
-                'firstName' => 'Gima',
+                'firstname' => 'Gima',
                 'lastName' => 'Montecillo',
                 'middleName' => 'B',
                 'gender' => null,
