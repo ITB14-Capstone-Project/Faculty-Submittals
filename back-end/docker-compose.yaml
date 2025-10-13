@@ -12,11 +12,11 @@ services:
       - .:/app
     environment:
        DB_CONNECTION: pgsql
-       DB_HOST: dpg-d3m1083ipnbc73adj6t0-a
+       DB_HOST: dpg-d3m4fiogjchc73cs38j0-a
        DB_PORT: 5432
-       DB_DATABASE: faculty_submittals_db
+       DB_DATABASE: faculty_submittals_db_uxi3
        DB_USERNAME: fs_admin
-       DB_PASSWORD: uLINVuKkW2RK1aVr8MBy7xWCSi31PK9I
+       DB_PASSWORD: cflMOZsSX7kpaYzi43sF6Ne7XkAiczud
     depends_on:
       db:
         condition: service_healthy
