@@ -25,5 +25,5 @@ RUN chown -R www-data:www-data /app/storage /app/bootstrap/cache \
 # Expose Laravel port
 EXPOSE 8000
 
-# Start Laravel development server
-CMD ["php", "artisan", "serve", "migrate", "seed", "--host=0.0.0.0", "--port=8000"]
+# Start Laravel: run migrations, seed, then serve
+CMD php artisan migrate --force && php artisan db:seed --force && php artisan serve --host=0.0.0.0 --port=8000
