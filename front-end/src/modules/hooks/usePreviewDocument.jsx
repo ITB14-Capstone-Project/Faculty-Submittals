@@ -1,19 +1,26 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export const useOpenDocument = () => {
-  const [documentPath , setdocumentPath ] = useState('')
+  const [documentPath, setDocumentPath] = useState('');
 
-    if (documentPath) { 
-      const previewLink = 
-      `https://docs.google.com/gview?url=${encodeURIComponent(
-    `${import.meta.env.VITE_APP_BACKEND_URL}/storage/${documentPath}`
-  )}&embedded=true`;
+  useEffect(() => {
+    if (!documentPath) return;
 
-      window.open(previewLink)
-      setdocumentPath('')
+    const fileUrl = `${import.meta.env.VITE_APP_BACKEND_URL}/storage/${documentPath}`;
+    const fileExtension = documentPath.split('.').pop().toLowerCase();
+
+    if (fileExtension === 'pdf') {
+      window.open(fileUrl, '_blank');
+    } else {
+      alert('Preview not available for this file type. The file will be downloaded.');
+      const link = document.createElement('a');
+      link.href = fileUrl;
+      link.download = documentPath;
+      link.click();
     }
 
-  return { setdocumentPath }
-};
+    setDocumentPath(''); 
+  }, [documentPath]);
 
-//draft -- `${import.meta.env.VITE_APP_BACKEND_URL}/storage/${documentPath}`
+  return { setDocumentPath };
+};

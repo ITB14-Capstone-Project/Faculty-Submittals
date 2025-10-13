@@ -34,7 +34,7 @@ function DocumentsTemplate() {
     const fetchTemplates = async () => {
       try {
         const response = await axios.get(
-          "http://127.0.0.1:8000/api/admin/document-templates",
+          `${import.meta.env.VITE_APP_BACKEND_URL}/api/admin/document-templates`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -79,7 +79,7 @@ function DocumentsTemplate() {
             <div className={styles.actions}>
               <a
                 className={styles.downloadButton}
-                href={`http://127.0.0.1:8000${template.file_url}`}
+                href={`${import.meta.env.VITE_APP_BACKEND_URL}/${template.file_url}`}
                 rel="noopener noreferrer"
               >
                 <FiDownload className={styles.icon} /> Download File
