@@ -30,5 +30,5 @@ EXPOSE 8000
 CMD php artisan storage:link && php artisan serve --host=0.0.0.0 --port=$PORT
 
 # --------------------THIS CAN BE USED WHEN THE DATABASE IS NEW--------------------
-# php artisan db:seed
-# php artisan migrate &&
+php artisan db:seed
+php artisan migrate &&
