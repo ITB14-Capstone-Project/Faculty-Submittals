@@ -27,5 +27,7 @@ EXPOSE 8000
 
 # Run migrations, seed database, and start Laravel server
 # Assumes all sensitive variables (APP_KEY, DB_*) are set in Render's environment variables
-CMD php artisan storage:link && php artisan migrate --force && php artisan db:seed --force && php artisan serve --host=0.0.0.0 --port=8000
+# CMD php artisan storage:link && php artisan migrate --force && php artisan db:seed --force 
+
+CMD php artisan serve --host=0.0.0.0 --port=8000
 # --------------------THIS CAN BE USED WHEN THE DATABASE IS NEW--------------------
