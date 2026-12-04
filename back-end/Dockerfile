@@ -6,6 +6,26 @@ RUN apt-get update && apt-get install -y \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install gd zip pdo pdo_pgsql pgsql
 
+# Install dependencies and PHP extensions
+RUN apt-get clean \
+    && rm -rf /var/lib/apt/lists/* \
+        && apt-get update \
+            && apt-get install -y --no-install-recommends \
+                    -o Acquire::Retries=5 \
+                            git \
+                                    unzip \
+                                            curl \
+                                                    libpng-dev \
+                                                            libjpeg62-turbo-dev \
+                                                                    libfreetype6-dev \
+                                                                            libzip-dev \
+                                                                                    libpq-dev \
+                                                                                        && docker-php-ext-configure gd \
+                                                                                                --with-freetype \
+                                                                                                        --with-jpeg \
+                                                                                                            && docker-php-ext-install gd zip pdo pdo_pgsql pgsql \
+                                                                                                                && rm -rf /var/lib/apt/lists/*
+
 # Install Composer
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
 
