@@ -44,4 +44,9 @@ EXPOSE 8000
 CMD php artisan storage:link && php artisan migrate --force && php artisan db:seed --force
 
 CMD php artisan serve --host=0.0.0.0 --port=8000
+
+CMD php artisan config:clear \
+    && php artisan route:clear \
+    && php artisan view:clear \
+    && php artisan serve --host=0.0.0.0 --port=${PORT:-8000}
 # --------------------THIS CAN BE USED WHEN THE DATABASE IS NEW--------------------
